@@ -560,6 +560,7 @@ document.addEventListener('mousemove', (e) => {
   });
 }, { passive: true });
 
-customElements.define('tabkit-footer', TabkitFooter);
-customElements.define('tool-footer', TabkitFooter);
-customElements.define('tool-header', ToolHeader);
+// A constructor can only be registered once, so the alias needs its own subclass.
+if (!customElements.get('tabkit-footer')) customElements.define('tabkit-footer', TabkitFooter);
+if (!customElements.get('tool-footer')) customElements.define('tool-footer', class ToolFooter extends TabkitFooter {});
+if (!customElements.get('tool-header')) customElements.define('tool-header', ToolHeader);

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -290,10 +290,10 @@
             <h2 id="catalogHeaderTitle" class="text-xs font-bold text-workspace-text uppercase tracking-widest font-mono">
               Suggested Tools
             </h2>
-            <span id="catalogCountLabel" class="text-[10px] font-mono tabular-nums px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">8 Suggestions</span>
+            <span id="catalogCountLabel" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">8 Suggestions</span>
           </div>
           <div class="relative w-full sm:w-72">
-            <input id="catalogSearchInput" type="text" placeholder="Filter tools..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl pl-9 pr-3 py-1.5 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none transition-colors" />
+            <input id="catalogSearchInput" type="text" placeholder="Filter tools..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl pl-9 pr-3 py-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none transition-colors" />
             <svg class="w-4 h-4 text-workspace-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </div>
         </div>
@@ -314,18 +314,18 @@
         <div id="emptyStateCatalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/date-calculator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Days Between Dates Calculator">Days Between Dates Calculator</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Productivity &amp; Math</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/date-calculator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Days Between Dates Calculator">Days Between Dates Calculator</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Calculate days between dates or add/subtract days from a date.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Calculate days between dates or add/subtract days from a date.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/date-calculator" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/date-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('date-calculator')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('date-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -333,18 +333,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/secure-password-generator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Secure Password Generator">Secure Password Generator</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Privacy &amp; Security</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/secure-password-generator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Secure Password Generator">Secure Password Generator</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Privacy &amp; Security</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Generate cryptographically secure passwords or numeric PIN codes.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate cryptographically secure passwords or numeric PIN codes.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/secure-password-generator" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/secure-password-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('secure-password-generator')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('secure-password-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -352,18 +352,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/qr-code-generator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Free QR Code Generator">Free QR Code Generator</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Media &amp; Design</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/qr-code-generator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Free QR Code Generator">Free QR Code Generator</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/qr-code-generator" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/qr-code-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('qr-code-generator')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('qr-code-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -371,18 +371,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/image-compressor" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Media &amp; Design</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/image-compressor" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/image-compressor" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/image-compressor" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('image-compressor')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('image-compressor')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -390,18 +390,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/json-formatter" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone JSON Formatter &amp; Validator">JSON Formatter &amp; Validator</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Text &amp; Data</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/json-formatter" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone JSON Formatter &amp; Validator">JSON Formatter &amp; Validator</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Format, validate, and minify JSON strings instantly.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Format, validate, and minify JSON strings instantly.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/json-formatter" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/json-formatter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('json-formatter')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('json-formatter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -409,18 +409,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/pdf-merger" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Documents &amp; PDF</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/pdf-merger" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Documents &amp; PDF</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/pdf-merger" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/pdf-merger" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('pdf-merger')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('pdf-merger')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -428,18 +428,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/percentage-calculator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Online Percentage Calculator">Online Percentage Calculator</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Productivity &amp; Math</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/percentage-calculator" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Online Percentage Calculator">Online Percentage Calculator</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Everyday percentage calculator for discounts, tips, and fractions.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Everyday percentage calculator for discounts, tips, and fractions.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/percentage-calculator" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/percentage-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('percentage-calculator')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('percentage-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -447,18 +447,18 @@
           </div>
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a href="/case-converter" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone Case Converter &amp; Word Counter">Case Converter &amp; Word Counter</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">Text &amp; Data</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a href="/case-converter" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Case Converter &amp; Word Counter">Case Converter &amp; Word Counter</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a href="/case-converter" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a href="/case-converter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('case-converter')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('case-converter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
@@ -500,127 +500,127 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Documents & PDF</h3>
-              <span data-category-badge="Documents & PDF" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>
+              <span data-category-badge="Documents & PDF" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/bank-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/bank-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">PDF Bank Statement to Excel Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.</p>
               </li>
               <li>
-                <a href="/convert-chase-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/convert-chase-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Convert Chase Statement to Excel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Extract transaction tables from Chase checking and credit card PDF statements into Excel (.xlsx) and CSV.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract transaction tables from Chase checking and credit card PDF statements into Excel (.xlsx) and CSV.</p>
               </li>
               <li>
-                <a href="/convert-bank-of-america-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/convert-bank-of-america-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Convert Bank of America Statement to Excel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks locally.</p>
               </li>
               <li>
-                <a href="/convert-wells-fargo-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/convert-wells-fargo-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Convert Wells Fargo Statement to Excel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert Wells Fargo checking, savings, and credit card PDF statements into Excel (.xlsx) and CSV.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Wells Fargo checking, savings, and credit card PDF statements into Excel (.xlsx) and CSV.</p>
               </li>
               <li>
-                <a href="/convert-revolut-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/convert-revolut-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Convert Revolut Statement to Excel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks locally.</p>
               </li>
               <li>
-                <a href="/convert-barclays-statement-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/convert-barclays-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Convert Barclays Statement to Excel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert Barclays UK current and business account PDF statements to Excel (.xlsx) and CSV files.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Barclays UK current and business account PDF statements to Excel (.xlsx) and CSV files.</p>
               </li>
               <li>
-                <a href="/pdf-splitter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-splitter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Splitter &amp; Page Remover</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Extract specific pages or split multi-page PDF documents locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract specific pages or split multi-page PDF documents locally in your browser with zero server uploads.</p>
               </li>
               <li>
-                <a href="/pdf-merger" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-merger" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Merger &amp; Combiner</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
               </li>
               <li>
-                <a href="/pdf-rotator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-rotator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Page Rotator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Rotate upside-down or sideways PDF pages by 90°, 180°, or 270° locally in your browser.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Rotate upside-down or sideways PDF pages by 90°, 180°, or 270° locally in your browser.</p>
               </li>
               <li>
-                <a href="/images-to-pdf" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/images-to-pdf" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side Images to PDF Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document with zero uploads.</p>
               </li>
               <li>
-                <a href="/pdf-watermarker" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-watermarker" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Watermark &amp; Stamp</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads.</p>
               </li>
               <li>
-                <a href="/pdf-metadata-editor" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-metadata-editor" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">PDF Metadata Inspector &amp; Stripper</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">View, edit, or completely wipe author, producer, and title metadata from PDF files locally for total privacy.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">View, edit, or completely wipe author, producer, and title metadata from PDF files locally for total privacy.</p>
               </li>
               <li>
-                <a href="/pdf-page-numberer" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-page-numberer" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Page Numberer</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads.</p>
               </li>
               <li>
-                <a href="/pdf-to-images" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-to-images" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF to Images (PNG/JPG)</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser.</p>
               </li>
               <li>
-                <a href="/pdf-text-extractor" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-text-extractor" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">PDF Text &amp; Markdown Extractor</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Extract raw text, paragraphs, and formatted markdown from PDF files locally with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract raw text, paragraphs, and formatted markdown from PDF files locally with zero server uploads.</p>
               </li>
               <li>
-                <a href="/pdf-password-protect" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-password-protect" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Password Protect</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads.</p>
               </li>
               <li>
-                <a href="/pdf-sign-stamp" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pdf-sign-stamp" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Signature &amp; Stamp</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Draw or type your digital signature and stamp it onto any page of a PDF locally in your browser.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Draw or type your digital signature and stamp it onto any page of a PDF locally in your browser.</p>
               </li>
             </ul>
           </div>
@@ -628,71 +628,71 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Developer & Code</h3>
-              <span data-category-badge="Developer & Code" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
+              <span data-category-badge="Developer & Code" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/cron-expression-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/cron-expression-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Cron Expression Generator &amp; Explainer</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p>
               </li>
               <li>
-                <a href="/chmod-calculator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/chmod-calculator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Visual chmod Permissions Calculator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p>
               </li>
               <li>
-                <a href="/css-html-minifier" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/css-html-minifier" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">CSS &amp; HTML Minifier &amp; Beautifier</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p>
               </li>
               <li>
-                <a href="/curl-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/curl-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">cURL to Fetch / Axios / Python Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p>
               </li>
               <li>
-                <a href="/json-to-typescript" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/json-to-typescript" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">JSON to TypeScript &amp; Zod Schema</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p>
               </li>
               <li>
-                <a href="/unix-timestamp-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/unix-timestamp-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Unix Timestamp &amp; Epoch Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p>
               </li>
               <li>
-                <a href="/regex-tester" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/regex-tester" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Regular Expression (Regex) Live Tester</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.</p>
               </li>
               <li>
-                <a href="/jwt-decoder" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/jwt-decoder" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">JSON Web Token (JWT) Decoder</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Decode and inspect JWT header and payload claims securely in your browser with expiration validation.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Decode and inspect JWT header and payload claims securely in your browser with expiration validation.</p>
               </li>
               <li>
-                <a href="/sql-formatter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/sql-formatter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">SQL Query Beautifier &amp; Formatter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p>
               </li>
             </ul>
           </div>
@@ -700,50 +700,50 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Privacy & Security</h3>
-              <span data-category-badge="Privacy & Security" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>
+              <span data-category-badge="Privacy & Security" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/base64-encoder-decoder" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/base64-encoder-decoder" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Base64 Encoder / Decoder</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Encode or decode text to Base64 format locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Encode or decode text to Base64 format locally.</p>
               </li>
               <li>
-                <a href="/password-strength" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/password-strength" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Password Strength &amp; Entropy Meter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Evaluate cryptographic password strength, entropy bits, and brute force crack duration locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Evaluate cryptographic password strength, entropy bits, and brute force crack duration locally.</p>
               </li>
               <li>
-                <a href="/secure-password-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/secure-password-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Secure Password Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate cryptographically secure passwords or numeric PIN codes.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate cryptographically secure passwords or numeric PIN codes.</p>
               </li>
               <li>
-                <a href="/exif-metadata-stripper" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/exif-metadata-stripper" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Photo EXIF &amp; GPS Metadata Stripper</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p>
               </li>
               <li>
-                <a href="/sha256-hash-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/sha256-hash-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">SHA-256 Hash Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p>
               </li>
               <li>
-                <a href="/url-link-cleaner" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/url-link-cleaner" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">URL Tracking Link Cleaner</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p>
               </li>
             </ul>
           </div>
@@ -751,113 +751,113 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Text & Data</h3>
-              <span data-category-badge="Text & Data" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>
+              <span data-category-badge="Text & Data" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/case-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/case-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Case Converter &amp; Word Counter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
               </li>
               <li>
-                <a href="/excel-formula-builder" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-formula-builder" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel Formula Builder Cheat Sheet</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.</p>
               </li>
               <li>
-                <a href="/json-formatter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/json-formatter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">JSON Formatter &amp; Validator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Format, validate, and minify JSON strings instantly.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Format, validate, and minify JSON strings instantly.</p>
               </li>
               <li>
-                <a href="/text-diff-checker" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/text-diff-checker" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Text Diff Checker &amp; Notepad</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Auto-saving local notes and true line-by-line diff comparison.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Auto-saving local notes and true line-by-line diff comparison.</p>
               </li>
               <li>
-                <a href="/markdown-preview" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/markdown-preview" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Markdown Live Editor &amp; HTML Preview</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p>
               </li>
               <li>
-                <a href="/csv-json-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/csv-json-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">CSV ↔ JSON Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally.</p>
               </li>
               <li>
-                <a href="/excel-to-csv" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-to-csv" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel to CSV Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser with zero uploads.</p>
               </li>
               <li>
-                <a href="/csv-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/csv-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">CSV to Excel Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks locally.</p>
               </li>
               <li>
-                <a href="/excel-to-json" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-to-json" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel to JSON Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally with zero uploads.</p>
               </li>
               <li>
-                <a href="/json-to-excel" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/json-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">JSON to Excel Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks locally.</p>
               </li>
               <li>
-                <a href="/json-to-csv" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/json-to-csv" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">JSON to CSV &amp; TSV Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables locally.</p>
               </li>
               <li>
-                <a href="/excel-deduplicator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-deduplicator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Spreadsheet Row Deduplicator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows locally.</p>
               </li>
               <li>
-                <a href="/excel-to-markdown" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-to-markdown" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel to Markdown Table</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables locally.</p>
               </li>
               <li>
-                <a href="/excel-transpose" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-transpose" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Row &amp; Column Transposer</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Flip spreadsheet rows to columns and columns to rows in Excel and CSV files instantly in your browser.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Flip spreadsheet rows to columns and columns to rows in Excel and CSV files instantly in your browser.</p>
               </li>
               <li>
-                <a href="/excel-empty-cleaner" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-empty-cleaner" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Empty Rows &amp; Whitespace Stripper</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p>
               </li>
             </ul>
           </div>
@@ -865,71 +865,71 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-violet-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Media & Design</h3>
-              <span data-category-badge="Media & Design" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
+              <span data-category-badge="Media & Design" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/color-palette-contrast" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/color-palette-contrast" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">WCAG Color Contrast &amp; Palette Studio</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p>
               </li>
               <li>
-                <a href="/favicon-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/favicon-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Favicon &amp; PWA App Icon Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image in-browser.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image in-browser.</p>
               </li>
               <li>
-                <a href="/svg-to-png" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/svg-to-png" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">SVG to PNG &amp; WebP Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images locally.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images locally.</p>
               </li>
               <li>
-                <a href="/hex-color-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/hex-color-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">HEX to RGB Color Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert colors between HEX, RGB, and HSL formats.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert colors between HEX, RGB, and HSL formats.</p>
               </li>
               <li>
-                <a href="/image-compressor" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/image-compressor" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side Image Compressor &amp; WebP</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
               </li>
               <li>
-                <a href="/qr-code-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/qr-code-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Free QR Code Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
               </li>
               <li>
-                <a href="/social-seo-previewer" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/social-seo-previewer" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Social Media &amp; Google SERP Previewer</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p>
               </li>
               <li>
-                <a href="/svg-optimizer" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/svg-optimizer" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">SVG Optimizer &amp; React / CSS Exporter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p>
               </li>
               <li>
-                <a href="/image-to-base64" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/image-to-base64" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Image to Base64 (Data URI) Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p>
               </li>
             </ul>
           </div>
@@ -937,71 +937,71 @@
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
               <h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Productivity & Math</h3>
-              <span data-category-badge="Productivity & Math" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
+              <span data-category-badge="Productivity & Math" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
               <li>
-                <a href="/invoice-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/invoice-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Free Invoice Generator &amp; Excel Exporter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate professional invoices locally with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate professional invoices locally with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.</p>
               </li>
               <li>
-                <a href="/excel-shortcuts" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/excel-shortcuts" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel &amp; Google Sheets Shortcuts Studio</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.</p>
               </li>
               <li>
-                <a href="/date-calculator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/date-calculator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Days Between Dates Calculator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Calculate days between dates or add/subtract days from a date.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Calculate days between dates or add/subtract days from a date.</p>
               </li>
               <li>
-                <a href="/percentage-calculator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/percentage-calculator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Online Percentage Calculator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Everyday percentage calculator for discounts, tips, and fractions.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Everyday percentage calculator for discounts, tips, and fractions.</p>
               </li>
               <li>
-                <a href="/pomodoro-timer" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/pomodoro-timer" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Pomodoro Timer Online</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">A simple Pomodoro countdown timer for focused work sessions.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">A simple Pomodoro countdown timer for focused work sessions.</p>
               </li>
               <li>
-                <a href="/random-name-picker" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/random-name-picker" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Random Name Picker &amp; Wheel</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Pick a random name from a list or generate a random number.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Pick a random name from a list or generate a random number.</p>
               </li>
               <li>
-                <a href="/time-zone-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/time-zone-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">World Time Zone Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Interactive world clock with 25,000+ searchable cities and synchronized hour slider.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Interactive world clock with 25,000+ searchable cities and synchronized hour slider.</p>
               </li>
               <li>
-                <a href="/unit-converter" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/unit-converter" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Universal Unit Converter</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p>
               </li>
               <li>
-                <a href="/uuid-generator" class="text-xs text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
+                <a href="/uuid-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Bulk UUID / GUID v4 Generator</span>
-                  <span class="text-[10px] text-workspace-muted font-mono ml-2">&rarr;</span>
+                  <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-[10px] text-workspace-muted line-clamp-1 mb-1">Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles.</p>
               </li>
             </ul>
           </div>
@@ -1422,6 +1422,14 @@
         return;
       }
 
+      // First-time visitors (one empty deck) don't need the deck bar yet
+      const tabsBar = document.getElementById('workspaceTabsBar');
+      if (tabsBar) {
+        let deckCount = 1;
+        try { deckCount = (getWorkspacesData().list || []).length; } catch (e) {}
+        tabsBar.classList.toggle('hidden', activePinnedTools.length === 0 && deckCount <= 1);
+      }
+
       // If user has zero pinned tools, render the balanced directory catalog
       if (activePinnedTools.length === 0) {
         grid.innerHTML = '';
@@ -1822,18 +1830,18 @@
         return `
           <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <a data-tk-href="${t.standaloneUrl}" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors truncate" title="Open standalone ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>
-                <span class="text-[9px] uppercase font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted shrink-0">${escapeHtml(t.category || 'Tool')}</span>
+              <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
+                <a data-tk-href="${t.standaloneUrl}" class="text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>
+                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">${escapeHtml(t.category || 'Tool')}</span>
               </div>
-              <p class="text-[11px] text-workspace-muted leading-relaxed line-clamp-2">${escapeHtml(t.description)}</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">${escapeHtml(t.description)}</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-[11px] font-mono mt-3">
-              <a data-tk-href="${t.standaloneUrl}" class="text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+              <a data-tk-href="${t.standaloneUrl}" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('${t.id}')" class="px-2.5 py-1 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('${t.id}')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
