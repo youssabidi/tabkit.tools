@@ -428,13 +428,7 @@ class ToolHeader extends HTMLElement {
         <!-- Brand & Breadcrumbs -->
         <div class="flex items-center gap-2.5 sm:gap-3 truncate">
           <a href="/" class="flex items-center gap-2 group shrink-0">
-            <div class="w-7 h-7 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 flex items-center justify-center transition-all group-hover:border-workspace-accent group-hover:bg-workspace-accent/20 btn-tactile">
-              <svg class="w-4 h-4 text-workspace-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="3" y1="9" x2="21" y2="9"></line>
-                <line x1="9" y1="21" x2="9" y2="9"></line>
-              </svg>
-            </div>
+            <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform group-hover:scale-105">
             <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
           </a>
 
