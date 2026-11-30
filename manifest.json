@@ -8,18 +8,18 @@
   "theme_color": "#0F1117",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512-maskable.png",
+      "src": "icon-512-maskable.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -31,28 +31,28 @@
       "short_name": "JSON",
       "description": "Validate, prettify, and minify JSON locally",
       "url": "/json-formatter",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "icon-192.png?v=2", "sizes": "192x192" }]
     },
     {
       "name": "PDF Splitter & Merger",
       "short_name": "PDF Tools",
       "description": "Client-side PDF page manipulation",
       "url": "/pdf-splitter",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "icon-192.png?v=2", "sizes": "192x192" }]
     },
     {
       "name": "Image Compressor",
       "short_name": "Compress",
       "description": "Batch compress images with zero uploads",
       "url": "/image-compressor",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "icon-192.png?v=2", "sizes": "192x192" }]
     },
     {
       "name": "CSS & HTML Minifier",
       "short_name": "Minifier",
       "description": "Fast code minifier and beautifier",
       "url": "/css-html-minifier",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "icon-192.png?v=2", "sizes": "192x192" }]
     }
   ]
 }

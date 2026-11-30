@@ -428,7 +428,7 @@ class ToolHeader extends HTMLElement {
         <!-- Brand & Breadcrumbs -->
         <div class="flex items-center gap-2.5 sm:gap-3 truncate">
           <a href="/" class="flex items-center gap-2 group shrink-0">
-            <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform group-hover:scale-105">
+            <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform group-hover:scale-105">
             <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
           </a>
 
