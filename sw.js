@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v26';
+const CACHE_NAME = 'tabkit-v27';
 const ASSETS_TO_CACHE = [
   '/',
   '/styles.css',
@@ -16,7 +16,8 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then((cache) => {
       return Promise.allSettled(
         ASSETS_TO_CACHE.map((url) => 
-          cache.add(url).catch((err) => console.warn('Cache add skipped for:', url, err))
+          // cache:'reload' skips the HTTP/edge cache so a new version never precaches stale files
+          cache.add(new Request(url, { cache: 'reload' })).catch((err) => console.warn('Cache add skipped for:', url, err))
         )
       );
     }).then(() => self.skipWaiting())
@@ -52,7 +53,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        fetch(event.request).then((networkResponse) => {
+        // Revalidate in the background; 'no-cache' forces a conditional request instead of trusting max-age
+        fetch(event.request, { cache: 'no-cache' }).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200 && (networkResponse.type === 'basic' || networkResponse.type === 'cors')) {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse)).catch(() => {});
           }
