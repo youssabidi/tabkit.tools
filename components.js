@@ -390,21 +390,21 @@ class TabkitFooter extends HTMLElement {
           <span class="text-[10px] text-workspace-muted/80">As an Amazon Associate I earn from qualifying purchases.</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4">
-          <a href="/" class="hover:text-workspace-accent transition-colors">Workbench</a>
+          <a href="/" class="inline-block py-2 hover:text-workspace-accent transition-colors">Workbench</a>
           <span>&bull;</span>
-          <a href="/guide" class="hover:text-workspace-accent transition-colors">Guides</a>
+          <a href="/guide" class="inline-block py-2 hover:text-workspace-accent transition-colors">Guides</a>
           <span>&bull;</span>
-          <a href="/about" class="hover:text-workspace-accent transition-colors">About</a>
+          <a href="/about" class="inline-block py-2 hover:text-workspace-accent transition-colors">About</a>
           <span>&bull;</span>
-          <a href="/faq" class="hover:text-workspace-accent transition-colors">FAQ</a>
+          <a href="/faq" class="inline-block py-2 hover:text-workspace-accent transition-colors">FAQ</a>
           <span>&bull;</span>
-          <a href="/contact" class="hover:text-workspace-accent transition-colors">Contact</a>
+          <a href="/contact" class="inline-block py-2 hover:text-workspace-accent transition-colors">Contact</a>
           <span>&bull;</span>
-          <a href="/privacy" class="hover:text-workspace-accent transition-colors">Privacy</a>
+          <a href="/privacy" class="inline-block py-2 hover:text-workspace-accent transition-colors">Privacy</a>
           <span>&bull;</span>
-          <a href="/terms" class="hover:text-workspace-accent transition-colors">Terms</a>
+          <a href="/terms" class="inline-block py-2 hover:text-workspace-accent transition-colors">Terms</a>
           <span>&bull;</span>
-          <a href="/report-issue" class="text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
+          <a href="/report-issue" class="inline-block py-2 text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
         </div>
       </footer>
     `;

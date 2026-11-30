@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v27';
+const CACHE_NAME = 'tabkit-v28';
 const ASSETS_TO_CACHE = [
   '/',
   '/styles.css',
@@ -43,6 +43,7 @@ self.addEventListener('fetch', (event) => {
     reqUrl.pathname === '/ads.txt' ||
     reqUrl.pathname === '/robots.txt' ||
     reqUrl.pathname === '/sitemap.xml' ||
+    reqUrl.hostname.includes('cloudflareinsights.com') ||
     reqUrl.hostname.includes('googlesyndication.com') ||
     reqUrl.hostname.includes('doubleclick.net') ||
     reqUrl.hostname.includes('adtrafficquality.google')
