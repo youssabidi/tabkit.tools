@@ -14,20 +14,20 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Deduplicate</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • Instant In-Browser Cleaning</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Deduplicate</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant In-Browser Cleaning</span>
       </div>
 
       <!-- Controls & Filter Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Deduplicate Based On:</label>
-            <select id="${toolId}_columnSelect" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none disabled:opacity-50">
+            <select id="${toolId}_columnSelect" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none disabled:opacity-50">
               <option value="__ALL__">All Columns (Exact Duplicate Rows)</option>
             </select>
           </div>
-          <div class="flex flex-col justify-end space-y-1 text-[10px] font-mono">
+          <div class="flex flex-col justify-end space-y-1 text-xs font-mono">
             <label class="flex items-center gap-1.5 text-workspace-text cursor-pointer">
               <input type="checkbox" id="${toolId}_chkTrim" checked class="rounded text-workspace-accent focus:ring-0">
               <span>Trim Whitespace</span>
@@ -43,32 +43,32 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       <!-- Stats Summary Banner -->
       <div id="${toolId}_statsBanner" class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
-          <span class="text-[9px] text-workspace-muted block">TOTAL ROWS</span>
+          <span class="text-xs text-workspace-muted block">TOTAL ROWS</span>
           <span id="${toolId}_statOriginal" class="font-bold text-sm text-workspace-text">0</span>
         </div>
         <div>
-          <span class="text-[9px] text-red-400 block">DUPLICATES REMOVED</span>
+          <span class="text-xs text-red-400 block">DUPLICATES REMOVED</span>
           <span id="${toolId}_statRemoved" class="font-bold text-sm text-red-400">0</span>
         </div>
         <div>
-          <span class="text-[9px] text-emerald-400 block">CLEAN ROWS</span>
+          <span class="text-xs text-emerald-400 block">CLEAN ROWS</span>
           <span id="${toolId}_statClean" class="font-bold text-sm text-emerald-400">0</span>
         </div>
       </div>
 
       <!-- Output Table Preview -->
       <div class="flex-1 flex flex-col min-h-[110px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono overflow-hidden">
-        <div class="text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           Cleaned Data Sample (First 5 Rows)
         </div>
-        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-[10px] text-workspace-text">
+        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-xs text-workspace-text">
           <p class="text-workspace-muted text-center py-4">No data loaded yet</p>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a file to clean</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a file to clean</span>
         <div class="flex items-center gap-2">
           <button id="${toolId}_btnDownloadCsv" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Export CSV</button>
           <button id="${toolId}_btnDownloadXlsx" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .xlsx</button>

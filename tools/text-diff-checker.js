@@ -14,11 +14,11 @@ function toggleScratchMode(toolId, mode) {
 
   if (tabNote && tabDiff) {
     tabNote.className = isNotes 
-      ? "px-2 py-0.5 rounded text-[11px] font-medium bg-workspace-surface text-workspace-accent"
-      : "px-2 py-0.5 rounded text-[11px] font-medium text-workspace-muted hover:text-workspace-text";
+      ? "px-2 py-0.5 rounded text-xs font-medium bg-workspace-surface text-workspace-accent"
+      : "px-2 py-0.5 rounded text-xs font-medium text-workspace-muted hover:text-workspace-text";
     tabDiff.className = !isNotes 
-      ? "px-2 py-0.5 rounded text-[11px] font-medium bg-workspace-surface text-workspace-accent"
-      : "px-2 py-0.5 rounded text-[11px] font-medium text-workspace-muted hover:text-workspace-text";
+      ? "px-2 py-0.5 rounded text-xs font-medium bg-workspace-surface text-workspace-accent"
+      : "px-2 py-0.5 rounded text-xs font-medium text-workspace-muted hover:text-workspace-text";
   }
 }
 
@@ -75,21 +75,21 @@ window.TOOLS_REGISTRY['text-diff-checker'] = Object.assign(window.TOOLS_REGISTRY
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="flex items-center justify-between text-xs">
           <div class="flex gap-1 bg-workspace-bg p-0.5 rounded-lg border border-workspace-border">
-            <button id="${toolId}_tabNote" onclick="toggleScratchMode('${toolId}', 'notes')" class="px-2 py-0.5 rounded text-[11px] font-medium bg-workspace-surface text-workspace-accent">Notes</button>
-            <button id="${toolId}_tabDiff" onclick="toggleScratchMode('${toolId}', 'diff')" class="px-2 py-0.5 rounded text-[11px] font-medium text-workspace-muted hover:text-workspace-text">Diff</button>
+            <button id="${toolId}_tabNote" onclick="toggleScratchMode('${toolId}', 'notes')" class="px-2 py-0.5 rounded text-xs font-medium bg-workspace-surface text-workspace-accent">Notes</button>
+            <button id="${toolId}_tabDiff" onclick="toggleScratchMode('${toolId}', 'diff')" class="px-2 py-0.5 rounded text-xs font-medium text-workspace-muted hover:text-workspace-text">Diff</button>
           </div>
-          <span id="${toolId}_saveStatus" class="text-[10px] text-workspace-muted font-mono">Synced</span>
+          <span id="${toolId}_saveStatus" class="text-xs text-workspace-muted font-mono">Synced</span>
         </div>
         <div id="${toolId}_notesContainer" class="flex-1 flex flex-col space-y-2">
           <textarea id="${toolId}_textarea" class="w-full h-44 bg-workspace-bg border border-workspace-border rounded-lg p-3 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-borderLight focus:outline-none resize-none" placeholder="Type or paste quick notes here (auto-saved locally)..."></textarea>
         </div>
         <div id="${toolId}_diffContainer" class="hidden flex-1 flex flex-col space-y-2">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 h-36">
-            <textarea id="${toolId}_diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-[11px] font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Original text..."></textarea>
-            <textarea id="${toolId}_diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-[11px] font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Modified text..."></textarea>
+            <textarea id="${toolId}_diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Original text..."></textarea>
+            <textarea id="${toolId}_diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Modified text..."></textarea>
           </div>
-          <button onclick="runTextDiff('${toolId}')" class="w-full py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-[11px] rounded text-workspace-text font-mono transition-all">Compute Accurate Diff</button>
-          <div id="${toolId}_diffOutput" class="max-h-28 overflow-y-auto p-2 bg-workspace-bg border border-workspace-border rounded text-[10px] font-mono space-y-0.5"></div>
+          <button onclick="runTextDiff('${toolId}')" class="w-full py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-xs rounded text-workspace-text font-mono transition-all">Compute Accurate Diff</button>
+          <div id="${toolId}_diffOutput" class="max-h-28 overflow-y-auto p-2 bg-workspace-bg border border-workspace-border rounded text-xs font-mono space-y-0.5"></div>
         </div>
       </div>
     `,

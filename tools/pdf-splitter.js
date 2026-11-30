@@ -11,12 +11,12 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[200px]">Click or Drop PDF Document</span>
-        <span id="${toolId}_pageCount" class="text-[9px] text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[200px]">Click or Drop PDF Document</span>
+        <span id="${toolId}_pageCount" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
       </div>
 
       <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="flex justify-between items-center text-[10px] font-mono">
+        <div class="flex justify-between items-center text-xs font-mono">
           <span class="text-workspace-muted">Pages to Keep / Extract:</span>
           <div class="flex items-center gap-2">
             <button id="${toolId}_btnSelectAll" disabled class="text-workspace-accent hover:underline">All</button>
@@ -30,8 +30,8 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
         <div id="${toolId}_chipsContainer" class="hidden flex flex-wrap gap-1 max-h-16 overflow-y-auto pt-1"></div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a PDF</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
         <button id="${toolId}_btnExtract" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all">Extract & Save</button>
       </div>
     </div>
@@ -98,7 +98,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
         const isSelected = selectedPagesSet.has(i);
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = `px-2 py-0.5 rounded text-[10px] font-mono border transition-all ${
+        chip.className = `px-2 py-0.5 rounded text-xs font-mono border transition-all ${
           isSelected 
             ? 'bg-workspace-accent/20 border-workspace-accent text-workspace-accent font-bold' 
             : 'bg-workspace-surface border-workspace-border text-workspace-muted hover:text-workspace-text opacity-60 line-through'

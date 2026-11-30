@@ -14,34 +14,34 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Password Protect</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • Client-Side Encryption</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Password Protect</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • Client-Side Encryption</span>
       </div>
 
       <!-- Password Settings -->
       <div class="space-y-3 bg-workspace-bg/60 p-3 rounded-xl border border-workspace-border">
         <div>
-          <label class="text-workspace-muted text-[10px] font-mono block mb-1">Set Document Password (Required to Open):</label>
+          <label class="text-workspace-muted text-xs font-mono block mb-1">Set Document Password (Required to Open):</label>
           <div class="relative">
             <input id="${toolId}_passwordInput" type="password" placeholder="Enter secure password..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none pr-16" />
-            <button id="${toolId}_btnTogglePass" type="button" class="absolute right-2 top-1.5 text-[10px] font-mono text-workspace-muted hover:text-workspace-text">Show</button>
+            <button id="${toolId}_btnTogglePass" type="button" class="absolute right-2 top-1.5 text-xs font-mono text-workspace-muted hover:text-workspace-text">Show</button>
           </div>
         </div>
 
         <div>
-          <label class="text-workspace-muted text-[10px] font-mono block mb-1">Confirm Password:</label>
+          <label class="text-workspace-muted text-xs font-mono block mb-1">Confirm Password:</label>
           <input id="${toolId}_confirmPasswordInput" type="password" placeholder="Re-enter password..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" />
         </div>
 
-        <div class="text-[10px] font-mono text-workspace-muted flex items-center gap-1.5">
+        <div class="text-xs font-mono text-workspace-muted flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
           <span>Encrypted with standard PDF Security</span>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a PDF document</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF document</span>
         <button id="${toolId}_btnLock" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all shadow-sm">Lock & Download PDF</button>
       </div>
     </div>

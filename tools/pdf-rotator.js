@@ -12,15 +12,15 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Rotate</span>
-        <span id="${toolId}_pageMeta" class="text-[9px] text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Rotate</span>
+        <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
       </div>
 
       <!-- Controls -->
       <div class="space-y-2.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
         <!-- Rotation Angle Selection -->
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted block mb-1">Rotation Angle:</label>
+          <label class="text-xs font-mono text-workspace-muted block mb-1">Rotation Angle:</label>
           <div class="grid grid-cols-3 gap-1.5" id="${toolId}_angleGroup">
             <button type="button" data-angle="90" class="angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold">90° CW ↻</button>
             <button type="button" data-angle="180" class="angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center">180° ⇅</button>
@@ -30,19 +30,19 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
 
         <!-- Scope Selection -->
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted block mb-1">Apply To Pages:</label>
+          <label class="text-xs font-mono text-workspace-muted block mb-1">Apply To Pages:</label>
           <div class="grid grid-cols-3 gap-1.5 mb-1.5" id="${toolId}_scopeGroup">
-            <button type="button" data-scope="all" class="scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-[10px]">All Pages</button>
-            <button type="button" data-scope="odd" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-[10px]">Odd Pages</button>
-            <button type="button" data-scope="even" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-[10px]">Even Pages</button>
+            <button type="button" data-scope="all" class="scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-xs">All Pages</button>
+            <button type="button" data-scope="odd" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Odd Pages</button>
+            <button type="button" data-scope="even" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Even Pages</button>
           </div>
-          <input id="${toolId}_customRange" type="text" placeholder="Or custom pages e.g. 1, 3-5 (optional)" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-[11px] font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none disabled:opacity-40" />
+          <input id="${toolId}_customRange" type="text" placeholder="Or custom pages e.g. 1, 3-5 (optional)" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none disabled:opacity-40" />
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a PDF</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
         <button id="${toolId}_btnRotate" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Rotate & Save</button>
       </div>
     </div>
@@ -95,9 +95,9 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
     angleGroup.querySelectorAll('button').forEach(btn => {
       btn.onclick = () => {
         angleGroup.querySelectorAll('button').forEach(b => {
-          b.className = 'angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-[10px]';
+          b.className = 'angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs';
         });
-        btn.className = 'angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-[10px]';
+        btn.className = 'angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-xs';
         selectedAngle = parseInt(btn.dataset.angle, 10);
       };
     });
@@ -106,9 +106,9 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
     scopeGroup.querySelectorAll('button').forEach(btn => {
       btn.onclick = () => {
         scopeGroup.querySelectorAll('button').forEach(b => {
-          b.className = 'scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-[10px]';
+          b.className = 'scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs';
         });
-        btn.className = 'scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-[10px]';
+        btn.className = 'scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-bold text-xs';
         selectedScope = btn.dataset.scope;
       };
     });

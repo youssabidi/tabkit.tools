@@ -116,9 +116,9 @@ window.TOOLS_REGISTRY['pomodoro-timer'] = Object.assign(window.TOOLS_REGISTRY['p
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between py-1 font-sans">
       <div class="flex items-center justify-between gap-1.5 bg-workspace-bg p-1 rounded-lg border border-workspace-border text-xs w-full">
-        <button onclick="setPomodoroTimer('${toolId}', 25)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-[11px]">25m Focus</button>
-        <button onclick="setPomodoroTimer('${toolId}', 5)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-[11px]">5m Break</button>
-        <button onclick="setPomodoroTimer('${toolId}', 15)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-[11px]">15m Rest</button>
+        <button onclick="setPomodoroTimer('${toolId}', 25)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-xs">25m Focus</button>
+        <button onclick="setPomodoroTimer('${toolId}', 5)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-xs">5m Break</button>
+        <button onclick="setPomodoroTimer('${toolId}', 15)" class="flex-1 py-1 rounded bg-workspace-surface text-workspace-text hover:text-workspace-accent transition-colors font-mono text-xs">15m Rest</button>
         <button id="${toolId}_btnNotify" onclick="togglePomodoroNotifications('${toolId}')" title="Toggle Desktop Notification alerts" class="px-2 py-1 rounded bg-workspace-surface text-workspace-accent hover:border-workspace-accent border border-transparent transition-colors">
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
         </button>
@@ -126,7 +126,7 @@ window.TOOLS_REGISTRY['pomodoro-timer'] = Object.assign(window.TOOLS_REGISTRY['p
 
       <div class="flex flex-col items-center justify-center my-auto py-3">
         <div id="${toolId}_display" class="text-6xl font-bold font-mono text-workspace-accent tracking-widest drop-shadow-[0_0_15px_rgba(16,185,129,0.25)] select-none">25:00</div>
-        <span class="text-[10px] font-mono text-workspace-muted mt-1">Audio Chime & Desktop Alerts Active</span>
+        <span class="text-xs font-mono text-workspace-muted mt-1">Audio Chime & Desktop Alerts Active</span>
       </div>
 
       <button id="${toolId}_btnToggle" onclick="togglePomodoroTimer('${toolId}')" class="w-full py-2 bg-workspace-accent/15 border border-workspace-accent/40 hover:bg-workspace-accent hover:text-black text-workspace-accent font-bold rounded-lg transition-all text-xs font-mono tracking-wider">

@@ -56,9 +56,9 @@ window.TOOLS_REGISTRY['sql-formatter'] = Object.assign(window.TOOLS_REGISTRY['sq
   description: 'Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
-      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="SELECT u.id, u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.total > 100 AND u.status = 'active' ORDER BY o.total DESC LIMIT 10;"></textarea>
+      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="SELECT u.id, u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.total > 100 AND u.status = 'active' ORDER BY o.total DESC LIMIT 10;"></textarea>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5">
           <button onclick="formatSqlTool('${toolId}', false)" class="px-3 py-1 bg-workspace-accent text-black font-bold rounded-lg hover:bg-workspace-accentHover transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Beautify</button>
           <button onclick="formatSqlTool('${toolId}', true)" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg transition-all">Minify</button>

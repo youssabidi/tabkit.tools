@@ -23,7 +23,7 @@ function decodeJwtTool(toolId) {
   const parts = token.split('.');
   if (parts.length < 2) {
     statusBadge.textContent = 'Invalid JWT format (needs header.payload.signature)';
-    statusBadge.className = 'text-[10px] font-mono text-workspace-danger';
+    statusBadge.className = 'text-xs font-mono text-workspace-danger';
     return;
   }
 
@@ -41,18 +41,18 @@ function decodeJwtTool(toolId) {
       if (expDate > now) {
         const diffMins = Math.round((expDate - now) / 60000);
         statusBadge.textContent = `Valid (Expires in ${diffMins} min${diffMins === 1 ? '' : 's'})`;
-        statusBadge.className = 'text-[10px] font-mono text-workspace-accent font-bold';
+        statusBadge.className = 'text-xs font-mono text-workspace-accent font-bold';
       } else {
         statusBadge.textContent = `Expired on ${expDate.toLocaleDateString()} ${expDate.toLocaleTimeString()}`;
-        statusBadge.className = 'text-[10px] font-mono text-workspace-danger font-bold';
+        statusBadge.className = 'text-xs font-mono text-workspace-danger font-bold';
       }
     } else {
       statusBadge.textContent = 'Valid payload (No exp claim)';
-      statusBadge.className = 'text-[10px] font-mono text-workspace-accent';
+      statusBadge.className = 'text-xs font-mono text-workspace-accent';
     }
   } catch (err) {
     statusBadge.textContent = 'Failed to decode payload: ' + err.message;
-    statusBadge.className = 'text-[10px] font-mono text-workspace-danger';
+    statusBadge.className = 'text-xs font-mono text-workspace-danger';
   }
 }
 
@@ -65,21 +65,21 @@ window.TOOLS_REGISTRY['jwt-decoder'] = Object.assign(window.TOOLS_REGISTRY['jwt-
   description: 'Decode and inspect JWT header and payload claims securely in your browser with expiration validation.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
-      <textarea id="${toolId}_input" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste your jwt token (eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...)"></textarea>
+      <textarea id="${toolId}_input" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste your jwt token (eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...)"></textarea>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[140px]">
         <div class="flex flex-col">
-          <span class="text-[10px] font-mono text-workspace-muted mb-0.5">Header (Algorithm)</span>
-          <pre id="${toolId}_header" class="flex-1 overflow-auto bg-workspace-surface/50 border border-workspace-border rounded-lg p-2 text-[10px] font-mono text-sky-400 select-text leading-tight"></pre>
+          <span class="text-xs font-mono text-workspace-muted mb-0.5">Header (Algorithm)</span>
+          <pre id="${toolId}_header" class="flex-1 overflow-auto bg-workspace-surface/50 border border-workspace-border rounded-lg p-2 text-xs font-mono text-sky-400 select-text leading-tight"></pre>
         </div>
         <div class="flex flex-col">
-          <span class="text-[10px] font-mono text-workspace-muted mb-0.5">Payload (Claims)</span>
-          <pre id="${toolId}_payload" class="flex-1 overflow-auto bg-workspace-surface/50 border border-workspace-border rounded-lg p-2 text-[10px] font-mono text-emerald-400 select-text leading-tight"></pre>
+          <span class="text-xs font-mono text-workspace-muted mb-0.5">Payload (Claims)</span>
+          <pre id="${toolId}_payload" class="flex-1 overflow-auto bg-workspace-surface/50 border border-workspace-border rounded-lg p-2 text-xs font-mono text-emerald-400 select-text leading-tight"></pre>
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Paste a token to inspect</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Paste a token to inspect</span>
         <button onclick="copyOutputTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition-all">Copy</button>
       </div>
     </div>

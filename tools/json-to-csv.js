@@ -14,16 +14,16 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop .json File</span>
-        <span class="text-[9px] text-workspace-muted">Or paste JSON array [{...}] directly into the editor</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop .json File</span>
+        <span class="text-xs text-workspace-muted">Or paste JSON array [{...}] directly into the editor</span>
       </div>
 
       <!-- Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Delimiter:</label>
-            <select id="${toolId}_delimSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_delimSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="," selected>Comma (Standard CSV)</option>
               <option value=";">Semicolon (European CSV)</option>
               <option value="&#9;">Tab (TSV for Excel / Sheets)</option>
@@ -31,7 +31,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Nested Key Separator:</label>
-            <select id="${toolId}_sepSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_sepSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="." selected>Dot (e.g. user.profile.name)</option>
               <option value="_">Underscore (e.g. user_profile_name)</option>
               <option value="/">Slash (e.g. user/profile/name)</option>
@@ -39,7 +39,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Encoding / BOM:</label>
-            <select id="${toolId}_bomSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_bomSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="bom" selected>UTF-8 with BOM (Excel-Friendly)</option>
               <option value="nobom">Pure UTF-8 (Dev-Friendly)</option>
             </select>
@@ -49,18 +49,18 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
 
       <!-- JSON Input Area -->
       <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">JSON Input (Array of Objects)</span>
           <button id="${toolId}_btnLoadSample" class="text-workspace-accent hover:underline">Load Sample</button>
         </div>
-        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alex Rivera&quot;, &quot;role&quot;: &quot;Engineer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;Doha&quot; } },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Sarah Chen&quot;, &quot;role&quot;: &quot;Designer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;London&quot; } }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-[11px] focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alex Rivera&quot;, &quot;role&quot;: &quot;Engineer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;Doha&quot; } },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Sarah Chen&quot;, &quot;role&quot;: &quot;Designer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;London&quot; } }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Ready</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Ready</span>
         <div class="flex items-center gap-1.5">
-          <button id="${toolId}_btnCopy" class="px-2.5 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-text hover:border-workspace-accent text-[11px] transition-all">Copy CSV</button>
+          <button id="${toolId}_btnCopy" class="px-2.5 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-text hover:border-workspace-accent text-xs transition-all">Copy CSV</button>
           <button id="${toolId}_btnDownload" class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 transition-all shadow-sm">Convert & Download .csv</button>
         </div>
       </div>

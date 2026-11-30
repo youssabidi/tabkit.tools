@@ -5,28 +5,28 @@ let html = fs.readFileSync('index.html', 'utf8');
 // 1. Add data-category-badge to the 6 category containers
 const badgeReplacements = [
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Documents & PDF</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Documents & PDF</h3>\n              <span data-category-badge="Documents & PDF" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Documents & PDF</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Documents & PDF</h3>\n              <span data-category-badge="Documents & PDF" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>'
   },
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Developer & Code</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">8</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Developer & Code</h3>\n              <span data-category-badge="Developer & Code" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">8</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Developer & Code</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">8</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Developer & Code</h3>\n              <span data-category-badge="Developer & Code" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">8</span>'
   },
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Privacy & Security</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Privacy & Security</h3>\n              <span data-category-badge="Privacy & Security" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Privacy & Security</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Privacy & Security</h3>\n              <span data-category-badge="Privacy & Security" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>'
   },
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Text & Data</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Text & Data</h3>\n              <span data-category-badge="Text & Data" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Text & Data</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Text & Data</h3>\n              <span data-category-badge="Text & Data" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>'
   },
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Media & Design</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Media & Design</h3>\n              <span data-category-badge="Media & Design" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Media & Design</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Media & Design</h3>\n              <span data-category-badge="Media & Design" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>'
   },
   {
-    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Productivity & Math</h3>\n              <span class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>',
-    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Productivity & Math</h3>\n              <span data-category-badge="Productivity & Math" class="ml-auto text-[10px] font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>'
+    search: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Productivity & Math</h3>\n              <span class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>',
+    replace: '<h3 class="text-xs font-bold uppercase font-mono tracking-wider text-workspace-text">Productivity & Math</h3>\n              <span data-category-badge="Productivity & Math" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>'
   }
 ];
 

@@ -8,13 +8,13 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="space-y-1.5">
-        <div class="flex justify-between items-center text-[10px] font-mono text-workspace-muted">
+        <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Title (<span id="${toolId}_titleCount">0</span>/60)</span>
           <span id="${toolId}_titleWarn" class="text-workspace-accent font-bold">Good</span>
         </div>
         <input id="${toolId}_inputTitle" type="text" value="TabKit Tools - Fast & Private Local Utilities" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
 
-        <div class="flex justify-between items-center text-[10px] font-mono text-workspace-muted">
+        <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Description (<span id="${toolId}_descCount">0</span>/160)</span>
           <span id="${toolId}_descWarn" class="text-workspace-accent font-bold">Good</span>
         </div>
@@ -23,27 +23,27 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
 
       <!-- Preview Platform Tabs -->
       <div class="flex gap-1 border-b border-workspace-border pb-1" id="${toolId}_tabs">
-        <button data-view="google" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent">Google</button>
-        <button data-view="twitter" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">X / Twitter</button>
+        <button data-view="google" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">Google</button>
+        <button data-view="twitter" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">X / Twitter</button>
       </div>
 
       <!-- Preview Containers -->
       <div class="flex-1 bg-workspace-bg rounded-xl border border-workspace-border p-3 overflow-hidden flex flex-col justify-center">
         <!-- Google SERP -->
         <div id="${toolId}_viewGoogle" class="space-y-1">
-          <div class="flex items-center gap-1.5 text-[11px] text-[#202124] dark:text-[#bdc1c6] truncate">
-            <span class="w-4 h-4 rounded-full bg-workspace-accent/20 flex items-center justify-center text-[9px] text-workspace-accent font-bold">T</span>
-            <span class="text-[11px] text-gray-400">tabkit.tools</span>
+          <div class="flex items-center gap-1.5 text-xs text-[#202124] dark:text-[#bdc1c6] truncate">
+            <span class="w-4 h-4 rounded-full bg-workspace-accent/20 flex items-center justify-center text-xs text-workspace-accent font-bold">T</span>
+            <span class="text-xs text-gray-400">tabkit.tools</span>
           </div>
           <div id="${toolId}_pvGoogleTitle" class="text-[#8ab4f8] text-sm font-medium hover:underline truncate cursor-pointer leading-tight"></div>
-          <div id="${toolId}_pvGoogleDesc" class="text-gray-400 text-[11px] line-clamp-2 leading-snug"></div>
+          <div id="${toolId}_pvGoogleDesc" class="text-gray-400 text-xs line-clamp-2 leading-snug"></div>
         </div>
 
         <!-- Twitter Card -->
         <div id="${toolId}_viewTwitter" class="hidden rounded-lg border border-workspace-border bg-workspace-surface p-2.5 space-y-1">
-          <div class="text-[10px] text-workspace-muted font-mono truncate">tabkit.tools</div>
+          <div class="text-xs text-workspace-muted font-mono truncate">tabkit.tools</div>
           <div id="${toolId}_pvTwTitle" class="font-bold text-workspace-text text-xs line-clamp-1"></div>
-          <div id="${toolId}_pvTwDesc" class="text-[11px] text-workspace-muted line-clamp-2"></div>
+          <div id="${toolId}_pvTwDesc" class="text-xs text-workspace-muted line-clamp-2"></div>
         </div>
       </div>
     </div>
@@ -101,9 +101,9 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
       tabs.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           tabs.querySelectorAll('button').forEach(b => {
-            b.className = "px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text";
+            b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
           const v = btn.dataset.view;
           if (v === 'google') {
             viewGoogle.classList.remove('hidden');

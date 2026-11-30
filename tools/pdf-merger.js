@@ -12,25 +12,25 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" multiple class="hidden" />
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        <span class="text-[11px] font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF Files to Merge</span>
-        <span class="text-[9px] text-workspace-muted">Multi-File Support • 100% In-Browser</span>
+        <span class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF Files to Merge</span>
+        <span class="text-xs text-workspace-muted">Multi-File Support • 100% In-Browser</span>
       </div>
 
       <!-- File List -->
       <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border flex-1 flex flex-col min-h-[140px]">
-        <div class="flex justify-between items-center text-[10px] font-mono pb-1 border-b border-workspace-border">
+        <div class="flex justify-between items-center text-xs font-mono pb-1 border-b border-workspace-border">
           <span class="text-workspace-muted">Files to Merge (<span id="${toolId}_countBadge" class="text-workspace-accent font-bold">0</span>):</span>
-          <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-workspace-danger text-[10px] hidden transition-colors">Clear All</button>
+          <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-workspace-danger text-xs hidden transition-colors">Clear All</button>
         </div>
         
         <div id="${toolId}_fileList" class="flex-1 overflow-y-auto space-y-1 max-h-[150px] pr-1">
-          <div id="${toolId}_emptyHint" class="text-center py-6 text-workspace-muted text-[11px]">No PDFs added yet</div>
+          <div id="${toolId}_emptyHint" class="text-center py-6 text-workspace-muted text-xs">No PDFs added yet</div>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Add at least 2 PDFs</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Add at least 2 PDFs</span>
         <button id="${toolId}_btnMerge" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Merge & Save</button>
       </div>
     </div>
@@ -140,11 +140,11 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
         : 'Add at least 1 more PDF to merge';
 
       fileList.innerHTML = loadedFiles.map((f, idx) => `
-        <div class="flex items-center justify-between p-2 rounded-lg bg-workspace-surface border border-workspace-border text-[11px] group">
+        <div class="flex items-center justify-between p-2 rounded-lg bg-workspace-surface border border-workspace-border text-xs group">
           <div class="flex items-center gap-2 overflow-hidden mr-2">
-            <span class="text-[10px] font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
+            <span class="text-xs font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
             <span class="font-mono text-workspace-text truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
-            <span class="text-[9px] px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-accent font-mono shrink-0">${f.pages} pgs</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-accent font-mono shrink-0">${f.pages} pgs</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="window._pdfMergerMove('${toolId}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 px-1" title="Move Up">&uarr;</button>

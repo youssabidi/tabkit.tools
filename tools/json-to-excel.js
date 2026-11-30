@@ -14,20 +14,20 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop .json File</span>
-        <span class="text-[9px] text-workspace-muted">Or paste JSON array [{...}] directly into the editor</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop .json File</span>
+        <span class="text-xs text-workspace-muted">Or paste JSON array [{...}] directly into the editor</span>
       </div>
 
       <!-- Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Worksheet Name:</label>
-            <input id="${toolId}_sheetNameInput" type="text" value="JSON_Export" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-[10px] text-workspace-text focus:outline-none" />
+            <input id="${toolId}_sheetNameInput" type="text" value="JSON_Export" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" />
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Header Style:</label>
-            <select id="${toolId}_headerStyleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_headerStyleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="first" selected>Auto Keys (from first object)</option>
               <option value="all">Union of All Keys (all objects)</option>
             </select>
@@ -37,16 +37,16 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
 
       <!-- JSON Input Area -->
       <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">JSON Input (Array of Objects)</span>
           <button id="${toolId}_btnLoadSample" class="text-workspace-accent hover:underline">Load Sample</button>
         </div>
-        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;city&quot;: &quot;Doha&quot; },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;city&quot;: &quot;London&quot; }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-[11px] focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;city&quot;: &quot;Doha&quot; },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;city&quot;: &quot;London&quot; }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Enter JSON data</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Enter JSON data</span>
         <button id="${toolId}_btnDownload" class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 transition-all shadow-sm">Convert & Download .xlsx</button>
       </div>
     </div>

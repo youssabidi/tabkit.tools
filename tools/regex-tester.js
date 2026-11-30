@@ -78,15 +78,15 @@ window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['reg
         <span class="text-workspace-muted font-mono text-xs">/</span>
         <input id="${toolId}_pattern" type="text" placeholder="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" class="flex-1 bg-transparent font-mono text-xs text-workspace-text focus:outline-none placeholder-workspace-muted" />
         <span class="text-workspace-muted font-mono text-xs">/</span>
-        <input id="${toolId}_flags" type="text" value="g" title="Flags (g, i, m, s)" class="w-8 text-center bg-workspace-surface border border-workspace-border rounded text-[11px] font-mono text-workspace-accent focus:outline-none" />
+        <input id="${toolId}_flags" type="text" value="g" title="Flags (g, i, m, s)" class="w-8 text-center bg-workspace-surface border border-workspace-border rounded text-xs font-mono text-workspace-accent focus:outline-none" />
       </div>
 
       <div class="relative flex-1 min-h-[140px]">
-        <div id="${toolId}_highlight" class="absolute inset-0 p-2.5 font-mono text-[11px] leading-relaxed overflow-y-auto whitespace-pre-wrap break-words pointer-events-none text-workspace-text"></div>
-        <textarea id="${toolId}_text" class="w-full h-full min-h-[140px] bg-transparent border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-transparent caret-white placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="Paste sample text here to test against regex pattern..."></textarea>
+        <div id="${toolId}_highlight" class="absolute inset-0 p-2.5 font-mono text-xs leading-relaxed overflow-y-auto whitespace-pre-wrap break-words pointer-events-none text-workspace-text"></div>
+        <textarea id="${toolId}_text" class="w-full h-full min-h-[140px] bg-transparent border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-transparent caret-white placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="Paste sample text here to test against regex pattern..."></textarea>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-workspace-border text-[10px] font-mono">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1 text-workspace-muted">
           <span>Presets:</span>
           <button onclick="loadRegexPreset('${toolId}', '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\\\.[a-zA-Z]{2,}')" class="hover:text-workspace-accent underline">Email</button>

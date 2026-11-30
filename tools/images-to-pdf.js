@@ -12,13 +12,13 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden" />
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span class="text-[11px] font-mono text-workspace-text truncate max-w-[220px]">Click or Drop Images (JPG, PNG, WebP)</span>
-        <span class="text-[9px] text-workspace-muted">Multi-Image Batch • 100% In-Browser</span>
+        <span class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop Images (JPG, PNG, WebP)</span>
+        <span class="text-xs text-workspace-muted">Multi-Image Batch • 100% In-Browser</span>
       </div>
 
       <!-- Settings & Images List -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border flex-1 flex flex-col min-h-[140px]">
-        <div class="flex items-center justify-between text-[10px] font-mono pb-1 border-b border-workspace-border">
+        <div class="flex items-center justify-between text-xs font-mono pb-1 border-b border-workspace-border">
           <div class="flex items-center gap-2">
             <span class="text-workspace-muted">Page Size:</span>
             <select id="${toolId}_pageSize" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-workspace-text focus:outline-none focus:border-workspace-accent">
@@ -33,13 +33,13 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
 
         <!-- Image Items List -->
         <div id="${toolId}_imageList" class="flex-1 overflow-y-auto space-y-1.5 max-h-[140px] pr-1">
-          <div id="${toolId}_emptyHint" class="text-center py-6 text-workspace-muted text-[11px]">No images added yet</div>
+          <div id="${toolId}_emptyHint" class="text-center py-6 text-workspace-muted text-xs">No images added yet</div>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Add at least 1 image</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Add at least 1 image</span>
         <button id="${toolId}_btnConvert" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Generate PDF</button>
       </div>
     </div>
@@ -135,12 +135,12 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
       status.textContent = `${loadedImages.length} image${loadedImages.length === 1 ? '' : 's'} ready`;
 
       imageList.innerHTML = loadedImages.map((img, idx) => `
-        <div class="flex items-center justify-between p-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-[11px] group">
+        <div class="flex items-center justify-between p-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-xs group">
           <div class="flex items-center gap-2 overflow-hidden mr-2">
             <img src="${img.dataUrl}" class="w-7 h-7 object-cover rounded border border-workspace-border shrink-0" alt="" />
-            <span class="text-[10px] font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
+            <span class="text-xs font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
             <span class="font-mono text-workspace-text truncate" title="${escapeHtml(img.name)}">${escapeHtml(img.name)}</span>
-            <span class="text-[9px] text-workspace-muted font-mono shrink-0">${img.size}</span>
+            <span class="text-xs text-workspace-muted font-mono shrink-0">${img.size}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="window._imgPdfMove('${toolId}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 px-1" title="Move Up">&uarr;</button>

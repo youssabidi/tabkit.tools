@@ -14,13 +14,13 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Extract Text</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • 100% In-Browser Privacy</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Extract Text</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser Privacy</span>
       </div>
 
       <!-- Controls -->
       <div class="space-y-2 bg-workspace-bg/60 p-2 rounded-xl border border-workspace-border">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <label class="flex items-center gap-1.5 text-workspace-text cursor-pointer">
             <input type="checkbox" id="${toolId}_chkHeaders" checked class="rounded text-workspace-accent focus:ring-0">
             <span>Page Separators</span>
@@ -37,16 +37,16 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
 
       <!-- Output Text Area -->
       <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span>Extracted Text</span>
           <button id="${toolId}_btnCopy" disabled class="text-workspace-accent hover:underline disabled:opacity-40">Copy to Clipboard</button>
         </div>
-        <textarea id="${toolId}_output" readonly placeholder="Extracted text will appear here..." class="w-full flex-1 bg-transparent text-workspace-text text-[11px] focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_output" readonly placeholder="Extracted text will appear here..." class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a PDF document</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF document</span>
         <div class="flex items-center gap-2">
           <button id="${toolId}_btnDownloadTxt" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Download .txt</button>
           <button id="${toolId}_btnDownloadMd" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .md</button>

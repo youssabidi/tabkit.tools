@@ -352,10 +352,10 @@ class TabkitFooter extends HTMLElement {
           <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-workspace-border text-xs font-mono">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-workspace-accent animate-pulse"></span>
-              <span class="font-bold text-workspace-text uppercase tracking-wider text-[11px]">Related Offline Utilities</span>
-              <span class="text-[10px] text-workspace-muted hidden sm:inline">(${currentTool.c})</span>
+              <span class="font-bold text-workspace-text uppercase tracking-wider text-xs">Related Offline Utilities</span>
+              <span class="text-xs text-workspace-muted hidden sm:inline">(${currentTool.c})</span>
             </div>
-            <a data-tk-href="/#${catSlug}" class="text-workspace-muted hover:text-workspace-accent text-[11px] transition-colors flex items-center gap-1 group">
+            <a data-tk-href="/#${catSlug}" class="text-workspace-muted hover:text-workspace-accent text-xs transition-colors flex items-center gap-1 group">
               <span>View category</span>
               <span class="group-hover:translate-x-0.5 transition-transform">&rarr;</span>
             </a>
@@ -366,7 +366,7 @@ class TabkitFooter extends HTMLElement {
               return `
                 <a data-tk-href="/${id}" class="spotlight-card card-specular p-3.5 rounded-2xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surfaceHover transition-all flex flex-col justify-between group shadow-sm">
                   <div class="text-xs font-bold text-workspace-text group-hover:text-workspace-accent transition-colors line-clamp-1">${t.n}</div>
-                  <div class="text-[10px] font-mono text-workspace-muted mt-3 flex items-center justify-between">
+                  <div class="text-xs font-mono text-workspace-muted mt-3 flex items-center justify-between">
                     <span class="text-emerald-400/90 font-medium">100% Private</span>
                     <span class="group-hover:translate-x-0.5 transition-transform text-workspace-accent">&rarr;</span>
                   </div>
@@ -387,7 +387,7 @@ class TabkitFooter extends HTMLElement {
             <span>&copy; ${new Date().getFullYear()} TabKit Tools &bull; Local-first browser workbench (${Object.keys(TABKIT_TOOLS_MAP).length} tools).</span>
           </div>
           <span class="hidden sm:inline text-workspace-border">&bull;</span>
-          <span class="text-[10px] text-workspace-muted/80">As an Amazon Associate I earn from qualifying purchases.</span>
+          <span class="text-xs text-workspace-muted/80">As an Amazon Associate I earn from qualifying purchases.</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4">
           <a href="/" class="inline-block py-2 hover:text-workspace-accent transition-colors">Workbench</a>
@@ -445,7 +445,7 @@ class ToolHeader extends HTMLElement {
             <span class="text-workspace-text font-medium truncate">${toolName}</span>
           </nav>
 
-          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[10px] font-mono shrink-0">
+          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-xs font-mono shrink-0">
             <span class="relative flex h-1.5 w-1.5">
               <span class="radar-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
@@ -520,7 +520,7 @@ function copyCitation(toolName) {
         <label class="block text-xs font-mono font-bold text-workspace-muted uppercase">1. GitHub README Badge</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" class="h-5 shrink-0" />
-          <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-[11px] font-mono text-workspace-muted select-all focus:outline-none truncate" />
+          <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('📋 Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-bold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
@@ -528,12 +528,12 @@ function copyCitation(toolName) {
       <div class="space-y-2">
         <label class="block text-xs font-mono font-bold text-workspace-muted uppercase">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
-          <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-[11px] font-mono text-workspace-muted select-all focus:outline-none truncate" />
+          <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('📋 Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-bold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
-      <div class="pt-2 text-[11px] font-mono text-workspace-muted/80 flex items-center justify-between">
+      <div class="pt-2 text-xs font-mono text-workspace-muted/80 flex items-center justify-between">
         <span>100% Client-Side &bull; Zero Server Telemetry</span>
         <span class="text-emerald-400">Permissive Open Citation</span>
       </div>

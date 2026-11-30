@@ -17,7 +17,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
           <option value="777">777 - Full Access (All)</option>
         </select>
         <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border px-2 py-1 rounded-lg">
-          <span class="text-workspace-muted font-mono text-[10px]">Octal:</span>
+          <span class="text-workspace-muted font-mono text-xs">Octal:</span>
           <input id="${toolId}_octal" type="text" maxlength="3" value="755" class="w-10 bg-transparent text-center font-mono font-bold text-workspace-accent focus:outline-none" />
         </div>
       </div>
@@ -25,49 +25,49 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
       <div class="grid grid-cols-3 gap-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-center">
         <!-- Owner -->
         <div class="space-y-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-workspace-text font-mono">Owner</div>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Owner</div>
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_u_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_u_w" checked class="accent-[#10B981] rounded" /> Write (2)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_u_x" checked class="accent-[#10B981] rounded" /> Exec (1)
           </label>
         </div>
 
         <!-- Group -->
         <div class="space-y-1.5 border-x border-workspace-border/60 px-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-workspace-text font-mono">Group</div>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Group</div>
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_g_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_g_w" class="accent-[#10B981] rounded" /> Write (2)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_g_x" checked class="accent-[#10B981] rounded" /> Exec (1)
           </label>
         </div>
 
         <!-- Others -->
         <div class="space-y-1.5">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-workspace-text font-mono">Others</div>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Others</div>
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_o_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_o_w" class="accent-[#10B981] rounded" /> Write (2)
           </label>
-          <label class="flex items-center justify-center gap-1 text-[11px] text-workspace-muted cursor-pointer hover:text-white">
+          <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_o_x" checked class="accent-[#10B981] rounded" /> Exec (1)
           </label>
         </div>
       </div>
 
       <div class="space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] font-mono text-workspace-muted">
+        <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
           <span>Symbolic: <strong id="${toolId}_symbolic" class="text-workspace-text">-rwxr-xr-x</strong></span>
           <span>Linux Command</span>
         </div>

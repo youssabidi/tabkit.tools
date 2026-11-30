@@ -11,23 +11,23 @@ window.TOOLS_REGISTRY['unix-timestamp-converter'] = Object.assign(window.TOOLS_R
       <div class="flex items-center justify-between p-2 rounded-xl bg-workspace-bg border border-workspace-border">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-workspace-accent animate-pulse"></span>
-          <span class="text-[10px] font-mono text-workspace-muted">Current Epoch:</span>
+          <span class="text-xs font-mono text-workspace-muted">Current Epoch:</span>
           <span id="${toolId}_currentEpoch" class="font-mono font-bold text-workspace-text text-sm">...</span>
         </div>
-        <button id="${toolId}_btnCopyNow" class="px-2 py-0.5 rounded text-[10px] font-mono bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-accent transition-colors">Copy</button>
+        <button id="${toolId}_btnCopyNow" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-accent transition-colors">Copy</button>
       </div>
 
       <!-- Epoch to Date -->
       <div class="space-y-1">
-        <label class="block text-[10px] font-mono text-workspace-muted">Timestamp (Seconds or Milliseconds)</label>
+        <label class="block text-xs font-mono text-workspace-muted">Timestamp (Seconds or Milliseconds)</label>
         <div class="flex gap-2">
           <input id="${toolId}_epochInput" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 1770542385" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
-          <button id="${toolId}_btnNow" class="px-2.5 py-1 text-[11px] font-mono bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg">Now</button>
+          <button id="${toolId}_btnNow" class="px-2.5 py-1 text-xs font-mono bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg">Now</button>
         </div>
       </div>
 
       <!-- Output Display -->
-      <div class="p-2.5 rounded-xl bg-workspace-bg/80 border border-workspace-border space-y-1.5 font-mono text-[11px]">
+      <div class="p-2.5 rounded-xl bg-workspace-bg/80 border border-workspace-border space-y-1.5 font-mono text-xs">
         <div class="flex justify-between items-center text-workspace-muted">
           <span>UTC:</span>
           <span id="${toolId}_outUtc" class="text-workspace-text font-medium select-all truncate max-w-[200px]">...</span>
@@ -44,7 +44,7 @@ window.TOOLS_REGISTRY['unix-timestamp-converter'] = Object.assign(window.TOOLS_R
 
       <!-- Date to Epoch Input -->
       <div class="space-y-1">
-        <label class="block text-[10px] font-mono text-workspace-muted">Date & Time to Timestamp</label>
+        <label class="block text-xs font-mono text-workspace-muted">Date & Time to Timestamp</label>
         <input id="${toolId}_dateInput" type="datetime-local" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" />
       </div>
     </div>

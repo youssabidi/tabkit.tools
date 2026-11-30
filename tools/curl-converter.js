@@ -8,25 +8,25 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="space-y-1">
-        <div class="flex justify-between items-center text-[10px] font-mono text-workspace-muted">
+        <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Paste cURL command</span>
           <button id="${toolId}_btnSample" class="text-workspace-accent hover:underline">Sample</button>
         </div>
-        <textarea id="${toolId}_input" rows="3" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[11px] text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="curl -X POST https://api.example.com/v1/users -H 'Content-Type: application/json' -d '{\"name\":\"Alex\"}'"></textarea>
+        <textarea id="${toolId}_input" rows="3" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="curl -X POST https://api.example.com/v1/users -H 'Content-Type: application/json' -d '{\"name\":\"Alex\"}'"></textarea>
       </div>
 
       <div class="flex items-center justify-between border-b border-workspace-border pb-1">
         <div class="flex gap-1" id="${toolId}_tabs">
-          <button data-lang="fetch" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent">fetch</button>
-          <button data-lang="axios" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">axios</button>
-          <button data-lang="python" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">python</button>
-          <button data-lang="go" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">go</button>
+          <button data-lang="fetch" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">fetch</button>
+          <button data-lang="axios" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">axios</button>
+          <button data-lang="python" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">python</button>
+          <button data-lang="go" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">go</button>
         </div>
-        <button id="${toolId}_btnCopy" class="px-2.5 py-1 text-[11px] font-mono bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-text rounded-lg">Copy Code</button>
+        <button id="${toolId}_btnCopy" class="px-2.5 py-1 text-xs font-mono bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-text rounded-lg">Copy Code</button>
       </div>
 
       <div class="flex-1 relative min-h-[90px]">
-        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[10px] text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
       </div>
     </div>
   `,
@@ -175,9 +175,9 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       tabsContainer.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           tabsContainer.querySelectorAll('button').forEach(b => {
-            b.className = "px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text";
+            b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
           activeLang = btn.dataset.lang;
           update();
         };

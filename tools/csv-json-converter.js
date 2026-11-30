@@ -86,11 +86,11 @@ window.TOOLS_REGISTRY['csv-json-converter'] = Object.assign(window.TOOLS_REGISTR
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[170px]">
-        <textarea id="${toolId}_input" class="w-full h-full min-h-[150px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="id,name,role&#10;1,Alex,Developer&#10;2,Sarah,Designer"></textarea>
-        <textarea id="${toolId}_output" readonly class="w-full h-full min-h-[150px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:outline-none resize-none leading-relaxed select-text" placeholder="Resulting JSON or CSV output will appear here..."></textarea>
+        <textarea id="${toolId}_input" class="w-full h-full min-h-[150px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="id,name,role&#10;1,Alex,Developer&#10;2,Sarah,Designer"></textarea>
+        <textarea id="${toolId}_output" readonly class="w-full h-full min-h-[150px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:outline-none resize-none leading-relaxed select-text" placeholder="Resulting JSON or CSV output will appear here..."></textarea>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <button onclick="convertCsvToJsonTool('${toolId}')" class="px-3 py-1 bg-workspace-accent text-black font-bold rounded-lg hover:bg-workspace-accentHover transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Convert &harr;</button>
         <div class="flex items-center gap-1.5">
           <button onclick="chainCsvJsonTo('${toolId}', 'json-formatter')" title="Send result to JSON Formatter" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg text-xs font-mono transition-all">&rarr; JSON Formatter</button>

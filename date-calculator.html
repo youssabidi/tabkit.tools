@@ -162,7 +162,7 @@
           <h2 id="heading-diff" class="text-xs sm:text-sm font-bold text-workspace-text uppercase tracking-wider font-mono flex items-center gap-2">
             <span class="w-4 h-px bg-workspace-accent"></span> Calculate Difference
           </h2>
-          <span class="text-[11px] font-mono text-workspace-muted hidden xs:inline">Type date or tap 📅</span>
+          <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Type date or tap 📅</span>
         </div>
 
         <div class="p-4 sm:p-5 bg-workspace-bg border border-workspace-border rounded-xl space-y-4">
@@ -170,8 +170,8 @@
             <!-- Start Date -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="d1A_text" class="text-[11px] font-mono text-workspace-muted uppercase tracking-wider font-semibold">Start Date</label>
-                <button type="button" onclick="setDateToday('d1A')" class="text-workspace-accent hover:underline text-[11px] font-mono transition-colors">Set Today</button>
+                <label for="d1A_text" class="text-xs font-mono text-workspace-muted uppercase tracking-wider font-semibold">Start Date</label>
+                <button type="button" onclick="setDateToday('d1A')" class="text-workspace-accent hover:underline text-xs font-mono transition-colors">Set Today</button>
               </div>
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
@@ -206,8 +206,8 @@
             <!-- End Date -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <label for="d1B_text" class="text-[11px] font-mono text-workspace-muted uppercase tracking-wider font-semibold">End Date</label>
-                <button type="button" onclick="setDateToday('d1B')" class="text-workspace-accent hover:underline text-[11px] font-mono transition-colors">Set Today</button>
+                <label for="d1B_text" class="text-xs font-mono text-workspace-muted uppercase tracking-wider font-semibold">End Date</label>
+                <button type="button" onclick="setDateToday('d1B')" class="text-workspace-accent hover:underline text-xs font-mono transition-colors">Set Today</button>
               </div>
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
@@ -248,7 +248,7 @@
             </div>
             <div class="text-right">
               <div id="d1R" class="font-extrabold text-workspace-accent text-xl sm:text-2xl font-mono">0 days</div>
-              <div id="d1R_sub" class="text-[11px] text-workspace-muted font-mono">0 weeks</div>
+              <div id="d1R_sub" class="text-xs text-workspace-muted font-mono">0 weeks</div>
             </div>
           </div>
         </div>
@@ -260,7 +260,7 @@
           <h2 id="heading-addsub" class="text-xs sm:text-sm font-bold text-workspace-text uppercase tracking-wider font-mono flex items-center gap-2">
             <span class="w-4 h-px bg-workspace-accent"></span> Add / Subtract Days
           </h2>
-          <span class="text-[11px] font-mono text-workspace-muted hidden xs:inline">Calculates target date</span>
+          <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Calculates target date</span>
         </div>
 
         <div class="p-4 sm:p-5 bg-workspace-bg border border-workspace-border rounded-xl space-y-4">
@@ -268,8 +268,8 @@
             <!-- Start Date -->
             <div class="sm:col-span-6">
               <div class="flex items-center justify-between mb-1.5">
-                <label for="d2A_text" class="text-[11px] font-mono text-workspace-muted uppercase tracking-wider font-semibold">Start Date</label>
-                <button type="button" onclick="setDateToday('d2A')" class="text-workspace-accent hover:underline text-[11px] font-mono transition-colors">Set Today</button>
+                <label for="d2A_text" class="text-xs font-mono text-workspace-muted uppercase tracking-wider font-semibold">Start Date</label>
+                <button type="button" onclick="setDateToday('d2A')" class="text-workspace-accent hover:underline text-xs font-mono transition-colors">Set Today</button>
               </div>
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
@@ -303,7 +303,7 @@
 
             <!-- Operation + Number of Days -->
             <div class="sm:col-span-6">
-              <label for="d2B" class="block text-[11px] font-mono text-workspace-muted uppercase tracking-wider font-semibold mb-1.5">Operation &amp; Days</label>
+              <label for="d2B" class="block text-xs font-mono text-workspace-muted uppercase tracking-wider font-semibold mb-1.5">Operation &amp; Days</label>
               <div class="flex items-center gap-2">
                 <select aria-label="Add or subtract days" id="d2Mode" onchange="calcDateAdd()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-2.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-bold text-sm cursor-pointer shrink-0">
                   <option value="add">+ Add</option>
@@ -329,7 +329,7 @@
 
           <!-- Quick Presets -->
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <span class="text-[10px] font-mono text-workspace-muted uppercase tracking-wider mr-1">Presets:</span>
+            <span class="text-xs font-mono text-workspace-muted uppercase tracking-wider mr-1">Presets:</span>
             <button type="button" onclick="setDaysPreset(7)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+7d</button>
             <button type="button" onclick="setDaysPreset(14)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+14d</button>
             <button type="button" onclick="setDaysPreset(30)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+30d</button>
@@ -346,7 +346,7 @@
             </div>
             <div class="text-right">
               <div id="d2R" class="font-extrabold text-white text-base sm:text-lg font-mono">--</div>
-              <div id="d2R_rel" class="text-[11px] text-workspace-accent font-mono">in 30 days</div>
+              <div id="d2R_rel" class="text-xs text-workspace-accent font-mono">in 30 days</div>
             </div>
           </div>
         </div>

@@ -12,7 +12,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Foreground Color -->
         <div class="p-3 rounded-xl bg-workspace-bg border border-workspace-border space-y-2">
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-workspace-muted font-mono">
+          <label class="block text-xs font-bold uppercase tracking-wider text-workspace-muted font-mono">
             Text / Foreground Color
           </label>
           <div class="flex items-center gap-2.5">
@@ -26,7 +26,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
         <!-- Background Color -->
         <div class="p-3 rounded-xl bg-workspace-bg border border-workspace-border space-y-2">
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-workspace-muted font-mono">
+          <label class="block text-xs font-bold uppercase tracking-wider text-workspace-muted font-mono">
             Background Color
           </label>
           <div class="flex items-center gap-2.5">
@@ -41,10 +41,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
       <!-- Controls: Swap & Presets -->
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-workspace-border/60">
-        <button type="button" id="${toolId}_btnSwap" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:bg-workspace-border/50 text-[11px] font-bold text-workspace-text transition flex items-center gap-1">
+        <button type="button" id="${toolId}_btnSwap" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:bg-workspace-border/50 text-xs font-bold text-workspace-text transition flex items-center gap-1">
           <span>⇄ Swap</span>
         </button>
-        <div class="flex items-center gap-1.5 text-[10px] font-mono">
+        <div class="flex items-center gap-1.5 text-xs font-mono">
           <span class="text-workspace-muted">Presets:</span>
           <button type="button" class="preset-btn px-2 py-0.5 rounded bg-slate-900 text-white border border-slate-700" data-fg="#FFFFFF" data-bg="#0F172A">Dark</button>
           <button type="button" class="preset-btn px-2 py-0.5 rounded bg-white text-slate-900 border border-slate-300" data-fg="#0F172A" data-bg="#F8FAFC">Light</button>
@@ -56,67 +56,67 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <!-- Contrast Score Banner -->
       <div class="p-3.5 rounded-xl bg-workspace-bg border border-workspace-border flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-workspace-muted block font-mono">Contrast Ratio</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-workspace-muted block font-mono">Contrast Ratio</span>
           <div class="flex items-baseline gap-1.5">
             <span id="${toolId}_ratioVal" class="text-3xl font-black text-workspace-accent font-mono">16.14</span>
             <span class="text-xs font-bold text-workspace-muted">: 1</span>
           </div>
         </div>
         <div class="text-right">
-          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5">
+          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5">
             Excellent (AAA)
           </span>
-          <span id="${toolId}_verdictSub" class="text-[10px] text-workspace-muted block">Passes all WCAG standards</span>
+          <span id="${toolId}_verdictSub" class="text-xs text-workspace-muted block">Passes all WCAG standards</span>
         </div>
       </div>
 
       <!-- Compliance Matrix -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-[9px] font-bold uppercase text-workspace-muted block">Normal Text AA</span>
-          <span class="text-[10px] text-workspace-muted block">&ge; 4.5:1</span>
-          <div id="${toolId}_badgeNormalAA" class="inline-block px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AA</span>
+          <span class="text-xs text-workspace-muted block">&ge; 4.5:1</span>
+          <div id="${toolId}_badgeNormalAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-[9px] font-bold uppercase text-workspace-muted block">Normal Text AAA</span>
-          <span class="text-[10px] text-workspace-muted block">&ge; 7.0:1</span>
-          <div id="${toolId}_badgeNormalAAA" class="inline-block px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AAA</span>
+          <span class="text-xs text-workspace-muted block">&ge; 7.0:1</span>
+          <div id="${toolId}_badgeNormalAAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-[9px] font-bold uppercase text-workspace-muted block">Large Text AA</span>
-          <span class="text-[10px] text-workspace-muted block">&ge; 3.0:1</span>
-          <div id="${toolId}_badgeLargeAA" class="inline-block px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Large Text AA</span>
+          <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
+          <div id="${toolId}_badgeLargeAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-[9px] font-bold uppercase text-workspace-muted block">UI Elements AA</span>
-          <span class="text-[10px] text-workspace-muted block">&ge; 3.0:1</span>
-          <div id="${toolId}_badgeUiAA" class="inline-block px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">UI Elements AA</span>
+          <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
+          <div id="${toolId}_badgeUiAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
       </div>
 
       <!-- Live Interactive Typography & Preview Box -->
       <div id="${toolId}_previewBox" class="p-4 rounded-xl transition-colors duration-150 border space-y-2 shadow-inner" style="background-color: #0F172A; color: #FFFFFF; border-color: rgba(255,255,255,0.15);">
         <div class="flex items-center justify-between border-b pb-1.5" style="border-color: currentColor; opacity: 0.25;">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider">Preview</span>
-          <span class="text-[10px] opacity-75">16px Bold Headline</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider">Preview</span>
+          <span class="text-xs opacity-75">16px Bold Headline</span>
         </div>
         <h4 class="text-base font-black tracking-tight leading-snug">
           The quick brown fox jumps over the lazy dog.
         </h4>
-        <p class="text-[11px] leading-relaxed opacity-90">
+        <p class="text-xs leading-relaxed opacity-90">
           Readable copy ensures that text and controls can be perceived by people with visual impairments.
         </p>
         <div class="pt-1 flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded text-[10px] font-bold shadow-xs inline-block" id="${toolId}_btnPreview" style="background-color: #FFFFFF; color: #0F172A;">
+          <span class="px-2.5 py-1 rounded text-xs font-bold shadow-xs inline-block" id="${toolId}_btnPreview" style="background-color: #FFFFFF; color: #0F172A;">
             Button
           </span>
-          <span class="text-[10px] font-semibold underline decoration-1 underline-offset-2">Link</span>
+          <span class="text-xs font-semibold underline decoration-1 underline-offset-2">Link</span>
         </div>
       </div>
 
       <!-- Harmonious Shades -->
       <div class="space-y-1.5 pt-1 border-t border-workspace-border/60">
-        <div class="flex items-center justify-between text-[10px] font-mono text-workspace-muted">
+        <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
           <span>Harmonious Shades:</span>
           <span>Click swatch to copy</span>
         </div>
@@ -178,10 +178,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       const el = document.getElementById(id);
       if (!el) return;
       if (isPass) {
-        el.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-black bg-emerald-500/10 text-emerald-400 mt-1';
+        el.className = 'inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1';
         el.textContent = 'PASS';
       } else {
-        el.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-black bg-rose-500/10 text-rose-400 mt-1';
+        el.className = 'inline-block px-2 py-0.5 rounded text-xs font-black bg-rose-500/10 text-rose-400 mt-1';
         el.textContent = 'FAIL';
       }
     }
@@ -202,19 +202,19 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
       if (verdictBadge && verdictSub) {
         if (normalAAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Excellent (AAA)';
           verdictSub.textContent = 'Passes all WCAG standards';
         } else if (normalAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Good (AA)';
           verdictSub.textContent = 'Passes normal text standards';
         } else if (largeAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Large Text Only';
           verdictSub.textContent = 'Fails for normal text';
         } else {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Fails WCAG';
           verdictSub.textContent = 'Insufficient contrast';
         }
@@ -250,7 +250,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
         };
         chip.innerHTML = `
           <div class="w-full h-5 rounded mb-1 shadow-inner" style="background-color: ${hex}"></div>
-          <span class="text-[9px] font-mono font-bold text-workspace-text uppercase">${hex}</span>
+          <span class="text-xs font-mono font-bold text-workspace-text uppercase">${hex}</span>
         `;
         swatchesContainer.appendChild(chip);
       });

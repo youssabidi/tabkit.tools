@@ -58,15 +58,15 @@ btnSelectors.forEach(sel => {
 
 // 6. Upgrade Command Palette Modal markup to include category filter pills
 const oldPaletteModalHeader = `<input id="commandInput" type="text" placeholder="Type a tool name or command..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
-        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-[10px] font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
+        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <div id="commandResultsList" class="max-h-80 overflow-y-auto p-2 space-y-1 bg-workspace-surface"></div>`;
 
 const newPaletteModalHeader = `<input id="commandInput" type="text" placeholder="Search 64 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
-        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-[10px] font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
+        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <!-- Quick Category Filter Pills -->
-      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono shrink-0 select-none">
+      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto text-xs font-mono shrink-0 select-none">
         <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold transition-all">All (64)</button>
         <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">PDF &amp; Docs</button>
         <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Developer</button>
@@ -236,11 +236,11 @@ const oldUpdateCommandList = `<button onclick="pinTool('\${t.id}'); closeCommand
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm">\${escapeHtml(t.name)}</span>
-                <span class="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-muted border border-workspace-border">\${escapeHtml(t.category || 'Tool')}</span>
+                <span class="text-xs uppercase font-mono px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-muted border border-workspace-border">\${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <div class="text-xs text-workspace-muted truncate max-w-[280px] sm:max-w-xs mt-0.5">\${escapeHtml(t.description)}</div>
             </div>
-            \${isPinned ? '<span class="text-[10px] bg-workspace-bg border border-workspace-border px-2.5 py-1 rounded text-workspace-muted font-mono">Pinned</span>' : '<span class="text-xs font-bold text-workspace-accent font-mono bg-workspace-bg/50 px-2 py-1 rounded">Add +</span>'}
+            \${isPinned ? '<span class="text-xs bg-workspace-bg border border-workspace-border px-2.5 py-1 rounded text-workspace-muted font-mono">Pinned</span>' : '<span class="text-xs font-bold text-workspace-accent font-mono bg-workspace-bg/50 px-2 py-1 rounded">Add +</span>'}
           </button>`;
 
 const newUpdateCommandList = `<div id="cmd_item_\${idx}" class="w-full p-3 rounded-2xl flex items-center justify-between group transition-all border \${
@@ -249,12 +249,12 @@ const newUpdateCommandList = `<div id="cmd_item_\${idx}" class="w-full p-3 round
             <div class="cursor-pointer flex-1 min-w-0 pr-3" onclick="pinTool('\${t.id}'); closeCommandPalette();">
               <div class="flex items-center gap-2 truncate">
                 <span class="font-bold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">\${escapeHtml(t.name)}</span>
-                <span class="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">\${escapeHtml(t.category || 'Tool')}</span>
+                <span class="text-xs uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">\${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <div class="text-xs text-workspace-muted truncate mt-0.5">\${escapeHtml(t.description)}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0 font-mono">
-              <a data-tk-href="/\${t.id}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text text-[11px] transition-colors flex items-center gap-1" title="Open standalone page in new tab">
+              <a data-tk-href="/\${t.id}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text text-xs transition-colors flex items-center gap-1" title="Open standalone page in new tab">
                 <span>↗</span>
                 <span class="hidden sm:inline">Open</span>
               </a>

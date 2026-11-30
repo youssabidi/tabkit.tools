@@ -8,27 +8,27 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="flex gap-2 items-center">
-        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[10px] text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste <svg> markup here..."></textarea>
+        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste <svg> markup here..."></textarea>
         <!-- Live preview box -->
         <div id="${toolId}_preview" class="w-16 h-16 rounded-xl border border-workspace-border bg-white flex items-center justify-center p-1 overflow-hidden shrink-0 shadow-inner">
-          <span class="text-[9px] font-mono text-gray-400">Preview</span>
+          <span class="text-xs font-mono text-gray-400">Preview</span>
         </div>
       </div>
 
       <div class="flex items-center justify-between border-b border-workspace-border pb-1">
         <div class="flex gap-1" id="${toolId}_tabs">
-          <button data-type="svg" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent">Minified</button>
-          <button data-type="datauri" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">CSS URI</button>
-          <button data-type="jsx" class="px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text">React JSX</button>
+          <button data-type="svg" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">Minified</button>
+          <button data-type="datauri" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">CSS URI</button>
+          <button data-type="jsx" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">React JSX</button>
         </div>
-        <button id="${toolId}_btnSample" class="text-[10px] font-mono text-workspace-accent hover:underline">Sample</button>
+        <button id="${toolId}_btnSample" class="text-xs font-mono text-workspace-accent hover:underline">Sample</button>
       </div>
 
       <div class="flex-1 relative min-h-[90px]">
-        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[10px] text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_stats" class="text-workspace-muted">0 bytes</span>
         <button id="${toolId}_btnCopy" class="px-3 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-text rounded-lg transition-colors">Copy Result</button>
       </div>
@@ -80,7 +80,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
       const raw = input.value.trim();
       if (!raw) {
         output.value = '';
-        preview.innerHTML = '<span class="text-[9px] font-mono text-gray-400">Preview</span>';
+        preview.innerHTML = '<span class="text-xs font-mono text-gray-400">Preview</span>';
         stats.textContent = '0 bytes';
         return;
       }
@@ -124,9 +124,9 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
       tabsContainer.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           tabsContainer.querySelectorAll('button').forEach(b => {
-            b.className = "px-2 py-0.5 rounded text-[11px] font-mono text-workspace-muted hover:text-workspace-text";
+            b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
           activeType = btn.dataset.type;
           process();
         };

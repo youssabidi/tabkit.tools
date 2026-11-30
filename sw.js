@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v28';
+const CACHE_NAME = 'tabkit-v29';
 const ASSETS_TO_CACHE = [
   '/',
   '/styles.css',
@@ -51,6 +51,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Page navigations: network first (fresh HTML after a deploy), cache only as the offline fallback.
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        }
+        return networkResponse;
+      }).catch(async () => {
+        return (await caches.match(event.request)) || (await caches.match('/')) || (await caches.match('/index.html')) || new Response('Offline', { status: 504 });
+      })
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {

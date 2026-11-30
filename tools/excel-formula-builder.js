@@ -21,15 +21,15 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
             </button>
             <div class="flex-1">
               <h4 id="${toolId}_bld_title" class="font-bold text-workspace-accent text-sm font-mono leading-none"></h4>
-              <p id="${toolId}_bld_desc" class="text-[10px] text-workspace-muted leading-tight mt-1"></p>
+              <p id="${toolId}_bld_desc" class="text-xs text-workspace-muted leading-tight mt-1"></p>
             </div>
           </div>
           <div id="${toolId}_bld_inputs" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
           <div class="mt-3 pt-3 border-t border-workspace-border">
-            <div class="text-[10px] font-mono text-workspace-muted mb-1">Generated Formula</div>
+            <div class="text-xs font-mono text-workspace-muted mb-1">Generated Formula</div>
             <div class="relative">
               <textarea id="${toolId}_bld_output" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 pr-12 text-sm font-mono text-workspace-text focus:outline-none resize-none h-16 leading-tight"></textarea>
-              <button id="${toolId}_btn_copy" class="absolute right-1.5 top-1.5 px-2 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-[10px] font-mono text-workspace-text rounded transition-all">Copy</button>
+              <button id="${toolId}_btn_copy" class="absolute right-1.5 top-1.5 px-2 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition-all">Copy</button>
             </div>
           </div>
         </div>
@@ -86,13 +86,13 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
       const categories = ['All', ...new Set(EXCEL_FORMULAS.map(f => f.cat))];
       if (catsContainer) {
         catsContainer.innerHTML = categories.map(c => 
-          `<button data-cat="${c}" class="px-2 py-0.5 rounded text-[10px] font-mono border ${c === 'All' ? 'bg-workspace-surface border-workspace-border text-workspace-accent' : 'bg-workspace-bg border-transparent text-workspace-muted hover:text-workspace-text'} transition-colors">${c}</button>`
+          `<button data-cat="${c}" class="px-2 py-0.5 rounded text-xs font-mono border ${c === 'All' ? 'bg-workspace-surface border-workspace-border text-workspace-accent' : 'bg-workspace-bg border-transparent text-workspace-muted hover:text-workspace-text'} transition-colors">${c}</button>`
         ).join('');
 
         catsContainer.querySelectorAll('button').forEach(btn => {
           btn.onclick = () => {
             catsContainer.querySelectorAll('button').forEach(b => {
-              b.className = `px-2 py-0.5 rounded text-[10px] font-mono border ${b.dataset.cat === btn.dataset.cat ? 'bg-workspace-surface border-workspace-border text-workspace-accent' : 'bg-workspace-bg border-transparent text-workspace-muted hover:text-workspace-text'} transition-colors`;
+              b.className = `px-2 py-0.5 rounded text-xs font-mono border ${b.dataset.cat === btn.dataset.cat ? 'bg-workspace-surface border-workspace-border text-workspace-accent' : 'bg-workspace-bg border-transparent text-workspace-muted hover:text-workspace-text'} transition-colors`;
             });
             activeCat = btn.dataset.cat;
             renderList();
@@ -118,9 +118,9 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
           <button data-fid="${f.id}" class="w-full text-left p-2 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent/50 group transition-all">
             <div class="flex items-center justify-between">
               <span class="font-bold text-workspace-text group-hover:text-workspace-accent font-mono text-xs">${f.name}</span>
-              <span class="text-[9px] px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-muted">${f.cat}</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-muted">${f.cat}</span>
             </div>
-            <div class="text-[10px] text-workspace-muted mt-1 leading-tight line-clamp-1">${f.desc}</div>
+            <div class="text-xs text-workspace-muted mt-1 leading-tight line-clamp-1">${f.desc}</div>
           </button>
         `).join('');
 
@@ -137,11 +137,11 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
 
         if (bldInputs) {
           if (activeFormula.inputs.length === 0) {
-            bldInputs.innerHTML = `<div class="text-[10px] text-workspace-muted font-mono italic p-2">No arguments required for this formula.</div>`;
+            bldInputs.innerHTML = `<div class="text-xs text-workspace-muted font-mono italic p-2">No arguments required for this formula.</div>`;
           } else {
             bldInputs.innerHTML = activeFormula.inputs.map(inp => `
               <div>
-                <label class="block text-[10px] font-mono text-workspace-muted mb-0.5">${inp.label}</label>
+                <label class="block text-xs font-mono text-workspace-muted mb-0.5">${inp.label}</label>
                 <input id="${toolId}_inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl}" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" />
               </div>
             `).join('');

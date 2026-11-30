@@ -193,12 +193,12 @@
           <span>⇄ Swap Colors</span>
         </button>
 
-        <div class="flex items-center gap-2 text-xs font-semibold">
-          <span class="text-workspace-muted text-[11px]">Presets:</span>
-          <button type="button" onclick="setPreset('#0F172A', '#F8FAFC')" class="px-2 py-1 rounded bg-slate-100 text-slate-900 border text-[11px] font-bold">Dark / White</button>
-          <button type="button" onclick="setPreset('#FFFFFF', '#4F46E5')" class="px-2 py-1 rounded bg-indigo-600 text-white text-[11px] font-bold">Indigo / White</button>
-          <button type="button" onclick="setPreset('#10B981', '#064E3B')" class="px-2 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[11px] font-bold">Emerald</button>
-          <button type="button" onclick="setPreset('#F59E0B', '#1E293B')" class="px-2 py-1 rounded bg-slate-800 text-amber-400 text-[11px] font-bold">Amber / Slate</button>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="text-workspace-muted text-xs">Presets:</span>
+          <button type="button" onclick="setPreset('#0F172A', '#F8FAFC')" class="px-2 py-1 rounded whitespace-nowrap bg-slate-100 text-slate-900 border text-xs font-bold">Dark / White</button>
+          <button type="button" onclick="setPreset('#FFFFFF', '#4F46E5')" class="px-2 py-1 rounded whitespace-nowrap bg-indigo-600 text-white text-xs font-bold">Indigo / White</button>
+          <button type="button" onclick="setPreset('#10B981', '#064E3B')" class="px-2 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-xs font-bold">Emerald</button>
+          <button type="button" onclick="setPreset('#F59E0B', '#1E293B')" class="px-2 py-1 rounded whitespace-nowrap bg-slate-800 text-amber-400 text-xs font-bold">Amber / Slate</button>
         </div>
       </div>
 
@@ -223,22 +223,22 @@
       <!-- Compliance Matrix -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="p-4 rounded-xl bg-workspace-bg border border-workspace-border text-center space-y-1">
-          <span class="text-[10px] font-bold uppercase text-workspace-muted block">Normal Text AA</span>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AA</span>
           <span class="text-xs font-semibold text-workspace-muted block">&ge; 4.5:1</span>
           <div id="badgeNormalAA" class="inline-block px-2.5 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-500">PASS</div>
         </div>
         <div class="p-4 rounded-xl bg-workspace-bg border border-workspace-border text-center space-y-1">
-          <span class="text-[10px] font-bold uppercase text-workspace-muted block">Normal Text AAA</span>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AAA</span>
           <span class="text-xs font-semibold text-workspace-muted block">&ge; 7.0:1</span>
           <div id="badgeNormalAAA" class="inline-block px-2.5 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-500">PASS</div>
         </div>
         <div class="p-4 rounded-xl bg-workspace-bg border border-workspace-border text-center space-y-1">
-          <span class="text-[10px] font-bold uppercase text-workspace-muted block">Large Text AA</span>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">Large Text AA</span>
           <span class="text-xs font-semibold text-workspace-muted block">&ge; 3.0:1</span>
           <div id="badgeLargeAA" class="inline-block px-2.5 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-500">PASS</div>
         </div>
         <div class="p-4 rounded-xl bg-workspace-bg border border-workspace-border text-center space-y-1">
-          <span class="text-[10px] font-bold uppercase text-workspace-muted block">UI Elements AA</span>
+          <span class="text-xs font-bold uppercase text-workspace-muted block">UI Elements AA</span>
           <span class="text-xs font-semibold text-workspace-muted block">&ge; 3.0:1</span>
           <div id="badgeUiAA" class="inline-block px-2.5 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-500">PASS</div>
         </div>
@@ -252,7 +252,7 @@
         <div id="livePreviewContainer" class="p-6 sm:p-8 rounded-2xl transition-colors duration-150 border space-y-4 shadow-inner" style="background-color: #0F172A; color: #FFFFFF; border-color: rgba(255,255,255,0.15);">
           <div class="flex items-center justify-between border-b pb-3" style="border-color: currentColor; opacity: 0.25;">
             <span class="text-xs font-extrabold uppercase tracking-wider">Preview Component</span>
-            <span class="text-[11px] font-semibold opacity-75">18pt / 24px Bold Headline</span>
+            <span class="text-xs font-semibold opacity-75">18pt / 24px Bold Headline</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
             The quick brown fox jumps over the lazy dog
@@ -277,7 +277,7 @@
           <label class="block text-xs font-bold uppercase tracking-wider text-workspace-muted">
             Generated Harmonious Shades
           </label>
-          <span class="text-[11px] text-workspace-muted">Click any swatch to copy HEX</span>
+          <span class="text-xs text-workspace-muted">Click any swatch to copy HEX</span>
         </div>
         <div id="paletteSwatches" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
           <!-- Swatches injected via JS -->
@@ -588,7 +588,7 @@
         };
         swatch.innerHTML = `
           <div class="w-full h-8 rounded-lg mb-1.5 shadow-inner" style="background-color: ${hex}"></div>
-          <span class="text-[10px] font-mono font-bold text-workspace-text uppercase">${hex}</span>
+          <span class="text-xs font-mono font-bold text-workspace-text uppercase">${hex}</span>
         `;
         wrap.appendChild(swatch);
       });

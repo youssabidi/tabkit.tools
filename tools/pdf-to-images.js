@@ -14,23 +14,23 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Extract Images</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • Canvas-Rendered In-Browser</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Extract Images</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • Canvas-Rendered In-Browser</span>
       </div>
 
       <!-- Controls -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Image Format:</label>
-            <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="image/png" selected>PNG (Lossless, Best Quality)</option>
               <option value="image/jpeg">JPG (Smaller File Size)</option>
             </select>
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Render Resolution:</label>
-            <select id="${toolId}_scaleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_scaleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="1.5" selected>1.5x (Crisp Standard)</option>
               <option value="2.0">2.0x (High-Res 300 DPI)</option>
               <option value="1.0">1.0x (Standard Web)</option>
@@ -41,9 +41,9 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
 
       <!-- Rendered Pages Grid -->
       <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono overflow-hidden">
-        <div class="flex items-center justify-between text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">Rendered Pages (0)</span>
-          <span class="text-[9px]">Click individual page to download</span>
+          <span class="text-xs">Click individual page to download</span>
         </div>
         <div id="${toolId}_pagesGrid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-2 p-1">
           <p class="text-workspace-muted text-center py-6 col-span-3">No PDF loaded yet</p>
@@ -51,8 +51,8 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a PDF</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
         <button id="${toolId}_btnDownloadAll" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download All Pages</button>
       </div>
     </div>
@@ -165,7 +165,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
           <div class="w-full aspect-[3/4] bg-workspace-bg rounded overflow-hidden flex items-center justify-center mb-1">
             <img src="${dataUrl}" alt="Page ${i}" class="w-full h-full object-contain">
           </div>
-          <div class="w-full flex items-center justify-between text-[9px] text-workspace-muted px-1">
+          <div class="w-full flex items-center justify-between text-xs text-workspace-muted px-1">
             <span>Page ${i}</span>
             <span class="text-workspace-accent group-hover:underline">Save</span>
           </div>

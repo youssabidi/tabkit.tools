@@ -44,9 +44,9 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
         <div id="${toolId}_telBar" class="hidden flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-workspace-bg border border-workspace-border text-xs font-mono">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>
-            <span class="text-[11px] text-workspace-muted">Phone Number Detected</span>
+            <span class="text-xs text-workspace-muted">Phone Number Detected</span>
           </div>
-          <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-workspace-text">
+          <label class="flex items-center gap-1.5 cursor-pointer text-xs text-workspace-text">
             <input id="${toolId}_telToggle" type="checkbox" checked class="accent-[#10B981] rounded" />
             <span>Open Phone Keypad</span>
           </label>
@@ -54,7 +54,7 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
         <div class="flex items-center justify-center p-3 bg-white rounded-lg border border-workspace-border w-fit mx-auto shadow-inner">
           <div id="${toolId}_canvas"></div>
         </div>
-        <div class="flex items-center justify-between text-[11px] font-mono text-workspace-muted">
+        <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
           <span id="${toolId}_charCount">0 characters</span>
           <div class="flex gap-2">
             <button onclick="downloadQrCode('${toolId}')" class="px-2 py-0.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-workspace-text rounded transition-all">Save Image</button>

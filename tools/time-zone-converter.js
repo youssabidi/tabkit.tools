@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="relative">
           <input id="${toolId}_search" type="text" placeholder="Search any city (e.g. Osaka, Doha, Miami) or country..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" autocomplete="off" />
-          <div id="${toolId}_statusBadge" class="absolute right-2.5 top-2 text-[10px] font-mono text-workspace-muted hidden"></div>
+          <div id="${toolId}_statusBadge" class="absolute right-2.5 top-2 text-xs font-mono text-workspace-muted hidden"></div>
           <div id="${toolId}_results" class="absolute left-0 right-0 top-full mt-1 bg-workspace-surface border border-workspace-border rounded-lg max-h-52 overflow-y-auto hidden z-30 shadow-2xl p-1 text-xs"></div>
         </div>
         <div class="flex items-center justify-between text-xs font-mono">
@@ -64,9 +64,9 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
               <div>
                 <div class="flex items-center gap-1.5">
                   <span class="text-workspace-text font-bold">${title}</span>
-                  <span class="text-workspace-muted text-[11px]">— ${subtitle}</span>
+                  <span class="text-workspace-muted text-xs">— ${subtitle}</span>
                 </div>
-                <span class="text-[10px] text-workspace-muted">${escIana}</span>
+                <span class="text-xs text-workspace-muted">${escIana}</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-bold text-sm ${isWork ? 'text-workspace-accent' : 'text-workspace-muted'}">${timeStr}</span>
@@ -132,9 +132,9 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
                 <div data-pick-iana="${item.iana}" class="p-2 hover:bg-workspace-surfaceHover rounded cursor-pointer flex items-center justify-between">
                   <div>
                     <span class="font-bold text-workspace-text">${item.city}</span>
-                    <span class="text-workspace-muted text-[11px]"> (${item.country})</span>
+                    <span class="text-workspace-muted text-xs"> (${item.country})</span>
                   </div>
-                  <span class="text-[10px] font-mono text-workspace-accent">${item.iana}</span>
+                  <span class="text-xs font-mono text-workspace-accent">${item.iana}</span>
                 </div>
               `).join('');
 

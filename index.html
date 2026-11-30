@@ -140,7 +140,7 @@
         </div>
         <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
       </a>
-      <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-[10px] text-workspace-muted font-mono tabular-nums">
+      <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-xs text-workspace-muted font-mono tabular-nums">
         <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>
         <span id="offlineIndicatorLabel">100% Local • 65 Tools</span>
       </span>
@@ -155,16 +155,16 @@
         </svg>
         <span class="group-hover:text-workspace-text transition-colors">Search 65 tools...</span>
       </div>
-      <kbd class="px-1.5 py-0.5 rounded bg-workspace-surface border border-workspace-border text-[10px] font-mono text-workspace-muted group-hover:text-workspace-text transition-colors">Ctrl K</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-workspace-surface border border-workspace-border text-xs font-mono text-workspace-muted group-hover:text-workspace-text transition-colors">Ctrl K</kbd>
     </button>
 
     <!-- Right Controls -->
     <div class="flex items-center gap-1.5 shrink-0">
       <!-- Subtle Quick Links (Discrete, not too obvious) -->
       <nav class="hidden lg:flex items-center gap-3.5 text-xs text-workspace-muted font-mono pe-2">
-        <a href="/about" class="hover:text-workspace-text transition-colors">About</a>
-        <a href="/faq" class="hover:text-workspace-text transition-colors">FAQ</a>
-        <a href="/contact" class="hover:text-workspace-text transition-colors">Contact</a>
+        <a href="/about" class="inline-block py-2 hover:text-workspace-text transition-colors">About</a>
+        <a href="/faq" class="inline-block py-2 hover:text-workspace-text transition-colors">FAQ</a>
+        <a href="/contact" class="inline-block py-2 hover:text-workspace-text transition-colors">Contact</a>
       </nav>
 
       <!-- Mobile Search Button -->
@@ -300,7 +300,7 @@
 
         <!-- Recent Tools Strip (Auto-populated if user has visited/pinned tools) -->
         <div id="recentToolsStrip" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 text-xs font-mono">
-          <span class="text-workspace-muted text-[10px] uppercase font-bold shrink-0 flex items-center gap-1">
+          <span class="text-workspace-muted text-xs uppercase font-bold shrink-0 flex items-center gap-1">
             <svg class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             Recent:
           </span>
@@ -316,7 +316,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/date-calculator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Days Between Dates Calculator">Days Between Dates Calculator</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Calculate days between dates or add/subtract days from a date.</p>
             </div>
@@ -335,7 +335,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/secure-password-generator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Secure Password Generator">Secure Password Generator</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Privacy &amp; Security</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Privacy &amp; Security</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate cryptographically secure passwords or numeric PIN codes.</p>
             </div>
@@ -354,7 +354,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/qr-code-generator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Free QR Code Generator">Free QR Code Generator</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
             </div>
@@ -373,7 +373,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/image-compressor" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
             </div>
@@ -392,7 +392,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/json-formatter" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone JSON Formatter &amp; Validator">JSON Formatter &amp; Validator</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Format, validate, and minify JSON strings instantly.</p>
             </div>
@@ -411,7 +411,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/pdf-merger" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Documents &amp; PDF</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Documents &amp; PDF</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
             </div>
@@ -430,7 +430,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/percentage-calculator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Online Percentage Calculator">Online Percentage Calculator</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Everyday percentage calculator for discounts, tips, and fractions.</p>
             </div>
@@ -449,7 +449,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a href="/case-converter" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Case Converter &amp; Word Counter">Case Converter &amp; Word Counter</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
             </div>
@@ -1085,7 +1085,7 @@
   </main>
 
   <!-- ==================== MICRO STATUS BAR ==================== -->
-  <footer class="relative z-40 min-h-8 py-1 border-t border-workspace-border bg-workspace-surface px-4 flex flex-wrap items-center justify-between gap-x-4 text-[11px] font-mono text-workspace-muted">
+  <footer class="relative z-40 min-h-8 py-1 border-t border-workspace-border bg-workspace-surface px-4 flex flex-wrap items-center justify-between gap-x-4 text-xs font-mono text-workspace-muted">
     <div class="flex items-center gap-3">
       <span id="storageUsageBadge" class="flex items-center gap-1.5 tabular-nums"><svg class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Storage: calculating...</span>
       <span class="hidden md:inline">• Zero Server Telemetry</span>
@@ -1110,10 +1110,10 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <input id="commandInput" type="text" placeholder="Search 65 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
-        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-[10px] font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
+        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <!-- Quick Category Filter Pills -->
-      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto text-[11px] font-mono shrink-0 select-none">
+      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto text-xs font-mono shrink-0 select-none">
         <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition-all">All (65)</button>
         <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">PDF &amp; Docs</button>
         <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Developer</button>
@@ -1134,7 +1134,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
           <h2 id="focusModalTitle" class="text-sm font-bold text-workspace-text uppercase font-mono tracking-wide">Tool Name</h2>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent">Focus Mode</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent">Focus Mode</span>
         </div>
         <div class="flex items-center gap-2">
           <a id="focusModalStandaloneLink" href="/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-workspace-muted hover:text-workspace-accent px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-accent flex items-center gap-1.5 transition-colors">
@@ -1315,7 +1315,7 @@
               : 'border-transparent text-workspace-muted hover:text-workspace-text hover:bg-workspace-surface/60'
           }">
             <span class="${isActive ? 'text-workspace-accent font-semibold' : ''}">${escapeHtml(w.name)}</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-md font-mono ${isActive ? 'bg-workspace-bg text-workspace-accent border border-workspace-border' : 'bg-workspace-surface/50 text-workspace-muted'}">${w.tools.length}</span>
+            <span class="text-xs px-1.5 py-0.5 rounded-md font-mono ${isActive ? 'bg-workspace-bg text-workspace-accent border border-workspace-border' : 'bg-workspace-surface/50 text-workspace-muted'}">${w.tools.length}</span>
             ${canDelete ? `<button onclick="deleteWorkspace('${safeId}', event)" class="opacity-0 group-hover:opacity-100 hover:text-workspace-danger ml-0.5 text-xs text-workspace-muted leading-none p-0.5 rounded hover:bg-workspace-surfaceHover" title="Delete deck">&times;</button>` : ''}
           </div>
         `;
@@ -1747,9 +1747,9 @@
         list.innerHTML = valid.map(id => {
           const t = TOOLS_REGISTRY[id];
           return `
-            <button type="button" onclick="pinTool('${id}')" class="px-2.5 py-1 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-[11px] font-mono text-workspace-text transition flex items-center gap-1.5 shrink-0" title="Pin ${escapeHtml(t.name)}">
+            <button type="button" onclick="pinTool('${id}')" class="px-2.5 py-1 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs font-mono text-workspace-text transition flex items-center gap-1.5 shrink-0" title="Pin ${escapeHtml(t.name)}">
               <span>${escapeHtml(t.name)}</span>
-              <span class="text-workspace-accent text-[10px] font-bold">+</span>
+              <span class="text-workspace-accent text-xs font-bold">+</span>
             </button>
           `;
         }).join('');
@@ -1847,7 +1847,7 @@
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
                 <a data-tk-href="${t.standaloneUrl}" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>
-                <span class="text-[10px] uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">${escapeHtml(t.category || 'Tool')}</span>
+                <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">${escapeHtml(t.description)}</p>
             </div>
@@ -1992,12 +1992,12 @@
             <div class="cursor-pointer flex-1 min-w-0 pr-3" onclick="pinTool('${t.id}'); closeCommandPalette();">
               <div class="flex items-center gap-2 truncate">
                 <span class="font-bold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">${escapeHtml(t.name)}</span>
-                <span class="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
+                <span class="text-xs uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <div class="text-xs text-workspace-muted truncate mt-0.5">${escapeHtml(t.description)}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0 font-mono">
-              <a data-tk-href="/${t.id}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text text-[11px] transition-colors flex items-center gap-1" title="Open standalone page in new tab">
+              <a data-tk-href="/${t.id}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text text-xs transition-colors flex items-center gap-1" title="Open standalone page in new tab">
                 <span>↗</span>
                 <span class="hidden sm:inline">Open</span>
               </a>

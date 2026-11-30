@@ -80,11 +80,11 @@ window.TOOLS_REGISTRY['url-link-cleaner'] = Object.assign(window.TOOLS_REGISTRY[
           <button onclick="copyCleanUrls('${toolId}')" class="px-3 py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition-all">Copy</button>
         </div>
         <div class="flex-1">
-          <div class="text-[10px] font-mono text-workspace-muted mb-1 flex justify-between">
+          <div class="text-xs font-mono text-workspace-muted mb-1 flex justify-between">
             <span>Sanitized Output:</span>
             <span id="${toolId}_count">0 links</span>
           </div>
-          <textarea id="${toolId}_output" readonly class="w-full h-24 bg-workspace-bg/50 border border-workspace-border rounded-lg p-2.5 text-base sm:text-[11px] font-mono text-workspace-text/80 focus:outline-none resize-none" placeholder="Clean links appear here..."></textarea>
+          <textarea id="${toolId}_output" readonly class="w-full h-24 bg-workspace-bg/50 border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text/80 focus:outline-none resize-none" placeholder="Clean links appear here..."></textarea>
         </div>
       </div>
     `,

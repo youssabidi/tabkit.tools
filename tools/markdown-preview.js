@@ -5,11 +5,11 @@ function parseMarkdownToHtml(md) {
 
   // Fenced Code blocks
   html = html.replace(/```([a-zA-Z0-9_]*)\n([\s\S]*?)```/g, (match, lang, code) => {
-    return `<pre class="bg-workspace-bg p-3 rounded-lg border border-workspace-border overflow-x-auto text-[11px] font-mono text-emerald-400 my-2"><code>${code.trim()}</code></pre>`;
+    return `<pre class="bg-workspace-bg p-3 rounded-lg border border-workspace-border overflow-x-auto text-xs font-mono text-emerald-400 my-2"><code>${code.trim()}</code></pre>`;
   });
 
   // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-[11px]">$1</code>');
+  html = html.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">$1</code>');
 
   // Headers
   html = html.replace(/^### (.*$)/gim, '<h3 class="text-sm font-bold text-workspace-text mt-3 mb-1">$1</h3>');
@@ -45,7 +45,7 @@ function updateMarkdownView(toolId) {
   const input = document.getElementById(`${toolId}_input`);
   const preview = document.getElementById(`${toolId}_preview`);
   if (!input || !preview) return;
-  preview.innerHTML = parseMarkdownToHtml(input.value) || '<span class="text-workspace-muted italic text-[11px]">Formatted preview will appear here...</span>';
+  preview.innerHTML = parseMarkdownToHtml(input.value) || '<span class="text-workspace-muted italic text-xs">Formatted preview will appear here...</span>';
 }
 
 function copyMarkdownHtml(toolId) {
@@ -78,14 +78,14 @@ window.TOOLS_REGISTRY['markdown-preview'] = Object.assign(window.TOOLS_REGISTRY[
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[180px]">
-        <textarea id="${toolId}_input" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="# Project Title&#10;&#10;Write **bold text**, \`inline code\`, or lists:&#10;- Feature 1&#10;- Feature 2&#10;&#10;> Blockquote note"></textarea>
+        <textarea id="${toolId}_input" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="# Project Title&#10;&#10;Write **bold text**, \`inline code\`, or lists:&#10;- Feature 1&#10;- Feature 2&#10;&#10;> Blockquote note"></textarea>
         <div id="${toolId}_preview" class="w-full h-full min-h-[160px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 overflow-y-auto leading-relaxed select-text">
-          <span class="text-workspace-muted italic text-[11px]">Formatted preview will appear here...</span>
+          <span class="text-workspace-muted italic text-xs">Formatted preview will appear here...</span>
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span class="text-workspace-muted text-[10px]">Live HTML Generator</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span class="text-workspace-muted text-xs">Live HTML Generator</span>
         <div class="flex items-center gap-1.5">
           <button onclick="chainMarkdownHtmlTo('${toolId}', 'css-html-minifier')" title="Send rendered HTML to Minifier" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition-all">&rarr; Minify</button>
           <button onclick="copyMarkdownHtml('${toolId}')" class="px-2.5 py-1 bg-workspace-accent/15 border border-workspace-accent/40 text-workspace-accent hover:bg-workspace-accent hover:text-black rounded-lg transition-all font-semibold">Copy HTML</button>

@@ -241,3 +241,36 @@ a:focus-visible {
 @media (max-width: 639px) {
   input, select, textarea { font-size: 16px !important; }
 }
+
+/* ==================== TOUCH / POINTER TARGETS ==================== */
+/* Footer and breadcrumb links are single-line text: give them a >=32px hit area. */
+tabkit-footer a,
+footer a,
+nav[aria-label="Breadcrumb"] a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+/* Native checkboxes/radios render at 13px by default. */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+/* On touch screens every button/select/text field gets a comfortable minimum size. */
+@media (max-width: 767px), (pointer: coarse) {
+  button, select, [role="button"], summary,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]) {
+    min-height: 2.5rem;
+  }
+}
+
+/* Desktop baseline: nothing clickable below 28px tall. */
+button, select, [role="button"], summary,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]) {
+  min-height: 1.75rem;
+}
+
+/* Icon-only buttons (e.g. the row "x") must not collapse to a sliver. */
+button { min-width: 1.75rem; }
+@media (max-width: 767px), (pointer: coarse) { button { min-width: 2.5rem; } }

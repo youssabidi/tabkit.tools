@@ -30,7 +30,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       </div>
 
       <!-- Category Filter Pills -->
-      <div id="${toolId}_categoryFilters" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+      <div id="${toolId}_categoryFilters" class="flex flex-wrap gap-1.5 font-mono text-xs">
         <button data-cat="all" class="px-2.5 py-1 rounded-lg border border-workspace-accent/60 bg-workspace-accent/10 text-workspace-accent font-bold cat-pill transition-all">All Shortcuts</button>
         <button data-cat="nav" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Navigation & Selection</button>
         <button data-cat="formatting" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Formatting & Data Entry</button>
@@ -40,9 +40,9 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
 
       <!-- Shortcuts Grid -->
       <div class="border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[260px] max-h-[380px]">
-        <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-[11px]">
+        <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-xs">
           <span class="font-bold text-workspace-text">Keyboard Shortcut Cheatsheet</span>
-          <span id="${toolId}_matchCount" class="text-workspace-muted font-mono text-[10px]">Showing 25 shortcuts</span>
+          <span id="${toolId}_matchCount" class="text-workspace-muted font-mono text-xs">Showing 25 shortcuts</span>
         </div>
         <div class="flex-1 overflow-auto p-2">
           <div id="${toolId}_shortcutsList" class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -167,7 +167,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
         const div = document.createElement('div');
         div.className = 'p-2.5 rounded-xl border border-workspace-border bg-workspace-surface/50 hover:border-workspace-accent/40 transition-all flex items-center justify-between gap-2';
         const keyParts = item[currentOs].split('+').map(k => k.trim());
-        const keyBadges = keyParts.map(k => `<kbd class="px-2 py-1 rounded bg-workspace-bg border border-workspace-border text-workspace-accent font-bold font-mono text-[10px] shadow-xs">${k}</kbd>`).join('<span class="text-workspace-muted text-[10px]">+</span>');
+        const keyBadges = keyParts.map(k => `<kbd class="px-2 py-1 rounded bg-workspace-bg border border-workspace-border text-workspace-accent font-bold font-mono text-xs shadow-xs">${k}</kbd>`).join('<span class="text-workspace-muted text-xs">+</span>');
 
         div.innerHTML = `
           <div class="text-xs text-workspace-text leading-snug">${item.action}</div>
@@ -182,13 +182,13 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       if (!f) return;
       formulaBox.innerHTML = `
         <div class="text-workspace-accent font-bold">${f.title}</div>
-        <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-[11px] text-white">
+        <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-xs text-white">
           <span class="text-workspace-muted select-none">Syntax: </span>${f.syntax}
         </div>
-        <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-[11px] text-emerald-400">
+        <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-xs text-emerald-400">
           <span class="text-workspace-muted select-none">Example: </span>${f.example}
         </div>
-        <p class="text-[11px] text-workspace-muted leading-relaxed font-sans">${f.why}</p>
+        <p class="text-xs text-workspace-muted leading-relaxed font-sans">${f.why}</p>
       `;
     }
 

@@ -14,16 +14,16 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
         <svg class="w-7 h-7 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[260px]">Click or Drop PNG / SVG / JPG</span>
-        <span class="text-[9px] text-workspace-muted">Square 512x512+ recommended • 100% Client-Side Canvas</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[260px]">Click or Drop PNG / SVG / JPG</span>
+        <span class="text-xs text-workspace-muted">Square 512x512+ recommended • 100% Client-Side Canvas</span>
       </div>
 
       <!-- Settings Bar -->
       <div class="bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border space-y-2">
-        <div class="grid grid-cols-2 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Icon Shape / Padding:</label>
-            <select id="${toolId}_shapeSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_shapeSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="square" selected>Full Square (Original)</option>
               <option value="rounded">Rounded Squircle (18% Radius)</option>
               <option value="circle">Circle Mask</option>
@@ -31,7 +31,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Background Fill:</label>
-            <select id="${toolId}_bgSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-[10px] text-workspace-text focus:outline-none">
+            <select id="${toolId}_bgSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="transparent" selected>Transparent (PNG default)</option>
               <option value="#ffffff">Solid White (#FFFFFF)</option>
               <option value="#0f172a">Dark Slate (#0F172A)</option>
@@ -43,11 +43,11 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
 
       <!-- Generated Previews Grid -->
       <div class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl p-3 flex flex-col justify-center">
-        <div class="text-[10px] text-workspace-muted mb-2 font-mono flex items-center justify-between">
+        <div class="text-xs text-workspace-muted mb-2 font-mono flex items-center justify-between">
           <span>Generated Asset Suite</span>
           <span id="${toolId}_stats" class="text-workspace-accent">Awaiting image upload</span>
         </div>
-        <div id="${toolId}_previewGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-[9px]">
+        <div id="${toolId}_previewGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-xs">
           <!-- Placeholders -->
           <div class="p-2 border border-workspace-border rounded-lg bg-workspace-surface/50 flex flex-col items-center gap-1.5">
             <div class="w-10 h-10 rounded bg-workspace-border/40 flex items-center justify-center text-workspace-muted">16px</div>
@@ -73,7 +73,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
       </div>
 
       <!-- Action Footer -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <button id="${toolId}_btnCopyHtml" class="px-2.5 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-text hover:border-workspace-accent transition-all">Copy &lt;head&gt; HTML</button>
         <button id="${toolId}_btnDownloadAll" class="px-3.5 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 transition-all shadow-sm">Download All Icons</button>
       </div>
@@ -161,8 +161,8 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
           <div class="w-10 h-10 rounded bg-checkerboard flex items-center justify-center overflow-hidden border border-workspace-border/50">
             <img src="${dataUrl}" class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform" alt="${target.name}" />
           </div>
-          <span class="text-workspace-text font-bold text-[9px] truncate w-full">${target.size}px</span>
-          <span class="text-workspace-accent text-[8px] hover:underline">Download</span>
+          <span class="text-workspace-text font-bold text-xs truncate w-full">${target.size}px</span>
+          <span class="text-workspace-accent text-xs hover:underline">Download</span>
         `;
         card.addEventListener('click', () => {
           downloadDataUrl(dataUrl, target.name);

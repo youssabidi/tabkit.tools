@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY['date-calculator'] = Object.assign(window.TOOLS_REGISTRY['
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans text-xs">
         <div class="p-3 bg-workspace-bg border border-workspace-border rounded-lg space-y-2.5">
-          <div class="text-workspace-muted font-mono text-[10px] uppercase tracking-wider">Days Between Dates</div>
+          <div class="text-workspace-muted font-mono text-xs uppercase tracking-wider">Days Between Dates</div>
           <div class="flex items-center gap-2">
             <input id="${toolId}_d1A" type="date" onchange="calcDateDiff('${toolId}')" class="flex-1 bg-workspace-surface border border-workspace-border rounded px-2 py-1.5 text-workspace-text focus:outline-none">
             <span class="text-workspace-muted">and</span>
@@ -42,7 +42,7 @@ window.TOOLS_REGISTRY['date-calculator'] = Object.assign(window.TOOLS_REGISTRY['
           <div class="text-workspace-accent font-bold text-sm text-right" id="${toolId}_d1R">0 days</div>
         </div>
         <div class="p-3 bg-workspace-bg border border-workspace-border rounded-lg space-y-2.5">
-          <div class="text-workspace-muted font-mono text-[10px] uppercase tracking-wider">Add / Subtract Days</div>
+          <div class="text-workspace-muted font-mono text-xs uppercase tracking-wider">Add / Subtract Days</div>
           <div class="flex items-center gap-2">
             <input id="${toolId}_d2A" type="date" onchange="calcDateAdd('${toolId}')" class="flex-1 bg-workspace-surface border border-workspace-border rounded px-2 py-1.5 text-workspace-text focus:outline-none">
             <span class="text-workspace-muted">+</span>

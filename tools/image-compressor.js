@@ -11,22 +11,22 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="image/*" multiple class="hidden" />
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[220px]">Drop Images (Single or Batch)</span>
-        <span class="text-[9px] text-workspace-muted">PNG, JPG, WebP • 100% Offline Processing</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Drop Images (Single or Batch)</span>
+        <span class="text-xs text-workspace-muted">PNG, JPG, WebP • 100% Offline Processing</span>
       </div>
 
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="flex items-center justify-between text-[10px] font-mono">
+        <div class="flex items-center justify-between text-xs font-mono">
           <span class="text-workspace-muted">Quality: <strong id="${toolId}_qualityLabel" class="text-workspace-accent">80%</strong></span>
           <div class="flex items-center gap-1.5">
             <span class="text-workspace-muted">Scale:</span>
-            <select id="${toolId}_scale" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-[10px] text-workspace-text font-mono focus:outline-none">
+            <select id="${toolId}_scale" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-text font-mono focus:outline-none">
               <option value="1">100% (Original)</option>
               <option value="0.75">75% Size</option>
               <option value="0.5">50% Size</option>
               <option value="0.25">25% Size</option>
             </select>
-            <select id="${toolId}_format" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-[10px] text-workspace-accent font-mono focus:outline-none">
+            <select id="${toolId}_format" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-accent font-mono focus:outline-none">
               <option value="image/webp">WebP</option>
               <option value="image/jpeg">JPEG</option>
               <option value="image/png">PNG</option>
@@ -36,10 +36,10 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         <input id="${toolId}_quality" type="range" min="10" max="100" value="80" class="w-full accent-[#10B981] h-1.5 bg-workspace-border rounded-lg cursor-pointer" />
       </div>
 
-      <div id="${toolId}_batchList" class="hidden max-h-20 overflow-y-auto space-y-1 bg-workspace-bg p-1.5 rounded-lg border border-workspace-border text-[10px] font-mono"></div>
+      <div id="${toolId}_batchList" class="hidden max-h-20 overflow-y-auto space-y-1 bg-workspace-bg p-1.5 rounded-lg border border-workspace-border text-xs font-mono"></div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_stats" class="text-workspace-muted text-[10px]">No files selected</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_stats" class="text-workspace-muted text-xs">No files selected</span>
         <div class="flex items-center gap-1.5">
           <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all">Download</button>
         </div>

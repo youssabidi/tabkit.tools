@@ -9,26 +9,26 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="grid grid-cols-2 gap-2 flex-1 min-h-[180px]">
         <div class="flex flex-col space-y-1">
-          <div class="flex justify-between items-center text-[10px] font-mono text-workspace-muted">
+          <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
             <span>Input JSON</span>
             <button id="${toolId}_btnSample" class="text-workspace-accent hover:underline">Sample</button>
           </div>
-          <textarea id="${toolId}_jsonInput" class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[10px] text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder='{\n  "id": 1,\n  "username": "alex",\n  "isActive": true\n}'></textarea>
+          <textarea id="${toolId}_jsonInput" class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder='{\n  "id": 1,\n  "username": "alex",\n  "isActive": true\n}'></textarea>
         </div>
 
         <div class="flex flex-col space-y-1">
-          <div class="flex justify-between items-center text-[10px] font-mono text-workspace-muted">
+          <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
             <span id="${toolId}_outLabel">TypeScript</span>
             <div class="flex gap-1">
-              <button id="${toolId}_modeTs" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-workspace-surface text-workspace-accent">TS</button>
-              <button id="${toolId}_modeZod" class="px-1.5 py-0.5 rounded text-[10px] font-mono text-workspace-muted hover:text-workspace-text">Zod</button>
+              <button id="${toolId}_modeTs" class="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">TS</button>
+              <button id="${toolId}_modeZod" class="px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">Zod</button>
             </div>
           </div>
-          <textarea id="${toolId}_tsOutput" readonly class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-[10px] text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+          <textarea id="${toolId}_tsOutput" readonly class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted">Ready</span>
         <button id="${toolId}_btnCopy" class="px-3 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-text rounded-lg transition-colors">Copy Generated Code</button>
       </div>
@@ -154,14 +154,14 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
     if (modeTs && modeZod) {
       modeTs.onclick = () => {
         currentMode = 'ts';
-        modeTs.className = "px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-workspace-surface text-workspace-accent";
-        modeZod.className = "px-1.5 py-0.5 rounded text-[10px] font-mono text-workspace-muted hover:text-workspace-text";
+        modeTs.className = "px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+        modeZod.className = "px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
         convert();
       };
       modeZod.onclick = () => {
         currentMode = 'zod';
-        modeZod.className = "px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-workspace-surface text-workspace-accent";
-        modeTs.className = "px-1.5 py-0.5 rounded text-[10px] font-mono text-workspace-muted hover:text-workspace-text";
+        modeZod.className = "px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+        modeTs.className = "px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
         convert();
       };
     }

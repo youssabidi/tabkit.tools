@@ -47,14 +47,14 @@ window.TOOLS_REGISTRY['case-converter'] = Object.assign(window.TOOLS_REGISTRY['c
     description: 'Deduplicate lines, toggle cases, and count words and characters without uploads.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-2.5 font-sans">
-        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-mono">
+        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono">
           <button onclick="transformCase('${toolId}', 'upper')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">UPPER</button>
           <button onclick="transformCase('${toolId}', 'lower')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">lower</button>
           <button onclick="transformCase('${toolId}', 'title')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Title</button>
           <button onclick="transformCase('${toolId}', 'dedupe')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Dedupe</button>
         </div>
         <textarea id="${toolId}_input" class="w-full h-36 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Paste text to reformat..."></textarea>
-        <div class="flex items-center justify-between text-[11px] font-mono text-workspace-muted">
+        <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
           <div class="flex gap-2">
             <span id="${toolId}_statsWords">0 words</span>
             <span>•</span>

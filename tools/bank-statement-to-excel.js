@@ -15,16 +15,16 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
         <div class="font-medium text-workspace-text text-sm">Drop your bank statement PDF here, or <span class="text-workspace-accent underline">browse</span></div>
-        <p class="text-[11px] text-workspace-muted">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
+        <p class="text-xs text-workspace-muted">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
       </div>
 
       <!-- OCR Toggle Banner -->
-      <div class="flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-[11px] font-mono">
+      <div class="flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-xs font-mono">
         <label class="flex items-center gap-2 cursor-pointer text-workspace-text hover:text-workspace-accent transition-colors">
           <input type="checkbox" id="${toolId}_chkOcr" class="rounded text-workspace-accent focus:ring-0">
           <span class="font-semibold">Auto-Detect Scanned Photocopies (WebAssembly OCR)</span>
         </label>
-        <span class="text-[10px] text-emerald-400 font-mono">🔒 100% In-Browser Privacy</span>
+        <span class="text-xs text-emerald-400 font-mono">🔒 100% In-Browser Privacy</span>
       </div>
 
       <!-- File Details & Parsing Controls -->
@@ -35,7 +35,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           </svg>
           <div class="truncate">
             <div id="${toolId}_fileName" class="font-bold text-workspace-text truncate">statement.pdf</div>
-            <div id="${toolId}_fileInfo" class="text-[10px] text-workspace-muted font-mono">Ready to parse</div>
+            <div id="${toolId}_fileInfo" class="text-xs text-workspace-muted font-mono">Ready to parse</div>
           </div>
         </div>
         <button id="${toolId}_btnRemove" class="text-xs text-red-400 hover:text-red-300 px-2 py-1 rounded transition-colors font-mono">Remove</button>
@@ -51,28 +51,28 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         <!-- Summary Stats -->
         <div class="grid grid-cols-3 gap-2">
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-[10px] text-workspace-muted uppercase font-mono">Transactions</div>
+            <div class="text-xs text-workspace-muted uppercase font-mono">Transactions</div>
             <div id="${toolId}_statCount" class="text-base font-extrabold text-white font-mono">0</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-[10px] text-workspace-muted uppercase font-mono">Total Debits</div>
+            <div class="text-xs text-workspace-muted uppercase font-mono">Total Debits</div>
             <div id="${toolId}_statDebits" class="text-base font-extrabold text-amber-400 font-mono">$0.00</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-[10px] text-workspace-muted uppercase font-mono">Total Credits</div>
+            <div class="text-xs text-workspace-muted uppercase font-mono">Total Credits</div>
             <div id="${toolId}_statCredits" class="text-base font-extrabold text-emerald-400 font-mono">$0.00</div>
           </div>
         </div>
 
         <!-- Scrollable Table Preview -->
         <div class="flex-1 border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[220px] max-h-[300px]">
-          <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-[11px]">
+          <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-xs">
             <span class="font-bold text-workspace-text">Extracted Transactions Preview</span>
-            <span class="text-workspace-muted font-mono text-[10px]">Showing parsed rows</span>
+            <span class="text-workspace-muted font-mono text-xs">Showing parsed rows</span>
           </div>
           <div class="flex-1 overflow-auto">
-            <table class="w-full text-left border-collapse text-[11px]">
-              <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-[10px] uppercase">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs uppercase">
                 <tr>
                   <th class="py-2 px-3">Date</th>
                   <th class="py-2 px-3">Description</th>

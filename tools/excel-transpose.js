@@ -14,35 +14,35 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Transpose</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • Instant 90° Axis Rotation</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Transpose</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant 90° Axis Rotation</span>
       </div>
 
       <!-- Stats Summary Banner -->
       <div id="${toolId}_statsBanner" class="grid grid-cols-2 gap-2 p-2.5 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
-          <span class="text-[9px] text-workspace-muted block">BEFORE TRANSPOSE</span>
+          <span class="text-xs text-workspace-muted block">BEFORE TRANSPOSE</span>
           <span id="${toolId}_statBefore" class="font-bold text-xs text-workspace-text">0 rows × 0 cols</span>
         </div>
         <div>
-          <span class="text-[9px] text-workspace-accent block">AFTER TRANSPOSE</span>
+          <span class="text-xs text-workspace-accent block">AFTER TRANSPOSE</span>
           <span id="${toolId}_statAfter" class="font-bold text-xs text-workspace-accent">0 rows × 0 cols</span>
         </div>
       </div>
 
       <!-- Preview Table -->
       <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono overflow-hidden">
-        <div class="text-[10px] text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+        <div class="text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           Transposed Table Preview (Sample)
         </div>
-        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-[10px] text-workspace-text">
+        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-xs text-workspace-text">
           <p class="text-workspace-muted text-center py-4">No data loaded yet</p>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a spreadsheet file</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a spreadsheet file</span>
         <div class="flex items-center gap-2">
           <button id="${toolId}_btnDownloadCsv" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Export CSV</button>
           <button id="${toolId}_btnDownloadXlsx" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .xlsx</button>
@@ -145,7 +145,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         if (row.length > 6) html += '<td class="p-1 border border-workspace-border text-workspace-muted">...</td>';
         html += '</tr>';
       });
-      if (transposedData.length > 6) html += '<tr><td colspan="7" class="p-1 text-center text-workspace-muted text-[9px]">... more rows ...</td></tr>';
+      if (transposedData.length > 6) html += '<tr><td colspan="7" class="p-1 text-center text-workspace-muted text-xs">... more rows ...</td></tr>';
       html += '</tbody></table>';
 
       previewTable.innerHTML = html;

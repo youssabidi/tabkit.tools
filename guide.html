@@ -240,6 +240,18 @@
         </div>
       </section>
 
+      <!-- Section 4b: Verify it yourself -->
+      <section class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-bold text-white">How to Verify That Nothing Leaves Your Browser</h2>
+        <p class="text-sm text-workspace-muted leading-relaxed">You should not have to take a privacy claim on trust. Every TabKit tool can be checked in about a minute with the developer tools you already have.</p>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted leading-relaxed">
+          <li><strong class="text-workspace-text">Watch the Network tab.</strong> Open DevTools (F12), switch to the Network panel, clear it, then paste a file or text into any tool. Converting, formatting or hashing produces no new request, because the work happens in your tab.</li>
+          <li><strong class="text-workspace-text">Go offline.</strong> Load a tool once, switch your device to airplane mode and run it again. If the tool still works, your data cannot be going to a server.</li>
+          <li><strong class="text-workspace-text">Read the security headers.</strong> The Content Security Policy sent with every page limits which origins scripts may contact, which blocks a page from quietly posting your input elsewhere.</li>
+          <li><strong class="text-workspace-text">Clear it when you are done.</strong> Pinned tools and preferences live in your browser's local storage. Clearing site data for tabkit.tools removes all of it.</li>
+        </ol>
+      </section>
+
       <!-- Section 5: FAQ Accordion -->
       <section class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>

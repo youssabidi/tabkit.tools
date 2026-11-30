@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -166,7 +166,7 @@
           <span id="tz_selectedHour" class="text-workspace-accent font-bold text-xl bg-workspace-surface px-3 py-1 rounded-lg border border-workspace-borderLight">12:00 UTC</span>
         </div>
         <input id="tz_slider" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer h-2 bg-workspace-surface rounded-lg appearance-none" />
-        <div class="flex justify-between text-[10px] font-mono text-workspace-muted px-1">
+        <div class="flex justify-between text-xs font-mono text-workspace-muted px-1">
           <span>00:00</span>
           <span>06:00</span>
           <span>12:00</span>
@@ -449,7 +449,7 @@
                 <span class="text-workspace-text font-bold text-sm leading-none">${title}</span>
                 <span class="text-workspace-muted text-xs leading-none">— ${subtitle}</span>
               </div>
-              <span class="text-[10px] text-workspace-muted font-mono leading-none">${safeIana}</span>
+              <span class="text-xs text-workspace-muted font-mono leading-none">${safeIana}</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="font-bold text-xl font-mono ${isWork ? 'text-workspace-accent' : 'text-workspace-muted'}">${esc(timeStr)}</span>
@@ -513,7 +513,7 @@
                 <span class="font-bold text-workspace-text">${esc(item.city)}</span>
                 <span class="text-workspace-muted text-xs"> (${item.country})</span>
               </div>
-              <span class="text-[10px] font-mono text-workspace-accent bg-workspace-bg px-2 py-0.5 rounded border border-workspace-border">${item.iana}</span>
+              <span class="text-xs font-mono text-workspace-accent bg-workspace-bg px-2 py-0.5 rounded border border-workspace-border">${item.iana}</span>
             </div>
           `).join('');
 

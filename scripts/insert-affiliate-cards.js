@@ -10,7 +10,7 @@ pwHtml = pwHtml.replace(
     <aside aria-label="Recommended Hardware Security Companion" class="spotlight-card card-specular p-5 sm:p-6 rounded-2xl bg-workspace-surface/80 border border-workspace-border hover:border-emerald-500/50 transition-all max-w-2xl mx-auto mb-16 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="space-y-1 text-center sm:text-left">
         <div class="flex items-center justify-center sm:justify-start gap-2">
-          <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-wider">Hardware Security Companion</span>
+          <span class="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-wider">Hardware Security Companion</span>
         </div>
         <p class="text-sm font-bold text-white">Yubico YubiKey 5C NFC (FIDO Certified)</p>
         <p class="text-xs text-workspace-muted max-w-md">Pair cryptographic passwords with phishing-resistant hardware 2FA and passkeys over USB-C or NFC.</p>
@@ -31,7 +31,7 @@ pwStrHtml = pwStrHtml.replace(
     <aside aria-label="Recommended Hardware Security Companion" class="spotlight-card card-specular p-5 sm:p-6 rounded-2xl bg-workspace-surface/80 border border-workspace-border hover:border-emerald-500/50 transition-all max-w-2xl mx-auto mb-16 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="space-y-1 text-center sm:text-left">
         <div class="flex items-center justify-center sm:justify-start gap-2">
-          <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-wider">Hardware Security Companion</span>
+          <span class="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold tracking-wider">Hardware Security Companion</span>
         </div>
         <p class="text-sm font-bold text-white">Yubico YubiKey 5C NFC (FIDO Certified)</p>
         <p class="text-xs text-workspace-muted max-w-md">Pair cryptographic passwords with phishing-resistant hardware 2FA and passkeys over USB-C or NFC.</p>
@@ -52,7 +52,7 @@ excelHtml = excelHtml.replace(
     <aside aria-label="Recommended Spreadsheet Hardware Companion" class="spotlight-card card-specular p-5 sm:p-6 rounded-2xl bg-workspace-surface/80 border border-workspace-border hover:border-cyan-500/50 transition-all max-w-2xl mx-auto mb-16 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="space-y-1 text-center sm:text-left">
         <div class="flex items-center justify-center sm:justify-start gap-2">
-          <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold tracking-wider">Spreadsheet Ergonomics</span>
+          <span class="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold tracking-wider">Spreadsheet Ergonomics</span>
         </div>
         <p class="text-sm font-bold text-white">Logitech MX Master 3S Wireless Mouse</p>
         <p class="text-xs text-workspace-muted max-w-md">Features a dedicated thumb horizontal scroll wheel designed for navigating wide multi-column spreadsheets and quiet clicks.</p>
@@ -73,7 +73,7 @@ bankHtml = bankHtml.replace(
     <aside aria-label="Recommended Digitization Hardware Companion" class="spotlight-card card-specular p-5 sm:p-6 rounded-2xl bg-workspace-surface/80 border border-workspace-border hover:border-amber-500/50 transition-all max-w-2xl mx-auto mb-16 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="space-y-1 text-center sm:text-left">
         <div class="flex items-center justify-center sm:justify-start gap-2">
-          <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold tracking-wider">Fast Document Digitizer</span>
+          <span class="text-xs font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold tracking-wider">Fast Document Digitizer</span>
         </div>
         <p class="text-sm font-bold text-white">ScanSnap High-Speed Document Scanner</p>
         <p class="text-xs text-workspace-muted max-w-md">100-page automatic feeder for scanning stacks of paper bank statements, receipts, and invoices directly into clean PDFs.</p>

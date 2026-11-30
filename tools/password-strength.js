@@ -10,9 +10,9 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Input Section -->
       <div class="space-y-2">
-        <label class="text-workspace-muted text-[11px] font-mono flex items-center justify-between">
+        <label class="text-workspace-muted text-xs font-mono flex items-center justify-between">
           <span>Enter or Paste Password to Audit:</span>
-          <span class="text-emerald-400 flex items-center gap-1 text-[10px]">
+          <span class="text-emerald-400 flex items-center gap-1 text-xs">
             <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -28,7 +28,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
             </button>
-            <button id="${toolId}_genSample" class="text-[10px] font-mono px-2 py-1 rounded bg-workspace-surface border border-workspace-border text-workspace-accent hover:bg-workspace-border" title="Generate Sample Password">Sample</button>
+            <button id="${toolId}_genSample" class="text-xs font-mono px-2 py-1 rounded bg-workspace-surface border border-workspace-border text-workspace-accent hover:bg-workspace-border" title="Generate Sample Password">Sample</button>
           </div>
         </div>
 
@@ -37,7 +37,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
           <div class="h-2 w-full bg-workspace-bg rounded-full overflow-hidden border border-workspace-border/50">
             <div id="${toolId}_bar" class="h-full w-0 transition-all duration-300 bg-rose-500"></div>
           </div>
-          <div class="flex items-center justify-between font-mono text-[10px]">
+          <div class="flex items-center justify-between font-mono text-xs">
             <span id="${toolId}_scoreLabel" class="font-bold text-rose-400">Empty</span>
             <span id="${toolId}_entropyBits" class="text-workspace-muted">0 bits of entropy</span>
           </div>
@@ -48,9 +48,9 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <!-- Metric 1: Character Pool -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
-          <span class="text-workspace-muted text-[10px] font-mono block">Character Variety:</span>
+          <span class="text-workspace-muted text-xs font-mono block">Character Variety:</span>
           <span id="${toolId}_poolText" class="text-xs font-bold text-white font-mono">0 possible chars</span>
-          <div class="flex gap-1 pt-1 text-[9px] font-mono" id="${toolId}_poolChips">
+          <div class="flex gap-1 pt-1 text-xs font-mono" id="${toolId}_poolChips">
             <span id="${toolId}_chipLower" class="px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border">a-z</span>
             <span id="${toolId}_chipUpper" class="px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border">A-Z</span>
             <span id="${toolId}_chipNum" class="px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border">0-9</span>
@@ -60,40 +60,40 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
 
         <!-- Metric 2: Online Crack Time -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
-          <span class="text-workspace-muted text-[10px] font-mono block">Online Attack (Throttled):</span>
+          <span class="text-workspace-muted text-xs font-mono block">Online Attack (Throttled):</span>
           <span id="${toolId}_onlineTime" class="text-xs font-bold text-emerald-400 font-mono">Instant</span>
-          <span class="text-[9px] text-workspace-muted block">at 1,000 attempts / sec</span>
+          <span class="text-xs text-workspace-muted block">at 1,000 attempts / sec</span>
         </div>
 
         <!-- Metric 3: Offline GPU Crack Time -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
-          <span class="text-workspace-muted text-[10px] font-mono block">Offline Hash Attack (Rig):</span>
+          <span class="text-workspace-muted text-xs font-mono block">Offline Hash Attack (Rig):</span>
           <span id="${toolId}_offlineTime" class="text-xs font-bold text-rose-400 font-mono">Instant</span>
-          <span class="text-[9px] text-workspace-muted block">at 100 Billion hashes / sec</span>
+          <span class="text-xs text-workspace-muted block">at 100 Billion hashes / sec</span>
         </div>
       </div>
 
       <!-- Checklist & Analysis -->
       <div class="bg-workspace-bg/60 p-3.5 rounded-xl border border-workspace-border space-y-2">
-        <h4 class="text-[11px] font-bold text-white font-mono flex items-center justify-between">
+        <h4 class="text-xs font-bold text-white font-mono flex items-center justify-between">
           <span>NIST SP 800-63B Compliance Checklist:</span>
-          <span id="${toolId}_checklistStatus" class="text-[10px] text-workspace-muted">0 / 4 Met</span>
+          <span id="${toolId}_checklistStatus" class="text-xs text-workspace-muted">0 / 4 Met</span>
         </h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
           <div id="${toolId}_checkLen" class="flex items-center gap-1.5 text-workspace-muted">
-            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-[8px]">&times;</span>
+            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>
             <span>Length $\ge$ 12 characters</span>
           </div>
           <div id="${toolId}_checkVariety" class="flex items-center gap-1.5 text-workspace-muted">
-            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-[8px]">&times;</span>
+            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>
             <span>Mix of Letters &amp; Numbers</span>
           </div>
           <div id="${toolId}_checkSymbols" class="flex items-center gap-1.5 text-workspace-muted">
-            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-[8px]">&times;</span>
+            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>
             <span>Contains Symbols or Spaces</span>
           </div>
           <div id="${toolId}_checkPatterns" class="flex items-center gap-1.5 text-workspace-muted">
-            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-[8px]">&times;</span>
+            <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>
             <span>No Simple Sequences (e.g. 1234, qwerty)</span>
           </div>
         </div>
@@ -241,11 +241,11 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       const icon = el.querySelector('span:first-child');
       if (pass) {
         el.className = 'flex items-center gap-1.5 text-emerald-400';
-        icon.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[9px] text-emerald-400';
+        icon.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs text-emerald-400';
         icon.innerHTML = '&#10003;';
       } else {
         el.className = 'flex items-center gap-1.5 text-workspace-muted';
-        icon.className = 'w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-[8px]';
+        icon.className = 'w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs';
         icon.innerHTML = '&times;';
       }
     }

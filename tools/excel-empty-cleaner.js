@@ -14,12 +14,12 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
         <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
-        <span id="${toolId}_fileName" class="text-[11px] font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Sanitize</span>
-        <span class="text-[9px] text-workspace-muted">0% Cloud Upload • Instant Phantom Data Purge</span>
+        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Sanitize</span>
+        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant Phantom Data Purge</span>
       </div>
 
       <!-- Cleaner Options -->
-      <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-[10px] font-mono">
+      <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-xs font-mono">
         <label class="flex items-center gap-2 text-workspace-text cursor-pointer">
           <input type="checkbox" id="${toolId}_chkEmptyRows" checked class="rounded text-workspace-accent focus:ring-0">
           <span>Remove Completely Empty Rows</span>
@@ -37,22 +37,22 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
       <!-- Stats Summary -->
       <div id="${toolId}_statsBanner" class="grid grid-cols-3 gap-2 p-2 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
-          <span class="text-[9px] text-workspace-muted block">EMPTY ROWS REMOVED</span>
+          <span class="text-xs text-workspace-muted block">EMPTY ROWS REMOVED</span>
           <span id="${toolId}_statRows" class="font-bold text-xs text-red-400">0</span>
         </div>
         <div>
-          <span class="text-[9px] text-workspace-muted block">EMPTY COLS REMOVED</span>
+          <span class="text-xs text-workspace-muted block">EMPTY COLS REMOVED</span>
           <span id="${toolId}_statCols" class="font-bold text-xs text-red-400">0</span>
         </div>
         <div>
-          <span class="text-[9px] text-workspace-accent block">CLEAN ROWS KEPT</span>
+          <span class="text-xs text-workspace-accent block">CLEAN ROWS KEPT</span>
           <span id="${toolId}_statKept" class="font-bold text-xs text-emerald-400">0</span>
         </div>
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-[11px] font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-[10px]">Select a spreadsheet</span>
+      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a spreadsheet</span>
         <div class="flex items-center gap-2">
           <button id="${toolId}_btnDownloadCsv" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Export CSV</button>
           <button id="${toolId}_btnDownloadXlsx" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .xlsx</button>

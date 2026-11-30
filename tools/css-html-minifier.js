@@ -163,7 +163,7 @@ window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY
   description: 'Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-workspace-border text-[11px] font-mono">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-2">
           <label class="text-workspace-muted">Language:</label>
           <select id="${toolId}_mode" class="bg-workspace-bg border border-workspace-border rounded px-2 py-0.5 text-workspace-text focus:outline-none focus:border-workspace-accent">
@@ -172,14 +172,14 @@ window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY
             <option value="html">HTML</option>
           </select>
         </div>
-        <div id="${toolId}_stats" class="text-[10px] text-workspace-muted font-mono flex items-center gap-1">
+        <div id="${toolId}_stats" class="text-xs text-workspace-muted font-mono flex items-center gap-1">
           <span>Ready to compress</span>
         </div>
       </div>
 
-      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[180px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-[11px] text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="/* Paste CSS or HTML markup here */&#10;.header { display: flex; align-items: center; padding: 16px 24px; color: #ffffff; }"></textarea>
+      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[180px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="/* Paste CSS or HTML markup here */&#10;.header { display: flex; align-items: center; padding: 16px 24px; color: #ffffff; }"></textarea>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-workspace-border text-[11px] font-mono">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5 flex-wrap">
           <button onclick="processMinifier('${toolId}', 'minify')" class="px-3 py-1 bg-workspace-accent text-black font-bold rounded-lg hover:bg-workspace-accentHover transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Minify</button>
           <button onclick="processMinifier('${toolId}', 'beautify')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition-all">Beautify</button>

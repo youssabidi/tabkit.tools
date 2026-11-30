@@ -12,13 +12,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <!-- From -->
         <div class="space-y-1.5">
-          <label class="text-[10px] font-mono uppercase text-workspace-muted font-bold">From (Your Business)</label>
+          <label class="text-xs font-mono uppercase text-workspace-muted font-bold">From (Your Business)</label>
           <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" />
           <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" />
         </div>
         <!-- To -->
         <div class="space-y-1.5">
-          <label class="text-[10px] font-mono uppercase text-workspace-muted font-bold">Billed To (Client)</label>
+          <label class="text-xs font-mono uppercase text-workspace-muted font-bold">Billed To (Client)</label>
           <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" />
           <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@globalclient.com" />
         </div>
@@ -27,11 +27,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Invoice Details Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted uppercase">Invoice #</label>
+          <label class="text-xs font-mono text-workspace-muted uppercase">Invoice #</label>
           <input type="text" id="${toolId}_invNumber" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs font-mono" value="INV-2026-001" />
         </div>
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted uppercase">Currency</label>
+          <label class="text-xs font-mono text-workspace-muted uppercase">Currency</label>
           <select id="${toolId}_currency" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1.5 text-workspace-text text-xs font-mono">
             <option value="$" selected>USD ($)</option>
             <option value="€">EUR (€)</option>
@@ -44,11 +44,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           </select>
         </div>
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted uppercase">Issue Date</label>
+          <label class="text-xs font-mono text-workspace-muted uppercase">Issue Date</label>
           <input type="date" id="${toolId}_issueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" />
         </div>
         <div>
-          <label class="text-[10px] font-mono text-workspace-muted uppercase">Due Date</label>
+          <label class="text-xs font-mono text-workspace-muted uppercase">Due Date</label>
           <input type="date" id="${toolId}_dueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" />
         </div>
       </div>
@@ -62,8 +62,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           </button>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-[11px]">
-            <thead class="bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-[10px] uppercase">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs uppercase">
               <tr>
                 <th class="py-2 px-3">Description</th>
                 <th class="py-2 px-2 w-16 text-center">Qty</th>
@@ -82,7 +82,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Summary & Totals -->
       <div class="flex flex-col sm:flex-row justify-between items-start gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <div class="w-full sm:w-1/2 space-y-1">
-          <label class="text-[10px] font-mono uppercase text-workspace-muted">Notes / Payment Terms</label>
+          <label class="text-xs font-mono uppercase text-workspace-muted">Notes / Payment Terms</label>
           <textarea id="${toolId}_notes" rows="2" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" placeholder="Payment due within 14 days via Wire Transfer or Stripe. Thank you for your business!">Payment due within 14 days via Bank Transfer. Thank you for your business!</textarea>
         </div>
         <div class="w-full sm:w-1/2 space-y-1.5 font-mono text-xs">
