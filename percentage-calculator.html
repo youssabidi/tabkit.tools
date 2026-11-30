@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -160,9 +160,9 @@
       <div class="p-5 bg-workspace-bg border border-workspace-border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
           <span class="text-workspace-muted font-medium">What is</span>
-          <input id="p1A" type="number" inputmode="decimal" oninput="calcPct1()" class="w-20 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="15">
+          <input aria-label="Percentage" id="p1A" type="number" inputmode="decimal" oninput="calcPct1()" class="w-20 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="15">
           <span class="text-workspace-muted font-medium">% of</span>
-          <input id="p1B" type="number" inputmode="decimal" oninput="calcPct1()" class="w-32 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
+          <input aria-label="Of this number" id="p1B" type="number" inputmode="decimal" oninput="calcPct1()" class="w-32 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
         </div>
         <div class="flex items-center gap-3">
           <span class="text-workspace-muted">=</span>
@@ -173,9 +173,9 @@
       <!-- Calc 2 -->
       <div class="p-5 bg-workspace-bg border border-workspace-border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-          <input id="p2A" type="number" inputmode="decimal" oninput="calcPct2()" class="w-24 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="25">
+          <input aria-label="This number" id="p2A" type="number" inputmode="decimal" oninput="calcPct2()" class="w-24 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="25">
           <span class="text-workspace-muted font-medium">is what % of</span>
-          <input id="p2B" type="number" inputmode="decimal" oninput="calcPct2()" class="w-32 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
+          <input aria-label="Out of total" id="p2B" type="number" inputmode="decimal" oninput="calcPct2()" class="w-32 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
         </div>
         <div class="flex items-center gap-3">
           <span class="text-workspace-muted">=</span>
@@ -186,13 +186,13 @@
       <!-- Calc 3 -->
       <div class="p-5 bg-workspace-bg border border-workspace-border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-          <select id="p3Mode" onchange="calcPct3()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-medium cursor-pointer">
+          <select aria-label="Increase or decrease" id="p3Mode" onchange="calcPct3()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-medium cursor-pointer">
             <option value="inc">Increase</option>
             <option value="dec">Decrease</option>
           </select>
-          <input id="p3A" type="number" inputmode="decimal" oninput="calcPct3()" class="w-24 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
+          <input aria-label="Starting value" id="p3A" type="number" inputmode="decimal" oninput="calcPct3()" class="w-24 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="100">
           <span class="text-workspace-muted font-medium">by</span>
-          <input id="p3B" type="number" inputmode="decimal" oninput="calcPct3()" class="w-20 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="10">
+          <input aria-label="Change in percent" id="p3B" type="number" inputmode="decimal" oninput="calcPct3()" class="w-20 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" value="10">
           <span class="text-workspace-muted font-medium">%</span>
         </div>
         <div class="flex items-center gap-3">

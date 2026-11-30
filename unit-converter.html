@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -160,7 +160,7 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-workspace-bg p-3 rounded-xl border border-workspace-border">
         <div class="w-full sm:w-2/3">
           <label class="block text-[10px] uppercase font-mono text-workspace-muted mb-1 ml-1">Select Category</label>
-          <select id="catSelect" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-sm font-bold text-workspace-text focus:border-workspace-accent focus:outline-none cursor-pointer">
+          <select aria-label="Unit category" id="catSelect" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-sm font-bold text-workspace-text focus:border-workspace-accent focus:outline-none cursor-pointer">
             <option value="digital">Digital Storage (B, KB, MB, GB...)</option>
             <option value="length">Length &amp; Distance (cm, m, in, ft...)</option>
             <option value="weight">Weight &amp; Mass (kg, lbs, oz, g...)</option>
@@ -172,7 +172,7 @@
         </div>
         <div class="w-full sm:w-1/3">
           <label class="block text-[10px] uppercase font-mono text-workspace-muted mb-1 ml-1">Decimals</label>
-          <select id="precSelect" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-sm font-mono text-workspace-text focus:border-workspace-accent focus:outline-none cursor-pointer">
+          <select aria-label="Decimal precision" id="precSelect" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-sm font-mono text-workspace-text focus:border-workspace-accent focus:outline-none cursor-pointer">
             <option value="2">2 decimals</option>
             <option value="4" selected>4 decimals</option>
             <option value="6">6 decimals</option>
@@ -185,8 +185,8 @@
       <div class="grid grid-cols-1 md:grid-cols-[1fr,auto,1fr] gap-4 items-center">
         <!-- Input A -->
         <div class="bg-workspace-bg p-4 rounded-xl border border-workspace-border shadow-inner space-y-3">
-          <select id="unitA" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-xs font-mono text-workspace-muted focus:text-workspace-text focus:outline-none cursor-pointer"></select>
-          <input id="inputA" type="number" step="any" value="1" class="w-full bg-transparent border-b-2 border-workspace-borderLight p-2 text-2xl font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" />
+          <select aria-label="From unit" id="unitA" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-xs font-mono text-workspace-muted focus:text-workspace-text focus:outline-none cursor-pointer"></select>
+          <input aria-label="From value" id="inputA" type="number" step="any" value="1" class="w-full bg-transparent border-b-2 border-workspace-borderLight p-2 text-2xl font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" />
         </div>
         
         <!-- Swap Button -->
@@ -200,8 +200,8 @@
         
         <!-- Input B -->
         <div class="bg-workspace-bg p-4 rounded-xl border border-workspace-border shadow-inner space-y-3">
-          <select id="unitB" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-xs font-mono text-workspace-muted focus:text-workspace-text focus:outline-none cursor-pointer"></select>
-          <input id="inputB" type="number" step="any" class="w-full bg-transparent border-b-2 border-workspace-borderLight p-2 text-2xl font-mono text-workspace-accent font-bold focus:border-workspace-accent focus:outline-none" />
+          <select aria-label="To unit" id="unitB" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-xs font-mono text-workspace-muted focus:text-workspace-text focus:outline-none cursor-pointer"></select>
+          <input aria-label="To value" id="inputB" type="number" step="any" class="w-full bg-transparent border-b-2 border-workspace-borderLight p-2 text-2xl font-mono text-workspace-accent font-bold focus:border-workspace-accent focus:outline-none" />
         </div>
       </div>
 

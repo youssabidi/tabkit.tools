@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -163,7 +163,7 @@
         
         <div class="flex-1">
           <label class="block text-[11px] font-mono text-workspace-muted mb-1 uppercase tracking-wider">HEX Color Code</label>
-          <input id="col_hex" type="text" value="#10B981" oninput="updateColor('hex')" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-lg font-mono text-workspace-text focus:border-workspace-accent focus:outline-none uppercase font-bold" />
+          <input aria-label="HEX color value" id="col_hex" type="text" value="#10B981" oninput="updateColor('hex')" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-lg font-mono text-workspace-text focus:border-workspace-accent focus:outline-none uppercase font-bold" />
         </div>
       </div>
 
@@ -174,7 +174,7 @@
             <span class="text-[11px] font-mono text-workspace-muted uppercase tracking-wider">RGB Format</span>
           </div>
           <div class="relative flex">
-            <input id="col_rgb" readonly value="rgb(16, 185, 129)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
+            <input aria-label="RGB color value" id="col_rgb" readonly value="rgb(16, 185, 129)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
             <button onclick="copyColor('col_rgb')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-bold font-sans text-workspace-text rounded-r-lg transition-all">Copy</button>
           </div>
         </div>
@@ -184,7 +184,7 @@
             <span class="text-[11px] font-mono text-workspace-muted uppercase tracking-wider">HSL Format</span>
           </div>
           <div class="relative flex">
-            <input id="col_hsl" readonly value="hsl(160, 84%, 39%)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
+            <input aria-label="HSL color value" id="col_hsl" readonly value="hsl(160, 84%, 39%)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
             <button onclick="copyColor('col_hsl')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-bold font-sans text-workspace-text rounded-r-lg transition-all">Copy</button>
           </div>
         </div>

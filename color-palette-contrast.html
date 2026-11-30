@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -167,7 +167,7 @@
             <input type="color" id="fgColorPicker" value="#FFFFFF" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 p-0" oninput="syncColor('fg', this.value)" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted font-mono text-sm">#</span>
-              <input type="text" id="fgHexInput" value="FFFFFF" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm uppercase font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('fg', this.value)" />
+              <input aria-label="Foreground hex color" type="text" id="fgHexInput" value="FFFFFF" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm uppercase font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('fg', this.value)" />
             </div>
           </div>
         </div>
@@ -181,7 +181,7 @@
             <input type="color" id="bgColorPicker" value="#0F172A" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 p-0" oninput="syncColor('bg', this.value)" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted font-mono text-sm">#</span>
-              <input type="text" id="bgHexInput" value="0F172A" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm uppercase font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('bg', this.value)" />
+              <input aria-label="Background hex color" type="text" id="bgHexInput" value="0F172A" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm uppercase font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('bg', this.value)" />
             </div>
           </div>
         </div>
