@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -178,10 +178,10 @@
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-bold text-white mb-3">Safe Minification Rules for Stylesheets & Markup</h2>
-        <p>Aggressive regex stripping can accidentally break calc() expressions or inline <pre> formatting if structural whitespace rules are ignored.</p>
+        <p>Aggressive regex stripping can accidentally break calc() expressions or inline &lt;pre&gt; formatting if structural whitespace rules are ignored.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Preserve calc() Operator Spacing:</strong> CSS requires spaces around + and - inside calc(100% - 2rem); valid minifiers keep those spaces intact while collapsing outer formatting.</li>
-          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> Avoid collapsing interior newlines inside <pre>, <code>, or <textarea> tags where whitespace directly affects rendered layout.</li>
+          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> Avoid collapsing interior newlines inside &lt;pre&gt;, &lt;code&gt;, or &lt;textarea&gt; tags where whitespace directly affects rendered layout.</li>
           <li><strong class="text-workspace-text">Real Compression Gains:</strong> Strip comments and redundant semicolons before gzip/Brotli delivery to trim critical-path render-blocking CSS bytes.</li>
           <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files down even smaller without syntax ambiguity.</li>
           <li><strong class="text-workspace-text">Source Map Retention:</strong> Keep your unminified source code and generated source maps in your version control repository so production debugging remains straightforward.</li>
