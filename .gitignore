@@ -1,3 +1,10 @@
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Secrets: never commit local env or Wrangler secret files
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
