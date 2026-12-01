@@ -11,7 +11,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" />
-        <svg class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
         <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Sanitize</span>

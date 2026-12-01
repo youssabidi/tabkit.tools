@@ -11,7 +11,7 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-2.5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
-        <svg class="w-5 h-5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
         </svg>
         <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Sign</span>

@@ -13,7 +13,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         <label class="text-workspace-muted text-xs font-mono flex items-center justify-between">
           <span>Enter or Paste Password to Audit:</span>
           <span class="text-emerald-400 flex items-center gap-1 text-xs">
-            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
             Processed 100% In Browser Memory
@@ -23,7 +23,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
           <input type="password" id="${toolId}_input" placeholder="Type or paste password..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-3 font-mono text-sm text-workspace-text focus:outline-none focus:border-workspace-accent pr-24" autocomplete="off" spellcheck="false" />
           <div class="absolute right-2.5 flex items-center gap-1">
             <button id="${toolId}_toggleVis" class="p-1.5 rounded hover:bg-workspace-surface text-workspace-muted hover:text-workspace-text" title="Toggle Visibility">
-              <svg id="${toolId}_eyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" id="${toolId}_eyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>

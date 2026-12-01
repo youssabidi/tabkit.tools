@@ -253,12 +253,12 @@ a:focus-visible {
 }
 
 /* ==================== TOUCH / POINTER TARGETS ==================== */
-/* Footer and breadcrumb links are single-line text: give them a >=32px hit area. */
+/* Footer and breadcrumb links are single-line text: give them a >=32px tall, >=28px wide hit area. */
 tabkit-footer a,
 footer a,
 nav[aria-label="Breadcrumb"] a {
   display: inline-block;
-  padding-block: 0.5rem;
+  padding: 0.5rem 0.25rem;
 }
 /* Native checkboxes/radios render at 13px by default. */
 input[type="checkbox"],

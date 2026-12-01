@@ -13,7 +13,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
         <!-- Search Input -->
         <div class="relative w-full sm:w-2/3">
           <input type="text" id="${toolId}_searchInput" placeholder="Search shortcuts or actions (e.g., flash fill, freeze, xlookup, filter)..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg pl-8 pr-3 py-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden font-mono" />
-          <svg class="w-4 h-4 text-workspace-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-4 h-4 text-workspace-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
         </div>

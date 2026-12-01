@@ -14,7 +14,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         <div class="space-y-3">
           <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-4 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1 min-h-[110px]">
             <input type="file" id="${toolId}_fileInput" accept=".svg,image/svg+xml" class="hidden" />
-            <svg class="w-7 h-7 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg aria-hidden="true" class="w-7 h-7 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[260px]">Click or Drop .SVG File</span>
@@ -26,7 +26,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
               <span>Paste Raw SVG XML:</span>
               <button id="${toolId}_sampleBtn" class="text-workspace-accent hover:underline">Load Sample</button>
             </div>
-            <textarea id="${toolId}_rawInput" placeholder="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>...</textarea>" class="w-full h-28 bg-workspace-bg border border-workspace-border rounded-xl p-2.5 font-mono text-xs text-workspace-text focus:outline-none focus:border-workspace-accent resize-none"></textarea>
+            <textarea id="${toolId}_rawInput" placeholder="<svg aria-hidden="true" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>...</textarea>" class="w-full h-28 bg-workspace-bg border border-workspace-border rounded-xl p-2.5 font-mono text-xs text-workspace-text focus:outline-none focus:border-workspace-accent resize-none"></textarea>
           </div>
         </div>
 
@@ -77,13 +77,13 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
           <!-- Actions -->
           <div class="flex flex-col sm:flex-row gap-2 pt-2">
             <button id="${toolId}_downloadBtn" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-white font-medium py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-colors shadow">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               <span>Download Image</span>
             </button>
             <button id="${toolId}_copyBtn" class="bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-workspace-text font-medium py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition-colors">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
               <span>Copy Image</span>
@@ -95,7 +95,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
       <!-- Preview Canvas Area -->
       <div class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl p-4 flex flex-col items-center justify-center min-h-[220px] relative overflow-hidden" style="background-image: radial-gradient(var(--tw-gradient-stops, #334155) 1px, transparent 1px); background-size: 16px 16px;">
         <div id="${toolId}_placeholder" class="text-center font-mono text-workspace-muted text-xs space-y-1">
-          <svg class="w-8 h-8 mx-auto text-workspace-muted/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg aria-hidden="true" class="w-8 h-8 mx-auto text-workspace-muted/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <p>Raster preview will appear here upon loading an SVG.</p>
@@ -124,7 +124,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
     const previewImg = document.getElementById(`${toolId}_previewImg`);
     const placeholder = document.getElementById(`${toolId}_placeholder`);
 
-    const sampleSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    const sampleSvg = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <defs>
     <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#6366f1" />
@@ -199,7 +199,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         const parser = new DOMParser();
         const doc = parser.parseFromString(svgText, 'image/svg+xml');
         const svgEl = doc.querySelector('svg');
-        if (!svgEl) throw new Error('No root <svg> found');
+        if (!svgEl) throw new Error('No root <svg aria-hidden="true"> found');
 
         let origW = parseFloat(svgEl.getAttribute('width')) || 0;
         let origH = parseFloat(svgEl.getAttribute('height')) || 0;

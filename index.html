@@ -107,7 +107,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=a38cc8e4" />
+  <link rel="stylesheet" href="styles.css?v=aadb54f8" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -144,7 +144,7 @@
     <!-- Center Search Bar (Spotlight Style) -->
     <button id="btnOpenCommandPalette" type="button" class="btn-tactile hidden sm:flex items-center justify-between w-full max-w-xs md:max-w-md px-3.5 py-1.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs text-workspace-muted transition-all group shadow-inner">
       <div class="flex items-center gap-2">
-        <svg class="w-3.5 h-3.5 text-workspace-muted group-hover:text-workspace-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg aria-hidden="true" class="w-3.5 h-3.5 text-workspace-muted group-hover:text-workspace-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -164,7 +164,7 @@
 
       <!-- Mobile Search Button -->
       <button onclick="openCommandPalette()" type="button" title="Search Tools" class="sm:hidden p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -172,7 +172,7 @@
 
       <!-- Theme Switcher -->
       <button onclick="toggleTheme()" type="button" title="Toggle Light/Dark Theme" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
-        <svg class="w-4 h-4 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg aria-hidden="true" class="w-4 h-4 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
       </button>
@@ -180,7 +180,7 @@
       <!-- More Menu Dropdown -->
       <div class="relative" id="navMoreDropdown">
         <button onclick="toggleNavMoreMenu(event)" type="button" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors" title="Workspace Settings">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="1.5"></circle>
             <circle cx="19" cy="12" r="1.5"></circle>
             <circle cx="5" cy="12" r="1.5"></circle>
@@ -188,36 +188,36 @@
         </button>
         <div id="navMoreMenu" class="hidden absolute right-0 mt-1.5 w-48 rounded-xl bg-workspace-surface border border-workspace-border shadow-2xl p-1.5 z-50 text-xs font-mono">
           <a href="/about" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01" /></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01" /></svg>
             <span>About TabKit</span>
           </a>
           <a href="/faq" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span>FAQ &amp; Guide</span>
           </a>
           <a href="/contact" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span>Contact Us</span>
           </a>
           <a href="/report-issue" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover text-rose-400 hover:text-rose-300 transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
             <span>Report Issue</span>
           </a>
           <div class="my-1 border-t border-workspace-border/50"></div>
           <button onclick="exportWorkspaceBackup()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
             <span>Export Backup</span>
           </button>
           <button onclick="triggerImport()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
             <span>Import Backup</span>
           </button>
           <button onclick="resetWorkbenchPrompt()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-danger text-workspace-muted transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
             <span>Reset Decks</span>
           </button>
           <button id="btnInstallApp" onclick="installPwaApp()" class="hidden w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-accent/15 text-workspace-accent font-bold transition-colors flex items-center gap-2">
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             <span>Install App</span>
           </button>
         </div>
@@ -226,7 +226,7 @@
 
       <!-- Add Tool Button -->
       <button id="btnOpenToolCatalog" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-bold transition-all shadow-sm">
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         <span>Add Tool</span>
       </button>
     </div>
@@ -241,7 +241,7 @@
       <div id="workspaceTabsList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="createNewWorkspacePrompt()" class="px-3 py-1.5 text-xs font-mono rounded-xl border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted bg-workspace-surface transition-all flex items-center gap-1.5 shadow-sm" title="Create a new custom deck">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
           <span class="hidden sm:inline">New Deck</span>
         </button>
       </div>
@@ -289,14 +289,14 @@
           </div>
           <div class="relative w-full sm:w-72">
             <input id="catalogSearchInput" type="text" placeholder="Filter tools..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl pl-9 pr-3 py-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none transition-colors" />
-            <svg class="w-4 h-4 text-workspace-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <svg aria-hidden="true" class="w-4 h-4 text-workspace-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </div>
         </div>
 
         <!-- Recent Tools Strip (Auto-populated if user has visited/pinned tools) -->
         <div id="recentToolsStrip" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 text-xs font-mono">
           <span class="text-workspace-muted text-xs uppercase font-bold shrink-0 flex items-center gap-1">
-            <svg class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg aria-hidden="true" class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             Recent:
           </span>
           <div id="recentToolsList" class="flex items-center gap-1.5"></div>
@@ -318,10 +318,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/date-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('date-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -337,10 +337,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/secure-password-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('secure-password-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -356,10 +356,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/qr-code-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('qr-code-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -370,15 +370,15 @@
                 <a href="/image-compressor" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
                 <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
               </div>
-              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser.</p>
             </div>
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/image-compressor" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('image-compressor')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -394,10 +394,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/json-formatter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('json-formatter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -408,15 +408,15 @@
                 <a href="/pdf-merger" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
                 <span class="text-xs uppercase tracking-wide font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Documents &amp; PDF</span>
               </div>
-              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser.</p>
             </div>
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/pdf-merger" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('pdf-merger')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -432,10 +432,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/percentage-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('percentage-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -451,10 +451,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a href="/case-converter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('case-converter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -469,7 +469,7 @@
           </div>
           <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
             <span>Browse All 65 Tools</span>
-            <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <svg aria-hidden="true" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
         </div>
       </div>
@@ -503,7 +503,7 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">PDF Bank Statement to Excel Converter</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally.</p>
               </li>
               <li>
                 <a href="/convert-chase-statement-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -545,14 +545,14 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Splitter &amp; Page Remover</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract specific pages or split multi-page PDF documents locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract specific pages or split multi-page PDF documents locally in your browser.</p>
               </li>
               <li>
                 <a href="/pdf-merger" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Merger &amp; Combiner</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Combine multiple PDF documents into a single file locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Combine multiple PDF documents into a single file locally in your browser.</p>
               </li>
               <li>
                 <a href="/pdf-rotator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -566,14 +566,14 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side Images to PDF Converter</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.</p>
               </li>
               <li>
                 <a href="/pdf-watermarker" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Watermark &amp; Stamp</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Stamp custom text or diagonal watermark overlays onto every page of a PDF document.</p>
               </li>
               <li>
                 <a href="/pdf-metadata-editor" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -587,7 +587,7 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Page Numberer</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Add page numbers, pagination headers, or footers to PDF documents locally in your browser.</p>
               </li>
               <li>
                 <a href="/pdf-to-images" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -601,14 +601,14 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">PDF Text &amp; Markdown Extractor</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract raw text, paragraphs, and formatted markdown from PDF files locally with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Extract raw text, paragraphs, and formatted markdown from PDF files locally.</p>
               </li>
               <li>
                 <a href="/pdf-password-protect" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side PDF Password Protect</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Encrypt and lock sensitive PDF documents with custom passwords locally in your browser.</p>
               </li>
               <li>
                 <a href="/pdf-sign-stamp" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -796,7 +796,7 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel to CSV Converter</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser.</p>
               </li>
               <li>
                 <a href="/csv-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -810,7 +810,7 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Excel to JSON Converter</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally with zero uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally.</p>
               </li>
               <li>
                 <a href="/json-to-excel" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -896,7 +896,7 @@
                   <span class="group-hover:translate-x-0.5 transition-transform font-medium">Client-Side Image Compressor &amp; WebP</span>
                   <span class="text-xs text-workspace-muted font-mono ml-2" aria-hidden="true">&rarr;</span>
                 </a>
-                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.</p>
+                <p class="text-xs text-workspace-muted line-clamp-1 mb-1">Compress PNG, JPEG, and WebP images locally inside your browser.</p>
               </li>
               <li>
                 <a href="/qr-code-generator" class="text-sm text-workspace-text hover:text-workspace-accent transition-colors flex items-baseline justify-between group py-1">
@@ -1082,7 +1082,7 @@
   <!-- ==================== MICRO STATUS BAR ==================== -->
   <footer class="relative z-40 min-h-8 py-1 border-t border-workspace-border bg-workspace-surface px-4 flex flex-wrap items-center justify-between gap-x-4 text-xs font-mono text-workspace-muted">
     <div class="flex items-center gap-3">
-      <span id="storageUsageBadge" class="flex items-center gap-1.5 tabular-nums"><svg class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Storage: calculating...</span>
+      <span id="storageUsageBadge" class="flex items-center gap-1.5 tabular-nums"><svg aria-hidden="true" class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Storage: calculating...</span>
       <span class="hidden md:inline">• Zero Server Telemetry</span>
     </div>
     <div class="flex items-center gap-3 sm:gap-4">
@@ -1100,7 +1100,7 @@
   <div id="commandPaletteModal" class="fixed inset-0 bg-black/75 z-50 hidden items-start justify-center pt-14 sm:pt-20 px-4">
     <div class="w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl overflow-hidden transform transition-all">
       <div class="p-4 border-b border-workspace-border flex items-center gap-3 bg-workspace-bg/50">
-        <svg class="w-5 h-5 text-workspace-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -1134,10 +1134,10 @@
         <div class="flex items-center gap-2">
           <a id="focusModalStandaloneLink" href="/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-workspace-muted hover:text-workspace-accent px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-accent flex items-center gap-1.5 transition-colors">
             <span>Open in Tab</span>
-            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
           <button onclick="closeFocusModal()" class="text-workspace-muted hover:text-workspace-text p-1.5 rounded-lg hover:bg-workspace-surfaceHover transition-colors" title="Close Focus Mode (Esc)">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
       </div>
@@ -1149,7 +1149,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="registry.js?v=6a49bb18"></script>
+  <script src="registry.js?v=aebd321c"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -1494,24 +1494,24 @@
               </div>
               <div class="flex items-center gap-1 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity">
                 <button onclick="openFocusModal('${toolId}')" title="Focus View" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                   </svg>
                 </button>
                 <button onclick="toggleCardWidth('${toolId}')" title="${isWide ? 'Collapse to standard width' : 'Expand to 2 columns'}" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8M4 12h16M8 17h8" />
                   </svg>
                 </button>
                 ${tool.standaloneUrl ? `
                   <a data-tk-href="${tool.standaloneUrl}" target="_blank" rel="noopener noreferrer" title="Open in dedicated tab" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 ` : ''}
                 <button onclick="unpinTool('${toolId}')" title="Remove from deck" class="text-workspace-muted hover:text-workspace-danger hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                   </svg>
@@ -1691,7 +1691,7 @@
         }
         const kb = (totalBytes / 1024).toFixed(1);
         const badge = document.getElementById('storageUsageBadge');
-        if (badge) badge.innerHTML = `<svg class="w-3.5 h-3.5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Local Storage: ${kb} KB`;
+        if (badge) badge.innerHTML = `<svg aria-hidden="true" class="w-3.5 h-3.5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Local Storage: ${kb} KB`;
       }, 300);
     }
 
@@ -1849,10 +1849,10 @@
             <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
               <a data-tk-href="${t.standaloneUrl}" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
                 <span>Open Page</span>
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
               <button type="button" onclick="pinTool('${t.id}')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
-                <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 <span>Pin to Deck</span>
               </button>
             </div>
@@ -1884,7 +1884,7 @@
             </div>
             <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
               <span>Browse All ${allTools.length} Tools</span>
-              <svg class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <svg aria-hidden="true" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </button>
           `;
         } else {
@@ -1895,7 +1895,7 @@
             </div>
             <button type="button" onclick="toggleCatalogExpansion(false)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
               <span>Show Curated Suggestions</span>
-              <svg class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+              <svg aria-hidden="true" class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
             </button>
           `;
         }

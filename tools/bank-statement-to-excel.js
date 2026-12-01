@@ -6,12 +6,62 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
   category: 'Documents & PDF',
   standaloneUrl: '/bank-statement-to-excel',
   description: 'Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.',
+  // Turns statement text lines into rows. Shared by the digital-text and OCR paths; tested in scripts/test-statement-parser.js.
+  parseLines: (lines) => {
+    // Dot dates need a year, so an amount like "12.50" is never read as a date.
+    const dateRegex = /\b(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?|\d{1,2}\.\d{1,2}\.\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})\b/i;
+    // 1,234.56 / 1.234,56 / 1'234.56 / 12,50, with optional currency, minus or (parentheses).
+    const amountRegex = /\(?-?[$€£]?\s?-?(?:\d{1,3}(?:[,.']\d{3})+|\d+)[.,]\d{2}\)?-?(?!\d)/g;
+    const toNumber = (tok) => {
+      const neg = /[(-]/.test(tok);
+      const digits = tok.replace(/[^\d.,']/g, '');
+      const value = Number(digits.slice(0, -3).replace(/[.,']/g, '') + '.' + digits.slice(-2));
+      return neg ? -value : value;
+    };
+    const near = (a, b) => Math.abs(a - b) < 0.005;
+    const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
+    const rows = [];
+    let prevBalance = null;
+    lines.forEach(raw => {
+      const line = String(raw || '').trim();
+      const dateMatch = line.match(dateRegex);
+      if (!dateMatch) return;
+      const rest = line.replace(dateMatch[0], ' ');
+      const tokens = rest.match(amountRegex);
+      if (!tokens) return;
+      const amounts = tokens.map(toNumber);
+      let description = rest;
+      tokens.forEach(t => { description = description.replace(t, ' '); });
+      description = description.replace(/\s+/g, ' ').trim();
+
+      let debit = '', credit = '', balance = '';
+      if (amounts.length >= 3) {
+        debit = Math.abs(amounts[0]) || '';
+        credit = Math.abs(amounts[1]) || '';
+        balance = amounts[amounts.length - 1];
+      } else {
+        const amount = amounts[0];
+        if (amounts.length === 2) balance = amounts[1];
+        let isDebit;
+        if (amount < 0) isDebit = true;
+        // Statements print withdrawals unsigned, so the running balance decides when we have one.
+        else if (balance !== '' && prevBalance !== null && near(prevBalance - amount, balance)) isDebit = true;
+        else if (balance !== '' && prevBalance !== null && near(prevBalance + amount, balance)) isDebit = false;
+        // shortcut: no balance to check against, so guess from the wording; upgrade to column x-positions if users report misfiled rows.
+        else isDebit = !creditWords.test(description);
+        if (isDebit) debit = Math.abs(amount); else credit = amount;
+      }
+      if (balance !== '') prevBalance = balance;
+      rows.push({ date: dateMatch[0], description, debit, credit, balance });
+    });
+    return rows;
+  },
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-2">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
-        <svg class="w-8 h-8 text-workspace-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg aria-hidden="true" class="w-8 h-8 text-workspace-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
         <div class="font-medium text-workspace-text text-sm">Drop your bank statement PDF here, or <span class="text-workspace-accent underline">browse</span></div>
@@ -30,7 +80,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       <!-- File Details & Parsing Controls -->
       <div id="${toolId}_fileDetails" class="hidden flex items-center justify-between p-3 rounded-xl border border-workspace-border bg-workspace-bg/80">
         <div class="flex items-center space-x-2 truncate">
-          <svg class="w-5 h-5 text-workspace-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
           </svg>
           <div class="truncate">
@@ -91,7 +141,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         <!-- Export Buttons -->
         <div class="flex items-center space-x-2 pt-1">
           <button id="${toolId}_btnDownloadXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-bold py-2.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-xs">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             <span>Download Excel (.xlsx)</span>
@@ -123,6 +173,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     let currentTransactions = [];
     let originalBaseName = 'statement';
     let loadedPdfDoc = null;
+    const parseLines = window.TOOLS_REGISTRY['bank-statement-to-excel'].parseLines;
 
     function ensurePdfJs() {
       return new Promise((resolve, reject) => {
@@ -154,7 +205,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       return new Promise((resolve, reject) => {
         if (window.Tesseract) return resolve(window.Tesseract);
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
         script.onload = () => resolve(window.Tesseract);
         script.onerror = () => reject(new Error('Failed to load WebAssembly OCR engine.'));
         document.head.appendChild(script);
@@ -167,7 +218,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       
       const tesseract = await ensureTesseract();
       const worker = await tesseract.createWorker('eng');
-      const ocrRows = [];
+      const ocrLines = [];
 
       try {
         for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
@@ -182,54 +233,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
 
           const { data } = await worker.recognize(canvas);
           if (data && data.lines) {
-            data.lines.forEach(line => {
-              const fullLine = line.text.trim();
-              const dateRegex = /\b(\d{1,2}[\/\-\.]\d{1,2}(?:[\/\-\.]\d{2,4})?|\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2})\b/i;
-              const dateMatch = fullLine.match(dateRegex);
-              const amountMatches = fullLine.match(/[\$\€\£]?\s*\(?-?\d{1,3}(?:,\d{3})*\.\d{2}\)?/g);
-
-              if (dateMatch && amountMatches && amountMatches.length >= 1) {
-                const dateStr = dateMatch[0];
-                let desc = fullLine.replace(dateStr, '').trim();
-                amountMatches.forEach(am => { desc = desc.replace(am, ''); });
-                desc = desc.replace(/\s+/g, ' ').trim();
-
-                const amounts = amountMatches.map(a => {
-                  const isNeg = a.includes('(') || a.includes('-');
-                  const clean = parseFloat(a.replace(/[^0-9.]/g, ''));
-                  return isNeg ? -clean : clean;
-                });
-
-                let debit = '';
-                let credit = '';
-                let balance = '';
-
-                if (amounts.length === 1) {
-                  if (amounts[0] < 0) debit = Math.abs(amounts[0]); else credit = amounts[0];
-                } else if (amounts.length === 2) {
-                  if (amounts[0] < 0) debit = Math.abs(amounts[0]); else credit = amounts[0];
-                  balance = amounts[1];
-                } else if (amounts.length >= 3) {
-                  debit = amounts[0] < 0 ? Math.abs(amounts[0]) : '';
-                  credit = amounts[1] > 0 ? amounts[1] : '';
-                  balance = amounts[amounts.length - 1];
-                }
-
-                ocrRows.push({
-                  date: dateStr,
-                  description: desc || 'Scanned Transaction',
-                  debit: debit !== '' ? Number(debit) : '',
-                  credit: credit !== '' ? Number(credit) : '',
-                  balance: balance !== '' ? Number(balance) : ''
-                });
-              }
-            });
+            data.lines.forEach(l => ocrLines.push(l.text));
           }
         }
       } finally {
         await worker.terminate().catch(() => {});
       }
-      return ocrRows;
+      return parseLines(ocrLines).map(r => ({ ...r, description: r.description || 'Scanned Transaction' }));
     }
 
     dropzone.addEventListener('click', () => fileInput.click());
@@ -274,7 +284,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       try {
         const pdfjs = await ensurePdfJs();
         const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+        const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
         loadedPdfDoc = pdf;
         fileInfo.textContent = `${pdf.numPages} Page(s) • ${(file.size / 1024).toFixed(1)} KB`;
 
@@ -283,6 +293,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         // Check if user forced OCR or if we should try digital text first
         if (!chkOcr.checked) {
           status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Parsing digital text coordinates locally...`;
+          const allLines = [];
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
@@ -303,53 +314,9 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             });
 
             const sortedY = Object.keys(lines).map(Number).sort((a, b) => b - a);
-            sortedY.forEach(y => {
-              const lineItems = lines[y].sort((a, b) => a.x - b.x);
-              const fullLine = lineItems.map(i => i.str).join(' ');
-
-              const dateRegex = /\b(\d{1,2}[\/\-\.]\d{1,2}(?:[\/\-\.]\d{2,4})?|\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2})\b/i;
-              const dateMatch = fullLine.match(dateRegex);
-              const amountMatches = fullLine.match(/[\$\€\£]?\s*\(?-?\d{1,3}(?:,\d{3})*\.\d{2}\)?/g);
-
-              if (dateMatch && amountMatches && amountMatches.length >= 1) {
-                const dateStr = dateMatch[0];
-                const remaining = fullLine.replace(dateStr, '').trim();
-
-                const amounts = amountMatches.map(a => {
-                  const isNeg = a.includes('(') || a.includes('-');
-                  const clean = parseFloat(a.replace(/[^0-9.]/g, ''));
-                  return isNeg ? -clean : clean;
-                });
-
-                let debit = '';
-                let credit = '';
-                let balance = '';
-
-                if (amounts.length === 1) {
-                  if (amounts[0] < 0) debit = Math.abs(amounts[0]); else credit = amounts[0];
-                } else if (amounts.length === 2) {
-                  if (amounts[0] < 0) debit = Math.abs(amounts[0]); else credit = amounts[0];
-                  balance = amounts[1];
-                } else if (amounts.length >= 3) {
-                  debit = amounts[0] < 0 ? Math.abs(amounts[0]) : '';
-                  credit = amounts[1] > 0 ? amounts[1] : '';
-                  balance = amounts[amounts.length - 1];
-                }
-
-                let desc = remaining;
-                amountMatches.forEach(am => { desc = desc.replace(am, ''); });
-                desc = desc.replace(/\s+/g, ' ').trim();
-
-                parsedRows.push({
-                  date: dateStr,
-                  description: desc || 'Transaction',
-                  debit: debit !== '' ? Number(debit) : '',
-                  credit: credit !== '' ? Number(credit) : '',
-                  balance: balance !== '' ? Number(balance) : ''
-                });
-              }
-            });
+            sortedY.forEach(y => allLines.push(lines[y].sort((a, b) => a.x - b.x).map(i => i.str).join(' ')));
           }
+          parsedRows = parseLines(allLines).map(r => ({ ...r, description: r.description || 'Transaction' }));
         }
 
         // Auto-fallback to WebAssembly OCR if digital text yielded 0 rows or if OCR was checked

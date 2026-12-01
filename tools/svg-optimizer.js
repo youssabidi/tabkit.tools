@@ -8,7 +8,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="flex gap-2 items-center">
-        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste <svg> markup here..."></textarea>
+        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste <svg aria-hidden="true"> markup here..."></textarea>
         <!-- Live preview box -->
         <div id="${toolId}_preview" class="w-16 h-16 rounded-xl border border-workspace-border bg-white flex items-center justify-center p-1 overflow-hidden shrink-0 shadow-inner">
           <span class="text-xs font-mono text-gray-400">Preview</span>
@@ -72,7 +72,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
         .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
         .replace(/fill-rule=/g, 'fillRule=')
         .replace(/clip-rule=/g, 'clipRule=')
-        .replace(/<svg\s*/, '<svg {...props} ');
+        .replace(/<svg\s*/, '<svg aria-hidden="true" {...props} ');
       return `import React from 'react';\n\nexport function SvgIcon(props) {\n  return (\n    ${jsx}\n  );\n}`;
     }
 
@@ -113,7 +113,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
 
     if (btnSample) {
       btnSample.onclick = () => {
-        input.value = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+        input.value = `<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
         process();
       };
     }
