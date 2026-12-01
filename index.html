@@ -107,7 +107,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=03b830dc" />
+  <link rel="stylesheet" href="styles.css?v=0ae7b955" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -135,10 +135,6 @@
         <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform group-hover:scale-105">
         <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
       </a>
-      <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-xs text-workspace-muted font-mono tabular-nums">
-        <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>
-        <span id="offlineIndicatorLabel">100% Local • 65 Tools</span>
-      </span>
     </div>
 
     <!-- Center Search Bar (Spotlight Style) -->
@@ -246,7 +242,7 @@
         </button>
       </div>
     </div>
-    <div id="workbenchGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-[1700px] mx-auto"></div>
+    <div id="workbenchGrid" class="grid grid-cols-1 lg:grid-cols-2 items-start gap-6 max-w-[1440px] mx-auto"></div>
 
     <!-- Empty Workspace State (Now visible by default if no tools are pinned to prevent blank screens) -->
     <div id="emptyWorkspaceState" class="max-w-5xl mx-auto my-6 sm:my-10 p-8 sm:p-12 rounded-2xl border border-workspace-border bg-workspace-surface shadow-sm text-center relative overflow-hidden">
@@ -262,17 +258,17 @@
         Format JSON, merge PDFs, convert CSV/Excel files, and run crypto or regex checks directly in your browser. All processing stays on your device.
       </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 relative z-10">
-        <button id="btnLoadStarterDeck" type="button" class="px-5 py-2.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-xs sm:text-sm font-bold text-black transition-colors shadow-sm">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 relative z-10">
+        <button id="btnLoadStarterDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-xs sm:text-sm font-bold text-black transition-colors shadow-sm">
           Developer Kit
         </button>
-        <button id="btnLoadFinanceDeck" type="button" class="px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadFinanceDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
           Spreadsheets &amp; Finance
         </button>
-        <button id="btnLoadPdfDeck" type="button" class="px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadPdfDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
           PDF Suite
         </button>
-        <button id="btnLoadEverydayDeck" type="button" class="px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs sm:text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadEverydayDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs sm:text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all shadow-inner">
           Everyday Utilities
         </button>
       </div>
@@ -303,7 +299,7 @@
         </div>
 
         <!-- Balanced Category Filter Pills -->
-        <div id="catalogCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
+        <div id="catalogCategoryPills" class="flex flex-wrap items-center gap-1.5 pb-3 mb-6"></div>
 
         <!-- Balanced Uniform Grid -->
         <div id="emptyStateCatalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -478,11 +474,7 @@
     <!-- ==================== ALL INDEPENDENT TOOLS DIRECTORY (SEO HUB) ==================== -->
     <section class="max-w-5xl mx-auto my-12 p-8 sm:p-10 rounded-2xl border border-workspace-border bg-workspace-surface relative z-10">
       <div class="max-w-3xl mb-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent text-xs font-mono mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>
-          Standalone Index &bull; Zero Server Storage
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-workspace-text tracking-tight mb-2">
           Offline Web Tools Directory
         </h2>
         <p class="text-xs sm:text-sm text-workspace-muted leading-relaxed">
@@ -490,7 +482,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4">
           <div id="documents-pdf" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -1092,7 +1084,7 @@
       <a href="/terms" class="inline-block py-2 hover:text-workspace-accent transition-colors">Terms</a>
       <a href="/faq" class="inline-block py-2 hover:text-workspace-accent transition-colors">FAQ</a>
       <a href="/contact" class="inline-block py-2 hover:text-workspace-accent transition-colors">Contact</a>
-      <a href="/report-issue" class="inline-block py-2 text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
+      <a href="/report-issue" class="inline-block py-2 whitespace-nowrap text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
     </div>
   </footer>
 
@@ -1108,14 +1100,14 @@
         <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <!-- Quick Category Filter Pills -->
-      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto text-xs font-mono shrink-0 select-none">
-        <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition-all">All (65)</button>
-        <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">PDF &amp; Docs</button>
-        <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Developer</button>
-        <button type="button" onclick="setCommandCategoryFilter('Privacy & Security')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Privacy</button>
-        <button type="button" onclick="setCommandCategoryFilter('Text & Data')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Text &amp; Data</button>
-        <button type="button" onclick="setCommandCategoryFilter('Media & Design')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Media &amp; Design</button>
-        <button type="button" onclick="setCommandCategoryFilter('Productivity & Math')" class="cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Productivity</button>
+      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-mono shrink-0 select-none">
+        <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition-all">All (65)</button>
+        <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">PDF &amp; Docs</button>
+        <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Developer</button>
+        <button type="button" onclick="setCommandCategoryFilter('Privacy & Security')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Privacy</button>
+        <button type="button" onclick="setCommandCategoryFilter('Text & Data')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Text &amp; Data</button>
+        <button type="button" onclick="setCommandCategoryFilter('Media & Design')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Media &amp; Design</button>
+        <button type="button" onclick="setCommandCategoryFilter('Productivity & Math')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Productivity</button>
       </div>
       <div id="commandResultsList" class="max-h-96 overflow-y-auto p-2 space-y-1 bg-workspace-surface"></div>
     </div>
@@ -1149,7 +1141,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="registry.js?v=aebd321c"></script>
+  <script src="registry.js?v=0f2c803d"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -1987,7 +1979,7 @@
             <div class="cursor-pointer flex-1 min-w-0 pr-3" onclick="pinTool('${t.id}'); closeCommandPalette();">
               <div class="flex items-center gap-2 truncate">
                 <span class="font-bold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">${escapeHtml(t.name)}</span>
-                <span class="text-xs uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
+                <span class="hidden sm:inline-block text-xs uppercase font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <div class="text-xs text-workspace-muted truncate mt-0.5">${escapeHtml(t.description)}</div>
             </div>

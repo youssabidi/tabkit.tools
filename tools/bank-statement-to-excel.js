@@ -74,7 +74,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           <input type="checkbox" id="${toolId}_chkOcr" class="rounded text-workspace-accent focus:ring-0">
           <span class="font-semibold">Auto-Detect Scanned Photocopies (WebAssembly OCR)</span>
         </label>
-        <span class="text-xs text-emerald-400 font-mono">🔒 100% In-Browser Privacy</span>
+        <span class="text-xs text-emerald-400 font-mono">100% In-Browser Privacy</span>
       </div>
 
       <!-- File Details & Parsing Controls -->

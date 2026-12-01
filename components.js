@@ -404,7 +404,7 @@ class TabkitFooter extends HTMLElement {
           <span>&bull;</span>
           <a href="/terms" class="inline-block py-2 hover:text-workspace-accent transition-colors">Terms</a>
           <span>&bull;</span>
-          <a href="/report-issue" class="inline-block py-2 text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
+          <a href="/report-issue" class="inline-block py-2 whitespace-nowrap text-rose-400 hover:text-rose-300 font-semibold transition-colors">Report Issue</a>
         </div>
       </footer>
     `;
@@ -452,7 +452,7 @@ class ToolHeader extends HTMLElement {
         <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-xs shrink-0">
           ${currentId && TABKIT_TOOLS_MAP[currentId] ? `
             <button onclick="pinCurrentToolToWorkbench('${currentId}')" class="btn-tactile inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-accent/60 bg-workspace-bg/80 hover:bg-workspace-surfaceHover text-workspace-text hover:text-workspace-accent transition-all text-xs shadow-xs" title="Pin this tool into your multi-deck workbench">
-              <span>⚡</span>
+              <svg aria-hidden="true" class="w-3.5 h-3.5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               <span class="hidden md:inline">Pin to Workbench</span>
             </button>
           ` : ''}

@@ -55,7 +55,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-bold text-white text-xs flex items-center gap-1.5">
-            <span class="text-workspace-accent font-mono">⚡</span> Live Modern Formula Sandbox
+            Live Modern Formula Sandbox
           </h3>
           <select id="${toolId}_formulaSelector" class="bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono">
             <option value="xlookup">XLOOKUP (Modern VLOOKUP replacement)</option>
