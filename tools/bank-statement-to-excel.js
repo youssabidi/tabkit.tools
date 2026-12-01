@@ -101,15 +101,15 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         <!-- Summary Stats -->
         <div class="grid grid-cols-3 gap-2">
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-xs text-workspace-muted uppercase font-mono">Transactions</div>
+            <div class="text-xs text-workspace-muted font-mono">Transactions</div>
             <div id="${toolId}_statCount" class="text-base font-extrabold text-white font-mono">0</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-xs text-workspace-muted uppercase font-mono">Total Debits</div>
+            <div class="text-xs text-workspace-muted font-mono">Total Debits</div>
             <div id="${toolId}_statDebits" class="text-base font-extrabold text-amber-400 font-mono">$0.00</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-xs text-workspace-muted uppercase font-mono">Total Credits</div>
+            <div class="text-xs text-workspace-muted font-mono">Total Credits</div>
             <div id="${toolId}_statCredits" class="text-base font-extrabold text-emerald-400 font-mono">$0.00</div>
           </div>
         </div>
@@ -122,7 +122,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           </div>
           <div class="flex-1 overflow-auto">
             <table class="w-full text-left border-collapse text-xs">
-              <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs uppercase">
+              <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs">
                 <tr>
                   <th class="py-2 px-3">Date</th>
                   <th class="py-2 px-3">Description</th>

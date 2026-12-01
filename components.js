@@ -351,8 +351,7 @@ class TabkitFooter extends HTMLElement {
         <div class="tabkit-related-tools max-w-4xl mx-auto px-4 pt-8 pb-2 w-full text-left">
           <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-workspace-border text-xs font-mono">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-workspace-accent animate-pulse"></span>
-              <span class="font-bold text-workspace-text uppercase tracking-wider text-xs">Related Offline Utilities</span>
+              <span class="font-bold text-workspace-text text-xs">Related Offline Utilities</span>
               <span class="text-xs text-workspace-muted hidden sm:inline">(${currentTool.c})</span>
             </div>
             <a data-tk-href="/#${catSlug}" class="text-workspace-muted hover:text-workspace-accent text-xs transition-colors flex items-center gap-1 group">
@@ -380,7 +379,7 @@ class TabkitFooter extends HTMLElement {
 
     this.innerHTML = `
       ${relatedHtml}
-      <footer class="border-t border-workspace-border bg-workspace-surface/90 backdrop-blur-md px-4 py-4 md:py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-mono text-workspace-muted relative z-20 mt-8">
+      <footer class="border-t border-workspace-border bg-workspace-surface/90 px-4 py-4 md:py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs font-mono text-workspace-muted relative z-20 mt-8">
         <div class="flex flex-col sm:flex-row items-center gap-2">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -428,7 +427,7 @@ class ToolHeader extends HTMLElement {
         <!-- Brand & Breadcrumbs -->
         <div class="flex items-center gap-2.5 sm:gap-3 truncate">
           <a href="/" class="flex items-center gap-2 group shrink-0">
-            <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform group-hover:scale-105">
+            <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform">
             <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
           </a>
 
@@ -498,13 +497,13 @@ function copyCitation(toolName) {
       <div class="flex items-center justify-between border-b border-workspace-border pb-3">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
-          <h3 class="text-sm font-bold text-workspace-text uppercase font-mono tracking-wider">Cite &amp; Embed ${name}</h3>
+          <h3 class="text-sm font-bold text-workspace-text font-mono">Cite &amp; Embed ${name}</h3>
         </div>
         <button type="button" onclick="document.getElementById('citeModal').classList.add('hidden')" class="text-workspace-muted hover:text-workspace-text text-sm font-mono">&times; ESC</button>
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-mono font-bold text-workspace-muted uppercase">1. GitHub README Badge</label>
+        <label class="block text-xs font-mono font-bold text-workspace-muted">1. GitHub README Badge</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" class="h-5 shrink-0" />
           <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
@@ -513,7 +512,7 @@ function copyCitation(toolName) {
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-mono font-bold text-workspace-muted uppercase">2. Plain Markdown Citation</label>
+        <label class="block text-xs font-mono font-bold text-workspace-muted">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-bold font-mono text-xs shrink-0">Copy</button>

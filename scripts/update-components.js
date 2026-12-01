@@ -134,7 +134,6 @@ class TabkitFooter extends HTMLElement {
         <div class="tabkit-related-tools max-w-4xl mx-auto px-4 pt-8 pb-2 w-full text-left">
           <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-workspace-border text-xs font-mono">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-workspace-accent animate-pulse"></span>
               <span class="font-bold text-workspace-text uppercase tracking-wider text-xs">Related Offline Utilities</span>
               <span class="text-xs text-workspace-muted hidden sm:inline">(\${currentTool.c})</span>
             </div>

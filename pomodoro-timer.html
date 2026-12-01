@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=d4a9c810" />
+  <link rel="stylesheet" href="styles.css?v=f6eae6dd" />
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="components.js?v=0dbf409d"></script>
+  <script src="components.js?v=5e1b4352"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -163,7 +163,7 @@
       </div>
 
       <!-- Action Button -->
-      <button id="pomo_btnToggle" onclick="toggleTimer()" class="w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg uppercase tracking-widest rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+      <button id="pomo_btnToggle" onclick="toggleTimer()" class="w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
         Start Focus
       </button>
 
@@ -352,11 +352,11 @@
         clearInterval(interval);
         isRunning = false;
         document.getElementById('pomo_btnToggle').textContent = 'Resume';
-        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-bg text-workspace-text border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg uppercase tracking-widest rounded-2xl transition-all";
+        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-bg text-workspace-text border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg rounded-2xl transition-all";
       } else {
         isRunning = true;
         document.getElementById('pomo_btnToggle').textContent = 'Pause';
-        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg uppercase tracking-widest rounded-2xl transition-all shadow-inner";
+        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg rounded-2xl transition-all shadow-inner";
         
         interval = setInterval(() => {
           if (timeLeft > 0) {
@@ -389,7 +389,7 @@
       timeLeft = minutes * 60;
       
       document.getElementById('pomo_btnToggle').textContent = 'Start Focus';
-      document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg uppercase tracking-widest rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]";
+      document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]";
       
       const b25 = document.getElementById('btn_mode_25');
       const b5 = document.getElementById('btn_mode_5');

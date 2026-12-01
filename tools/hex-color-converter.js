@@ -53,7 +53,7 @@ window.TOOLS_REGISTRY['hex-color-converter'] = Object.assign(window.TOOLS_REGIST
           <input type="color" id="${toolId}_picker" value="#10B981" oninput="updateColorConverter('${toolId}', 'picker')" class="w-12 h-12 rounded cursor-pointer bg-transparent border-0 p-0">
           <div class="flex-1">
             <div class="text-xs font-mono text-workspace-muted mb-0.5">HEX Code</div>
-            <input id="${toolId}_hex" type="text" value="#10B981" oninput="updateColorConverter('${toolId}', 'hex')" class="w-full bg-workspace-surface border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-text focus:outline-none uppercase" />
+            <input id="${toolId}_hex" type="text" value="#10B981" oninput="updateColorConverter('${toolId}', 'hex')" class="w-full bg-workspace-surface border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-text focus:outline-none" />
           </div>
         </div>
         <div class="space-y-2">

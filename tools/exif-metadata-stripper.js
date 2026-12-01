@@ -16,7 +16,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
 
       <!-- Checklist of metadata stripped -->
       <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-xs font-mono">
-        <div class="text-xs uppercase font-bold text-workspace-muted tracking-wider">Sanitization Status</div>
+        <div class="text-xs font-bold text-workspace-muted">Sanitization Status</div>
         <div class="flex items-center gap-2 text-workspace-text">
           <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>
           <span>GPS Geolocation Coordinates: <strong class="text-workspace-accent">Stripped</strong></span>
@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">100% Local Sandbox</span>
-        <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all">Download Sanitized</button>
+        <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all">Download Sanitized</button>
       </div>
     </div>
   `,

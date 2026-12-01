@@ -67,7 +67,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
     function toJsx(minSvg) {
       let jsx = minSvg
         .replace(/class=/g, 'className=')
-        .replace(/stroke-width=/g, 'strokeWidth=')
+ .replace(/stroke-width=/g, 'strokeWidth=')
         .replace(/stroke-linecap=/g, 'strokeLinecap=')
         .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
         .replace(/fill-rule=/g, 'fillRule=')

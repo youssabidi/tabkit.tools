@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=d4a9c810" />
+  <link rel="stylesheet" href="styles.css?v=f6eae6dd" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
   {
@@ -123,7 +123,7 @@
   }
   </script>
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="components.js?v=0dbf409d"></script>
+  <script src="components.js?v=5e1b4352"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -154,14 +154,14 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <!-- Input Area -->
         <div class="flex flex-col h-full space-y-2">
-          <label class="text-xs font-mono text-workspace-muted ml-1 uppercase tracking-wider">Input</label>
+          <label class="text-xs font-mono text-workspace-muted ml-1">Input</label>
           <textarea id="base64_input" class="w-full h-64 bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste plain text or a Base64 string here..."></textarea>
         </div>
 
         <!-- Output Area -->
         <div class="flex flex-col h-full space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-mono text-workspace-muted ml-1 uppercase tracking-wider">Output</label>
+            <label class="text-xs font-mono text-workspace-muted ml-1">Output</label>
             <button onclick="copyOutput()" class="text-xs font-mono bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight px-2 py-1 rounded text-workspace-text transition-colors">Copy Output</button>
           </div>
           <textarea id="base64_output" readonly class="w-full h-64 bg-workspace-bg/50 border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-accent focus:outline-none resize-none" placeholder="Result will appear here..."></textarea>

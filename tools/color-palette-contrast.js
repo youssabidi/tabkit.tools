@@ -12,28 +12,28 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- Foreground Color -->
         <div class="p-3 rounded-xl bg-workspace-bg border border-workspace-border space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-workspace-muted font-mono">
+          <label class="block text-xs font-bold text-workspace-muted font-mono">
             Text / Foreground Color
           </label>
           <div class="flex items-center gap-2.5">
             <input type="color" id="${toolId}_fgPicker" value="#FFFFFF" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs uppercase font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
+              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
             </div>
           </div>
         </div>
 
         <!-- Background Color -->
         <div class="p-3 rounded-xl bg-workspace-bg border border-workspace-border space-y-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-workspace-muted font-mono">
+          <label class="block text-xs font-bold text-workspace-muted font-mono">
             Background Color
           </label>
           <div class="flex items-center gap-2.5">
             <input type="color" id="${toolId}_bgPicker" value="#0F172A" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs uppercase font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
+              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
             </div>
           </div>
         </div>
@@ -56,14 +56,14 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <!-- Contrast Score Banner -->
       <div class="p-3.5 rounded-xl bg-workspace-bg border border-workspace-border flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-workspace-muted block font-mono">Contrast Ratio</span>
+          <span class="text-xs font-bold text-workspace-muted block font-mono">Contrast Ratio</span>
           <div class="flex items-baseline gap-1.5">
             <span id="${toolId}_ratioVal" class="text-3xl font-black text-workspace-accent font-mono">16.14</span>
             <span class="text-xs font-bold text-workspace-muted">: 1</span>
           </div>
         </div>
         <div class="text-right">
-          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5">
+          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5">
             Excellent (AAA)
           </span>
           <span id="${toolId}_verdictSub" class="text-xs text-workspace-muted block">Passes all WCAG standards</span>
@@ -73,22 +73,22 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <!-- Compliance Matrix -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono">
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AA</span>
+          <span class="text-xs font-bold text-workspace-muted block">Normal Text AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 4.5:1</span>
           <div id="${toolId}_badgeNormalAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-xs font-bold uppercase text-workspace-muted block">Normal Text AAA</span>
+          <span class="text-xs font-bold text-workspace-muted block">Normal Text AAA</span>
           <span class="text-xs text-workspace-muted block">&ge; 7.0:1</span>
           <div id="${toolId}_badgeNormalAAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-xs font-bold uppercase text-workspace-muted block">Large Text AA</span>
+          <span class="text-xs font-bold text-workspace-muted block">Large Text AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
           <div id="${toolId}_badgeLargeAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
-          <span class="text-xs font-bold uppercase text-workspace-muted block">UI Elements AA</span>
+          <span class="text-xs font-bold text-workspace-muted block">UI Elements AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
           <div id="${toolId}_badgeUiAA" class="inline-block px-2 py-0.5 rounded text-xs font-black bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
         </div>
@@ -97,7 +97,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       <!-- Live Interactive Typography & Preview Box -->
       <div id="${toolId}_previewBox" class="p-4 rounded-xl transition-colors duration-150 border space-y-2 shadow-inner" style="background-color: #0F172A; color: #FFFFFF; border-color: rgba(255,255,255,0.15);">
         <div class="flex items-center justify-between border-b pb-1.5" style="border-color: currentColor; opacity: 0.25;">
-          <span class="text-xs font-extrabold uppercase tracking-wider">Preview</span>
+          <span class="text-xs font-extrabold">Preview</span>
           <span class="text-xs opacity-75">16px Bold Headline</span>
         </div>
         <h4 class="text-base font-black tracking-tight leading-snug">
@@ -202,19 +202,19 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
       if (verdictBadge && verdictSub) {
         if (normalAAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Excellent (AAA)';
           verdictSub.textContent = 'Passes all WCAG standards';
         } else if (normalAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-blue-500/10 text-blue-400 border border-blue-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Good (AA)';
           verdictSub.textContent = 'Passes normal text standards';
         } else if (largeAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/10 text-amber-400 border border-amber-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Large Text Only';
           verdictSub.textContent = 'Fails for normal text';
         } else {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/10 text-rose-400 border border-rose-500/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Fails WCAG';
           verdictSub.textContent = 'Insufficient contrast';
         }
@@ -242,7 +242,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       steps.forEach(mult => {
         const hex = rgbToHex(rgb.r * mult, rgb.g * mult, rgb.b * mult);
         const chip = document.createElement('div');
-        chip.className = 'p-1.5 rounded-lg border border-workspace-border bg-workspace-surface text-center cursor-pointer hover:scale-105 transition shadow-xs';
+        chip.className = 'p-1.5 rounded-lg border border-workspace-border bg-workspace-surface text-center cursor-pointer transition shadow-xs';
         chip.title = `Click to copy ${hex}`;
         chip.onclick = () => {
           navigator.clipboard.writeText(hex);
@@ -250,7 +250,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
         };
         chip.innerHTML = `
           <div class="w-full h-5 rounded mb-1 shadow-inner" style="background-color: ${hex}"></div>
-          <span class="text-xs font-mono font-bold text-workspace-text uppercase">${hex}</span>
+          <span class="text-xs font-mono font-bold text-workspace-text">${hex}</span>
         `;
         swatchesContainer.appendChild(chip);
       });

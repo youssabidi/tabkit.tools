@@ -55,7 +55,7 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono gap-2">
         <button id="${toolId}_btnStrip" disabled class="px-2.5 py-1.5 bg-workspace-danger/15 border border-workspace-danger/40 text-workspace-danger disabled:opacity-30 disabled:border-transparent hover:bg-workspace-danger hover:text-white rounded-lg transition-all text-xs font-bold">Wipe All Metadata</button>
-        <button id="${toolId}_btnSave" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 disabled:hover:scale-100 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Save PDF</button>
+        <button id="${toolId}_btnSave" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Save PDF</button>
       </div>
     </div>
   `,

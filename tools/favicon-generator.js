@@ -159,7 +159,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
         card.title = `Click to download ${target.name}`;
         card.innerHTML = `
           <div class="w-10 h-10 rounded bg-checkerboard flex items-center justify-center overflow-hidden border border-workspace-border/50">
-            <img src="${dataUrl}" class="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform" alt="${target.name}" />
+            <img src="${dataUrl}" class="max-w-full max-h-full object-contain transition-transform" alt="${target.name}" />
           </div>
           <span class="text-workspace-text font-bold text-xs truncate w-full">${target.size}px</span>
           <span class="text-workspace-accent text-xs hover:underline">Download</span>

@@ -25,7 +25,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
       <div class="grid grid-cols-3 gap-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-center">
         <!-- Owner -->
         <div class="space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Owner</div>
+          <div class="text-xs font-bold text-workspace-text font-mono">Owner</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_u_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
@@ -39,7 +39,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
 
         <!-- Group -->
         <div class="space-y-1.5 border-x border-workspace-border/60 px-1">
-          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Group</div>
+          <div class="text-xs font-bold text-workspace-text font-mono">Group</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_g_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
@@ -53,7 +53,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
 
         <!-- Others -->
         <div class="space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-workspace-text font-mono">Others</div>
+          <div class="text-xs font-bold text-workspace-text font-mono">Others</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
             <input type="checkbox" id="${toolId}_o_r" checked class="accent-[#10B981] rounded" /> Read (4)
           </label>
