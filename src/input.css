@@ -62,8 +62,8 @@ html.theme-light {
   --color-workspace-borderLight: #CBD5E1;
   --color-workspace-text: #0F172A;
   --color-workspace-muted: #64748B;
-  --color-workspace-accent: #B45309; /* amber-700: same brand hue as dark #F59E0B, 5:1 on white */
-  --color-workspace-accentHover: #92400E;
+  --color-workspace-accent: #92400E; /* amber-800: same hue as dark #F59E0B; stays >4.5:1 on its own 10-15% tints */
+  --color-workspace-accentHover: #78350F;
 }
 
 html.theme-light body {
@@ -109,7 +109,7 @@ html.theme-light .text-rose-400 {
   color: #BE123C !important;
 }
 
-/* Black on the light-theme accent #B45309 is 4.2:1; white is 5.0:1 */
+/* Black on the light-theme accent #92400E is 3:1; white is 7.1:1 */
 html.theme-light .bg-workspace-accent.text-black {
   color: #FFFFFF !important;
 }
