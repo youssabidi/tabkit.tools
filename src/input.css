@@ -105,6 +105,11 @@ html.theme-light .text-rose-400 {
   color: #BE123C !important;
 }
 
+/* Black on the light-theme accent #0369A1 is 3.5:1; white is 5.9:1 */
+html.theme-light .bg-workspace-accent.text-black {
+  color: #FFFFFF !important;
+}
+
 html.theme-light h1,
 html.theme-light h2,
 html.theme-light h3,
