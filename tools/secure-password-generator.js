@@ -77,7 +77,7 @@ window.TOOLS_REGISTRY['secure-password-generator'] = Object.assign(window.TOOLS_
           <input id="${toolId}_lenSlider" type="range" min="6" max="32" value="16" class="w-32 accent-workspace-accent cursor-pointer" />
         </div>
         <button onclick="generateNewPassword('${toolId}')" class="w-full py-2 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent text-xs font-medium rounded-lg transition-all flex items-center justify-center gap-1.5">
-          <span>⚡ Generate New</span>
+          <span>Generate New</span>
         </button>
       </div>
     `,

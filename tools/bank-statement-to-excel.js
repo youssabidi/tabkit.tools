@@ -360,7 +360,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             <td colspan="5" class="py-6 text-center text-workspace-muted font-mono space-y-2">
               <p>No transactions detected via text layer.</p>
               <button id="${toolId}_btnManualOcr" class="mt-2 bg-workspace-accent/20 hover:bg-workspace-accent text-workspace-accent hover:text-black border border-workspace-accent/50 px-3 py-1.5 rounded-lg font-bold transition-all text-xs font-mono">
-                🔍 Run WebAssembly OCR (Scan Page Images)
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Run WebAssembly OCR (Scan Page Images)
               </button>
             </td>
           </tr>

@@ -104,7 +104,7 @@ function pinCurrentToolToWorkbench(toolId) {
       pinned.push(toolId);
       localStorage.setItem('tabkit_pinned_tools', JSON.stringify(pinned));
       if (typeof showToast === 'function') {
-        showToast('📌 Pinned to your TabKit Workbench!');
+        showToast('Pinned to your TabKit Workbench!');
       }
     } else {
       if (typeof showToast === 'function') {
@@ -218,20 +218,13 @@ class ToolHeader extends HTMLElement {
             <span class="text-workspace-text font-medium truncate">\${toolName}</span>
           </nav>
 
-          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-xs font-mono shrink-0">
-            <span class="relative flex h-1.5 w-1.5">
-              <span class="radar-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
-            </span>
-            <span>Zero-Telemetry Sandbox</span>
-          </span>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-xs shrink-0">
           \${currentId && TABKIT_TOOLS_MAP[currentId] ? \`
             <button onclick="pinCurrentToolToWorkbench('\${currentId}')" class="btn-tactile inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-accent/60 bg-workspace-bg/80 hover:bg-workspace-surfaceHover text-workspace-text hover:text-workspace-accent transition-all text-xs shadow-xs" title="Pin this tool into your multi-deck workbench">
-              <span>⚡</span>
+              
               <span class="hidden md:inline">Pin to Workbench</span>
             </button>
           \` : ''}
@@ -268,11 +261,11 @@ function copyCitation(toolName) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(md).then(() => {
       if (typeof showToast === 'function') {
-        showToast('📋 Markdown citation copied for README or Docs!');
+        showToast('Markdown citation copied for README or Docs!');
       } else {
         const fallbackToast = document.createElement('div');
         fallbackToast.className = 'fixed bottom-6 right-6 z-50 bg-emerald-600 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-emerald-400';
-        fallbackToast.textContent = '📋 Citation copied to clipboard!';
+        fallbackToast.textContent = 'Citation copied to clipboard!';
         document.body.appendChild(fallbackToast);
         setTimeout(() => fallbackToast.remove(), 2500);
       }
@@ -284,23 +277,6 @@ function copyCitation(toolName) {
   }
 }
 
-// Global Spotlight Cursor Tracking (Aceternity / Linear pattern)
-let _spotlightScheduled = false;
-document.addEventListener('mousemove', (e) => {
-  if (_spotlightScheduled) return;
-  _spotlightScheduled = true;
-  requestAnimationFrame(() => {
-    const cards = document.querySelectorAll('.spotlight-card:hover');
-    cards.forEach(card => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', \`\${x}px\`);
-      card.style.setProperty('--mouse-y', \`\${y}px\`);
-    });
-    _spotlightScheduled = false;
-  });
-}, { passive: true });
 
 // A constructor can only be registered once, so the alias needs its own subclass.
 if (!customElements.get('tabkit-footer')) customElements.define('tabkit-footer', TabkitFooter);

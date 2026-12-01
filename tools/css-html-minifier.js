@@ -124,7 +124,7 @@ function processMinifier(toolId, action) {
     
     if (statsEl) {
       statsEl.innerHTML = `
-        <span class="text-workspace-accent font-semibold">${originalBytes.toLocaleString()} B ➔ ${minifiedBytes.toLocaleString()} B</span>
+        <span class="text-workspace-accent font-semibold">${originalBytes.toLocaleString()} B → ${minifiedBytes.toLocaleString()} B</span>
         <span class="text-emerald-400">(-${pct}% / -${diff.toLocaleString()} B)</span>
       `;
     }

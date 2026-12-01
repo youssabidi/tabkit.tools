@@ -57,7 +57,7 @@ function togglePomodoroTimer(toolId) {
 
         // 3. Toast
         if (typeof showToast !== 'undefined') {
-          showToast('Session complete! Time for a break! 🔔');
+          showToast('Session complete! Time for a break!');
         }
       }
     }, 1000);

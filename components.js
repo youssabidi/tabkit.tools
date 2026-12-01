@@ -322,7 +322,7 @@ function pinCurrentToolToWorkbench(toolId) {
     localStorage.setItem('tabkit_workspaces', JSON.stringify(wsData));
 
     if (typeof showToast === 'function') {
-      showToast(added ? '📌 Pinned to your TabKit Workbench!' : '✓ Already pinned in Workbench');
+      showToast(added ? 'Pinned to your TabKit Workbench!' : '✓ Already pinned in Workbench');
     }
   } catch(e) {}
 }
@@ -439,13 +439,6 @@ class ToolHeader extends HTMLElement {
             <span class="text-workspace-text font-medium truncate">${toolName}</span>
           </nav>
 
-          <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-xs font-mono shrink-0">
-            <span class="relative flex h-1.5 w-1.5">
-              <span class="radar-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
-            </span>
-            <span>Zero-Telemetry Sandbox</span>
-          </span>
         </div>
 
         <!-- Action Buttons -->
@@ -515,7 +508,7 @@ function copyCitation(toolName) {
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" class="h-5 shrink-0" />
           <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('📋 Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-bold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-bold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
@@ -523,7 +516,7 @@ function copyCitation(toolName) {
         <label class="block text-xs font-mono font-bold text-workspace-muted uppercase">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('📋 Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-bold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-bold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
@@ -536,23 +529,6 @@ function copyCitation(toolName) {
   modal.classList.remove('hidden');
 }
 
-// Global Spotlight Cursor Tracking (Aceternity / Linear pattern)
-let _spotlightScheduled = false;
-document.addEventListener('mousemove', (e) => {
-  if (_spotlightScheduled) return;
-  _spotlightScheduled = true;
-  requestAnimationFrame(() => {
-    const cards = document.querySelectorAll('.spotlight-card:hover');
-    cards.forEach(card => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-    });
-    _spotlightScheduled = false;
-  });
-}, { passive: true });
 
 // A constructor can only be registered once, so the alias needs its own subclass.
 if (!customElements.get('tabkit-footer')) customElements.define('tabkit-footer', TabkitFooter);

@@ -60,7 +60,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
           <span id="${toolId}_cronDisplay" class="font-mono text-sm font-bold text-white bg-workspace-bg px-2.5 py-0.5 rounded-lg border border-workspace-borderLight select-all">*/5 * * * *</span>
         </div>
         <div class="text-xs text-emerald-400 font-medium flex items-start gap-1.5 pt-1 border-t border-workspace-border/50">
-          <span class="text-sm">🗓️</span>
+          
           <span id="${toolId}_explanation" class="leading-snug">Every 5 minutes</span>
         </div>
       </div>
@@ -256,7 +256,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       const label = btnCopy.querySelector('span') || btnCopy;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(str).then(() => {
-          if (typeof showToast === 'function') showToast(`📋 Copied: ${str}`);
+          if (typeof showToast === 'function') showToast(`Copied: ${str}`);
           label.textContent = 'Copied!';
           setTimeout(() => { label.textContent = 'Copy'; }, 2000);
         });

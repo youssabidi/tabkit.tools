@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v34';
+const CACHE_NAME = 'tabkit-v35';
 const ASSETS_TO_CACHE = [
   '/',
   '/styles.css',
