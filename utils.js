@@ -479,3 +479,32 @@ function searchCities(data, q, limit) {
   scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   return scored.slice(0, limit).map(s => s[2]);
 }
+
+// Click IDs and campaign tags from the big ad, email and social platforms. Only names that are
+// tracking-only everywhere; generic names like "ref" or "source" are left alone so links keep working.
+const TRACKING_PARAMS = new Set([
+  'fbclid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'msclkid', 'ttclid', 'twclid', 'yclid',
+  'li_fat_id', 'epik', 'igshid', 'igsh', 'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'hsctatracking',
+  'mkt_tok', 'oly_anon_id', 'oly_enc_id', 'vero_id', 'wickedid', 'rb_clickid', 's_cid',
+  'srsltid', 'ga_source', 'ga_medium', 'ga_campaign', '_ga', '_gl', '_bta_tid', '_bta_c',
+  'trk', 'trkcampaign', 'sc_campaign', 'sc_channel', 'sc_content', 'sc_medium', 'sc_outcome',
+  'sc_geo', 'sc_country', 'cmpid', 'icid', 'ncid', 'spm', 'scm', 'xtor', 'zanpid'
+]);
+function isTrackingParam(key) {
+  const k = key.toLowerCase();
+  return k.startsWith('utm_') || k.startsWith('pk_') || k.startsWith('mtm_') || TRACKING_PARAMS.has(k);
+}
+
+// JSON.parse rounds numbers past 2^53 (post IDs, 20-digit decimals). They are parked as marker
+// strings during parse/stringify and put back as the original digits afterwards.
+function formatJsonKeepingBigNumbers(text, minify) {
+  const big = [];
+  const guarded = text.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (tok) => {
+    if (tok[0] === '"' || String(Number(tok)) === tok || tok.replace(/[-.]|[eE].*$/g, '').length < 16) return tok;
+    big.push(tok);
+    return `"__tabkit_big_${big.length - 1}__"`;
+  });
+  const obj = JSON.parse(guarded);
+  const out = minify ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+  return big.length ? out.replace(/"__tabkit_big_(\d+)__"/g, (_, i) => big[Number(i)]) : out;
+}

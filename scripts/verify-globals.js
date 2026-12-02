@@ -27,5 +27,15 @@ for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   }
 }
 
+// tools/*.js are loaded next to the shared scripts on the homepage workbench, so the same rule applies.
+for (const f of fs.readdirSync(path.join(root, 'tools')).filter(f => f.endsWith('.js'))) {
+  for (const name of declared(fs.readFileSync(path.join(root, 'tools', f), 'utf8'))) {
+    if (owner[name]) {
+      console.error(`tools/${f}: "${name}" is already declared in ${owner[name]}`);
+      problems++;
+    }
+  }
+}
+
 if (problems) process.exit(1);
 console.log('verify-globals: no duplicate globals');

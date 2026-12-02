@@ -129,7 +129,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=647ad03b" />
-  <script src="utils.js?v=6075405d"></script>
+  <script src="utils.js?v=e0c260be"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -376,14 +376,9 @@
       }
 
       try {
-        const obj = JSON.parse(rawText);
-        if (minify) {
-          input.value = JSON.stringify(obj);
-          showToast('JSON Minified successfully!');
-        } else {
-          input.value = JSON.stringify(obj, null, 2);
-          showToast('JSON Formatted successfully!');
-        }
+        // formatJsonKeepingBigNumbers (utils.js) keeps numbers past 2^53 exact.
+        input.value = formatJsonKeepingBigNumbers(rawText, minify);
+        showToast(minify ? 'JSON Minified successfully!' : 'JSON Formatted successfully!');
       } catch (e) {
         showToast('Invalid JSON: ' + e.message, 'error');
       }

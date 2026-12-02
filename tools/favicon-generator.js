@@ -193,7 +193,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
       reader.onload = (e) => {
         const img = new Image();
         img.onerror = () => {
-          if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image format (HEIC?). Save it as PNG or JPG first.', 'error');
+          if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image (damaged file, or a format like HEIC). Save it as PNG or JPG first.', 'error');
         };
         img.onload = () => {
           loadedImage = img;

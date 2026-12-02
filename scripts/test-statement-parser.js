@@ -26,4 +26,12 @@ assert.equal(parse(['Total monthly service fee 12.50']).length, 0);
 // No balance to compare: signs and wording decide.
 assert.deepEqual(rows(['Jan 3 Refund AMAZON 19.99', 'Jan 4 UBER (12.30)', 'Jan 5 SHELL 40.00']).map(r => [r.debit, r.credit]), [['', 19.99], [12.3, ''], [40, '']]);
 
-console.log('statement parser: 4 cases OK');
+// UK statement: an opening-balance line is a balance (not a 2,000 payment) and seeds the running
+// balance, so the next unsigned amount is classified by it.
+assert.deepEqual(rows([
+  '02/11/2026 Opening balance 2,000.00',
+  '03/11/2026 TESCO STORES 45.20 1,954.80',
+  '04/11/2026 Balance brought forward 1,954.80'
+]).map(r => [r.debit, r.credit, r.balance]), [['', '', 2000], [45.2, '', 1954.8], ['', '', 1954.8]]);
+
+console.log('statement parser: 5 cases OK');

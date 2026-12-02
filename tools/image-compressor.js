@@ -112,8 +112,8 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         const baseName = file.name.replace(/\.[^/.]+$/, "");
         let ext = fmt === 'image/webp' ? '.webp' : (fmt === 'image/jpeg' ? '.jpg' : '.png');
         let name = `${baseName}-compressed${ext}`;
-        // Re-encoding an already small file can make it bigger; at full size, keep the original then.
-        if (blob.size >= file.size && scaleVal === 1) {
+        // Re-encoding an already small file can make it bigger; same format at full size -> keep the original.
+        if (blob.size >= file.size && scaleVal === 1 && file.type === fmt) {
           blob = file;
           name = file.name;
         }
@@ -132,7 +132,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         `).join('');
       }
 
-      if (unreadable && typeof showToast !== 'undefined') showToast(`${unreadable} file(s) skipped: your browser cannot read that format (HEIC?).`, 'error');
+      if (unreadable && typeof showToast !== 'undefined') showToast(`${unreadable} file(s) skipped: damaged or unsupported format (like HEIC).`, 'error');
       const savedPct = totalOrig ? Math.max(0, Math.round((1 - (totalComp / totalOrig)) * 100)) : 0;
       stats.textContent = `${processedResults.length} file(s) • Saved ${savedPct}%`;
       btnDownload.disabled = false;

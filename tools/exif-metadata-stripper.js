@@ -69,7 +69,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
         const img = new Image();
         img.onerror = () => {
           status.textContent = 'Could not read this image';
-          if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image format (HEIC?). Save it as JPG or PNG first.', 'error');
+          if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image (damaged file, or a format like HEIC). Save it as JPG or PNG first.', 'error');
         };
         img.onload = () => {
           // Re-render to offscreen canvas to completely discard EXIF/IPTC/XMP headers

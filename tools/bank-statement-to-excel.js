@@ -20,6 +20,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     };
     const near = (a, b) => Math.abs(a - b) < 0.005;
     const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
+    const balanceWords = /\b(opening|closing|previous|starting|beginning|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
     const rows = [];
     let prevBalance = null;
     lines.forEach(raw => {
@@ -35,7 +36,10 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       description = description.replace(/\s+/g, ' ').trim();
 
       let debit = '', credit = '', balance = '';
-      if (amounts.length >= 3) {
+      if (amounts.length === 1 && balanceWords.test(description)) {
+        // "Opening balance 2,000.00" is a balance, not a payment; it also seeds the running-balance check.
+        balance = amounts[0];
+      } else if (amounts.length >= 3) {
         debit = Math.abs(amounts[0]) || '';
         credit = Math.abs(amounts[1]) || '';
         balance = amounts[amounts.length - 1];
