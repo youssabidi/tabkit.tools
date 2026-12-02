@@ -237,6 +237,10 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const img = new Image();
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          if (window.showToast) window.showToast('This SVG could not be drawn. Check that it is valid SVG markup.', 'error');
+        };
 
         img.onload = () => {
           const canvas = document.createElement('canvas');

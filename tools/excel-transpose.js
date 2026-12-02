@@ -99,7 +99,8 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array' });
+        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
         const json2d = XLSX.utils.sheet_to_json(sheet, { header: 1 });

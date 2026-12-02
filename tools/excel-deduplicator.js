@@ -131,7 +131,8 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array' });
+        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const firstSheetName = wb.SheetNames[0];
         const sheet = wb.Sheets[firstSheetName];
 

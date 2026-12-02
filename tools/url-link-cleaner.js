@@ -1,5 +1,20 @@
 // Tool: url-link-cleaner
 // URL Cleaner
+// Click IDs and campaign tags from the big ad, email and social platforms. Only names that are
+// tracking-only everywhere; generic names like "ref" or "source" are left alone so links keep working.
+const TRACKING_PARAMS = new Set([
+  'fbclid', 'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'msclkid', 'ttclid', 'twclid', 'yclid',
+  'li_fat_id', 'epik', 'igshid', 'igsh', 'mc_cid', 'mc_eid', '_hsenc', '_hsmi', 'hsctatracking',
+  'mkt_tok', 'oly_anon_id', 'oly_enc_id', 'vero_id', 'wickedid', 'rb_clickid', 's_cid',
+  'srsltid', 'ga_source', 'ga_medium', 'ga_campaign', '_ga', '_gl', '_bta_tid', '_bta_c',
+  'trk', 'trkcampaign', 'sc_campaign', 'sc_channel', 'sc_content', 'sc_medium', 'sc_outcome',
+  'sc_geo', 'sc_country', 'cmpid', 'icid', 'ncid', 'spm', 'scm', 'xtor', 'zanpid'
+]);
+function isTrackingParam(key) {
+  const k = key.toLowerCase();
+  return k.startsWith('utm_') || k.startsWith('pk_') || k.startsWith('mtm_') || TRACKING_PARAMS.has(k);
+}
+
 function cleanUrls(toolId) {
   const input = document.getElementById(`${toolId}_input`);
   const output = document.getElementById(`${toolId}_output`);
@@ -21,7 +36,7 @@ function cleanUrls(toolId) {
       const u = new URL(match[0]);
       const paramsToDelete = [];
       for (const key of u.searchParams.keys()) {
-        if (key.startsWith('utm_') || ['fbclid', 'gclid', 'gclsrc', 'mc_eid', 'igshid', '_bta_tid', '_bta_c'].includes(key)) {
+        if (isTrackingParam(key)) {
           paramsToDelete.push(key);
         }
       }

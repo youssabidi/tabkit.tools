@@ -1,0 +1,31 @@
+// Fails when a page's inline <script> re-declares a top-level let/const/class that a shared
+// script (utils.js, components.js, registry.js) already declares. Browsers throw
+// "Identifier has already been declared" and skip the whole inline script, so the tool silently
+// stops working (time-zone-converter was dead for two months this way).
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const SHARED = ['utils.js', 'components.js', 'registry.js'];
+const declared = (src) => [...src.matchAll(/^(?:let|const|class)\s+([A-Za-z_$][\w$]*)/gm)].map(m => m[1]);
+
+const owner = {};
+for (const f of SHARED) declared(fs.readFileSync(path.join(root, f), 'utf8')).forEach(n => { owner[n] = f; });
+
+let problems = 0;
+for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(root, page), 'utf8');
+  const loaded = SHARED.filter(f => new RegExp(`src="/?${f.replace('.', '\\.')}`).test(html));
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+  // Top level of an inline script = indented at most 4 spaces in these pages.
+  for (const m of inline.matchAll(/^\s{0,4}(?:let|const|class)\s+([A-Za-z_$][\w$]*)/gm)) {
+    const name = m[1];
+    if (owner[name] && loaded.includes(owner[name])) {
+      console.error(`${page}: "${name}" is already declared in ${owner[name]}`);
+      problems++;
+    }
+  }
+}
+
+if (problems) process.exit(1);
+console.log('verify-globals: no duplicate globals');

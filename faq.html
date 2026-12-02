@@ -22,56 +22,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=647ad03b" />
 
-  <!-- FAQPage Schema.org JSON-LD -->
+  <!-- Schema.org JSON-LD (no FAQPage: Google only shows FAQ results for government and health sites) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Are my files, PDFs, or pasted passwords ever uploaded to your servers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Never. TabKit Tools is 100% client-side. Every operation—including PDF merging, password generation, JSON formatting, image compression, and hash generation—executes entirely inside your browser using HTML5 Web APIs and WebAssembly. No data is ever transmitted to any remote server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use TabKit Tools without an internet connection (offline)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Once you load TabKit Tools or install it as a Progressive Web App (PWA), all utilities continue to function seamlessly without internet access."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is TabKit Tools free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, 100% free with no account creation, no subscriptions, no credit card requirements, and no daily usage caps."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does TabKit compare to traditional online file converter websites?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Traditional online converters upload your confidential PDFs, images, and documents to cloud servers, where they may be stored or analyzed. TabKit processes everything locally in memory on your device, ensuring maximum speed and total data privacy."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you use tracking cookies or sell user data?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not your tool data: files and inputs stay in your browser. The site shows Google AdSense ads, which use advertising cookies (you can opt out in Google Ads Settings), and Cloudflare Web Analytics counts page views without cookies. We do not collect, store, or sell what you process."
-            }
-          }
-        ]
-      },
       {
         "@type": "BreadcrumbList",
         "@id": "https://tabkit.tools/faq#breadcrumb",
@@ -93,7 +48,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=e0eea5c9"></script>
+  <script src="utils.js?v=6075405d"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />

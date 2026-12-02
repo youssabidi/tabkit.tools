@@ -121,7 +121,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=e0eea5c9"></script>
+  <script src="utils.js?v=6075405d"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -350,8 +350,8 @@
       }, 2400);
     }
 
-    let citiesDataset = null;
-    let isFetchingCities = false;
+    // citiesDataset and isFetchingCities are declared in utils.js; declaring them again here was a
+    // SyntaxError that stopped this whole script (city search and pinned zones never ran).
 
     async function loadCitiesDatabase(onProgress) {
       if (citiesDataset) return citiesDataset;
@@ -493,13 +493,7 @@
         const data = await loadCitiesDatabase();
         if (!data) return;
 
-        const matches = [];
-        for (let i = 0; i < data.length; i++) {
-          if (data[i].tokens.includes(q)) {
-            matches.push(data[i]);
-            if (matches.length >= 20) break;
-          }
-        }
+        const matches = searchCities(data, q, 20);
 
         if (!matches.length) {
           results.innerHTML = `<div class="p-4 text-center text-workspace-muted text-sm font-mono">No matching cities found</div>`;

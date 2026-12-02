@@ -81,10 +81,10 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
 
       let totalOrig = 0;
       let totalComp = 0;
+      let unreadable = 0;
 
       for (let i = 0; i < fileQueue.length; i++) {
         const file = fileQueue[i];
-        totalOrig += file.size;
 
         const objUrl = URL.createObjectURL(file);
         const img = await new Promise((resolve) => {
@@ -93,21 +93,33 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
           image.onerror = () => { URL.revokeObjectURL(objUrl); resolve(null); };
           image.src = objUrl;
         });
-        if (!img) continue;
+        if (!img) { unreadable++; continue; }
 
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(img.width * scaleVal);
         canvas.height = Math.round(img.height * scaleVal);
         const ctx = canvas.getContext('2d');
+        if (fmt === 'image/jpeg') {
+          // JPEG has no transparency; without this, see-through pixels turn black.
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, fmt, qVal));
+        let blob = await new Promise(resolve => canvas.toBlob(resolve, fmt, qVal));
         if (!blob) continue;
 
-        totalComp += blob.size;
         const baseName = file.name.replace(/\.[^/.]+$/, "");
-        const ext = fmt === 'image/webp' ? '.webp' : (fmt === 'image/jpeg' ? '.jpg' : '.png');
-        processedResults.push({ name: `${baseName}-compressed${ext}`, blob, origSize: file.size, compSize: blob.size });
+        let ext = fmt === 'image/webp' ? '.webp' : (fmt === 'image/jpeg' ? '.jpg' : '.png');
+        let name = `${baseName}-compressed${ext}`;
+        // Re-encoding an already small file can make it bigger; at full size, keep the original then.
+        if (blob.size >= file.size && scaleVal === 1) {
+          blob = file;
+          name = file.name;
+        }
+        totalOrig += file.size;
+        totalComp += blob.size;
+        processedResults.push({ name, blob, origSize: file.size, compSize: blob.size, kept: blob === file });
       }
 
       // Render batch list preview
@@ -115,12 +127,13 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         batchList.innerHTML = processedResults.map((r, idx) => `
           <div class="flex items-center justify-between p-1 rounded bg-workspace-surface/50 border border-workspace-border">
             <span class="truncate max-w-[130px] text-workspace-text">${escapeHtml(r.name)}</span>
-            <span class="text-workspace-accent font-bold">${formatBytes(r.compSize)}</span>
+            <span class="text-workspace-accent font-bold">${r.kept ? 'Already smaller as is' : formatBytes(r.compSize)}</span>
           </div>
         `).join('');
       }
 
-      const savedPct = Math.max(0, Math.round((1 - (totalComp / totalOrig)) * 100));
+      if (unreadable && typeof showToast !== 'undefined') showToast(`${unreadable} file(s) skipped: your browser cannot read that format (HEIC?).`, 'error');
+      const savedPct = totalOrig ? Math.max(0, Math.round((1 - (totalComp / totalOrig)) * 100)) : 0;
       stats.textContent = `${processedResults.length} file(s) • Saved ${savedPct}%`;
       btnDownload.disabled = false;
       btnDownload.textContent = processedResults.length > 1 ? `Save All (${processedResults.length})` : 'Download';

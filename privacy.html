@@ -25,76 +25,46 @@
   
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://tabkit.tools/privacy#webpage",
-      "url": "https://tabkit.tools/privacy",
-      "name": "Privacy Policy & Data Security Commitment | TabKit Tools",
-      "description": "Comprehensive privacy policy detailing TabKit's local-first architecture, zero server tracking, and transparent advertising disclosures.",
-      "inLanguage": "en-US",
-      "publisher": {
-        "@type": "Organization",
-        "name": "TabKit Tools",
-        "url": "https://tabkit.tools"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://tabkit.tools/privacy#webpage",
+        "url": "https://tabkit.tools/privacy",
+        "name": "Privacy Policy & Data Security Commitment | TabKit Tools",
+        "description": "Comprehensive privacy policy detailing TabKit's local-first architecture, zero server tracking, and transparent advertising disclosures.",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@type": "Organization",
+          "name": "TabKit Tools",
+          "url": "https://tabkit.tools"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tabkit.tools/privacy#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tabkit.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy Policy",
+            "item": "https://tabkit.tools/privacy"
+          }
+        ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://tabkit.tools/privacy#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://tabkit.tools/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Privacy Policy",
-          "item": "https://tabkit.tools/privacy"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://tabkit.tools/privacy#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Are my uploaded files, PDFs, or data ever stored on TabKit servers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Never. TabKit Tools operates strictly on a client-side architecture. All documents, images, financial statements, and passwords reside exclusively in your browser memory and are wiped when the tab closes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does TabKit use cookies or analytics?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "TabKit itself sets no cookies. Google AdSense uses advertising cookies to serve ads, and Cloudflare Web Analytics counts page views without cookies. Browser localStorage holds only your preferences, such as pinned tools and theme."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can third-party advertisers access data processed inside TabKit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Google AdSense scripts run inside isolated iframes that have no access to the application DOM, input forms, or memory buffers of your tools."
-          }
-        }
-      ]
-    }
-  ]
-}
+    ]
+  }
   </script>
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
-  <script src="utils.js?v=e0eea5c9"></script>
+  <script src="utils.js?v=6075405d"></script>
   <script src="components.js?v=092c3f7d"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />

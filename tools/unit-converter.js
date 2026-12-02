@@ -25,7 +25,7 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="flex items-center justify-between gap-2">
           <select id="${toolId}_category" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-base sm:text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
-            <option value="digital">Digital Storage (B / KB / MB / GB...)</option>
+            <option value="digital">Digital Storage (binary: 1 KB = 1,024 B)</option>
             <option value="length">Length &amp; Distance (cm, m, in, ft...)</option>
             <option value="weight">Weight &amp; Mass (kg, lbs, oz, g...)</option>
             <option value="temp">Temperature (°C, °F, K)</option>

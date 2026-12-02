@@ -145,9 +145,11 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
         const rawBytes = await pdfDoc.save();
 
         // 2. Genuine client-side PDF encryption with standard /Encrypt dictionary
-        const encryptedBytes = await window.PDFEncrypt.encryptPDF(rawBytes, pass, {
-          ownerPassword: pass + '_owner'
-        });
+        // Random owner password: it guards the print/copy permissions, and pass + '_owner' let
+        // anyone who could open the file remove them.
+        const ownerBytes = crypto.getRandomValues(new Uint8Array(24));
+        const ownerPassword = Array.from(ownerBytes, b => b.toString(16).padStart(2, '0')).join('');
+        const encryptedBytes = await window.PDFEncrypt.encryptPDF(rawBytes, pass, { ownerPassword });
 
         const blob = new Blob([encryptedBytes], { type: 'application/pdf' });
         const url = URL.createObjectURL(blob);

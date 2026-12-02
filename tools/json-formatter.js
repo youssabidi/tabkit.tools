@@ -9,8 +9,17 @@ function formatJsonTool(toolId, minify = false) {
     return;
   }
   try {
-    const obj = JSON.parse(input.value);
-    const formatted = minify ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+    // Numbers JavaScript cannot hold exactly (IDs past 2^53, 20-digit decimals) are parked as
+    // marker strings during parse/stringify and put back as the original digits afterwards.
+    const big = [];
+    const guarded = input.value.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (tok) => {
+      if (tok[0] === '"' || String(Number(tok)) === tok || tok.replace(/[-.]|[eE].*$/g, '').length < 16) return tok;
+      big.push(tok);
+      return `"__tabkit_big_${big.length - 1}__"`;
+    });
+    const obj = JSON.parse(guarded);
+    let formatted = minify ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
+    if (big.length) formatted = formatted.replace(/"__tabkit_big_(\d+)__"/g, (_, i) => big[Number(i)]);
     input.value = formatted;
     
     if (preview && typeof syntaxHighlightJson === 'function') {

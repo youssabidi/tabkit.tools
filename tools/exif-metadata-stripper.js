@@ -58,19 +58,30 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
       originalName = file.name.replace(/\.[^/.]+$/, "");
       status.textContent = 'Sanitizing pixels...';
 
-      const isPng = file.type === 'image/png';
-      const outMime = isPng ? 'image/png' : 'image/jpeg';
-      cleanedExt = isPng ? 'png' : 'jpg';
+      // Keep a format that can hold transparency: PNG/GIF -> PNG, WebP -> WebP, everything else -> JPEG.
+      const keepsAlpha = file.type === 'image/png' || file.type === 'image/gif';
+      const isWebp = file.type === 'image/webp';
+      const outMime = keepsAlpha ? 'image/png' : (isWebp ? 'image/webp' : 'image/jpeg');
+      cleanedExt = keepsAlpha ? 'png' : (isWebp ? 'webp' : 'jpg');
 
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
+        img.onerror = () => {
+          status.textContent = 'Could not read this image';
+          if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image format (HEIC?). Save it as JPG or PNG first.', 'error');
+        };
         img.onload = () => {
           // Re-render to offscreen canvas to completely discard EXIF/IPTC/XMP headers
           const canvas = document.createElement('canvas');
           canvas.width = img.width;
           canvas.height = img.height;
           const ctx = canvas.getContext('2d');
+          if (outMime === 'image/jpeg') {
+            // JPEG has no transparency; without this, see-through pixels turn black.
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
           ctx.drawImage(img, 0, 0);
 
           canvas.toBlob((blob) => {

@@ -1,4 +1,24 @@
 // Tool: regex-tester (Interactive Live Regular Expression Sandbox)
+// The pattern runs in a throwaway Web Worker with a 1 s limit: a pattern like (a+)+$ can backtrack
+// for minutes, and on the main thread that froze the whole tab on every keystroke.
+const REGEX_WORKER_SRC = `onmessage = (e) => {
+  const { p, f, t } = e.data;
+  try {
+    const re = new RegExp(p, f.includes('g') ? f : f + 'g');
+    const out = [];
+    let m;
+    while ((m = re.exec(t)) !== null) {
+      out.push([m.index, m[0].length]);
+      if (m[0].length === 0) re.lastIndex++;
+      if (out.length >= 10000) break;
+    }
+    postMessage({ ok: true, out });
+  } catch (err) {
+    postMessage({ ok: false });
+  }
+};`;
+const _regexRuns = {};
+
 function testRegexTool(toolId) {
   const patternInput = document.getElementById(`${toolId}_pattern`);
   const flagsInput = document.getElementById(`${toolId}_flags`);
@@ -12,49 +32,66 @@ function testRegexTool(toolId) {
   const flags = flagsInput ? flagsInput.value : 'g';
   const text = textInput.value;
 
+  // Stop the previous run for this tool before starting a new one.
+  const prev = _regexRuns[toolId];
+  if (prev) { clearTimeout(prev.timer); prev.worker.terminate(); delete _regexRuns[toolId]; }
+
   if (!rawPattern || !text) {
     highlight.textContent = text;
     matchCount.textContent = '0 matches';
+    matchCount.className = 'text-workspace-muted';
     return;
   }
 
-  try {
-    const re = new RegExp(rawPattern, flags.includes('g') ? flags : flags + 'g');
-    let matches = 0;
-    highlight.innerHTML = '';
+  const showMatches = (ranges) => {
     const frag = document.createDocumentFragment();
     let lastIndex = 0;
-    let match;
-
-    while ((match = re.exec(text)) !== null) {
-      matches++;
-      if (match.index > lastIndex) {
-        frag.appendChild(document.createTextNode(text.substring(lastIndex, match.index)));
-      }
+    ranges.forEach(([index, length]) => {
+      if (index > lastIndex) frag.appendChild(document.createTextNode(text.substring(lastIndex, index)));
       const mark = document.createElement('mark');
       mark.className = 'bg-amber-400/30 text-amber-300 font-bold px-0.5 rounded border border-amber-400/40';
-      mark.textContent = match[0];
+      mark.textContent = text.substr(index, length);
       frag.appendChild(mark);
-
-      lastIndex = match.index + match[0].length;
-      if (match[0].length === 0) {
-        re.lastIndex++;
-      }
-      if (!re.global) break;
-    }
-
-    if (lastIndex < text.length) {
-      frag.appendChild(document.createTextNode(text.substring(lastIndex)));
-    }
-
+      lastIndex = index + length;
+    });
+    if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.substring(lastIndex)));
+    highlight.innerHTML = '';
     highlight.appendChild(frag);
-    matchCount.textContent = `${matches} match${matches === 1 ? '' : 'es'}`;
-    matchCount.className = matches > 0 ? 'text-workspace-accent font-bold' : 'text-workspace-muted';
-  } catch (err) {
-    matchCount.textContent = 'Invalid regex';
+    const n = ranges.length;
+    matchCount.textContent = `${n >= 10000 ? '10,000+' : n} match${n === 1 ? '' : 'es'}`;
+    matchCount.className = n > 0 ? 'text-workspace-accent font-bold' : 'text-workspace-muted';
+  };
+
+  const fail = (message) => {
+    matchCount.textContent = message;
     matchCount.className = 'text-workspace-danger font-bold';
     highlight.textContent = text;
+  };
+
+  let worker;
+  try {
+    const url = URL.createObjectURL(new Blob([REGEX_WORKER_SRC], { type: 'text/javascript' }));
+    worker = new Worker(url);
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    return fail('Regex engine unavailable');
   }
+
+  const run = { worker, timer: null };
+  _regexRuns[toolId] = run;
+  run.timer = setTimeout(() => {
+    worker.terminate();
+    if (_regexRuns[toolId] === run) delete _regexRuns[toolId];
+    fail('Pattern too slow (stopped after 1 s)');
+  }, 1000);
+  worker.onmessage = (e) => {
+    clearTimeout(run.timer);
+    worker.terminate();
+    if (_regexRuns[toolId] !== run) return;
+    delete _regexRuns[toolId];
+    if (e.data.ok) showMatches(e.data.out); else fail('Invalid regex');
+  };
+  worker.postMessage({ p: rawPattern, f: flags, t: text });
 }
 
 function loadRegexPreset(toolId, pattern) {

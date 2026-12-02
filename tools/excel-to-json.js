@@ -113,7 +113,8 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        currentWorkbook = XLSX.read(arrayBuffer, { type: 'array' });
+        currentWorkbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        currentWorkbook.SheetNames.forEach(n => excelDatesToText(currentWorkbook.Sheets[n]));
 
         sheetSelect.innerHTML = '';
         currentWorkbook.SheetNames.forEach((name, idx) => {
@@ -148,7 +149,14 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
         const keyed = {};
         rows.forEach((r, idx) => {
           const firstKey = Object.keys(r)[0];
-          const primaryVal = firstKey ? r[firstKey] : `row_${idx}`;
+          let primaryVal = String(firstKey ? r[firstKey] : `row_${idx}`);
+          if (primaryVal === '__proto__') primaryVal = '_proto_';
+          // A repeated first-column value used to overwrite the earlier row; keep both as "Ann (2)".
+          if (Object.prototype.hasOwnProperty.call(keyed, primaryVal)) {
+            let n = 2;
+            while (Object.prototype.hasOwnProperty.call(keyed, `${primaryVal} (${n})`)) n++;
+            primaryVal = `${primaryVal} (${n})`;
+          }
           keyed[primaryVal] = r;
         });
         jsonData = keyed;

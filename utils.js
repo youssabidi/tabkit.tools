@@ -70,35 +70,47 @@ function escapeHtml(str) {
 
 // LCS Difference Algorithm for Text Diff
 function computeLCSDiff(linesA, linesB) {
-  const m = linesA.length;
-  const n = linesB.length;
-  const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  // Unchanged lines at the start and end are matched directly, so a small edit in a long file
+  // only runs the table over the changed middle.
+  let start = 0;
+  while (start < linesA.length && start < linesB.length && linesA[start] === linesB[start]) start++;
+  let endA = linesA.length, endB = linesB.length;
+  while (endA > start && endB > start && linesA[endA - 1] === linesB[endB - 1]) { endA--; endB--; }
 
+  const head = linesA.slice(0, start).map(text => ({ type: 'same', text }));
+  const tail = linesA.slice(endA).map(text => ({ type: 'same', text }));
+  const a = linesA.slice(start, endA);
+  const b = linesB.slice(start, endB);
+  const m = a.length, n = b.length;
+
+  // shortcut: past ~4M cells (2,000 x 2,000 changed lines, 16 MB) the middle is shown as
+  // removed-then-added instead of line-by-line; a Myers diff would lift this limit.
+  if ((m + 1) * (n + 1) > 4000000) {
+    return head.concat(a.map(text => ({ type: 'del', text })), b.map(text => ({ type: 'add', text })), tail);
+  }
+
+  const w = n + 1;
+  const dp = new Uint32Array((m + 1) * w);
   for (let i = 0; i < m; i++) {
     for (let j = 0; j < n; j++) {
-      if (linesA[i] === linesB[j]) {
-        dp[i + 1][j + 1] = dp[i][j] + 1;
-      } else {
-        dp[i + 1][j + 1] = Math.max(dp[i + 1][j], dp[i][j + 1]);
-      }
+      dp[(i + 1) * w + j + 1] = a[i] === b[j]
+        ? dp[i * w + j] + 1
+        : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
     }
   }
 
+  const mid = [];
   let i = m, j = n;
-  const result = [];
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && linesA[i - 1] === linesB[j - 1]) {
-      result.unshift({ type: 'same', text: linesA[i - 1] });
-      i--; j--;
-    } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
-      result.unshift({ type: 'add', text: linesB[j - 1] });
-      j--;
-    } else if (i > 0 && (j === 0 || dp[i][j - 1] < dp[i - 1][j])) {
-      result.unshift({ type: 'del', text: linesA[i - 1] });
-      i--;
+    if (i > 0 && j > 0 && a[i - 1] === b[j - 1]) {
+      mid.push({ type: 'same', text: a[i - 1] }); i--; j--;
+    } else if (j > 0 && (i === 0 || dp[i * w + j - 1] >= dp[(i - 1) * w + j])) {
+      mid.push({ type: 'add', text: b[j - 1] }); j--;
+    } else {
+      mid.push({ type: 'del', text: a[i - 1] }); i--;
     }
   }
-  return result;
+  return head.concat(mid.reverse(), tail);
 }
 
 // Cities Database Loader
@@ -433,3 +445,37 @@ if (typeof document !== 'undefined') {
   });
 }
 
+
+// Excel stores dates as day counts (46327 = 2026-11-01). Read workbooks with { cellDates: true },
+// then call this so date cells come out as "2026-11-01" (plus time when there is one)
+// instead of raw serial numbers in JSON, Markdown, CSV and previews.
+function excelDatesToText(sheet) {
+  const pad = (n) => String(n).padStart(2, '0');
+  Object.keys(sheet || {}).forEach((addr) => {
+    const cell = sheet[addr];
+    if (addr[0] === '!' || !cell || cell.t !== 'd' || !(cell.v instanceof Date) || isNaN(cell.v)) return;
+    // SheetJS 0.20 returns the sheet's wall-clock value as UTC; round off float noise (14:30:00.002).
+    const d = new Date(Math.round(cell.v.getTime() / 1000) * 1000);
+    let text = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    if (d.getUTCHours() || d.getUTCMinutes() || d.getUTCSeconds()) {
+      text += ` ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${d.getUTCSeconds() ? ':' + pad(d.getUTCSeconds()) : ''}`;
+    }
+    sheet[addr] = { t: 's', v: text, w: text };
+  });
+  return sheet;
+}
+
+// City search: exact name first, then names starting with the query, then other name matches,
+// then country/zone matches ("Tokyo" used to list Okayama, Kanoya... before Tokyo itself).
+function searchCities(data, q, limit) {
+  const scored = [];
+  for (let i = 0; i < data.length; i++) {
+    const item = data[i];
+    if (!item.tokens.includes(q)) continue;
+    const name = item.city.toLowerCase();
+    const score = name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
+    scored.push([score, name.length, item]);
+  }
+  scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return scored.slice(0, limit).map(s => s[2]);
+}

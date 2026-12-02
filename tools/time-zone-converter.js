@@ -117,13 +117,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
             const data = await loadCitiesDatabase();
             if (!data || !results) return;
 
-            const matches = [];
-            for (let i = 0; i < data.length; i++) {
-              if (data[i].tokens.includes(q)) {
-                matches.push(data[i]);
-                if (matches.length >= 15) break;
-              }
-            }
+            const matches = searchCities(data, q, 15);
 
             if (!matches.length) {
               results.innerHTML = `<div class="p-2 text-center text-workspace-muted text-xs font-mono">No matching cities found</div>`;

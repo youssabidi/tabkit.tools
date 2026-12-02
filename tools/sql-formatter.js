@@ -3,9 +3,22 @@ function formatSqlTool(toolId, minify = false) {
   const input = document.getElementById(`${toolId}_input`);
   if (!input || !input.value.trim()) return;
 
-  const sql = input.value.trim();
+  // Strings, quoted identifiers and comments are swapped out for placeholders first, so keyword
+  // casing and line breaks never touch text inside them ('black and white' stays as typed).
+  const saved = [];
+  const protect = (s) => { saved.push(s); return `\u0001${saved.length - 1}\u0001`; };
+  const sql = input.value.trim().replace(
+    /'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\r\n]*|\/\*[\s\S]*?\*\//g,
+    (m) => {
+      // A "--" comment would swallow the rest of a one-line query, so it becomes /* ... */ when minifying.
+      if (minify && m.startsWith('--')) return protect('/* ' + m.slice(2).trim().replace(/\*\//g, '* /') + ' */');
+      return protect(m);
+    }
+  );
+  const restore = (s) => s.replace(/\u0001(\d+)\u0001/g, (_, i) => saved[Number(i)]);
+
   if (minify) {
-    input.value = sql.replace(/\s+/g, ' ');
+    input.value = restore(sql.replace(/\s+/g, ' '));
     if (typeof showToast !== 'undefined') showToast('SQL Minified!');
     return;
   }
@@ -27,15 +40,14 @@ function formatSqlTool(toolId, minify = false) {
   });
 
   // Major line breaks before top-level clauses
+  // One pass, longest first, so "LEFT JOIN" is not split again at its "JOIN".
   const majorClauses = [
-    'SELECT', 'FROM', 'WHERE', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN', 'JOIN',
-    'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT', 'OFFSET', 'VALUES', 'SET'
+    'LEFT OUTER JOIN', 'RIGHT OUTER JOIN', 'FULL OUTER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN',
+    'FULL JOIN', 'CROSS JOIN', 'JOIN', 'SELECT', 'FROM', 'WHERE', 'GROUP BY', 'ORDER BY', 'HAVING',
+    'LIMIT', 'OFFSET', 'VALUES', 'SET'
   ];
-
-  majorClauses.forEach(clause => {
-    const re = new RegExp(`\\s*\\b(${clause})\\b\\s*`, 'g');
-    formatted = formatted.replace(re, '\n$1 ');
-  });
+  const clauseRe = new RegExp(`\\s*\\b(${majorClauses.map(c => c.replace(/ /g, '\\s+')).join('|')})\\b\\s*`, 'gi');
+  formatted = formatted.replace(clauseRe, (_, c) => '\n' + c.toUpperCase().replace(/\s+/g, ' ') + ' ');
 
   // Indent secondary conditions
   formatted = formatted.replace(/\s*\b(AND|OR)\b\s*/g, '\n  $1 ');
@@ -43,7 +55,7 @@ function formatSqlTool(toolId, minify = false) {
   // Clean trailing spaces and normalize line breaks
   formatted = formatted.split('\n').map(l => l.trimRight()).filter((l, i) => i === 0 || l.length > 0).join('\n').trim();
 
-  input.value = formatted;
+  input.value = restore(formatted);
   if (typeof showToast !== 'undefined') showToast('SQL Beautified!');
 }
 

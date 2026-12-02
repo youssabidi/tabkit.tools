@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=647ad03b" />
-  <script src="utils.js?v=e0eea5c9"></script>
+  <script src="utils.js?v=6075405d"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -300,7 +300,7 @@
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Stripping Required Functional Parameters</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Not all query parameters are marketing trackers. For example, YouTube videos require the "v" parameter (?v=dQw4w9WgXcQ), and e-commerce stores require product IDs (?id=1024). Naively stripping all query strings breaks application navigation. TabKit targets an exhaustive blacklist of known telemetry keys while safely preserving functional routing query parameters.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Not all query parameters are marketing trackers. For example, YouTube videos require the "v" parameter (?v=dQw4w9WgXcQ), and e-commerce stores require product IDs (?id=1024). Naively stripping all query strings breaks application navigation. TabKit removes every utm_*, pk_* and mtm_* tag plus about 50 known click IDs and campaign keys (Google, Meta, Microsoft, TikTok, X, LinkedIn, HubSpot, Mailchimp and others) while safely preserving functional routing query parameters.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Nested URLs & Redirect Wrappers</h4>
