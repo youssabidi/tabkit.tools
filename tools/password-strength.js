@@ -1,4 +1,37 @@
 // Tool: password-strength (Client-Side Cryptographic Password Strength & Entropy Meter)
+
+// Passwords and words attackers try first. A match is scored as one guess from a list,
+// not as random characters ("password" is not 38 bits, "aaaaaaaaaaaaaaaa" is not 75).
+const PW_COMMON_WORDS = ['password', 'passw0rd', 'qwerty', 'qwertz', 'azerty', 'asdf', 'zxcv', 'letmein', 'welcome', 'admin', 'login', 'master', 'monkey', 'dragon', 'football', 'baseball', 'soccer', 'hockey', 'iloveyou', 'love', 'princess', 'sunshine', 'shadow', 'superman', 'batman', 'trustno1', 'starwars', 'pokemon', 'secret', 'hello', 'freedom', 'whatever', 'computer', 'internet', 'charlie', 'michael', 'jordan', 'jennifer', 'summer', 'winter', 'spring', 'autumn', 'abc', 'test', 'user', 'guest', 'root', 'access', 'changeme', 'default', 'flower', 'cookie', 'cheese', 'pepper', 'ninja', 'mustang', 'harley', 'ranger', 'killer', 'hunter', 'tigger', 'buster', 'thomas', 'robert', 'daniel', 'matrix', 'google', 'apple', 'samsung', 'facebook', 'twitter', 'company', 'office'];
+const PW_LEET = { '0': 'o', '1': 'l', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i' };
+
+function hasWeakPattern(pwd) {
+  const norm = pwd.toLowerCase().replace(/[0134578@$!]/g, c => PW_LEET[c]);
+  return /(.)\1\1/.test(pwd) || /(?:0123|1234|2345|3456|4567|5678|6789|7890|abcd|bcde|cdef|qwer|wert|asdf|zxcv)/i.test(pwd)
+    || PW_COMMON_WORDS.some(w => w.length >= 4 && norm.includes(w));
+}
+
+function estimateEntropy(pwd, pool) {
+  if (!pool) return 0;
+  const perChar = Math.log2(pool);
+  let bits = 0;
+  for (let i = 0; i < pwd.length; i++) {
+    const c = pwd.charCodeAt(i), p = pwd.charCodeAt(i - 1), pp = pwd.charCodeAt(i - 2);
+    // A repeated character or the next step of a run (abc, 123, 987) adds almost nothing.
+    const repeat = i > 0 && c === p;
+    const step = i > 0 && Math.abs(c - p) === 1 && (i < 2 || c - p === p - pp);
+    bits += repeat || step ? 1 : perChar;
+  }
+  const norm = pwd.toLowerCase().replace(/[0134578@$!]/g, ch => PW_LEET[ch]);
+  for (const w of PW_COMMON_WORDS) {
+    if (w.length < 4 || !norm.includes(w)) continue;
+    // The word costs ~log2(list size) + leet/case variants instead of a random string of its length.
+    bits -= Math.max(0, w.length * perChar - 12);
+    if (norm === w) { bits = Math.min(bits, 10); break; }
+  }
+  return Math.max(bits, Math.min(pwd.length, 4));
+}
+
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY['password-strength'] || {}, {
   id: 'password-strength',
@@ -173,8 +206,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       updateChip(chipSym, hasSym);
       poolText.textContent = `${pool} character pool`;
 
-      // Shannon entropy bits = L * log2(pool)
-      const rawEntropy = pool > 0 ? pwd.length * (Math.log(pool) / Math.LN2) : 0;
+      const rawEntropy = estimateEntropy(pwd, pool);
       const entropy = Math.round(rawEntropy);
       entropyBits.textContent = `${entropy} bits of entropy`;
 
@@ -182,24 +214,24 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       // Total combinations = pool ^ length
       // At 100 Billion (1e11) hashes/sec for offline
       // At 1,000 / sec for online
-      const log10Combos = pool > 0 ? pwd.length * Math.log10(pool) : 0;
+      const log10Combos = rawEntropy * Math.log10(2);
 
       offlineTime.textContent = formatCrackTime(log10Combos - 11);
       onlineTime.textContent = formatCrackTime(log10Combos - 3);
 
       // Score evaluation
-      let scorePercent = Math.min(100, Math.round((entropy / 85) * 100));
+      let scorePercent = Math.min(100, Math.round((entropy / 90) * 100));
       bar.style.width = `${scorePercent}%`;
 
-      if (entropy < 35) {
+      if (entropy < 40) {
         bar.className = 'h-full transition-all duration-300 bg-rose-500';
         scoreLabel.textContent = 'Very Weak';
         scoreLabel.className = 'font-bold text-rose-500';
-      } else if (entropy < 55) {
+      } else if (entropy < 60) {
         bar.className = 'h-full transition-all duration-300 bg-amber-500';
         scoreLabel.textContent = 'Moderate';
         scoreLabel.className = 'font-bold text-amber-500';
-      } else if (entropy < 75) {
+      } else if (entropy < 80) {
         bar.className = 'h-full transition-all duration-300 bg-indigo-400';
         scoreLabel.textContent = 'Strong';
         scoreLabel.className = 'font-bold text-indigo-400';
@@ -213,7 +245,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       const lenPass = pwd.length >= 12;
       const varPass = (hasLower || hasUpper) && hasNum;
       const symPass = hasSym;
-      const seqPattern = /(1234|abcd|qwerty|password|admin)/i.test(pwd);
+      const seqPattern = hasWeakPattern(pwd);
       const patPass = !seqPattern;
 
       updateChecklistItem(checkLen, lenPass);

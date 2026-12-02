@@ -47,66 +47,74 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
     let currentMode = 'ts';
 
     function capitalize(str) {
-      return str.charAt(0).toUpperCase() + str.slice(1);
+      const s = String(str).replace(/[^A-Za-z0-9]+(.)?/g, (m, c) => (c ? c.toUpperCase() : '')) || 'Item';
+      return /^[0-9]/.test(s) ? '_' + s : s.charAt(0).toUpperCase() + s.slice(1);
     }
+
+    // Merges every sample into one shape, so array elements with different keys produce optional
+    // fields (key?: T) and nulls produce unions (T | null) instead of reading only the first element.
+    function newShape() { return { kinds: new Set(), keys: null, n: 0, items: null }; }
+    function addSample(shape, v) {
+      if (v === null) shape.kinds.add('null');
+      else if (Array.isArray(v)) { shape.kinds.add('array'); shape.items = shape.items || newShape(); v.forEach(x => addSample(shape.items, x)); }
+      else if (typeof v === 'object') {
+        shape.kinds.add('object'); shape.keys = shape.keys || new Map(); shape.n++;
+        for (const [k, x] of Object.entries(v)) {
+          if (!shape.keys.has(k)) shape.keys.set(k, { shape: newShape(), count: 0 });
+          const e = shape.keys.get(k); e.count++; addSample(e.shape, x);
+        }
+      } else shape.kinds.add(typeof v);
+      return shape;
+    }
+    const propKey = (k) => /^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k);
+    const singular = (name) => name.endsWith('ies') ? name.slice(0, -3) + 'y' : name.endsWith('s') && name.length > 1 ? name.slice(0, -1) : name + 'Item';
 
     function generateTs(val, rootName = 'RootObject') {
       const interfaces = [];
+      const used = new Set();
+      const uniqueName = (n) => { let name = capitalize(n), i = 2; while (used.has(name)) name = capitalize(n) + i++; used.add(name); return name; };
 
-      function getType(obj, name) {
-        if (obj === null) return 'any';
-        if (typeof obj === 'string') return 'string';
-        if (typeof obj === 'number') return 'number';
-        if (typeof obj === 'boolean') return 'boolean';
-
-        if (Array.isArray(obj)) {
-          if (obj.length === 0) return 'any[]';
-          const innerType = getType(obj[0], name.endsWith('s') ? name.slice(0, -1) : name + 'Item');
-          return `${innerType}[]`;
-        }
-
-        if (typeof obj === 'object') {
-          const interfaceName = capitalize(name);
-          const fields = [];
-          for (const [k, v] of Object.entries(obj)) {
-            const fieldType = getType(v, k);
-            fields.push(`  ${k}: ${fieldType};`);
+      function typeOf(shape, name) {
+        const parts = [];
+        for (const k of shape.kinds) {
+          if (k === 'string' || k === 'number' || k === 'boolean') parts.push(k);
+          else if (k === 'array') {
+            const inner = shape.items && shape.items.kinds.size ? typeOf(shape.items, singular(name)) : 'unknown';
+            parts.push(/[|]/.test(inner) ? `(${inner})[]` : `${inner}[]`);
+          } else if (k === 'object') {
+            const iname = uniqueName(name);
+            const fields = [...shape.keys].map(([key, e]) => `  ${propKey(key)}${e.count < shape.n ? '?' : ''}: ${typeOf(e.shape, key)};`);
+            interfaces.push(`export interface ${iname} {\n${fields.join('\n')}\n}`);
+            parts.push(iname);
           }
-          interfaces.push(`export interface ${interfaceName} {\n${fields.join('\n')}\n}`);
-          return interfaceName;
         }
-
-        return 'any';
+        if (shape.kinds.has('null')) parts.push('null');
+        return parts.length ? parts.join(' | ') : 'unknown';
       }
 
-      getType(val, rootName);
+      const root = typeOf(addSample(newShape(), val), rootName);
+      if (!interfaces.length || !/^[A-Z_]\w*$/.test(root) || !used.has(root)) interfaces.push(`export type ${capitalize(rootName)} = ${root};`);
       return interfaces.reverse().join('\n\n');
     }
 
     function generateZod(val, rootName = 'rootSchema') {
-      function getZodType(obj) {
-        if (obj === null) return 'z.any()';
-        if (typeof obj === 'string') return 'z.string()';
-        if (typeof obj === 'number') return 'z.number()';
-        if (typeof obj === 'boolean') return 'z.boolean()';
-
-        if (Array.isArray(obj)) {
-          if (obj.length === 0) return 'z.array(z.any())';
-          return `z.array(${getZodType(obj[0])})`;
-        }
-
-        if (typeof obj === 'object') {
-          const lines = [];
-          for (const [k, v] of Object.entries(obj)) {
-            lines.push(`  ${k}: ${getZodType(v)}`);
+      function zodOf(shape, depth) {
+        const pad = '  '.repeat(depth);
+        const parts = [];
+        for (const k of shape.kinds) {
+          if (k === 'string' || k === 'number' || k === 'boolean') parts.push(`z.${k}()`);
+          else if (k === 'array') parts.push(`z.array(${shape.items && shape.items.kinds.size ? zodOf(shape.items, depth) : 'z.unknown()'})`);
+          else if (k === 'object') {
+            const lines = [...shape.keys].map(([key, e]) => `${pad}  ${propKey(key)}: ${zodOf(e.shape, depth + 1)}${e.count < shape.n ? '.optional()' : ''}`);
+            parts.push(`z.object({\n${lines.join(',\n')}\n${pad}})`);
           }
-          return `z.object({\n${lines.join(',\n')}\n})`;
         }
-
-        return 'z.any()';
+        let out = parts.length === 0 ? 'z.unknown()' : parts.length === 1 ? parts[0] : `z.union([${parts.join(', ')}])`;
+        if (shape.kinds.has('null')) out = parts.length ? `${out}.nullable()` : 'z.null()';
+        return out;
       }
 
-      return `import { z } from 'zod';\n\nexport const ${rootName} = ${getZodType(val)};\n\nexport type ${capitalize(rootName.replace('Schema', ''))} = z.infer<typeof ${rootName}>;`;
+      return `import { z } from 'zod';\n\nexport const ${rootName} = ${zodOf(addSample(newShape(), val), 0)};\n\nexport type ${capitalize(rootName.replace('Schema', ''))} = z.infer<typeof ${rootName}>;`;
     }
 
     function convert() {

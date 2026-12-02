@@ -11,7 +11,8 @@ function calcPct2(toolId) {
   const a = parseFloat(document.getElementById(`${toolId}_p2A`).value) || 0;
   const b = parseFloat(document.getElementById(`${toolId}_p2B`).value) || 0;
   if (b === 0) {
-    document.getElementById(`${toolId}_p2R`).textContent = '0';
+    // A share of 0 is undefined, not 0%.
+    document.getElementById(`${toolId}_p2R`).textContent = a === 0 ? '0' : '—';
     return;
   }
   const res = (a / b) * 100;

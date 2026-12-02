@@ -107,6 +107,21 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
       reader.readAsText(file);
     }
 
+    // Text cells that are plainly numbers become numbers. Kept as text: leading zeros (00501),
+    // long digit strings (account/card numbers lose precision past 15 digits), and anything else.
+    // decimalComma: in ;-separated (European) exports, "1,5" and "1.234,56" are European decimals.
+    function typeCsvCells(ws, decimalComma) {
+      Object.keys(ws).forEach((addr) => {
+        if (addr[0] === '!') return;
+        const cell = ws[addr];
+        if (!cell || typeof cell.v !== 'string') return;
+        let s = cell.v.trim();
+        if (decimalComma && /^-?\d{1,3}(\.\d{3})*(,\d+)?$|^-?\d+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+        if (!/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(s)) return;
+        ws[addr] = { t: 'n', v: Number(s) };
+      });
+    }
+
     function updateStats() {
       const text = input.value.trim();
       if (!text) {
@@ -145,7 +160,12 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
           parseOpt.FS = delimiter;
         }
 
-        const wb = XLSX.read(csvData, { type: 'string', ...parseOpt });
+        // raw: every cell stays text, then typeCsvCells turns only safe numbers into numbers, so
+        // zip codes / account numbers keep their leading zeros and "1,5" is never read as 15.
+        const wb = XLSX.read(csvData, { type: 'string', raw: true, ...parseOpt });
+        const firstLine = csvData.split('\n')[0];
+        const usedDelim = delimiter !== 'auto' ? delimiter : (firstLine.split(';').length > firstLine.split(',').length ? ';' : ',');
+        typeCsvCells(wb.Sheets[wb.SheetNames[0]], usedDelim === ';');
         const sheetName = (sheetNameInput.value || 'Sheet1').trim().slice(0, 31);
         
         // Rename first sheet if specified

@@ -1,12 +1,10 @@
 // Tool: random-name-picker
 // Random Picker
 function rollNumber(toolId) {
-  const min = parseInt(document.getElementById(`${toolId}_min`).value, 10) || 0;
-  const max = parseInt(document.getElementById(`${toolId}_max`).value, 10) || 0;
-  if (min > max) {
-    document.getElementById(`${toolId}_numRes`).textContent = 'Err';
-    return;
-  }
+  let min = parseInt(document.getElementById(`${toolId}_min`).value, 10) || 0;
+  let max = parseInt(document.getElementById(`${toolId}_max`).value, 10) || 0;
+  // Entered the wrong way round (min 9, max 3): roll between them anyway.
+  if (min > max) [min, max] = [max, min];
   const res = Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / (0xffffffff + 1)) * (max - min + 1)) + min;
   document.getElementById(`${toolId}_numRes`).textContent = res;
 }

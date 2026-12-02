@@ -1,44 +1,101 @@
 // Tool: markdown-preview (Offline Markdown Live Editor & HTML Renderer)
+// Block parser: fenced code, headings, blockquotes, GFM tables, task lists, ordered/unordered lists,
+// horizontal rules and paragraphs. Inline: code, links (safe protocols only), bold, italic, strikethrough.
 function parseMarkdownToHtml(md) {
   if (!md) return '';
-  let html = escapeHtml(md);
+  const stash = [];
+  const keep = (html) => `\u0000${stash.push(html) - 1}\u0000`;
+  const restore = (s) => s.replace(/\u0000(\d+)\u0000/g, (m, i) => stash[i]);
 
-  // Fenced Code blocks
-  html = html.replace(/```([a-zA-Z0-9_]*)\n([\s\S]*?)```/g, (match, lang, code) => {
-    return `<pre class="bg-workspace-bg p-3 rounded-lg border border-workspace-border overflow-x-auto text-xs font-mono text-emerald-400 my-2"><code>${code.trim()}</code></pre>`;
-  });
+  const inline = (text) => {
+    let s = escapeHtml(text);
+    s = s.replace(/`([^`]+)`/g, (m, c) => keep(`<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">${c}</code>`));
+    // Links: the URL may contain balanced parentheses, e.g. https://en.wikipedia.org/wiki/Foo_(bar)
+    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, href) => {
+      if (/^(https?:\/\/|mailto:|#|\/)/i.test(href)) {
+        return keep(`<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">`) + label + keep('</a>');
+      }
+      return label;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (m, a, b) => `<strong class="font-bold text-workspace-text">${a || b}</strong>`);
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em class="italic">$2</em>');
+    s = s.replace(/~~([^~]+)~~/g, '<del class="line-through text-workspace-muted">$1</del>');
+    return s;
+  };
 
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">$1</code>');
+  const lines = md.replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  const isTableSep = (row) => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(row || '');
+  const listRe = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  let para = [];
+  const flushPara = () => { if (para.length) { out.push(`<p class="my-2 leading-relaxed">${para.map(inline).join('<br>')}</p>`); para = []; } };
 
-  // Headers
-  html = html.replace(/^### (.*$)/gim, '<h3 class="text-sm font-bold text-workspace-text mt-3 mb-1">$1</h3>');
-  html = html.replace(/^## (.*$)/gim, '<h2 class="text-base font-bold text-workspace-text mt-4 mb-1.5 border-b border-workspace-border pb-1">$1</h2>');
-  html = html.replace(/^# (.*$)/gim, '<h1 class="text-lg font-extrabold text-workspace-text mt-4 mb-2 border-b border-workspace-border pb-1">$1</h1>');
-
-  // Blockquotes
-  html = html.replace(/^&gt; (.*$)/gim, '<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">$1</blockquote>');
-
-  // Bold & Italic
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-workspace-text">$1</strong>');
-  html = html.replace(/\*([^*]+)\*/g, '<em class="italic">$1</em>');
-
-  // Links (sanitize href to allow only safe protocols)
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, href) => {
-    const cleanHref = href.trim();
-    if (/^(https?:\/\/|mailto:|#|\/)/i.test(cleanHref)) {
-      return '<a href="' + cleanHref + '" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">' + label + '</a>';
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const fence = line.match(/^\s*```\s*([\w+-]*)\s*$/);
+    if (fence) {
+      flushPara();
+      const code = [];
+      while (++i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i]);
+      out.push(keep(`<pre class="bg-workspace-bg p-3 rounded-lg border border-workspace-border overflow-x-auto text-xs font-mono text-emerald-400 my-2"><code>${escapeHtml(code.join('\n'))}</code></pre>`));
+      continue;
     }
-    return label;
-  });
-
-  // Unordered Lists
-  html = html.replace(/^\s*-\s+(.*$)/gim, '<li class="ml-4 list-disc text-workspace-text">$1</li>');
-
-  // Paragraph line breaks
-  html = html.replace(/\n\n/g, '<div class="h-2"></div>');
-
-  return html;
+    if (!line.trim()) { flushPara(); continue; }
+    const h = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (h) {
+      flushPara();
+      const lvl = h[1].length;
+      const cls = lvl === 1 ? 'text-lg font-extrabold text-workspace-text mt-4 mb-2 border-b border-workspace-border pb-1'
+        : lvl === 2 ? 'text-base font-bold text-workspace-text mt-4 mb-1.5 border-b border-workspace-border pb-1'
+        : 'text-sm font-bold text-workspace-text mt-3 mb-1';
+      out.push(`<h${lvl} class="${cls}">${inline(h[2])}</h${lvl}>`);
+      continue;
+    }
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flushPara(); out.push('<hr class="my-3 border-workspace-border">'); continue; }
+    if (/^\s*>/.test(line)) {
+      flushPara();
+      const q = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''));
+      i--;
+      out.push(`<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">${q.map(inline).join('<br>')}</blockquote>`);
+      continue;
+    }
+    if (line.includes('|') && isTableSep(lines[i + 1])) {
+      flushPara();
+      const head = cells(line);
+      const aligns = cells(lines[i + 1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : 'left');
+      const th = head.map((c, k) => `<th class="px-2 py-1 border border-workspace-border font-bold" style="text-align:${aligns[k] || 'left'}">${inline(c)}</th>`).join('');
+      const body = [];
+      i += 2;
+      while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+        const r = cells(lines[i++]);
+        body.push('<tr>' + head.map((_, k) => `<td class="px-2 py-1 border border-workspace-border" style="text-align:${aligns[k] || 'left'}">${inline(r[k] || '')}</td>`).join('') + '</tr>');
+      }
+      i--;
+      out.push(`<table class="my-2 border-collapse text-xs"><thead><tr>${th}</tr></thead><tbody>${body.join('')}</tbody></table>`);
+      continue;
+    }
+    if (listRe.test(line)) {
+      flushPara();
+      const ordered = /^\s*\d/.test(line);
+      const items = [];
+      while (i < lines.length && listRe.test(lines[i]) && /^\s*\d/.test(lines[i]) === ordered) {
+        const text = lines[i++].match(listRe)[3];
+        const task = text.match(/^\[([ xX])\]\s+(.*)$/);
+        items.push(task
+          ? `<li class="list-none -ml-4"><input type="checkbox" disabled ${task[1] !== ' ' ? 'checked' : ''} class="mr-1.5 align-middle">${inline(task[2])}</li>`
+          : `<li>${inline(text)}</li>`);
+      }
+      i--;
+      const tag = ordered ? 'ol' : 'ul';
+      out.push(`<${tag} class="ml-5 my-2 ${ordered ? 'list-decimal' : 'list-disc'} text-workspace-text space-y-0.5">${items.join('')}</${tag}>`);
+      continue;
+    }
+    para.push(line.trim());
+  }
+  flushPara();
+  return restore(out.join('\n'));
 }
 
 function updateMarkdownView(toolId) {

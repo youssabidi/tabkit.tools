@@ -112,8 +112,9 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
       }
       try {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          stats.textContent = `${parsed.length} JSON objects detected`;
+        const records = findJsonRecords(parsed);
+        if (Array.isArray(parsed) || records.length > 1 || records[0] !== parsed) {
+          stats.textContent = `${records.length} JSON objects detected`;
         } else if (typeof parsed === 'object' && parsed !== null) {
           stats.textContent = `1 root object (${Object.keys(parsed).length} keys)`;
         }
@@ -153,7 +154,7 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
       status.textContent = 'Converting to Excel...';
       try {
         const XLSX = await ensureXlsx();
-        let records = Array.isArray(parsed) ? parsed : [parsed];
+        let records = findJsonRecords(parsed);
 
         // Flatten nested objects if present and sanitize cells
         records = records.map(item => {

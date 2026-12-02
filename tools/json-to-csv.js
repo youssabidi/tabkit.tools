@@ -112,7 +112,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
         throw new Error('Invalid JSON format: ' + e.message);
       }
 
-      let arr = Array.isArray(parsed) ? parsed : [parsed];
+      let arr = findJsonRecords(parsed);
       if (arr.length === 0) throw new Error('JSON array is empty.');
 
       const sep = sepSelect.value || '.';

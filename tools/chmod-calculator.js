@@ -112,7 +112,11 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
     }
 
     function applyOctal(val) {
-      if (!/^[0-7]{3}$/.test(val)) return;
+      // Flag digits like 8 or 9 instead of silently keeping the old permissions.
+      const valid = /^[0-7]{3}$/.test(val);
+      octalInput.classList.toggle('text-rose-400', !valid && val.length > 0);
+      octalInput.setAttribute('aria-invalid', String(!valid));
+      if (!valid) return;
       const digits = val.split('').map(Number);
       boxes.ur.checked = (digits[0] & 4) !== 0;
       boxes.uw.checked = (digits[0] & 2) !== 0;

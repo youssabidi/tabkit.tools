@@ -32,7 +32,8 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
             <label class="text-workspace-muted block mb-0.5">Render Resolution:</label>
             <select id="${toolId}_scaleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="1.5" selected>1.5x (Crisp Standard)</option>
-              <option value="2.0">2.0x (High-Res 300 DPI)</option>
+              <option value="2.0">2.0x (High-Res, 144 DPI)</option>
+              <option value="4.1667">4.17x (Print, 300 DPI)</option>
               <option value="1.0">1.0x (Standard Web)</option>
             </select>
           </div>

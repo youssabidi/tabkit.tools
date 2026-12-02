@@ -8,8 +8,21 @@ function detectCodeType(code) {
   return 'css';
 }
 
+// Swaps regions that must keep their exact text (CSS strings, <pre>, <textarea>, <script>, <style>)
+// for placeholders, so whitespace collapsing never touches them.
+// asTag: the placeholder looks like a tag (<\u0000N>) so the HTML whitespace rules treat it as one.
+function protectRegions(text, re, asTag) {
+  const saved = [];
+  const masked = text.replace(re, m => { const i = saved.push(m) - 1; return asTag ? `<\u0000${i}>` : `\u0000${i}\u0000`; });
+  const back = asTag ? /<\u0000(\d+)>/g : /\u0000(\d+)\u0000/g;
+  return { masked, restore: (out) => out.replace(back, (m, i) => saved[i]) };
+}
+const CSS_STRINGS = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g;
+const HTML_RAW_BLOCKS = /<(pre|textarea|script|style)\b[\s\S]*?<\/\1\s*>/gi;
+
 function minifyCss(css) {
-  return css
+  const { masked, restore } = protectRegions(css, CSS_STRINGS);
+  return restore(masked
     // Remove comments
     .replace(/\/\*[\s\S]*?\*\//g, '')
     // Normalize whitespace
@@ -22,11 +35,12 @@ function minifyCss(css) {
     .replace(/\b0(px|em|rem|%|in|cm|mm|pt|pc)\b/gi, '0')
     // Remove empty rules
     .replace(/[^{};]+\{\}/g, '')
-    .trim();
+    .trim());
 }
 
 function beautifyCss(css) {
-  let clean = css
+  const { masked, restore } = protectRegions(css, CSS_STRINGS);
+  let clean = masked
     .replace(/\/\*[\s\S]*?\*\//g, m => '\n' + m.trim() + '\n')
     .replace(/\s+/g, ' ')
     .replace(/\s*\{\s*/g, ' {\n  ')
@@ -35,24 +49,25 @@ function beautifyCss(css) {
     .replace(/\n\s*\n/g, '\n');
 
   // Fix lines ending with extra spaces or indented closing braces
-  return clean
+  return restore(clean
     .split('\n')
     .map(l => l.trimRight())
     .join('\n')
     .replace(/\n\s*;\n/g, ';\n')
     .replace(/\n\s*\}/g, '\n}')
-    .trim();
+    .trim());
 }
 
 function minifyHtml(html) {
-  return html
+  const { masked, restore } = protectRegions(html, HTML_RAW_BLOCKS, true);
+  return restore(masked
     // Remove standard comments (keep conditional comments)
     .replace(/<!--(?!\s*\[if)[\s\S]*?-->/g, '')
     // Collapse whitespace between tags
     .replace(/>\s+</g, '><')
     // Collapse multi-spaces within tags or text
     .replace(/\s{2,}/g, ' ')
-    .trim();
+    .trim());
 }
 
 function beautifyHtml(html) {
@@ -62,7 +77,9 @@ function beautifyHtml(html) {
   const indent = '  ';
 
   // Tokenize tags and text content
-  const tokens = html.replace(/>\s*</g, '><').match(/<[^>]+>|[^<]+/g) || [];
+  // Raw blocks (<pre>, <script>...) stay one untouched token.
+  const { masked, restore } = protectRegions(html, HTML_RAW_BLOCKS, true);
+  const tokens = masked.replace(/>\s*</g, '><').match(/<[^>]+>|[^<]+/g) || [];
 
   tokens.forEach(token => {
     token = token.trim();
@@ -75,7 +92,7 @@ function beautifyHtml(html) {
     } else if (token.startsWith('<') && !token.startsWith('<!') && !token.startsWith('<?')) {
       const tagNameMatch = token.match(/<([a-zA-Z0-9\-]+)/);
       const tagName = tagNameMatch ? tagNameMatch[1].toLowerCase() : '';
-      const isSelfClosing = token.endsWith('/>') || voidTags.has(tagName);
+      const isSelfClosing = token.endsWith('/>') || voidTags.has(tagName) || token.startsWith('<\u0000');
 
       formatted += '\n' + indent.repeat(indentLevel) + token;
       if (!isSelfClosing) {
@@ -91,7 +108,7 @@ function beautifyHtml(html) {
     }
   });
 
-  return formatted.trim();
+  return restore(formatted.trim());
 }
 
 function processMinifier(toolId, action) {

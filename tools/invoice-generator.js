@@ -184,7 +184,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           <td class="py-1.5 px-1">
             <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" />
           </td>
-          <td class="py-1.5 px-3 text-right font-mono tabular-nums font-bold text-workspace-accent">
+          <td class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-bold text-workspace-accent">
             ${escapeHtml(curr)}${Number(lineTotal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </td>
           <td class="py-1.5 px-1 text-center">
@@ -204,10 +204,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         sub += (Number(i.qty) || 0) * (Number(i.rate) || 0);
       });
 
+      // Discount comes off before tax, as on a normal invoice.
       const tRate = Number(taxRate.value) || 0;
-      const taxAmt = (sub * tRate) / 100;
-      const discAmt = Number(discount.value) || 0;
-      const total = Math.max(0, sub + taxAmt - discAmt);
+      const discAmt = Math.min(Number(discount.value) || 0, sub);
+      const taxAmt = ((sub - discAmt) * tRate) / 100;
+      const total = Math.max(0, sub - discAmt + taxAmt);
 
       subtotalEl.textContent = `${curr}${sub.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       taxAmountEl.textContent = `${curr}${taxAmt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -221,7 +222,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       if (e.target.classList.contains('item-desc')) items[idx].desc = e.target.value;
       if (e.target.classList.contains('item-qty')) items[idx].qty = Number(e.target.value) || 0;
       if (e.target.classList.contains('item-rate')) items[idx].rate = Number(e.target.value) || 0;
-      renderItems();
+      // Update this row's total in place: re-rendering the table would drop focus after every keystroke.
+      const totalCell = e.target.closest('tr') && e.target.closest('tr').querySelector('.line-total');
+      if (totalCell) {
+        const lineTotal = (Number(items[idx].qty) || 0) * (Number(items[idx].rate) || 0);
+        totalCell.textContent = `${currency.value}${lineTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+      calculateTotals();
     });
 
     itemsTbody.addEventListener('click', (e) => {
@@ -271,9 +278,9 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         const endRow = startRow + items.length - 1;
         aoa.push(['']);
         aoa.push(['', '', '', 'Subtotal:', { f: `SUM(E${startRow}:E${endRow})` }]);
-        aoa.push(['', '', '', `Tax (${taxRate.value}%):`, { f: `E${endRow + 2}*${Number(taxRate.value) / 100}` }]);
         aoa.push(['', '', '', 'Discount:', Number(discount.value) || 0]);
-        aoa.push(['', '', '', 'TOTAL DUE:', { f: `E${endRow + 2}+E${endRow + 3}-E${endRow + 4}` }]);
+        aoa.push(['', '', '', `Tax (${Number(taxRate.value) || 0}%):`, { f: `(E${endRow + 2}-E${endRow + 3})*${(Number(taxRate.value) || 0) / 100}` }]);
+        aoa.push(['', '', '', 'TOTAL DUE:', { f: `E${endRow + 2}-E${endRow + 3}+E${endRow + 4}` }]);
         aoa.push(['']);
         aoa.push(['Notes & Terms:']);
         aoa.push([notes.value]);

@@ -19,8 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=647ad03b" />
-  <script src="utils.js?v=e0c260be"></script>
+  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <script src="utils.js?v=25750eda"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -354,16 +354,21 @@
   <tabkit-footer></tabkit-footer>
 
   <script>
+    // Uniform integer in [0, n) from the Web Crypto API, rejecting the biased tail.
+    function secureRandomInt(n) {
+      const limit = Math.floor(0x100000000 / n) * n;
+      const buf = new Uint32Array(1);
+      do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return buf[0] % n;
+    }
+
     function rollNumber() {
-      const min = parseInt(document.getElementById('rnd_min').value) || 0;
-      const max = parseInt(document.getElementById('rnd_max').value) || 0;
+      let min = parseInt(document.getElementById('rnd_min').value) || 0;
+      let max = parseInt(document.getElementById('rnd_max').value) || 0;
+      // Entered the wrong way round (min 9, max 3): roll between them anyway.
+      if (min > max) [min, max] = [max, min];
       
-      if (min > max) {
-        document.getElementById('rnd_numRes').textContent = 'Err';
-        return;
-      }
-      
-      const res = Math.floor(Math.random() * (max - min + 1)) + min;
+      const res = secureRandomInt(max - min + 1) + min;
       
       // Fun little animation
       const el = document.getElementById('rnd_numRes');
@@ -384,7 +389,7 @@
       }
       
       el.classList.replace('text-workspace-danger', 'text-workspace-accent');
-      const res = list[Math.floor(Math.random() * list.length)];
+      const res = list[secureRandomInt(list.length)];
       
       el.classList.add('scale-105', 'text-white');
       el.textContent = res;

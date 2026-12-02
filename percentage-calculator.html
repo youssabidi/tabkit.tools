@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=647ad03b" />
+  <link rel="stylesheet" href="styles.css?v=0ae952be" />
   <!-- JSON-LD SEO Structured Data -->
   <script type="application/ld+json">
   {
@@ -123,7 +123,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=e0c260be"></script>
+  <script src="utils.js?v=25750eda"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -365,8 +365,9 @@
     function calcPct2() {
       const a = parseFloat(document.getElementById('p2A').value) || 0;
       const b = parseFloat(document.getElementById('p2B').value) || 0;
-      let res = 0;
-      if (b !== 0) res = (a / b) * 100;
+      // A share of 0 is undefined, not 0%.
+      if (b === 0) { document.getElementById('p2R').textContent = a === 0 ? '0' : '—'; return; }
+      const res = (a / b) * 100;
       document.getElementById('p2R').textContent = Number.isInteger(res) ? res : res.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
     }
     

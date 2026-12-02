@@ -39,43 +39,97 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
 
     let activeLang = 'fetch';
 
+    // Splits a shell command into arguments the way bash does: '...' is literal, "..." allows \" and \\,
+    // a backslash outside quotes escapes the next char, and "\<newline>" continues the line.
+    function shellSplit(str) {
+      const args = [];
+      let cur = '', inArg = false, i = 0;
+      while (i < str.length) {
+        const c = str[i];
+        if (c === "'") { const end = str.indexOf("'", i + 1); const stop = end < 0 ? str.length : end; cur += str.slice(i + 1, stop); i = stop + 1; inArg = true; continue; }
+        if (c === '"') {
+          i++;
+          while (i < str.length && str[i] !== '"') {
+            if (str[i] === '\\' && /["\\$`\n]/.test(str[i + 1] || '')) { if (str[i + 1] !== '\n') cur += str[i + 1]; i += 2; }
+            else cur += str[i++];
+          }
+          i++; inArg = true; continue;
+        }
+        if (c === '\\') { if (str[i + 1] !== '\n' && str[i + 1] !== undefined) { cur += str[i + 1]; inArg = true; } i += 2; continue; }
+        if (/\s/.test(c)) { if (inArg) { args.push(cur); cur = ''; inArg = false; } i++; continue; }
+        cur += c; inArg = true; i++;
+      }
+      if (inArg) args.push(cur);
+      return args;
+    }
+
+    function hasHeader(headers, name) {
+      return Object.keys(headers).some(k => k.toLowerCase() === name);
+    }
+
     function parseCurl(str) {
       if (!str) return null;
-      let cleaned = str.trim().replace(/\\\n/g, ' ').replace(/\s+/g, ' ');
-      if (!cleaned.toLowerCase().startsWith('curl')) return null;
+      // Windows cmd uses ^ for line continuation.
+      const args = shellSplit(str.trim().replace(/\r\n/g, '\n').replace(/\^\n/g, ' '));
+      if (!args.length || args[0].toLowerCase() !== 'curl') return null;
 
-      let method = 'GET';
+      let method = null;
       let url = '';
       const headers = {};
-      let body = null;
-
-      // Extract URL
-      const urlMatch = cleaned.match(/curl\s+(?:-[^\s]+\s+)*['"]?(https?:\/\/[^\s'"]+)['"]?/i) ||
-                       cleaned.match(/['"](https?:\/\/[^\s'"]+)['"]/i);
-      if (urlMatch) url = urlMatch[1];
-
-      // Extract Method
-      const methodMatch = cleaned.match(/(?:-X|--request)\s+['"]?([A-Z]+)['"]?/i);
-      if (methodMatch) method = methodMatch[1].toUpperCase();
-
-      // Extract Headers
-      const headerRegex = /(?:-H|--header)\s+['"]([^'"]+)['"]/gi;
-      let hMatch;
-      while ((hMatch = headerRegex.exec(cleaned)) !== null) {
-        const parts = hMatch[1].split(':');
-        if (parts.length >= 2) {
-          headers[parts[0].trim()] = parts.slice(1).join(':').trim();
+      const data = [];
+      let forceGet = false;
+      for (let i = 1; i < args.length; i++) {
+        const a = args[i];
+        const next = () => args[++i] || '';
+        if (a === '-X' || a === '--request') method = next().toUpperCase();
+        else if (/^-X[A-Z]+$/i.test(a)) method = a.slice(2).toUpperCase();
+        else if (a === '-H' || a === '--header') {
+          const h = next();
+          const idx = h.indexOf(':');
+          if (idx > 0) headers[h.slice(0, idx).trim()] = h.slice(idx + 1).trim();
         }
+        else if (['-d', '--data', '--data-raw', '--data-binary', '--data-ascii', '--data-urlencode'].includes(a)) data.push(next());
+        else if (a === '--json') {
+          data.push(next());
+          if (!hasHeader(headers, 'content-type')) headers['Content-Type'] = 'application/json';
+          if (!hasHeader(headers, 'accept')) headers['Accept'] = 'application/json';
+        }
+        else if (a === '-u' || a === '--user') headers['Authorization'] = 'Basic ' + btoa(unescape(encodeURIComponent(next())));
+        else if (a === '-A' || a === '--user-agent') headers['User-Agent'] = next();
+        else if (a === '-b' || a === '--cookie') headers['Cookie'] = next();
+        else if (a === '-e' || a === '--referer') headers['Referer'] = next();
+        else if (a === '--url') url = next();
+        else if (a === '-G' || a === '--get') forceGet = true;
+        else if (['-o', '--output', '-w', '--write-out', '-m', '--max-time', '--connect-timeout', '-x', '--proxy', '-F', '--form', '--retry'].includes(a)) next();
+        else if (!a.startsWith('-') && !url) url = a;
       }
+      if (!url) return null;
+      if (!/^https?:\/\//i.test(url)) url = 'http://' + url;
 
-      // Extract Data / Body
-      const dataMatch = cleaned.match(/(?:-d|--data|--data-raw|--data-binary)\s+['"]([\s\S]*?)['"](?:\s+-[a-zA-Z]|\s*$)/i);
-      if (dataMatch) {
-        body = dataMatch[1];
-        if (method === 'GET') method = 'POST';
-      }
-
+      let body = data.length ? data.join('&') : null;
+      if (forceGet && body) { url += (url.includes('?') ? '&' : '?') + body; body = null; }
+      if (!method) method = body ? 'POST' : 'GET';
       return { method, url, headers, body };
+    }
+
+    // JSON value -> Python literal (None/True/False instead of null/true/false).
+    function toPython(v, indent = '') {
+      if (v === null) return 'None';
+      if (v === true) return 'True';
+      if (v === false) return 'False';
+      if (typeof v === 'number' || typeof v === 'string') return JSON.stringify(v);
+      const inner = indent + '    ';
+      if (Array.isArray(v)) return v.length ? `[\n${v.map(x => inner + toPython(x, inner)).join(',\n')}\n${indent}]` : '[]';
+      const keys = Object.keys(v);
+      return keys.length ? `{\n${keys.map(k => `${inner}${JSON.stringify(k)}: ${toPython(v[k], inner)}`).join(',\n')}\n${indent}}` : '{}';
+    }
+
+    function parseJsonBody(body) {
+      try { return { ok: true, value: JSON.parse(body) }; } catch (e) { return { ok: false }; }
+    }
+
+    function goString(s) {
+      return s.includes('`') ? JSON.stringify(s) : '`' + s + '`';
     }
 
     function generateCode(parsed, lang) {
@@ -103,7 +157,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
             JSON.parse(body);
             code += `  body: JSON.stringify(${body})\n`;
           } catch(e) {
-            code += `  body: "${body.replace(/"/g, '\\"')}"\n`;
+            code += `  body: ${JSON.stringify(body)}\n`;
           }
         }
         code += `})\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => console.error(err));`;
@@ -120,7 +174,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
             JSON.parse(body);
             code += `  data: ${body}\n`;
           } catch(e) {
-            code += `  data: "${body.replace(/"/g, '\\"')}"\n`;
+            code += `  data: ${JSON.stringify(body)}\n`;
           }
         }
         code += `})\n  .then(response => console.log(response.data))\n  .catch(error => console.error(error));`;
@@ -128,30 +182,27 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       }
 
       if (lang === 'python') {
-        let code = `import requests\n\nurl = "${url}"\n`;
-        if (Object.keys(headers).length) {
-          code += `headers = ${JSON.stringify(headers, null, 4)}\n`;
-        }
-        if (body) {
-          try {
-            JSON.parse(body);
-            code += `data = ${body}\n`;
-          } catch(e) {
-            code += `data = "${body.replace(/"/g, '\\"')}"\n`;
-          }
-        }
-        code += `\nresponse = requests.${method.toLowerCase()}(url`;
-        if (Object.keys(headers).length) code += `, headers=headers`;
-        if (body) {
-          const isJson = (headers['Content-Type'] || '').toLowerCase().includes('json');
-          code += isJson ? ', json=data' : ', data=data';
-        }
-        code += `)\nprint(response.json())`;
+        const json = body ? parseJsonBody(body) : { ok: false };
+        let code = `import requests\n\nurl = ${JSON.stringify(url)}\n`;
+        if (Object.keys(headers).length) code += `headers = ${toPython(headers)}\n`;
+        if (body) code += `data = ${json.ok ? toPython(json.value) : JSON.stringify(body)}\n`;
+        code += `\nresponse = requests.request(${JSON.stringify(method)}, url`;
+        if (Object.keys(headers).length) code += ', headers=headers';
+        if (body) code += json.ok ? ', json=data' : ', data=data';
+        code += ')\nprint(response.text)';
         return code;
       }
 
       if (lang === 'go') {
-        return `package main\n\nimport (\n  "fmt"\n  "net/http"\n  "io"\n)\n\nfunc main() {\n  req, _ := http.NewRequest("${method}", "${url}", nil)\n  res, _ := http.DefaultClient.Do(req)\n  defer res.Body.Close()\n  body, _ := io.ReadAll(res.Body)\n  fmt.Println(string(body))\n}`;
+        const lines = ['package main', '', 'import (', '  "fmt"', '  "io"', '  "net/http"'];
+        if (body) lines.push('  "strings"');
+        lines.push(')', '', 'func main() {');
+        if (body) lines.push(`  body := strings.NewReader(${goString(body)})`);
+        lines.push(`  req, err := http.NewRequest(${JSON.stringify(method)}, ${JSON.stringify(url)}, ${body ? 'body' : 'nil'})`);
+        lines.push('  if err != nil {', '    panic(err)', '  }');
+        for (const [k, v] of Object.entries(headers)) lines.push(`  req.Header.Set(${JSON.stringify(k)}, ${JSON.stringify(v)})`);
+        lines.push('', '  res, err := http.DefaultClient.Do(req)', '  if err != nil {', '    panic(err)', '  }', '  defer res.Body.Close()', '  out, _ := io.ReadAll(res.Body)', '  fmt.Println(string(out))', '}');
+        return lines.join('\n');
       }
 
       return '';

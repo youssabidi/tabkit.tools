@@ -9,7 +9,10 @@ function updateColorConverter(toolId, source) {
   if (!hexInput || !rgbInput || !hslInput || !picker) return;
 
   let hex = source === 'picker' ? picker.value : hexInput.value;
+  hex = hex.trim();
   if (!hex.startsWith('#')) hex = '#' + hex;
+  // CSS shorthand: #f0a -> #ff00aa
+  if (/^#[0-9A-F]{3}$/i.test(hex)) hex = '#' + hex.slice(1).split('').map(c => c + c).join('');
 
   if (/^#[0-9A-F]{6}$/i.test(hex)) {
     if (source !== 'hex') hexInput.value = hex.toUpperCase();

@@ -45,9 +45,60 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
 
     let activeType = 'svg';
 
+    // Editor namespaces that never affect rendering (Inkscape, Sodipodi, Illustrator, Sketch, Figma...).
+    const EDITOR_NS = /inkscape|sodipodi|adobe|illustrator|sketch|figma|serif|vectornator|bohemiancoding|\/ns\/(?:extend|ai|graphs|vars|imrep|sfw|pgf)/i;
+    const NUMERIC_ATTRS = /^(d|points|viewBox|transform|x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height|offset|stroke-width|font-size|opacity|fill-opacity|stroke-opacity)$/;
+    // 1.500000 -> 1.5, 0.12345678 -> 0.123, 3.0 -> 3, -0.000 -> 0
+    const trimNumbers = (v) => v.replace(/-?\d*\.\d+(?:e-?\d+)?/gi, (n) => {
+      const x = parseFloat(n);
+      if (!isFinite(x)) return n;
+      const r = Math.round(x * 1000) / 1000;
+      return String(Object.is(r, -0) ? 0 : r).replace(/^(-?)0\./, '$1.');
+    });
+
+    function optimizeDom(raw) {
+      const doc = new DOMParser().parseFromString(raw, 'image/svg+xml');
+      const svg = doc.documentElement;
+      if (!svg || svg.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return null;
+      const editorPrefixes = new Set();
+      for (const a of [...svg.attributes]) {
+        if (a.name.startsWith('xmlns:') && EDITOR_NS.test(a.value)) { editorPrefixes.add(a.name.slice(6)); svg.removeAttribute(a.name); }
+      }
+      const isEditor = (name) => name.includes(':') && (editorPrefixes.has(name.split(':')[0]) || /^(sodipodi|inkscape|sketch|figma|i|x|graph)$/.test(name.split(':')[0]));
+      const walk = (el) => {
+        for (const child of [...el.childNodes]) {
+          if (child.nodeType === 8 || child.nodeType === 7) { child.remove(); continue; }
+          if (child.nodeType !== 1) continue;
+          if (child.localName === 'metadata' || isEditor(child.nodeName)) { child.remove(); continue; }
+          for (const a of [...child.attributes]) {
+            if (isEditor(a.name)) child.removeAttribute(a.name);
+            else if (NUMERIC_ATTRS.test(a.name)) child.setAttribute(a.name, trimNumbers(a.value));
+          }
+          walk(child);
+          // Drop empty groups and <defs>; a plain <g> with no attributes is just a wrapper.
+          if ((child.localName === 'g' || child.localName === 'defs') && !child.children.length && !child.textContent.trim()) child.remove();
+          else if (child.localName === 'g' && !child.attributes.length) { while (child.firstChild) el.insertBefore(child.firstChild, child); child.remove(); }
+        }
+      };
+      for (const a of [...svg.attributes]) {
+        if (isEditor(a.name)) svg.removeAttribute(a.name);
+        else if (NUMERIC_ATTRS.test(a.name)) svg.setAttribute(a.name, trimNumbers(a.value));
+      }
+      walk(svg);
+      // Remove xmlns:prefix declarations nothing uses any more.
+      const text = new XMLSerializer().serializeToString(svg);
+      for (const a of [...svg.attributes]) {
+        if (!a.name.startsWith('xmlns:')) continue;
+        const p = a.name.slice(6);
+        if (!new RegExp(`[<\\s]${p}:`).test(text.replace(/xmlns:[\w-]+="[^"]*"/g, ''))) svg.removeAttribute(a.name);
+      }
+      return new XMLSerializer().serializeToString(svg);
+    }
+
     function cleanSvg(raw) {
       if (!raw) return '';
       let s = raw.trim();
+      try { s = optimizeDom(s) || s; } catch (e) { /* fall back to the text-only cleanup below */ }
       // Remove xml header and doctype
       s = s.replace(/<\?xml[\s\S]*?\?>/gi, '');
       s = s.replace(/<!DOCTYPE[\s\S]*?>/gi, '');

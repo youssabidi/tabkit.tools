@@ -449,6 +449,28 @@ if (typeof document !== 'undefined') {
 // Excel stores dates as day counts (46327 = 2026-11-01). Read workbooks with { cellDates: true },
 // then call this so date cells come out as "2026-11-01" (plus time when there is one)
 // instead of raw serial numbers in JSON, Markdown, CSV and previews.
+// API responses usually wrap the rows: {"data":[...]}, {"results":[...], "count": 3}. Use the
+// wrapped array of objects as the rows instead of writing the whole response into one cell.
+function findJsonRecords(parsed) {
+  if (Array.isArray(parsed)) return parsed;
+  if (!parsed || typeof parsed !== 'object') return [parsed];
+  const isRows = (v) => Array.isArray(v) && v.length > 0 && v.every(x => x && typeof x === 'object' && !Array.isArray(x));
+  const keys = Object.keys(parsed).filter(k => isRows(parsed[k]));
+  if (keys.length === 1) return parsed[keys[0]];
+  const preferred = keys.find(k => /^(data|rows|items|results|records|entries|list)$/i.test(k));
+  if (preferred) return parsed[preferred];
+  if (keys.length === 0) {
+    // One level deeper: {"data": {"items": [...]}}
+    for (const v of Object.values(parsed)) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) {
+        const inner = Object.keys(v).filter(k => isRows(v[k]));
+        if (inner.length === 1) return v[inner[0]];
+      }
+    }
+  }
+  return [parsed];
+}
+
 function excelDatesToText(sheet) {
   const pad = (n) => String(n).padStart(2, '0');
   Object.keys(sheet || {}).forEach((addr) => {

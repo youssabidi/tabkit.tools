@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=647ad03b" />
+  <link rel="stylesheet" href="styles.css?v=0ae952be" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,7 +121,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=e0c260be"></script>
+  <script src="utils.js?v=25750eda"></script>
   <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -369,8 +369,11 @@
       const preview = document.getElementById('col_preview');
       
       let hex = source === 'picker' ? picker.value : hexInput.value;
+      hex = hex.trim();
       if (!hex.startsWith('#')) hex = '#' + hex;
-      
+      // CSS shorthand: #f0a -> #ff00aa
+      if (/^#[0-9A-F]{3}$/i.test(hex)) hex = '#' + hex.slice(1).split('').map(c => c + c).join('');
+
       // Simple 6-char hex validation
       if (/^#[0-9A-F]{6}$/i.test(hex)) {
         if (source !== 'hex') hexInput.value = hex.toUpperCase();
