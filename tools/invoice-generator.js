@@ -145,10 +145,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
 
     // Set default dates
     const now = new Date();
-    issueDate.value = now.toISOString().split('T')[0];
+    const localIso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    issueDate.value = localIso(now);
     const due = new Date();
     due.setDate(now.getDate() + 14);
-    dueDate.value = due.toISOString().split('T')[0];
+    dueDate.value = localIso(due);
 
     let items = [
       { desc: 'Frontend Development & UI Polish', qty: 40, rate: 75 },

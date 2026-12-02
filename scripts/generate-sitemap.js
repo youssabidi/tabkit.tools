@@ -24,6 +24,19 @@ const SUPPORT_PAGES = {
 };
 
 const today = new Date().toISOString().split('T')[0];
+const { execSync } = require('child_process');
+
+// Real last-change date per page (page + its tool script), so Google sees which pages changed.
+// Uncommitted edits count as today.
+function lastmodOf(paths) {
+  const existing = paths.filter(p => fs.existsSync(p));
+  try {
+    if (execSync(`git status --porcelain -- ${existing.join(' ')}`).toString().trim()) return today;
+    return execSync(`git log -1 --format=%cs -- ${existing.join(' ')}`).toString().trim() || today;
+  } catch (e) {
+    return today;
+  }
+}
 
 const files = fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== '404.html');
 const entries = [];
@@ -31,7 +44,7 @@ const entries = [];
 // 1. Root page
 entries.push({
   url: 'https://tabkit.tools/',
-  lastmod: today,
+  lastmod: lastmodOf(['index.html']),
   changefreq: 'daily',
   priority: '1.0'
 });
@@ -42,7 +55,7 @@ Object.keys(SUPPORT_PAGES).forEach(page => {
     const slug = page.replace('.html', '');
     entries.push({
       url: `https://tabkit.tools/${slug}`,
-      lastmod: today,
+      lastmod: lastmodOf([page]),
       changefreq: SUPPORT_PAGES[page].freq,
       priority: SUPPORT_PAGES[page].priority
     });
@@ -66,7 +79,7 @@ files.forEach(f => {
   const isHighPri = HIGH_PRIORITY_TOOLS.includes(slug);
   entries.push({
     url: expectedUrl,
-    lastmod: today,
+    lastmod: lastmodOf([f, `tools/${slug}.js`]),
     changefreq: isHighPri ? 'daily' : 'weekly',
     priority: isHighPri ? '0.9' : '0.8'
   });

@@ -98,7 +98,7 @@ const category3Data = {
       ['Error Diagnostics', 'Exact line and column indicators for syntax errors', 'Generic "SyntaxError: Unexpected token" message'],
       ['Formatting Styles', 'Pretty-print (2 spaces, 4 spaces, tabs) and Compact/Minified', 'Fixed single-indent formatting'],
       ['Large File Performance', 'Optimized virtualized rendering for 10MB+ datasets', 'Browser freeze or crash on large files'],
-      ['Data Confidentiality', '100% Client-Side memory sandbox; zero telemetry', 'Transmitted to cloud server with potential logging']
+      ['Data Confidentiality', '100% Client-Side memory sandbox; nothing uploaded', 'Transmitted to cloud server with potential logging']
     ],
     pitfalls: [
       {

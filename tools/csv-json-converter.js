@@ -1,4 +1,47 @@
 // Tool: csv-json-converter (Bi-directional CSV & JSON Data Converter)
+// RFC 4180: quoted fields may hold the delimiter, newlines and "" escaped quotes.
+function parseCsvRows(text, delimiter) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false;
+      } else field += c;
+    } else if (c === '"' && field.trim() === '') { field = ''; inQuotes = true; }
+    else if (c === delimiter) { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += c;
+  }
+  row.push(field); rows.push(row);
+  return rows;
+}
+
+// Delimiter = the one found most often in the first line, outside quotes.
+function detectCsvDelimiter(text) {
+  const firstLine = (text.match(/^[^\r\n]*/) || [''])[0].replace(/"[^"]*"/g, '');
+  let best = ',', bestCount = 0;
+  for (const d of [',', '\t', ';', '|']) {
+    const n = firstLine.split(d).length - 1;
+    if (n > bestCount) { best = d; bestCount = n; }
+  }
+  return best;
+}
+
+// Numbers only when they read back the same, so zip codes (00123), long IDs and "1e5" stay text.
+function csvCellValue(raw) {
+  const v = raw.trim();
+  if (v === '') return '';
+  if (/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(v)) return Number(v);
+  const low = v.toLowerCase();
+  if (low === 'true') return true;
+  if (low === 'false') return false;
+  return v;
+}
+
 function convertCsvToJsonTool(toolId) {
   const input = document.getElementById(`${toolId}_input`);
   const output = document.getElementById(`${toolId}_output`);
@@ -30,28 +73,21 @@ function convertCsvToJsonTool(toolId) {
     }
 
     // CSV to JSON
-    const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
-    if (lines.length < 2) {
+    const delimiter = detectCsvDelimiter(raw);
+    const rows = parseCsvRows(raw, delimiter).filter(r => r.some(c => c.trim() !== ''));
+    if (rows.length < 2) {
       if (typeof showToast !== 'undefined') showToast('Please enter at least header + 1 row', 'error');
       return;
     }
 
-    // Detect delimiter
-    const headerLine = lines[0];
-    const delimiter = headerLine.includes('\t') ? '\t' : (headerLine.includes(';') ? ';' : ',');
-    const headers = headerLine.split(delimiter).map(h => h.trim().replace(/^["']|["']$/g, ''));
-
+    const headers = rows[0].map(h => h.trim());
     const result = [];
-    for (let i = 1; i < lines.length; i++) {
-      const parts = lines[i].split(delimiter).map(p => p.trim().replace(/^["']|["']$/g, ''));
+    for (let i = 1; i < rows.length; i++) {
+      const parts = rows[i];
       const obj = {};
       headers.forEach((h, idx) => {
         if (h === '__proto__' || h === 'constructor' || h === 'prototype') return;
-        let val = parts[idx] !== undefined ? parts[idx] : '';
-        if (!isNaN(val) && val !== '') val = Number(val);
-        else if (val.toLowerCase() === 'true') val = true;
-        else if (val.toLowerCase() === 'false') val = false;
-        obj[h] = val;
+        obj[h] = csvCellValue(parts[idx] !== undefined ? parts[idx] : '');
       });
       result.push(obj);
     }

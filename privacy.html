@@ -7,8 +7,8 @@
   <title>Privacy Policy &amp; Data Security Commitment | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
-  <meta name="description" content="TabKit Tools is built on a strict privacy architecture: 100% client-side computation, zero server telemetry, zero cookies, and zero cloud data storage." />
-  <meta name="keywords" content="privacy policy, data security, zero telemetry, local-first tools, client-side privacy, offline utilities privacy" />
+  <meta name="description" content="TabKit Tools privacy: 100% client-side computation, no uploads, no cloud storage of your files. Ads and page-view analytics are disclosed here." />
+  <meta name="keywords" content="privacy policy, data security, no uploads, local-first tools, client-side privacy, offline utilities privacy" />
   <link rel="canonical" href="https://tabkit.tools/privacy" />
 
   <!-- OpenGraph & Twitter SEO -->
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=f6eae6dd" />
+  <link rel="stylesheet" href="styles.css?v=647ad03b" />
   
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -73,10 +73,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does TabKit use tracking cookies or session telemetry?",
+          "name": "Does TabKit use cookies or analytics?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No tracking cookies or analytics telemetry scripts are used. Browser localStorage is utilized solely for functional preferences such as pinned workbench tools and visual settings."
+            "text": "TabKit itself sets no cookies. Google AdSense uses advertising cookies to serve ads, and Cloudflare Web Analytics counts page views without cookies. Browser localStorage holds only your preferences, such as pinned tools and theme."
           }
         },
         {
@@ -95,7 +95,7 @@
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="components.js?v=5e1b4352"></script>
+  <script src="components.js?v=092c3f7d"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   <!-- Social & OpenGraph Meta -->
@@ -203,7 +203,7 @@
               <strong>User Choice &amp; Opt-Out Options:</strong> Users may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">Google Ads Settings</a>. You may also opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">AboutAds.info Choices</a> or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">European Interactive Digital Advertising Alliance (EDAA)</a>.
             </li>
             <li>
-              <strong>Isolation from Tool Data:</strong> Google AdSense runs strictly within sandboxed iframes. Advertisers and advertising scripts have zero access to the data, text payloads, tokens, passwords, or files you process inside TabKit's local client-side tools.
+              <strong>Isolation from Tool Data:</strong> TabKit never passes the data, text, tokens, passwords, or files you process to advertising or analytics scripts, and nothing you process is uploaded.
             </li>
           </ul>
         </div>
@@ -221,6 +221,9 @@
           <li><strong>Workspace Decks:</strong> Storing which tools you have pinned to your active deck and custom deck names.</li>
           <li><strong>Theme &amp; Layout:</strong> Remembering your card width toggles (1 column vs 2 columns) and visual preferences.</li>
         </ul>
+        <p>
+          <strong>Page-view analytics:</strong> We use Cloudflare Web Analytics to count page views and page load speed. It sets no cookies, does not fingerprint you, and never sees what you type or upload into a tool. Advertising cookies set by Google AdSense are described in section 03.
+        </p>
         <p>
           You have full control over this data. You can inspect it directly in your browser's Developer Tools, export a complete JSON backup at any time, or click <em>Reset Workspace</em> to wipe it completely.
         </p>

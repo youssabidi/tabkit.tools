@@ -1,15 +1,8 @@
-const CACHE_NAME = 'tabkit-v36';
-const ASSETS_TO_CACHE = [
-  '/',
-  '/styles.css',
-  '/components.js',
-  '/utils.js',
-  '/registry.js',
-  '/pdf-lib.min.js',
-  '/pdf-encrypt.min.js',
-  '/xlsx.full.min.js',
-  '/cities.min.json'
-];
+const CACHE_NAME = 'tabkit-v37';
+// Only the home page is precached. Pages load styles/scripts with ?v=<hash> URLs and the big libraries
+// (xlsx, pdf-lib, cities) only when a tool needs them; both are cached on first use below.
+// Precaching them made every first visit download ~570 KB the visitor might never use.
+const ASSETS_TO_CACHE = ['/'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

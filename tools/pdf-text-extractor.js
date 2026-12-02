@@ -75,6 +75,7 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
         if (window.pdfjsLib) return resolve(window.pdfjsLib);
         const script = document.createElement('script');
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.integrity = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'; script.crossOrigin = 'anonymous';
         script.onload = async () => {
           try {
             const t = await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js').then(r => r.text());
@@ -93,7 +94,8 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
       return new Promise((resolve, reject) => {
         if (window.Tesseract) return resolve(window.Tesseract);
         const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+        script.integrity = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'; script.crossOrigin = 'anonymous';
         script.onload = () => resolve(window.Tesseract);
         script.onerror = () => reject(new Error('Failed to load WebAssembly OCR engine.'));
         document.head.appendChild(script);

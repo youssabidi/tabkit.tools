@@ -383,7 +383,7 @@ class TabkitFooter extends HTMLElement {
         <div class="flex flex-col sm:flex-row items-center gap-2">
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>&copy; ${new Date().getFullYear()} TabKit Tools &bull; Local-first browser workbench (${Object.keys(TABKIT_TOOLS_MAP).length} tools).</span>
+            <span>&copy; ${new Date().getFullYear()} TabKit Tools &bull; Local-first browser workbench (${Object.keys(TABKIT_TOOLS_MAP).filter(k => !/^convert-.*-statement-to-excel$/.test(k)).length} tools).</span>
           </div>
           <span class="hidden sm:inline text-workspace-border">&bull;</span>
           <span class="text-xs text-workspace-muted/80">As an Amazon Associate I earn from qualifying purchases.</span>
@@ -520,7 +520,7 @@ function copyCitation(toolName) {
       </div>
 
       <div class="pt-2 text-xs font-mono text-workspace-muted/80 flex items-center justify-between">
-        <span>100% Client-Side &bull; Zero Server Telemetry</span>
+        <span>100% Client-Side &bull; Zero Uploads</span>
         <span class="text-emerald-400">Permissive Open Citation</span>
       </div>
     </div>

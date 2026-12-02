@@ -54,7 +54,9 @@ window.TOOLS_REGISTRY['date-calculator'] = Object.assign(window.TOOLS_REGISTRY['
       </div>
     `,
     init: (toolId) => {
-      const today = new Date().toISOString().split('T')[0];
+      // Local date (toISOString alone is UTC, so evenings in the Americas showed tomorrow).
+      const now = new Date();
+      const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
       document.getElementById(`${toolId}_d1A`).value = today;
       document.getElementById(`${toolId}_d1B`).value = today;
       document.getElementById(`${toolId}_d2A`).value = today;

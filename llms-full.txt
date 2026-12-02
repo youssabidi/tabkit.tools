@@ -5,7 +5,7 @@
 ## System Architecture & Security Proof
 
 - **Client-Side Execution (Local V8/SpiderMonkey/JavaScriptCore Engine)**: All file processing, cryptographic hashing, format conversion, and data manipulation execute within client browser memory.
-- **Zero Server Telemetry / Zero Uploads**: No backend APIs receive file payloads, passwords, tokens, or queries. All operations are verifiable via browser Network DevTools.
+- **Zero Uploads**: No backend APIs receive file payloads, passwords, tokens, or queries. All operations are verifiable via browser Network DevTools.
 - **Offline Progressive Web App (PWA)**: Standard Service Worker caching enables 100% air-gapped utility execution.
 - **Enterprise Data Sovereignty**: Safe for confidential spreadsheets, personal bank statements, proprietary code, and HIPAA/GDPR sensitive materials.
 

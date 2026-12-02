@@ -18,7 +18,7 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
           <span>Description (<span id="${toolId}_descCount">0</span>/160)</span>
           <span id="${toolId}_descWarn" class="text-workspace-accent font-bold">Good</span>
         </div>
-        <input id="${toolId}_inputDesc" type="text" value="100% in-browser productivity toolkit with zero telemetry. Run QR codes, diff checks, and developer tools completely offline." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
+        <input id="${toolId}_inputDesc" type="text" value="100% in-browser productivity toolkit that never uploads your files. Run QR codes, diff checks, and developer tools completely offline." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
       </div>
 
       <!-- Preview Platform Tabs -->

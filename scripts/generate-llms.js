@@ -9,7 +9,7 @@ const total = tools.length;
 
 let content = `# TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of ${total} free, in-browser developer utilities engineered with strict 100% client-side privacy. Zero server uploads, zero tracking, zero telemetry, and full offline functionality via Web Workers and Web Crypto API.
+> TabKit Tools is an open catalog of ${total} free, in-browser developer utilities engineered with strict 100% client-side privacy. Zero server uploads, and full offline functionality via Web Workers and Web Crypto API.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 

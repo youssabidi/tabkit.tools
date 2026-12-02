@@ -18,7 +18,7 @@
 
   <!-- Twitter -->
     <meta name="twitter:title" content="TabKit Tools | Local-First Browser Workbench" />
-  <meta name="twitter:description" content="65 offline developer, PDF, and data utilities that run locally in your browser with no server uploads." />
+  <meta name="twitter:description" content="60 offline developer, PDF, and data utilities that run locally in your browser with no server uploads." />
 
   <!-- Structured Data: WebSite, WebApplication, BreadcrumbList & FAQPage JSON-LD -->
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
         "@id": "https://tabkit.tools/#website",
         "name": "TabKit Tools",
         "url": "https://tabkit.tools/",
-        "description": "Local-first browser workbench with 65 client-side utilities including PDF merge, bank statement converter, invoice generator, JSON formatting, and regex testing."
+        "description": "Local-first browser workbench with 60 client-side utilities including PDF merge, bank statement converter, invoice generator, JSON formatting, and regex testing."
       },
       {
         "@type": "WebApplication",
@@ -68,7 +68,7 @@
             "name": "What is TabKit Tools and how does it work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TabKit Tools is a local-first browser workbench featuring 65 free developer, PDF, design, and calculation tools. All processing happens entirely within your web browser using HTML5, WebAssembly, and modern JavaScript APIs, meaning zero data or files are ever sent to remote servers."
+              "text": "TabKit Tools is a local-first browser workbench featuring 60 free developer, PDF, design, and calculation tools. All processing happens entirely within your web browser using HTML5, WebAssembly, and modern JavaScript APIs, meaning zero data or files are ever sent to remote servers."
             }
           },
           {
@@ -107,9 +107,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=f6eae6dd" />
+  <link rel="stylesheet" href="styles.css?v=647ad03b" />
   <!-- Client-Side QR Code Engine -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
   
   <!-- Google AdSense -->
@@ -144,7 +144,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <span class="group-hover:text-workspace-text transition-colors">Search 65 tools...</span>
+        <span class="group-hover:text-workspace-text transition-colors">Search 60 tools...</span>
       </div>
       <kbd class="px-1.5 py-0.5 rounded bg-workspace-surface border border-workspace-border text-xs font-mono text-workspace-muted group-hover:text-workspace-text transition-colors">Ctrl K</kbd>
     </button>
@@ -221,9 +221,9 @@
       <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
 
       <!-- Add Tool Button -->
-      <button id="btnOpenToolCatalog" type="button" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-bold transition-all shadow-sm">
+      <button id="btnOpenToolCatalog" type="button" aria-label="Add Tool" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-bold transition-all shadow-sm">
         <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        <span>Add Tool</span>
+        <span class="hidden sm:inline">Add Tool</span>
       </button>
     </div>
   </header>
@@ -458,7 +458,7 @@
         <div id="catalogExploreContainer" class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-workspace-surface/50 border border-workspace-border">
           <div class="flex items-center gap-2.5 text-xs text-workspace-muted font-mono">
             <div class="w-2 h-2 rounded-full bg-workspace-accent"></div>
-            <span>Showing 8 curated suggestions &bull; 65 offline utilities available</span>
+            <span>Showing 8 curated suggestions &bull; 60 offline utilities available</span>
           </div>
           <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
             <span>Browse All 65 Tools</span>
@@ -475,7 +475,7 @@
           Offline Web Tools Directory
         </h2>
         <p class="text-xs sm:text-sm text-workspace-muted leading-relaxed">
-          Every tool on TabKit is accessible as an independent, fully isolated webpage. No server processing, zero tracking, and 100% client-side computation. Use them standalone or pin them into your multi-deck workbench.
+          Every tool on TabKit is accessible as an independent, fully isolated webpage. No server processing and 100% client-side computation. Use them standalone or pin them into your multi-deck workbench.
         </p>
       </div>
 
@@ -1011,7 +1011,7 @@
             What is TabKit Tools and how does it work?
           </h3>
           <p class="text-workspace-muted text-xs leading-relaxed">
-            TabKit Tools is a modular in-browser workbench with 65 developer, PDF, finance, and productivity utilities. Unlike legacy SaaS converters, all transformations execute inside your device's browser memory using WebAssembly, Web Workers, and HTML5 APIs.
+            TabKit Tools is a modular in-browser workbench with 60 developer, PDF, finance, and productivity utilities. Unlike legacy SaaS converters, all transformations execute inside your device's browser memory using WebAssembly, Web Workers, and HTML5 APIs.
           </p>
         </div>
 
@@ -1068,9 +1068,9 @@
   <footer class="relative z-40 min-h-8 py-1 border-t border-workspace-border bg-workspace-surface px-4 flex flex-wrap items-center justify-between gap-x-4 text-xs font-mono text-workspace-muted">
     <div class="flex items-center gap-3">
       <span id="storageUsageBadge" class="flex items-center gap-1.5 tabular-nums"><svg aria-hidden="true" class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg> Storage: calculating...</span>
-      <span class="hidden md:inline">• Zero Server Telemetry</span>
+      <span class="hidden md:inline">• Zero Uploads</span>
     </div>
-    <div class="flex items-center gap-3 sm:gap-4">
+    <div class="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4">
       <span class="hidden lg:inline"><kbd class="px-1 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-text">Ctrl+K</kbd> Search</span>
       <a href="/about" class="inline-block py-2 hover:text-workspace-accent transition-colors">About</a>
       <a href="/privacy" class="inline-block py-2 hover:text-workspace-accent transition-colors">Privacy</a>
@@ -1089,7 +1089,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="commandInput" type="text" placeholder="Search 65 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
+        <input id="commandInput" type="text" placeholder="Search 60 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
         <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <!-- Quick Category Filter Pills -->
@@ -1134,7 +1134,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="registry.js?v=a56ca195"></script>
+  <script src="registry.js?v=0ea57e4d"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -2081,7 +2081,7 @@
       });
       const updateNetStatus = () => {
         const ind = document.getElementById('offlineIndicatorLabel');
-        const total = typeof TOOLS_REGISTRY !== 'undefined' ? Object.keys(TOOLS_REGISTRY).length : 65;
+        const total = typeof TOOLS_REGISTRY !== 'undefined' ? Object.keys(TOOLS_REGISTRY).length - (typeof _toolAliases === 'object' ? Object.keys(_toolAliases).length : 0) : 60;
         if (ind) ind.textContent = navigator.onLine ? `100% Local • ${total} Tools` : 'Working Offline';
       };
       window.addEventListener('offline', updateNetStatus);
@@ -2094,7 +2094,8 @@
     function updateDynamicToolCounts() {
       if (typeof TOOLS_REGISTRY === 'undefined') return;
       const tools = Object.values(TOOLS_REGISTRY);
-      const total = tools.length;
+      // The 5 bank-name pages are the same tool, so they are not counted twice.
+      const total = tools.length - (typeof _toolAliases === 'object' ? Object.keys(_toolAliases).length : 0);
       
       const navLabel = document.getElementById('offlineIndicatorLabel');
       if (navLabel) navLabel.textContent = `100% Local • ${total} Tools`;
@@ -2271,7 +2272,6 @@
 
   </script>
   <!-- Cloudflare Web Analytics -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c2c90ded454a4ec88daa409de50372bf"}'></script>
   <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

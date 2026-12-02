@@ -7,7 +7,7 @@
   <title>Security & Client-Side Privacy Guide | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
-  <meta name="description" content="A technical guide to client-side developer tools, offline browser privacy, zero telemetry, and protecting proprietary tokens, keys, and confidential datasets." />
+  <meta name="description" content="A technical guide to client-side developer tools, offline browser privacy, no uploads, and protecting proprietary tokens, keys, and confidential datasets." />
   <meta name="keywords" content="client side privacy guide, developer security, offline developer tools, json formatting security, prevent api key leak, browser cryptography, web workers privacy" />
   <link rel="canonical" href="https://tabkit.tools/guide" />
 
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=f6eae6dd" />
+  <link rel="stylesheet" href="styles.css?v=647ad03b" />
 
   <!-- Structured JSON-LD Data -->
   <script type="application/ld+json">
@@ -30,7 +30,7 @@
   "@graph": [
     {
       "@type": "TechArticle",
-      "headline": "Modern Web Developer Security: Client-Side Tooling & Zero-Telemetry Architecture",
+      "headline": "Modern Web Developer Security: Client-Side Tooling & Upload-Free Architecture",
       "description": "Comprehensive engineering best practices for processing sensitive payloads, cryptographic hashes, JSON datasets, and RegEx patterns locally in the browser sandbox.",
       "author": {
         "@type": "Organization",
@@ -95,7 +95,7 @@
   </script>
 
   <script src="utils.js?v=e0eea5c9"></script>
-  <script src="components.js?v=5e1b4352"></script>
+  <script src="components.js?v=092c3f7d"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -120,7 +120,7 @@
         Developer Security &amp; Local Computing Guide
       </h1>
       <p class="text-workspace-muted text-base sm:text-lg max-w-3xl leading-relaxed">
-        Why engineering teams are migrating away from server-based web converters in favor of zero-telemetry, client-side browser execution.
+        Why engineering teams are migrating away from server-based web converters in favor of upload-free, client-side browser execution.
       </p>
     </header>
 
@@ -151,7 +151,7 @@
           <span>2. How Client-Side Execution Guarantees Data Isolation</span>
         </h2>
         <p>
-          TabKit Tools is built entirely on the principle of <strong>Zero-Telemetry Client-Side Processing</strong>. The fundamental architectural difference lies in where the computation takes place:
+          TabKit Tools is built entirely on the principle of <strong>Upload-Free Client-Side Processing</strong>. The fundamental architectural difference lies in where the computation takes place:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
           <div class="p-4 rounded-xl border border-red-500/20 bg-red-500/5">
@@ -229,7 +229,7 @@
           </a>
           <a href="/text-diff-checker" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
             <span class="text-white font-bold font-sans">Text Diff Checker</span>
-            <span class="text-workspace-muted">Compare code changes side-by-side with zero telemetry.</span>
+            <span class="text-workspace-muted">Compare code changes side-by-side without uploading anything.</span>
           </a>
           <a href="/url-link-cleaner" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
             <span class="text-white font-bold font-sans">URL Tracker Cleaner</span>

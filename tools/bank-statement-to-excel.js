@@ -180,6 +180,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (window.pdfjsLib) return resolve(window.pdfjsLib);
         const script = document.createElement('script');
         script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        script.integrity = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'; script.crossOrigin = 'anonymous';
         script.onload = () => {
           const workerBlob = new Blob(["importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');"], { type: 'application/javascript' });
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(workerBlob);
@@ -206,6 +207,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (window.Tesseract) return resolve(window.Tesseract);
         const script = document.createElement('script');
         script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+        script.integrity = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'; script.crossOrigin = 'anonymous';
         script.onload = () => resolve(window.Tesseract);
         script.onerror = () => reject(new Error('Failed to load WebAssembly OCR engine.'));
         document.head.appendChild(script);
@@ -383,9 +385,9 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         tr.innerHTML = `
           <td class="py-1.5 px-3 whitespace-nowrap text-workspace-muted">${escapeHtml(r.date)}</td>
           <td class="py-1.5 px-3 max-w-[200px] truncate" title="${escapeHtml(r.description)}">${escapeHtml(r.description)}</td>
-          <td class="py-1.5 px-3 text-right text-amber-400 font-mono tabular-nums">${r.debit ? '$' + Number(r.debit).toFixed(2) : '-'}</td>
-          <td class="py-1.5 px-3 text-right text-emerald-400 font-mono tabular-nums">${r.credit ? '$' + Number(r.credit).toFixed(2) : '-'}</td>
-          <td class="py-1.5 px-3 text-right text-workspace-muted font-mono tabular-nums">${r.balance ? '$' + Number(r.balance).toFixed(2) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-amber-400 font-mono tabular-nums">${r.debit ? Number(r.debit).toFixed(2) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-emerald-400 font-mono tabular-nums">${r.credit ? Number(r.credit).toFixed(2) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-workspace-muted font-mono tabular-nums">${r.balance ? Number(r.balance).toFixed(2) : '-'}</td>
         `;
         tableBody.appendChild(tr);
       });
