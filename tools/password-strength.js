@@ -68,10 +68,10 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         <!-- Dynamic Strength Bar -->
         <div class="space-y-1 pt-1">
           <div class="h-2 w-full bg-workspace-bg rounded-full overflow-hidden border border-workspace-border/50">
-            <div id="${toolId}_bar" class="h-full w-0 transition-all duration-300 bg-rose-500"></div>
+            <div id="${toolId}_bar" class="h-full w-0 transition duration-300 bg-rose-500"></div>
           </div>
           <div class="flex items-center justify-between font-mono text-xs">
-            <span id="${toolId}_scoreLabel" class="font-bold text-rose-400">Empty</span>
+            <span id="${toolId}_scoreLabel" class="font-semibold text-rose-400">Empty</span>
             <span id="${toolId}_entropyBits" class="text-workspace-muted">0 bits of entropy</span>
           </div>
         </div>
@@ -82,7 +82,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         <!-- Metric 1: Character Pool -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
           <span class="text-workspace-muted text-xs font-mono block">Character Variety:</span>
-          <span id="${toolId}_poolText" class="text-xs font-bold text-white font-mono">0 possible chars</span>
+          <span id="${toolId}_poolText" class="text-xs font-semibold text-white font-mono">0 possible chars</span>
           <div class="flex gap-1 pt-1 text-xs font-mono" id="${toolId}_poolChips">
             <span id="${toolId}_chipLower" class="px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border">a-z</span>
             <span id="${toolId}_chipUpper" class="px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border">A-Z</span>
@@ -94,21 +94,21 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         <!-- Metric 2: Online Crack Time -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
           <span class="text-workspace-muted text-xs font-mono block">Online Attack (Throttled):</span>
-          <span id="${toolId}_onlineTime" class="text-xs font-bold text-emerald-400 font-mono">Instant</span>
+          <span id="${toolId}_onlineTime" class="text-xs font-semibold text-emerald-400 font-mono">Instant</span>
           <span class="text-xs text-workspace-muted block">at 1,000 attempts / sec</span>
         </div>
 
         <!-- Metric 3: Offline GPU Crack Time -->
         <div class="bg-workspace-bg p-3 rounded-xl border border-workspace-border space-y-1">
           <span class="text-workspace-muted text-xs font-mono block">Offline Hash Attack (Rig):</span>
-          <span id="${toolId}_offlineTime" class="text-xs font-bold text-rose-400 font-mono">Instant</span>
+          <span id="${toolId}_offlineTime" class="text-xs font-semibold text-rose-400 font-mono">Instant</span>
           <span class="text-xs text-workspace-muted block">at 100 Billion hashes / sec</span>
         </div>
       </div>
 
       <!-- Checklist & Analysis -->
       <div class="bg-workspace-bg/60 p-3.5 rounded-xl border border-workspace-border space-y-2">
-        <h4 class="text-xs font-bold text-white font-mono flex items-center justify-between">
+        <h4 class="text-xs font-semibold text-white font-mono flex items-center justify-between">
           <span>NIST SP 800-63B Compliance Checklist:</span>
           <span id="${toolId}_checklistStatus" class="text-xs text-workspace-muted">0 / 4 Met</span>
         </h4>
@@ -178,7 +178,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       if (!pwd) {
         bar.style.width = '0%';
         scoreLabel.textContent = 'Empty';
-        scoreLabel.className = 'font-bold text-rose-400';
+        scoreLabel.className = 'font-semibold text-rose-400';
         entropyBits.textContent = '0 bits of entropy';
         poolText.textContent = '0 possible chars';
         onlineTime.textContent = 'Instant';
@@ -224,21 +224,21 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       bar.style.width = `${scorePercent}%`;
 
       if (entropy < 40) {
-        bar.className = 'h-full transition-all duration-300 bg-rose-500';
+        bar.className = 'h-full transition duration-300 bg-rose-500';
         scoreLabel.textContent = 'Very Weak';
-        scoreLabel.className = 'font-bold text-rose-500';
+        scoreLabel.className = 'font-semibold text-rose-500';
       } else if (entropy < 60) {
-        bar.className = 'h-full transition-all duration-300 bg-amber-500';
+        bar.className = 'h-full transition duration-300 bg-amber-500';
         scoreLabel.textContent = 'Moderate';
-        scoreLabel.className = 'font-bold text-amber-500';
+        scoreLabel.className = 'font-semibold text-amber-500';
       } else if (entropy < 80) {
-        bar.className = 'h-full transition-all duration-300 bg-indigo-400';
+        bar.className = 'h-full transition duration-300 bg-indigo-400';
         scoreLabel.textContent = 'Strong';
-        scoreLabel.className = 'font-bold text-indigo-400';
+        scoreLabel.className = 'font-semibold text-indigo-400';
       } else {
-        bar.className = 'h-full transition-all duration-300 bg-emerald-400';
+        bar.className = 'h-full transition duration-300 bg-emerald-400';
         scoreLabel.textContent = 'Military Grade (80+ bits)';
-        scoreLabel.className = 'font-bold text-emerald-400';
+        scoreLabel.className = 'font-semibold text-emerald-400';
       }
 
       // Checklist
@@ -259,7 +259,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
 
     function updateChip(el, active) {
       if (active) {
-        el.className = 'px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold';
+        el.className = 'px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold';
       } else {
         el.className = 'px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border';
       }

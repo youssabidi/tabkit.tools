@@ -60,7 +60,7 @@ window.TOOLS_REGISTRY['case-converter'] = Object.assign(window.TOOLS_REGISTRY['c
             <span>•</span>
             <span id="${toolId}_statsChars">0 chars</span>
           </div>
-          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-0.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-workspace-text rounded text-xs transition-all">Copy Text</button>
+          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-0.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-workspace-text rounded text-xs transition">Copy Text</button>
         </div>
       </div>
     `,

@@ -17,7 +17,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
 
       <div class="flex items-center justify-between border-b border-workspace-border pb-1">
         <div class="flex gap-1" id="${toolId}_tabs">
-          <button data-type="svg" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">Minified</button>
+          <button data-type="svg" class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent">Minified</button>
           <button data-type="datauri" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">CSS URI</button>
           <button data-type="jsx" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">React JSX</button>
         </div>
@@ -177,7 +177,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
           tabsContainer.querySelectorAll('button').forEach(b => {
             b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent";
           activeType = btn.dataset.type;
           process();
         };

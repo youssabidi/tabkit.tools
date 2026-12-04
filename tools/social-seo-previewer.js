@@ -10,20 +10,20 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
       <div class="space-y-1.5">
         <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Title (<span id="${toolId}_titleCount">0</span>/60)</span>
-          <span id="${toolId}_titleWarn" class="text-workspace-accent font-bold">Good</span>
+          <span id="${toolId}_titleWarn" class="text-workspace-accent font-semibold">Good</span>
         </div>
         <input id="${toolId}_inputTitle" type="text" value="TabKit Tools - Fast & Private Local Utilities" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
 
         <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Description (<span id="${toolId}_descCount">0</span>/160)</span>
-          <span id="${toolId}_descWarn" class="text-workspace-accent font-bold">Good</span>
+          <span id="${toolId}_descWarn" class="text-workspace-accent font-semibold">Good</span>
         </div>
         <input id="${toolId}_inputDesc" type="text" value="100% in-browser productivity toolkit that never uploads your files. Run QR codes, diff checks, and developer tools completely offline." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
       </div>
 
       <!-- Preview Platform Tabs -->
       <div class="flex gap-1 border-b border-workspace-border pb-1" id="${toolId}_tabs">
-        <button data-view="google" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">Google</button>
+        <button data-view="google" class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent">Google</button>
         <button data-view="twitter" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">X / Twitter</button>
       </div>
 
@@ -32,7 +32,7 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
         <!-- Google SERP -->
         <div id="${toolId}_viewGoogle" class="space-y-1">
           <div class="flex items-center gap-1.5 text-xs text-[#202124] dark:text-[#bdc1c6] truncate">
-            <span class="w-4 h-4 rounded-full bg-workspace-accent/20 flex items-center justify-center text-xs text-workspace-accent font-bold">T</span>
+            <span class="w-4 h-4 rounded-full bg-workspace-accent/20 flex items-center justify-center text-xs text-workspace-accent font-semibold">T</span>
             <span class="text-xs text-gray-400">tabkit.tools</span>
           </div>
           <div id="${toolId}_pvGoogleTitle" class="text-[#8ab4f8] text-sm font-medium hover:underline truncate cursor-pointer leading-tight"></div>
@@ -42,7 +42,7 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
         <!-- Twitter Card -->
         <div id="${toolId}_viewTwitter" class="hidden rounded-lg border border-workspace-border bg-workspace-surface p-2.5 space-y-1">
           <div class="text-xs text-workspace-muted font-mono truncate">tabkit.tools</div>
-          <div id="${toolId}_pvTwTitle" class="font-bold text-workspace-text text-xs line-clamp-1"></div>
+          <div id="${toolId}_pvTwTitle" class="font-semibold text-workspace-text text-xs line-clamp-1"></div>
           <div id="${toolId}_pvTwDesc" class="text-xs text-workspace-muted line-clamp-2"></div>
         </div>
       </div>
@@ -74,18 +74,18 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
 
       if (t.length > 60) {
         titleWarn.textContent = 'Too Long';
-        titleWarn.className = 'text-workspace-danger font-bold';
+        titleWarn.className = 'text-workspace-danger font-semibold';
       } else {
         titleWarn.textContent = 'Good';
-        titleWarn.className = 'text-workspace-accent font-bold';
+        titleWarn.className = 'text-workspace-accent font-semibold';
       }
 
       if (d.length > 160) {
         descWarn.textContent = 'Too Long';
-        descWarn.className = 'text-workspace-danger font-bold';
+        descWarn.className = 'text-workspace-danger font-semibold';
       } else {
         descWarn.textContent = 'Good';
-        descWarn.className = 'text-workspace-accent font-bold';
+        descWarn.className = 'text-workspace-accent font-semibold';
       }
 
       pvGoogleTitle.textContent = t;
@@ -103,7 +103,7 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
           tabs.querySelectorAll('button').forEach(b => {
             b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent";
           const v = btn.dataset.view;
           if (v === 'google') {
             viewGoogle.classList.remove('hidden');

@@ -20,10 +20,10 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
 
         <!-- OS Toggle (Windows vs Mac) -->
         <div class="flex items-center gap-1.5 p-1 rounded-lg border border-workspace-border bg-workspace-surface shrink-0 font-mono text-xs">
-          <button id="${toolId}_btnWin" class="px-3 py-1 rounded-md bg-workspace-accent text-black font-bold transition-all flex items-center gap-1">
+          <button id="${toolId}_btnWin" class="px-3 py-1 rounded-md bg-workspace-accent text-black font-semibold transition flex items-center gap-1">
             <span>Windows / PC</span>
           </button>
-          <button id="${toolId}_btnMac" class="px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition-all flex items-center gap-1">
+          <button id="${toolId}_btnMac" class="px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition flex items-center gap-1">
             <span>macOS ⌘</span>
           </button>
         </div>
@@ -31,17 +31,17 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
 
       <!-- Category Filter Pills -->
       <div id="${toolId}_categoryFilters" class="flex flex-wrap gap-1.5 font-mono text-xs">
-        <button data-cat="all" class="px-2.5 py-1 rounded-lg border border-workspace-accent/60 bg-workspace-accent/10 text-workspace-accent font-bold cat-pill transition-all">All Shortcuts</button>
-        <button data-cat="nav" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Navigation & Selection</button>
-        <button data-cat="formatting" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Formatting & Data Entry</button>
-        <button data-cat="formulas" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Formulas & Calculating</button>
-        <button data-cat="rows" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all">Rows, Columns & Cells</button>
+        <button data-cat="all" class="px-2.5 py-1 rounded-lg border border-workspace-accent/60 bg-workspace-accent/10 text-workspace-accent font-semibold cat-pill transition">All Shortcuts</button>
+        <button data-cat="nav" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition">Navigation & Selection</button>
+        <button data-cat="formatting" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition">Formatting & Data Entry</button>
+        <button data-cat="formulas" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition">Formulas & Calculating</button>
+        <button data-cat="rows" class="px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition">Rows, Columns & Cells</button>
       </div>
 
       <!-- Shortcuts Grid -->
       <div class="border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[260px] max-h-[380px]">
         <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-xs">
-          <span class="font-bold text-workspace-text">Keyboard Shortcut Cheatsheet</span>
+          <span class="font-semibold text-workspace-text">Keyboard Shortcut Cheatsheet</span>
           <span id="${toolId}_matchCount" class="text-workspace-muted font-mono text-xs">Showing 25 shortcuts</span>
         </div>
         <div class="flex-1 overflow-auto p-2">
@@ -54,7 +54,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       <!-- Interactive Modern Formula Playground -->
       <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-white text-xs flex items-center gap-1.5">
+          <h3 class="font-semibold text-white text-xs flex items-center gap-1.5">
             Live Modern Formula Sandbox
           </h3>
           <select id="${toolId}_formulaSelector" class="bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono">
@@ -165,9 +165,9 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
 
       filtered.forEach(item => {
         const div = document.createElement('div');
-        div.className = 'p-2.5 rounded-xl border border-workspace-border bg-workspace-surface/50 hover:border-workspace-accent/40 transition-all flex items-center justify-between gap-2';
+        div.className = 'p-2.5 rounded-xl border border-workspace-border bg-workspace-surface/50 hover:border-workspace-accent/40 transition flex items-center justify-between gap-2';
         const keyParts = item[currentOs].split('+').map(k => k.trim());
-        const keyBadges = keyParts.map(k => `<kbd class="px-2 py-1 rounded bg-workspace-bg border border-workspace-border text-workspace-accent font-bold font-mono text-xs shadow-xs">${k}</kbd>`).join('<span class="text-workspace-muted text-xs">+</span>');
+        const keyBadges = keyParts.map(k => `<kbd class="px-2 py-1 rounded bg-workspace-bg border border-workspace-border text-workspace-accent font-semibold font-mono text-xs shadow-xs">${k}</kbd>`).join('<span class="text-workspace-muted text-xs">+</span>');
 
         div.innerHTML = `
           <div class="text-xs text-workspace-text leading-snug">${item.action}</div>
@@ -181,7 +181,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       const f = FORMULAS[formulaSelector.value];
       if (!f) return;
       formulaBox.innerHTML = `
-        <div class="text-workspace-accent font-bold">${f.title}</div>
+        <div class="text-workspace-accent font-semibold">${f.title}</div>
         <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-xs text-white">
           <span class="text-workspace-muted select-none">Syntax: </span>${f.syntax}
         </div>
@@ -194,15 +194,15 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
 
     btnWin.addEventListener('click', () => {
       currentOs = 'win';
-      btnWin.className = 'px-3 py-1 rounded-md bg-workspace-accent text-black font-bold transition-all flex items-center gap-1';
-      btnMac.className = 'px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition-all flex items-center gap-1';
+      btnWin.className = 'px-3 py-1 rounded-md bg-workspace-accent text-black font-semibold transition flex items-center gap-1';
+      btnMac.className = 'px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition flex items-center gap-1';
       renderShortcuts();
     });
 
     btnMac.addEventListener('click', () => {
       currentOs = 'mac';
-      btnMac.className = 'px-3 py-1 rounded-md bg-workspace-accent text-black font-bold transition-all flex items-center gap-1';
-      btnWin.className = 'px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition-all flex items-center gap-1';
+      btnMac.className = 'px-3 py-1 rounded-md bg-workspace-accent text-black font-semibold transition flex items-center gap-1';
+      btnWin.className = 'px-3 py-1 rounded-md text-workspace-muted hover:text-workspace-text transition flex items-center gap-1';
       renderShortcuts();
     });
 
@@ -211,9 +211,9 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       if (!btn) return;
       currentCat = btn.dataset.cat;
       categoryFilters.querySelectorAll('.cat-pill').forEach(b => {
-        b.className = 'px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition-all';
+        b.className = 'px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent text-workspace-muted hover:text-workspace-text cat-pill transition';
       });
-      btn.className = 'px-2.5 py-1 rounded-lg border border-workspace-accent/60 bg-workspace-accent/10 text-workspace-accent font-bold cat-pill transition-all';
+      btn.className = 'px-2.5 py-1 rounded-lg border border-workspace-accent/60 bg-workspace-accent/10 text-workspace-accent font-semibold cat-pill transition';
       renderShortcuts();
     });
 

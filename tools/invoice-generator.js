@@ -12,13 +12,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <!-- From -->
         <div class="space-y-1.5">
-          <label class="text-xs font-mono text-workspace-muted font-bold">From (Your Business)</label>
+          <label class="text-xs font-mono text-workspace-muted font-semibold">From (Your Business)</label>
           <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" />
           <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" />
         </div>
         <!-- To -->
         <div class="space-y-1.5">
-          <label class="text-xs font-mono text-workspace-muted font-bold">Billed To (Client)</label>
+          <label class="text-xs font-mono text-workspace-muted font-semibold">Billed To (Client)</label>
           <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" />
           <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@globalclient.com" />
         </div>
@@ -56,8 +56,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Line Items Section -->
       <div class="border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col">
         <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50">
-          <span class="font-bold text-workspace-text">Line Items</span>
-          <button id="${toolId}_btnAddItem" class="text-xs bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent hover:bg-workspace-accent hover:text-black font-bold px-2.5 py-1 rounded-lg transition-all flex items-center gap-1 font-mono">
+          <span class="font-semibold text-workspace-text">Line Items</span>
+          <button id="${toolId}_btnAddItem" class="text-xs bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold px-2.5 py-1 rounded-lg transition flex items-center gap-1 font-mono">
             + Add Row
           </button>
         </div>
@@ -98,7 +98,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
             <span class="flex items-center gap-1">Discount: <input type="number" id="${toolId}_discount" class="w-16 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" /></span>
             <span id="${toolId}_discountDisplay">-$0.00</span>
           </div>
-          <div class="flex justify-between text-sm font-extrabold text-white border-t border-workspace-border pt-1.5">
+          <div class="flex justify-between text-sm font-semibold text-white border-t border-workspace-border pt-1.5">
             <span>Balance Due:</span>
             <span id="${toolId}_grandTotal" class="text-workspace-accent">$0.00</span>
           </div>
@@ -107,13 +107,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
 
       <!-- Action Buttons -->
       <div class="flex items-center space-x-2 pt-1">
-        <button id="${toolId}_btnExportXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-bold py-2.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-xs">
+        <button id="${toolId}_btnExportXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-semibold py-2.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-xs">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
           </svg>
           <span>Download Excel (.xlsx)</span>
         </button>
-        <button id="${toolId}_btnPrintPdf" class="px-5 py-2.5 rounded-xl border border-workspace-border bg-workspace-surface hover:bg-workspace-border text-workspace-text font-bold transition-all text-xs flex items-center gap-1.5">
+        <button id="${toolId}_btnPrintPdf" class="px-5 py-2.5 rounded-xl border border-workspace-border bg-workspace-surface hover:bg-workspace-border text-workspace-text font-semibold transition text-xs flex items-center gap-1.5">
           <svg aria-hidden="true" class="w-4 h-4 text-workspace-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
@@ -184,11 +184,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           <td class="py-1.5 px-1">
             <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" />
           </td>
-          <td class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-bold text-workspace-accent">
+          <td class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-semibold text-workspace-accent">
             ${escapeHtml(curr)}${Number(lineTotal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </td>
           <td class="py-1.5 px-1 text-center">
-            <button class="text-red-400 hover:text-red-300 font-bold p-1 btn-del" data-index="${index}" title="Remove item">×</button>
+            <button class="text-red-400 hover:text-red-300 font-semibold p-1 btn-del" data-index="${index}" title="Remove item">×</button>
           </td>
         `;
         itemsTbody.appendChild(tr);

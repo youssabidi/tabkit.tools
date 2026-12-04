@@ -74,8 +74,8 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
 
       <!-- Action Footer -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
-        <button id="${toolId}_btnCopyHtml" class="px-2.5 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-text hover:border-workspace-accent transition-all">Copy &lt;head&gt; HTML</button>
-        <button id="${toolId}_btnDownloadAll" class="px-3.5 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 transition-all shadow-sm">Download All Icons</button>
+        <button id="${toolId}_btnCopyHtml" class="px-2.5 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-text hover:border-workspace-accent transition">Copy &lt;head&gt; HTML</button>
+        <button id="${toolId}_btnDownloadAll" class="px-3.5 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 transition shadow-sm">Download All Icons</button>
       </div>
     </div>
   `,
@@ -155,13 +155,13 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
 
         // Add preview card
         const card = document.createElement('div');
-        card.className = 'p-2 border border-workspace-border hover:border-workspace-accent rounded-lg bg-workspace-surface transition-all flex flex-col items-center gap-1.5 cursor-pointer group shadow-sm';
+        card.className = 'p-2 border border-workspace-border hover:border-workspace-accent rounded-lg bg-workspace-surface transition flex flex-col items-center gap-1.5 cursor-pointer group shadow-sm';
         card.title = `Click to download ${target.name}`;
         card.innerHTML = `
           <div class="w-10 h-10 rounded bg-checkerboard flex items-center justify-center overflow-hidden border border-workspace-border/50">
             <img src="${dataUrl}" class="max-w-full max-h-full object-contain transition-transform" alt="${target.name}" />
           </div>
-          <span class="text-workspace-text font-bold text-xs truncate w-full">${target.size}px</span>
+          <span class="text-workspace-text font-semibold text-xs truncate w-full">${target.size}px</span>
           <span class="text-workspace-accent text-xs hover:underline">Download</span>
         `;
         card.addEventListener('click', () => {

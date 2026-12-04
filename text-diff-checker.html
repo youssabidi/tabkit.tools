@@ -129,9 +129,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -151,7 +151,7 @@
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Text Diff Checker &amp; Notepad</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Text Diff Checker &amp; Notepad</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Jot down secure notes or find exact line-by-line differences between two text strings without server tracking.
       </p>
@@ -161,8 +161,8 @@
     <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-4 sm:p-6 mb-16 flex flex-col space-y-4">
       <div class="flex items-center justify-between border-b border-workspace-border pb-4">
         <div class="flex gap-2 bg-workspace-bg p-1 rounded-xl border border-workspace-border">
-          <button id="tabNote" onclick="toggleScratchMode('notes')" class="px-6 py-2 rounded-lg text-sm font-bold bg-workspace-surface text-workspace-accent shadow transition-all">Notes</button>
-          <button id="tabDiff" onclick="toggleScratchMode('diff')" class="px-6 py-2 rounded-lg text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all">Diff Checker</button>
+          <button id="tabNote" onclick="toggleScratchMode('notes')" class="px-6 py-2 rounded-lg text-sm font-semibold bg-workspace-surface text-workspace-accent shadow transition">Notes</button>
+          <button id="tabDiff" onclick="toggleScratchMode('diff')" class="px-6 py-2 rounded-lg text-sm font-semibold text-workspace-muted hover:text-workspace-text transition">Diff Checker</button>
         </div>
         <span id="saveStatus" class="text-xs text-workspace-muted font-mono bg-workspace-bg px-3 py-1.5 rounded-lg border border-workspace-border hidden sm:block">Notes Synced</span>
       </div>
@@ -182,7 +182,7 @@
             <textarea id="diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste modified text here..."></textarea>
           </div>
         </div>
-        <button onclick="runTextDiff()" class="w-full py-3 bg-workspace-accent text-black font-bold text-sm rounded-xl hover:bg-workspace-accentHover transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+        <button onclick="runTextDiff()" class="w-full py-3 bg-workspace-accent text-black font-semibold text-sm rounded-xl hover:bg-workspace-accentHover transition shadow-[0_0_15px_rgba(16,185,129,0.2)]">
           Compare Text
         </button>
         <div class="flex flex-col">
@@ -195,7 +195,7 @@
     <!-- SEO Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Why use an offline Diff Checker?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why use an offline Diff Checker?</h2>
         <p>
           Developers and writers frequently need to compare code files, legal documents, or configuration files. If you paste proprietary software code or sensitive internal memos into a cloud-based diff checker, those strings can be intercepted, cached, or logged by third parties.
         </p>
@@ -205,7 +205,7 @@
       </div>
     
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Why Use a Client-Side Diff Checker?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why Use a Client-Side Diff Checker?</h2>
         <p>
           Comparing configuration files, SQL migration scripts, JSON payloads, or secret environment files often involves sensitive data. Most standard web diff utilities upload your text directly to cloud servers for comparison.
         </p>
@@ -216,11 +216,11 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-sm font-bold text-white mb-1">Instant Line-by-Line Highlight</h3>
+          <h3 class="text-sm font-semibold text-white mb-1">Instant Line-by-Line Highlight</h3>
           <p class="text-xs text-workspace-muted">Added lines are marked in green (+) and removed lines in red (-) with explicit line indices.</p>
         </div>
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-sm font-bold text-white mb-1">Auto-Saving Notepad</h3>
+          <h3 class="text-sm font-semibold text-white mb-1">Auto-Saving Notepad</h3>
           <p class="text-xs text-workspace-muted">Switch seamlessly to Notes mode to store work-in-progress code fragments, meeting notes, or lists safely in local browser storage.</p>
         </div>
       </div>
@@ -228,7 +228,7 @@
       <!-- FAQ Accordion for Search Engines & Visitors -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Compare Two Text Blocks & Keep Local Notes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Compare Two Text Blocks & Keep Local Notes</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Switch to Diff Mode & Paste Both Texts:</strong> Place the original version on the left and the revised version on the right (or use Notes mode as an auto-saving local scratchpad).</li>
           <li><strong class="text-workspace-text">Click Compare Text / Compute Diff:</strong> Run the Longest Common Subsequence (LCS) engine to inspect green (+) additions and red (−) removals line by line.</li>
@@ -237,7 +237,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How LCS Line Diffing Works & Best Comparison Practices</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How LCS Line Diffing Works & Best Comparison Practices</h2>
         <p>Longest Common Subsequence (LCS) alignment finds the minimal set of insertions and deletions linking two documents instead of desynchronizing after one shifted line.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Line-Ending & Whitespace Awareness:</strong> Trailing spaces or Windows CRLF vs. Unix LF line endings show up as modified lines—normalize line endings when comparing cross-OS files.</li>
@@ -247,18 +247,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does this offline text diff checker work?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does this offline text diff checker work?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">TabKit uses a client-side Longest Common Subsequence (LCS) algorithm running in pure JavaScript to highlight added, removed, and matching lines directly in your browser.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my text data or code saved on remote servers?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text data or code saved on remote servers?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. All text diffing and notepad functions run 100% locally in your browser. Any scratchpad notes are saved solely in your device's browser LocalStorage and never sent over the network.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I use the text diff tool offline?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I use the text diff tool offline?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. TabKit is a progressive web app (PWA) with full offline caching. You can compare sensitive code, passwords, or configuration files with zero internet connection.</p>
           </div>
         </div>
@@ -269,7 +269,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -277,18 +277,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Source Code & Git Merge Conflict Resolution</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Source Code & Git Merge Conflict Resolution</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Developers reviewing code changes, patch files, or resolving git merge conflicts can compare two files side-by-side with line and character-level difference highlighting, ensuring no subtle logic changes are overlooked during code review.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Legal Contract & Commercial Agreement Auditing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legal Contract & Commercial Agreement Auditing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel, procurement teams, and founders reviewing redlined contracts, non-disclosure agreements (NDAs), and terms of service can immediately detect added, deleted, or subtly modified legal clauses without relying on opaque word processor change tracking.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Environment Configuration & Secret Drift Detection</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Environment Configuration & Secret Drift Detection</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers troubleshooting deployment differences between staging and production environments can diff .env and configuration files to spot missing environment variables, mismatched ports, or altered flags before deploying.</p>
             </div>
           </div>
@@ -296,7 +296,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -339,7 +339,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Cross-Platform Line Ending Discrepancies (CRLF vs LF)</h4>
@@ -360,10 +360,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Tools</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON Formatter &amp; Validator &rarr;</a>
-          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Case Converter &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Markdown Previewer &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">cURL Converter &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &amp; Validator &rarr;</a>
+          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case Converter &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Previewer &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
         </div>
       </div>
     </article>
@@ -377,7 +377,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
@@ -413,12 +413,12 @@
       document.getElementById('diffContainer').classList.toggle('flex', !isNotes);
       
       document.getElementById('tabNote').className = isNotes 
-        ? "px-6 py-2 rounded-lg text-sm font-bold bg-workspace-surface text-workspace-accent shadow transition-all"
-        : "px-6 py-2 rounded-lg text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all";
+        ? "px-6 py-2 rounded-lg text-sm font-semibold bg-workspace-surface text-workspace-accent shadow transition"
+        : "px-6 py-2 rounded-lg text-sm font-semibold text-workspace-muted hover:text-workspace-text transition";
         
       document.getElementById('tabDiff').className = !isNotes 
-        ? "px-6 py-2 rounded-lg text-sm font-bold bg-workspace-surface text-workspace-accent shadow transition-all"
-        : "px-6 py-2 rounded-lg text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all";
+        ? "px-6 py-2 rounded-lg text-sm font-semibold bg-workspace-surface text-workspace-accent shadow transition"
+        : "px-6 py-2 rounded-lg text-sm font-semibold text-workspace-muted hover:text-workspace-text transition";
     }
 
     // computeLCSDiff comes from utils.js (prefix/suffix trimming and a size limit).
@@ -458,7 +458,7 @@
         
         return `<div class="flex gap-3 px-2 ${bg}">
           <span class="text-workspace-muted select-none w-8 border-r border-workspace-borderLight pr-2 text-right">${num}</span>
-          <span class="select-none font-bold ${colorClass}">${prefix}</span>
+          <span class="select-none font-semibold ${colorClass}">${prefix}</span>
           <span class="${colorClass} whitespace-pre-wrap break-all">${safeText || ' '}</span>
         </div>`;
       }).join('');

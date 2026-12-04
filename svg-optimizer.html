@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -138,7 +138,7 @@
   <tool-header tool-name="svg-optimizer"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">SVG Optimizer & React / CSS Exporter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">SVG Optimizer & React / CSS Exporter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p>
     </div>
     <!-- Increased height to comfortably fit file droppers and controls -->
@@ -148,7 +148,7 @@
   
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Optimize and Minify SVG Vector Graphics Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Optimize and Minify SVG Vector Graphics Locally</h2>
         <p>
           Scalable Vector Graphics (SVG) exported from graphic design applications like Figma, Adobe Illustrator, or Inkscape contain substantial metadata bloat, including editor tags, unused namespaces, redundant group wrappers, and excessive decimal coordinates.
         </p>
@@ -161,7 +161,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Optimize SVGs & Export React JSX / CSS URIs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Optimize SVGs & Export React JSX / CSS URIs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Raw SVG Markup or Load Sample:</strong> Drop exported SVG code straight from Figma, Illustrator, or Sketch into the input editor.</li>
           <li><strong class="text-workspace-text">Pick Output Target Mode:</strong> Switch between Minified SVG, URL-encoded CSS Data URI (data:image/svg+xml), or React JSX component syntax.</li>
@@ -170,7 +170,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Figma/Illustrator SVG Bloat & React Attribute Differences</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Figma/Illustrator SVG Bloat & React Attribute Differences</h2>
         <p>Vector editors leave hidden Inkscape/Adobe XML namespaces, redundant decimal precision, and empty <g> wrappers inside exported icons.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion automatically maps them to strokeWidth, fillRule, and className.</li>
@@ -181,18 +181,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does optimizing an SVG cause visual quality loss?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does optimizing an SVG cause visual quality loss?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. The optimization removes only non-rendering metadata and redundant code, keeping vector curves and path fidelity visually identical.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I copy the optimized SVG markup directly for React or HTML?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the optimized SVG markup directly for React or HTML?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. One-click copy gives you clean, minified SVG code ready to paste into React JSX, Vue, or inline HTML.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are my vector illustrations uploaded to external servers?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my vector illustrations uploaded to external servers?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. All XML DOM parsing and coordinate optimization occur directly in your local browser window.</p>
           </div>
         </div>
@@ -201,7 +201,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -209,18 +209,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Production Web Vector & Icon Payload Optimization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Production Web Vector & Icon Payload Optimization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Front-end developers strip bloated vector editor metadata (Adobe Illustrator generator tags, Figma exported comments, Inkscape namespaces) from SVG icons, reducing vector payload sizes by 40% to 75% for faster page rendering.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Inline SVG DOM Component Performance</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Inline SVG DOM Component Performance</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Cleaning SVGs before inlining them directly into React, Vue, or Svelte components eliminates useless attributes (xmlns:xlink, unused ids) and prevents SVG markup from inflating the virtual DOM memory footprint.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Design System Vector Normalization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Design System Vector Normalization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Design technologists normalize complex path coordinate data and nested groups across icon libraries, ensuring consistent stroke widths, fill behaviors, and scaling properties across enterprise UI design systems.</p>
             </div>
           </div>
@@ -228,7 +228,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -271,7 +271,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Over-Aggressive Decimal Precision Truncation</h4>
@@ -292,10 +292,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Design Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image Compressor &rarr;</a>
-          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Color Converter &rarr;</a>
-          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSS & HTML Minifier &rarr;</a>
-          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image to Base64 &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
+          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Converter &rarr;</a>
+          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS & HTML Minifier &rarr;</a>
+          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
         </div>
       </div>
     </article>

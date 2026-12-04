@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Case Converter &amp; Word Counter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Case Converter &amp; Word Counter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Deduplicate lists, toggle text cases, and track exact character limits instantly in your browser.
       </p>
@@ -154,11 +154,11 @@
       <div class="flex flex-col space-y-4 font-sans">
         
         <!-- Action Buttons -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-bold">
-          <button onclick="transformCase('upper')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition-all">UPPERCASE</button>
-          <button onclick="transformCase('lower')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition-all">lowercase</button>
-          <button onclick="transformCase('title')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition-all">Title Case</button>
-          <button onclick="transformCase('dedupe')" title="Remove duplicate lines" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-danger hover:text-workspace-danger rounded-xl text-workspace-text transition-all">Remove Duplicates</button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-semibold">
+          <button onclick="transformCase('upper')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">UPPERCASE</button>
+          <button onclick="transformCase('lower')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">lowercase</button>
+          <button onclick="transformCase('title')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">Title Case</button>
+          <button onclick="transformCase('dedupe')" title="Remove duplicate lines" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-danger hover:text-workspace-danger rounded-xl text-workspace-text transition">Remove Duplicates</button>
         </div>
         
         <textarea id="text_input" class="w-full h-[350px] bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-y leading-relaxed" placeholder="Paste your essay, code, or list here to format it..."></textarea>
@@ -170,7 +170,7 @@
             <span class="flex flex-col sm:flex-row sm:gap-2 items-center"><span class="text-workspace-muted text-xs">Chars:</span> <strong id="statsChars" class="text-base text-workspace-accent">0</strong></span>
             <span class="flex flex-col sm:flex-row sm:gap-2 items-center"><span class="text-workspace-muted text-xs">Lines:</span> <strong id="statsLines" class="text-base text-workspace-accent">0</strong></span>
           </div>
-          <button onclick="copyTextTool()" class="px-4 py-2 bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-workspace-text rounded-lg transition-all font-bold">Copy</button>
+          <button onclick="copyTextTool()" class="px-4 py-2 bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-workspace-text rounded-lg transition font-semibold">Copy</button>
         </div>
       </div>
     </div>
@@ -178,7 +178,7 @@
     <!-- SEO Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Developer & Writer Case Conversion Guide</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Developer & Writer Case Conversion Guide</h2>
         <p>
           String casing conventions are critical in software architecture, API contract design, database naming, and editorial typography. Translating text between <strong>camelCase</strong> (JavaScript/TypeScript variables), <strong>PascalCase</strong> (classes and React components), <strong>snake_case</strong> (Python and PostgreSQL columns), and <strong>kebab-case</strong> (CSS classes and URLs) manually is error-prone.
         </p>
@@ -188,7 +188,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Transform Text Casing & Deduplicate Lines</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Transform Text Casing & Deduplicate Lines</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Raw Copy or Lists:</strong> Enter paragraphs, headings, CSV columns, or identifier lists into the editor while watching live word, character, and line metrics.</li>
           <li><strong class="text-workspace-text">Apply Case or Cleanup Rules:</strong> Click UPPER, lower, Title, Sentence, camelCase/snake_case, or Dedupe to normalize formatting in a single click.</li>
@@ -197,7 +197,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Casing Conventions & Text Normalization Notes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Casing Conventions & Text Normalization Notes</h2>
         <p>Consistent capitalization and whitespace hygiene prevent broken slug routing, duplicate tags, and inconsistent heading styles across content pipelines.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Title Case vs. Sentence Case:</strong> Title Case capitalizes major words for headlines and navigation labels, while Sentence case keeps body headings clean and scannable.</li>
@@ -208,18 +208,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the difference between camelCase and PascalCase?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between camelCase and PascalCase?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">camelCase starts with a lowercase letter and capitalizes subsequent words (e.g. userProfileData), whereas PascalCase capitalizes the initial letter as well (e.g. UserProfileData), commonly used for classes and components.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this converter preserve acronyms and numeric prefixes?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this converter preserve acronyms and numeric prefixes?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The engine intelligently tokenizes numbers and multi-letter acronyms (such as HTML or API) so that transformed strings remain syntactically valid in code.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my text stored or sent over the network?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text stored or sent over the network?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Everything runs strictly in your browser session using native regular expressions. Zero network requests are made.</p>
           </div>
         </div>
@@ -228,7 +228,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -236,18 +236,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Multi-Language Code Refactoring & Variable Normalization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multi-Language Code Refactoring & Variable Normalization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Full-stack software engineers routinely translate variable and function names across programming paradigms: camelCase for JavaScript/TypeScript, snake_case for Python and Rust, PascalCase for C# and Java classes, kebab-case for CSS and URLs, and SCREAMING_SNAKE_CASE for environment variables. Converting text seamlessly across formats prevents runtime identifier mismatch bugs.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Database Schema & REST API Contract Mapping</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Database Schema & REST API Contract Mapping</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Relational databases (PostgreSQL, MySQL) conventionally use snake_case for column names, whereas modern frontend frameworks (React, Vue, Angular) expect camelCase object properties. Using case conversion utilities accelerates data modeling and ensures clean serialization across API boundaries.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Editorial Title Casing & Publication Standards</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Editorial Title Casing & Publication Standards</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Content managers and technical writers must conform to formal title capitalization standards (such as AP Stylebook, Chicago Manual of Style, or APA). Converting headings ensures consistent capitalization of principal words while properly lowercasing minor prepositions and conjunctions.</p>
             </div>
           </div>
@@ -255,7 +255,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -298,7 +298,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Acronym Mutilation During Casing Conversions</h4>
@@ -319,10 +319,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Text Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Text Diff Checker &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Markdown Preview &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Encoder &rarr;</a>
-          <a href="/regex-tester" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Regex Tester &rarr;</a>
+          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Text Diff Checker &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Preview &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Encoder &rarr;</a>
+          <a href="/regex-tester" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Regex Tester &rarr;</a>
         </div>
       </div>
     </article>
@@ -336,7 +336,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));

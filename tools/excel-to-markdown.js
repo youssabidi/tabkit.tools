@@ -51,7 +51,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select an Excel or CSV file</span>
-        <button id="${toolId}_btnDownload" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .md</button>
+        <button id="${toolId}_btnDownload" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download .md</button>
       </div>
     </div>
   `,

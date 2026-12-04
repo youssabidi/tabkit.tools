@@ -50,7 +50,7 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
           </button>
           <div class="space-y-1.5">
             <select id="${toolId}_unitB" class="w-full bg-workspace-bg border border-workspace-border rounded p-1 text-base sm:text-xs text-workspace-text focus:outline-none"></select>
-            <input id="${toolId}_inputB" type="number" inputmode="decimal" step="any" class="w-full bg-workspace-bg border border-workspace-border rounded p-2 text-base sm:text-xs text-workspace-accent font-bold focus:border-workspace-accent focus:outline-none" />
+            <input id="${toolId}_inputB" type="number" inputmode="decimal" step="any" class="w-full bg-workspace-bg border border-workspace-border rounded p-2 text-base sm:text-xs text-workspace-accent font-semibold focus:border-workspace-accent focus:outline-none" />
           </div>
         </div>
         <div id="${toolId}_formula" class="text-xs font-mono text-center text-workspace-muted pt-2 border-t border-workspace-border/50"></div>

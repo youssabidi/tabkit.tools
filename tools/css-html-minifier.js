@@ -198,15 +198,15 @@ window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <button onclick="processMinifier('${toolId}', 'minify')" class="px-3 py-1 bg-workspace-accent text-black font-bold rounded-lg hover:bg-workspace-accentHover transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Minify</button>
-          <button onclick="processMinifier('${toolId}', 'beautify')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition-all">Beautify</button>
-          <button onclick="processMinifier('${toolId}', 'comments')" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg transition-all">Strip Comments</button>
+          <button onclick="processMinifier('${toolId}', 'minify')" class="px-3 py-1 bg-workspace-accent text-black font-semibold rounded-lg hover:bg-workspace-accentHover transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Minify</button>
+          <button onclick="processMinifier('${toolId}', 'beautify')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition">Beautify</button>
+          <button onclick="processMinifier('${toolId}', 'comments')" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg transition">Strip Comments</button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button onclick="chainMinifierTo('${toolId}', 'text-diff-checker')" title="Send code to Text Diff" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition-all flex items-center gap-1">
+          <button onclick="chainMinifierTo('${toolId}', 'text-diff-checker')" title="Send code to Text Diff" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition flex items-center gap-1">
             <span>Diff &rarr;</span>
           </button>
-          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition-all">Copy</button>
+          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition">Copy</button>
         </div>
       </div>
     </div>

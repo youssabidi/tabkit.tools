@@ -29,7 +29,7 @@ window.TOOLS_REGISTRY['image-to-base64'] = Object.assign(window.TOOLS_REGISTRY['
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_stats" class="text-workspace-muted text-xs">No file loaded</span>
-        <button id="${toolId}_btnCopy" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all">Copy URI</button>
+        <button id="${toolId}_btnCopy" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition">Copy URI</button>
       </div>
     </div>
   `,

@@ -41,10 +41,10 @@ function decodeJwtTool(toolId) {
       if (expDate > now) {
         const diffMins = Math.round((expDate - now) / 60000);
         statusBadge.textContent = `Valid (Expires in ${diffMins} min${diffMins === 1 ? '' : 's'})`;
-        statusBadge.className = 'text-xs font-mono text-workspace-accent font-bold';
+        statusBadge.className = 'text-xs font-mono text-workspace-accent font-semibold';
       } else {
         statusBadge.textContent = `Expired on ${expDate.toLocaleDateString()} ${expDate.toLocaleTimeString()}`;
-        statusBadge.className = 'text-xs font-mono text-workspace-danger font-bold';
+        statusBadge.className = 'text-xs font-mono text-workspace-danger font-semibold';
       }
     } else {
       statusBadge.textContent = 'Valid payload (No exp claim)';
@@ -80,7 +80,7 @@ window.TOOLS_REGISTRY['jwt-decoder'] = Object.assign(window.TOOLS_REGISTRY['jwt-
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Paste a token to inspect</span>
-        <button onclick="copyOutputTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition-all">Copy</button>
+        <button onclick="copyOutputTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition">Copy</button>
       </div>
     </div>
   `,

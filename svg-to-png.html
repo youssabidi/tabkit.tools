@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -115,9 +115,9 @@
   }
   </script>
 
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -147,7 +147,7 @@
       </div>
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white flex items-center gap-3">
             <span>SVG to PNG &amp; WebP Converter</span>
             <span class="text-xs px-2.5 py-0.5 rounded-full font-mono font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Client-Side</span>
           </h1>
@@ -166,7 +166,7 @@
     <!-- Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">High-DPI Vector to Bitmap Rasterization In-Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">High-DPI Vector to Bitmap Rasterization In-Browser</h2>
         <p>
           Vector graphics (.svg) provide infinite scalability for the modern web, but many design platforms, email clients, social sharing cards (OpenGraph), and document editors still mandate raster bitmaps. Converting SVG to PNG or WebP in legacy desktop software can be cumbersome, and online converters often upload your proprietary vector icons to untrusted servers.
         </p>
@@ -177,7 +177,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Rasterize SVG Vector Files to High-Res PNG or WebP</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Rasterize SVG Vector Files to High-Res PNG or WebP</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop Your .svg File or Paste Markup:</strong> Load an icon, diagram, or illustration (or click Load Sample) directly into the canvas previewer.</li>
           <li><strong class="text-workspace-text">Select Scale Multiplier & Format:</strong> Pick 1x Original, 2x Retina, 3x, or 4x Ultra-Sharp scaling and choose lossless PNG (alpha) or WebP output.</li>
@@ -186,7 +186,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Rasterizing Vectors Without Blurry Edges</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Rasterizing Vectors Without Blurry Edges</h2>
         <p>Many email clients, PowerPoint versions, and legacy CMS uploaders block .svg uploads for XSS safety, requiring high-resolution PNG exports.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Watch Missing Embedded Fonts:</strong> If your SVG relies on custom @font-face Google Fonts not installed locally, outline text to <path> in Figma/Illustrator first so fallback Arial does not break layout.</li>
@@ -197,14 +197,14 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are my vector graphics uploaded to any external server?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my vector graphics uploaded to any external server?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Everything happens client-side directly within your browser's V8 engine. Your SVGs never leave your device, ensuring maximum privacy for proprietary company logos and UI assets.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I copy the converted image directly to my clipboard?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the converted image directly to my clipboard?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes! Simply click "Copy to Clipboard", and TabKit uses the modern Asynchronous Clipboard API to write a native PNG blob ready to paste into Figma, Photoshop, Slack, or Google Docs.</p>
           </div>
         </div>
@@ -213,7 +213,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -221,18 +221,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">High-Resolution Vector to Raster Asset Rasterization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">High-Resolution Vector to Raster Asset Rasterization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Designers and software developers convert scalable vector graphics into crisp, lossless PNGs at custom scale multipliers (1x, 2x, 4x, 8x) for marketing slide decks, print collateral, and social media banners where vector formats are unsupported.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Legacy Software & Email Client Compatibility</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legacy Software & Email Client Compatibility</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Enterprise email campaigns and legacy desktop software platforms frequently fail to render SVG vector graphics. Converting vector artwork to transparent PNGs ensures universal rendering across all desktop and mobile email clients.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Retina Display & Mobile High-DPI App Icon Export</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Retina Display & Mobile High-DPI App Icon Export</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Mobile application developers generate @2x and @3x raster icon assets from a single master SVG file, ensuring razor-sharp visual fidelity on high-density smartphone screens without manual recreation.</p>
             </div>
           </div>
@@ -240,7 +240,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -283,7 +283,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Missing Root Dimensions Causing 300x150px Default Cropping</h4>

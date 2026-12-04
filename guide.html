@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
 
   <!-- Structured JSON-LD Data -->
   <script type="application/ld+json">
@@ -65,8 +65,8 @@
   }
   </script>
 
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -87,7 +87,7 @@
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <!-- Header -->
     <header class="mb-10 text-center sm:text-left">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-workspace-text tracking-tight mb-4">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-workspace-text tracking-tight mb-4">
         Developer Security &amp; Local Computing Guide
       </h1>
       <p class="text-workspace-muted text-base sm:text-lg max-w-3xl leading-relaxed">
@@ -100,7 +100,7 @@
       
       <!-- Section 1 -->
       <section class="p-6 sm:p-8 rounded-2xl border border-workspace-border bg-workspace-surface/50 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+        <h2 class="text-xl sm:text-2xl font-semibold text-white flex items-center gap-2">
           <span>1. The Hidden Vulnerability of Cloud Utility Sites</span>
         </h2>
         <p>
@@ -118,7 +118,7 @@
 
       <!-- Section 2 -->
       <section class="p-6 sm:p-8 rounded-2xl border border-workspace-border bg-workspace-surface/50 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+        <h2 class="text-xl sm:text-2xl font-semibold text-white flex items-center gap-2">
           <span>2. How Client-Side Execution Guarantees Data Isolation</span>
         </h2>
         <p>
@@ -126,13 +126,13 @@
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
           <div class="p-4 rounded-xl border border-red-500/20 bg-red-500/5">
-            <h3 class="text-sm font-bold text-red-400 mb-2">Legacy Server-Side Converters</h3>
+            <h3 class="text-sm font-semibold text-red-400 mb-2">Legacy Server-Side Converters</h3>
             <p class="text-xs text-workspace-muted">
               Browser &rarr; POST payload over Internet &rarr; Remote Server processes data &rarr; Returns formatted response. Your sensitive data crosses public networks and exists on external hardware.
             </p>
           </div>
           <div class="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/5">
-            <h3 class="text-sm font-bold text-emerald-400 mb-2">TabKit Client-Side Workbench</h3>
+            <h3 class="text-sm font-semibold text-emerald-400 mb-2">TabKit Client-Side Workbench</h3>
             <p class="text-xs text-workspace-muted">
               Browser CPU executes local JavaScript &rarr; Browser memory stores output &rarr; Zero network packets sent. The data never leaves your laptop or workstation.
             </p>
@@ -150,7 +150,7 @@
 
       <!-- Section 3 -->
       <section class="p-6 sm:p-8 rounded-2xl border border-workspace-border bg-workspace-surface/50 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+        <h2 class="text-xl sm:text-2xl font-semibold text-white flex items-center gap-2">
           <span>3. Safe Data Handling Workflows for Developers</span>
         </h2>
         <p>
@@ -158,19 +158,19 @@
         </p>
         <div class="space-y-4 pt-2">
           <div class="border-l-2 border-workspace-accent pl-4">
-            <h3 class="text-base font-bold text-white">Sanitize URLs Before Sharing</h3>
+            <h3 class="text-base font-semibold text-white">Sanitize URLs Before Sharing</h3>
             <p class="text-xs sm:text-sm text-workspace-muted mt-1">
               Tracking parameters (<code class="text-workspace-accent font-mono">utm_*</code>, <code class="text-workspace-accent font-mono">fbclid</code>, <code class="text-workspace-accent font-mono">gclid</code>, <code class="text-workspace-accent font-mono">_hsenc</code>) track user behavior across domains. Use our local URL Link Cleaner to strip tracking bloat while preserving essential destination parameters.
             </p>
           </div>
           <div class="border-l-2 border-workspace-accent pl-4">
-            <h3 class="text-base font-bold text-white">Verify Cryptographic Checksums Offline</h3>
+            <h3 class="text-base font-semibold text-white">Verify Cryptographic Checksums Offline</h3>
             <p class="text-xs sm:text-sm text-workspace-muted mt-1">
               Always verify download checksums for binaries, disk images, and dependencies locally using browser SHA-256 hashes rather than pasting file digests into online verification forms.
             </p>
           </div>
           <div class="border-l-2 border-workspace-accent pl-4">
-            <h3 class="text-base font-bold text-white">Inspect Regex Logic in an Isolated Sandbox</h3>
+            <h3 class="text-base font-semibold text-white">Inspect Regex Logic in an Isolated Sandbox</h3>
             <p class="text-xs sm:text-sm text-workspace-muted mt-1">
               Test Regular Expressions against actual test fixtures locally to prevent catastrophic backtracking (ReDoS) and avoid exposing pattern structures that reveal backend architecture.
             </p>
@@ -180,30 +180,30 @@
 
       <!-- Section 4: Related Tools Grid -->
       <section class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white">Explore Client-Side Privacy Utilities</h2>
+        <h2 class="text-xl font-semibold text-white">Explore Client-Side Privacy Utilities</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 text-xs font-mono">
-          <a href="/json-formatter" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">JSON Formatter</span>
+          <a href="/json-formatter" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">JSON Formatter</span>
             <span class="text-workspace-muted">Format, validate &amp; minify API payloads locally.</span>
           </a>
-          <a href="/sha256-hash-generator" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">SHA-256 Hash Generator</span>
+          <a href="/sha256-hash-generator" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">SHA-256 Hash Generator</span>
             <span class="text-workspace-muted">Calculate cryptographic hashes using Web Crypto.</span>
           </a>
-          <a href="/base64-encoder-decoder" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">Base64 Encoder/Decoder</span>
+          <a href="/base64-encoder-decoder" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">Base64 Encoder/Decoder</span>
             <span class="text-workspace-muted">Inspect UTF-8 strings and binary tokens securely.</span>
           </a>
-          <a href="/regex-tester" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">RegEx Tester</span>
+          <a href="/regex-tester" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">RegEx Tester</span>
             <span class="text-workspace-muted">Debug expressions with live syntax highlighting.</span>
           </a>
-          <a href="/text-diff-checker" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">Text Diff Checker</span>
+          <a href="/text-diff-checker" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">Text Diff Checker</span>
             <span class="text-workspace-muted">Compare code changes side-by-side without uploading anything.</span>
           </a>
-          <a href="/url-link-cleaner" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition-all flex flex-col gap-1">
-            <span class="text-white font-bold font-sans">URL Tracker Cleaner</span>
+          <a href="/url-link-cleaner" class="p-3 rounded-xl border border-workspace-border bg-workspace-surface hover:border-workspace-accent transition flex flex-col gap-1">
+            <span class="text-white font-semibold font-sans">URL Tracker Cleaner</span>
             <span class="text-workspace-muted">Remove UTM, Facebook &amp; analytics tracking tags.</span>
           </a>
         </div>
@@ -211,7 +211,7 @@
 
       <!-- Section 4b: Verify it yourself -->
       <section class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white">How to Verify That Nothing Leaves Your Browser</h2>
+        <h2 class="text-xl font-semibold text-white">How to Verify That Nothing Leaves Your Browser</h2>
         <p class="text-sm text-workspace-muted leading-relaxed">You should not have to take a privacy claim on trust. Every TabKit tool can be checked in about a minute with the developer tools you already have.</p>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted leading-relaxed">
           <li><strong class="text-workspace-text">Watch the Network tab.</strong> Open DevTools (F12), switch to the Network panel, clear it, then paste a file or text into any tool. Converting, formatting or hashing produces no new request, because the work happens in your tab.</li>
@@ -223,18 +223,18 @@
 
       <!-- Section 5: FAQ Accordion -->
       <section class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does TabKit store any history of what I paste?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does TabKit store any history of what I paste?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Data is kept in transient JavaScript memory only for the duration of your tab session. Closing the tab immediately destroys all input and output buffers from RAM.</p>
           </div>
           <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I install TabKit Tools as a desktop application?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I install TabKit Tools as a desktop application?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. Because TabKit is a Progressive Web App (PWA), you can click "Install App" in Chrome, Edge, or Safari to run it as a standalone desktop window that works completely offline.</p>
           </div>
           <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is TabKit free for commercial and enterprise teams?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is TabKit free for commercial and enterprise teams?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. All tools on TabKit are 100% free for individual developers, commercial teams, and educational institutions with no subscription requirements.</p>
           </div>
         </div>

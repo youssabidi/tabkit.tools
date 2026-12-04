@@ -20,7 +20,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
               <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
             </button>
             <div class="flex-1">
-              <h4 id="${toolId}_bld_title" class="font-bold text-workspace-accent text-sm font-mono leading-none"></h4>
+              <h4 id="${toolId}_bld_title" class="font-semibold text-workspace-accent text-sm font-mono leading-none"></h4>
               <p id="${toolId}_bld_desc" class="text-xs text-workspace-muted leading-tight mt-1"></p>
             </div>
           </div>
@@ -29,7 +29,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
             <div class="text-xs font-mono text-workspace-muted mb-1">Generated Formula</div>
             <div class="relative">
               <textarea id="${toolId}_bld_output" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 pr-12 text-sm font-mono text-workspace-text focus:outline-none resize-none h-16 leading-tight"></textarea>
-              <button id="${toolId}_btn_copy" class="absolute right-1.5 top-1.5 px-2 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition-all">Copy</button>
+              <button id="${toolId}_btn_copy" class="absolute right-1.5 top-1.5 px-2 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
             </div>
           </div>
         </div>
@@ -115,9 +115,9 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
         }
 
         listContainer.innerHTML = filtered.map(f => `
-          <button data-fid="${f.id}" class="w-full text-left p-2 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent/50 group transition-all">
+          <button data-fid="${f.id}" class="w-full text-left p-2 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent/50 group transition">
             <div class="flex items-center justify-between">
-              <span class="font-bold text-workspace-text group-hover:text-workspace-accent font-mono text-xs">${f.name}</span>
+              <span class="font-semibold text-workspace-text group-hover:text-workspace-accent font-mono text-xs">${f.name}</span>
               <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-muted">${f.cat}</span>
             </div>
             <div class="text-xs text-workspace-muted mt-1 leading-tight line-clamp-1">${f.desc}</div>

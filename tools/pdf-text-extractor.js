@@ -48,8 +48,8 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF document</span>
         <div class="flex items-center gap-2">
-          <button id="${toolId}_btnDownloadTxt" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Download .txt</button>
-          <button id="${toolId}_btnDownloadMd" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .md</button>
+          <button id="${toolId}_btnDownloadTxt" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition">Download .txt</button>
+          <button id="${toolId}_btnDownloadMd" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download .md</button>
         </div>
       </div>
     </div>

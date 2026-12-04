@@ -44,7 +44,7 @@ window.TOOLS_REGISTRY['percentage-calculator'] = Object.assign(window.TOOLS_REGI
           </div>
           <div class="flex items-center gap-2">
             <span class="text-workspace-muted">=</span>
-            <span id="${toolId}_p1R" class="font-bold text-workspace-accent text-sm w-12 text-right">15</span>
+            <span id="${toolId}_p1R" class="font-semibold text-workspace-accent text-sm w-12 text-right">15</span>
           </div>
         </div>
         <div class="p-2.5 bg-workspace-bg border border-workspace-border rounded-lg flex items-center justify-between gap-2">
@@ -55,7 +55,7 @@ window.TOOLS_REGISTRY['percentage-calculator'] = Object.assign(window.TOOLS_REGI
           </div>
           <div class="flex items-center gap-2">
             <span class="text-workspace-muted">=</span>
-            <span id="${toolId}_p2R" class="font-bold text-workspace-accent text-sm w-12 text-right">25</span>
+            <span id="${toolId}_p2R" class="font-semibold text-workspace-accent text-sm w-12 text-right">25</span>
           </div>
         </div>
         <div class="p-2.5 bg-workspace-bg border border-workspace-border rounded-lg flex items-center justify-between gap-2">
@@ -68,7 +68,7 @@ window.TOOLS_REGISTRY['percentage-calculator'] = Object.assign(window.TOOLS_REGI
           </div>
           <div class="flex items-center gap-2">
             <span class="text-workspace-muted">=</span>
-            <span id="${toolId}_p3R" class="font-bold text-workspace-accent text-sm w-12 text-right">110</span>
+            <span id="${toolId}_p3R" class="font-semibold text-workspace-accent text-sm w-12 text-right">110</span>
           </div>
         </div>
       </div>

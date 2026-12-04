@@ -125,11 +125,11 @@ window.TOOLS_REGISTRY['pomodoro-timer'] = Object.assign(window.TOOLS_REGISTRY['p
       </div>
 
       <div class="flex flex-col items-center justify-center my-auto py-3">
-        <div id="${toolId}_display" class="text-6xl font-bold font-mono text-workspace-accent tracking-widest drop-shadow-[0_0_15px_rgba(16,185,129,0.25)] select-none">25:00</div>
+        <div id="${toolId}_display" class="text-6xl font-semibold font-mono text-workspace-accent tracking-widest drop-shadow-[0_0_15px_rgba(16,185,129,0.25)] select-none">25:00</div>
         <span class="text-xs font-mono text-workspace-muted mt-1">Audio Chime & Desktop Alerts Active</span>
       </div>
 
-      <button id="${toolId}_btnToggle" onclick="togglePomodoroTimer('${toolId}')" class="w-full py-2 bg-workspace-accent/15 border border-workspace-accent/40 hover:bg-workspace-accent hover:text-black text-workspace-accent font-bold rounded-lg transition-all text-xs font-mono tracking-wider">
+      <button id="${toolId}_btnToggle" onclick="togglePomodoroTimer('${toolId}')" class="w-full py-2 bg-workspace-accent/15 border border-workspace-accent/40 hover:bg-workspace-accent hover:text-black text-workspace-accent font-semibold rounded-lg transition text-xs font-mono tracking-wider">
         START FOCUS
       </button>
     </div>

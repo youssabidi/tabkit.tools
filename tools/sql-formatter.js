@@ -72,10 +72,10 @@ window.TOOLS_REGISTRY['sql-formatter'] = Object.assign(window.TOOLS_REGISTRY['sq
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5">
-          <button onclick="formatSqlTool('${toolId}', false)" class="px-3 py-1 bg-workspace-accent text-black font-bold rounded-lg hover:bg-workspace-accentHover transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Beautify</button>
-          <button onclick="formatSqlTool('${toolId}', true)" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg transition-all">Minify</button>
+          <button onclick="formatSqlTool('${toolId}', false)" class="px-3 py-1 bg-workspace-accent text-black font-semibold rounded-lg hover:bg-workspace-accentHover transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Beautify</button>
+          <button onclick="formatSqlTool('${toolId}', true)" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg transition">Minify</button>
         </div>
-        <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition-all">Copy</button>
+        <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition">Copy</button>
       </div>
     </div>
   `,

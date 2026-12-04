@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -145,25 +145,25 @@
   <main class="flex-1 flex flex-col items-center justify-center max-w-2xl w-full mx-auto px-4 py-12">
     
     <div class="text-center w-full mb-8">
-      <h1 class="text-3xl font-extrabold tracking-tight text-white mb-2">Focus Timer</h1>
+      <h1 class="text-3xl font-semibold tracking-tight text-white mb-2">Focus Timer</h1>
     </div>
 
     <!-- The Tool -->
     <div class="rounded-3xl border border-workspace-border bg-workspace-surface shadow-2xl p-8 sm:p-12 w-full flex flex-col items-center space-y-8">
       
       <!-- Interval Selector -->
-      <div class="flex gap-2 bg-workspace-bg p-1.5 rounded-xl border border-workspace-border text-sm font-bold w-full max-w-xs mx-auto">
+      <div class="flex gap-2 bg-workspace-bg p-1.5 rounded-xl border border-workspace-border text-sm font-semibold w-full max-w-xs mx-auto">
         <button id="btn_mode_25" onclick="setTimer(25)" class="flex-1 py-2.5 rounded-lg bg-workspace-surface text-workspace-text shadow transition-colors border border-workspace-borderLight">25m Work</button>
         <button id="btn_mode_5" onclick="setTimer(5)" class="flex-1 py-2.5 rounded-lg text-workspace-muted hover:text-workspace-text border border-transparent transition-colors">5m Break</button>
       </div>
 
       <!-- Clock Display -->
       <div class="relative flex items-center justify-center w-64 h-64 rounded-full bg-workspace-bg border-4 border-workspace-borderLight shadow-inner mx-auto my-4">
-        <div id="pomo_display" class="text-6xl sm:text-7xl font-bold font-mono text-workspace-accent tracking-widest">25:00</div>
+        <div id="pomo_display" class="text-6xl sm:text-7xl font-semibold font-mono text-workspace-accent tracking-widest">25:00</div>
       </div>
 
       <!-- Action Button -->
-      <button id="pomo_btnToggle" onclick="toggleTimer()" class="w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+      <button id="pomo_btnToggle" onclick="toggleTimer()" class="w-full max-w-xs py-4 bg-workspace-accent text-black font-semibold text-lg rounded-2xl hover:bg-workspace-accentHover transition shadow-[0_0_20px_rgba(16,185,129,0.3)]">
         Start Focus
       </button>
 
@@ -173,7 +173,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Boost Deep Work and Productivity with the Pomodoro Technique</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Boost Deep Work and Productivity with the Pomodoro Technique</h2>
         <p>
           The <strong>Pomodoro Technique</strong>, invented by Francesco Cirillo in the late 1980s, is a time-management methodology designed to maintain intense cognitive focus while preventing mental fatigue. By structuring work into dedicated 25-minute sprints separated by short 5-minute restorative breaks, the brain sustains high analytical throughput without burnout.
         </p>
@@ -184,7 +184,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Run Focus & Break Intervals with Pomodoro</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Run Focus & Break Intervals with Pomodoro</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Select Focus or Break Length:</strong> Click 25m Focus for deep work sprints, 5m Break for quick recovery, or 15m Rest after 4 completed cycles.</li>
           <li><strong class="text-workspace-text">Press START FOCUS:</strong> Track remaining minutes/seconds with live tab-title countdown visibility while working offline.</li>
@@ -193,7 +193,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Structuring Deep-Work Intervals Effectively</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Structuring Deep-Work Intervals Effectively</h2>
         <p>Timeboxing reduces procrastination on daunting tasks by committing only to a bounded 25-minute block rather than finishing an entire project in one sitting.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Protect Breaks from Screens:</strong> Step away from monitors, stretch, or hydrate during 5m breaks instead of scrolling feeds, which maintains mental fatigue across sessions.</li>
@@ -203,18 +203,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the standard Pomodoro cadence?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the standard Pomodoro cadence?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The classic cycle consists of a 25-minute focus session, followed by a 5-minute short break. After completing four consecutive focus intervals, you take a longer 15-to-30 minute break to reset your mental stamina.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Will the timer keep running if I switch to another browser tab?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Will the timer keep running if I switch to another browser tab?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The timer calculates elapsed time based on system clock timestamps rather than relying solely on background thread intervals, ensuring accurate timekeeping even when minimized.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this timer collect telemetry or require a user account?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this timer collect telemetry or require a user account?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit requires no login, never uploads your session data, and stores session data purely in temporary browser memory.</p>
           </div>
         </div>
@@ -224,7 +224,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -232,18 +232,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Deep Work & Cognitive Fatigue Mitigation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Deep Work & Cognitive Fatigue Mitigation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Software developers, writers, and knowledge workers structure intense 25-minute focus intervals separated by 5-minute cognitive breaks to maintain high mental stamina and prevent burnout during complex coding sprints.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Sprint Task Estimation & Velocity Calibration</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Sprint Task Estimation & Velocity Calibration</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineers track elapsed Pomodoro intervals per user story to calibrate story point estimation accuracy and understand the true time investment required for complex features.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">ADHD Support & Procrastination Overcoming</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">ADHD Support & Procrastination Overcoming</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Individuals struggling with executive dysfunction utilize bounded, structured work blocks to overcome initial task friction without feeling overwhelmed by open-ended work days.</p>
             </div>
           </div>
@@ -251,7 +251,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -294,7 +294,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Background Tab Timer Throttling in Modern Browsers</h4>
@@ -315,10 +315,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Productivity Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Date Calculator &rarr;</a>
-          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Time Zone Converter &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Percentage Calculator &rarr;</a>
-          <a href="/random-name-picker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Random Name Picker &rarr;</a>
+          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Date Calculator &rarr;</a>
+          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Time Zone Converter &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
+          <a href="/random-name-picker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Random Name Picker &rarr;</a>
         </div>
       </div>
     </article>
@@ -332,7 +332,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
@@ -352,11 +352,11 @@
         clearInterval(interval);
         isRunning = false;
         document.getElementById('pomo_btnToggle').textContent = 'Resume';
-        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-bg text-workspace-text border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg rounded-2xl transition-all";
+        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-bg text-workspace-text border border-workspace-border hover:border-workspace-borderLight font-semibold text-lg rounded-2xl transition";
       } else {
         isRunning = true;
         document.getElementById('pomo_btnToggle').textContent = 'Pause';
-        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-extrabold text-lg rounded-2xl transition-all shadow-inner";
+        document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-semibold text-lg rounded-2xl transition shadow-inner";
         
         interval = setInterval(() => {
           if (timeLeft > 0) {
@@ -389,7 +389,7 @@
       timeLeft = minutes * 60;
       
       document.getElementById('pomo_btnToggle').textContent = 'Start Focus';
-      document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-accent text-black font-extrabold text-lg rounded-2xl hover:bg-workspace-accentHover transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)]";
+      document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-accent text-black font-semibold text-lg rounded-2xl hover:bg-workspace-accentHover transition shadow-[0_0_20px_rgba(16,185,129,0.3)]";
       
       const b25 = document.getElementById('btn_mode_25');
       const b5 = document.getElementById('btn_mode_5');

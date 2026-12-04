@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -144,7 +144,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Date to Date Calculator &mdash; Days Between Dates</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Date to Date Calculator &mdash; Days Between Dates</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Instantly calculate the duration between two dates, or find a future/past date by adding or subtracting days.
       </p>
@@ -156,7 +156,7 @@
       <!-- Diff Calculator -->
       <section aria-labelledby="heading-diff">
         <div class="flex items-center justify-between mb-4">
-          <h2 id="heading-diff" class="text-xs sm:text-sm font-bold text-workspace-text font-mono flex items-center gap-2">
+          <h2 id="heading-diff" class="text-xs sm:text-sm font-semibold text-workspace-text font-mono flex items-center gap-2">
             <span class="w-4 h-px bg-workspace-accent"></span> Calculate Difference
           </h2>
           <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Type a date or use the picker</span>
@@ -240,11 +240,11 @@
           <!-- Difference Result Banner -->
           <div class="pt-3 border-t border-workspace-border/60 flex items-center justify-between gap-3 bg-workspace-surface/60 px-4 py-3 rounded-lg">
             <div class="text-xs font-mono text-workspace-muted flex items-center gap-2">
-              <span class="text-workspace-accent font-bold text-base">=</span>
+              <span class="text-workspace-accent font-semibold text-base">=</span>
               <span class="">Difference</span>
             </div>
             <div class="text-right">
-              <div id="d1R" class="font-extrabold text-workspace-accent text-xl sm:text-2xl font-mono">0 days</div>
+              <div id="d1R" class="font-semibold text-workspace-accent text-xl sm:text-2xl font-mono">0 days</div>
               <div id="d1R_sub" class="text-xs text-workspace-muted font-mono">0 weeks</div>
             </div>
           </div>
@@ -254,7 +254,7 @@
       <!-- Add/Subtract Calculator -->
       <section aria-labelledby="heading-addsub">
         <div class="flex items-center justify-between mb-4">
-          <h2 id="heading-addsub" class="text-xs sm:text-sm font-bold text-workspace-text font-mono flex items-center gap-2">
+          <h2 id="heading-addsub" class="text-xs sm:text-sm font-semibold text-workspace-text font-mono flex items-center gap-2">
             <span class="w-4 h-px bg-workspace-accent"></span> Add / Subtract Days
           </h2>
           <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Calculates target date</span>
@@ -302,7 +302,7 @@
             <div class="sm:col-span-6">
               <label for="d2B" class="block text-xs font-mono text-workspace-muted font-semibold mb-1.5">Operation &amp; Days</label>
               <div class="flex items-center gap-2">
-                <select aria-label="Add or subtract days" id="d2Mode" onchange="calcDateAdd()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-2.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-bold text-sm cursor-pointer shrink-0">
+                <select aria-label="Add or subtract days" id="d2Mode" onchange="calcDateAdd()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-2.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-semibold text-sm cursor-pointer shrink-0">
                   <option value="add">+ Add</option>
                   <option value="sub">- Subtract</option>
                 </select>
@@ -327,22 +327,22 @@
           <!-- Quick Presets -->
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             <span class="text-xs font-mono text-workspace-muted mr-1">Presets:</span>
-            <button type="button" onclick="setDaysPreset(7)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+7d</button>
-            <button type="button" onclick="setDaysPreset(14)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+14d</button>
-            <button type="button" onclick="setDaysPreset(30)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+30d</button>
-            <button type="button" onclick="setDaysPreset(60)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+60d</button>
-            <button type="button" onclick="setDaysPreset(90)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+90d</button>
-            <button type="button" onclick="setDaysPreset(365)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition-all">+1 yr</button>
+            <button type="button" onclick="setDaysPreset(7)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+7d</button>
+            <button type="button" onclick="setDaysPreset(14)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+14d</button>
+            <button type="button" onclick="setDaysPreset(30)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+30d</button>
+            <button type="button" onclick="setDaysPreset(60)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+60d</button>
+            <button type="button" onclick="setDaysPreset(90)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+90d</button>
+            <button type="button" onclick="setDaysPreset(365)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+1 yr</button>
           </div>
 
           <!-- Resulting Date Banner -->
           <div class="pt-3 border-t border-workspace-border/60 flex items-center justify-between gap-3 bg-workspace-surface/60 px-4 py-3 rounded-lg">
             <div class="text-xs font-mono text-workspace-muted flex items-center gap-2">
-              <span class="text-workspace-accent font-bold text-base">=</span>
+              <span class="text-workspace-accent font-semibold text-base">=</span>
               <span class="">Result Date</span>
             </div>
             <div class="text-right">
-              <div id="d2R" class="font-extrabold text-white text-base sm:text-lg font-mono">--</div>
+              <div id="d2R" class="font-semibold text-white text-base sm:text-lg font-mono">--</div>
               <div id="d2R_rel" class="text-xs text-workspace-accent font-mono">in 30 days</div>
             </div>
           </div>
@@ -353,7 +353,7 @@
     <!-- SEO Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Calculate Date Differences, Business Days, & Deadlines</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Calculate Date Differences, Business Days, & Deadlines</h2>
         <p>
           Calculating elapsed calendar days, working business days (excluding weekends), and project milestone deadlines is essential for contract scheduling, project management, and compliance timelines. Manual date arithmetic often fails to account for leap years and irregular month day counts.
         </p>
@@ -363,7 +363,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Calculate Exact Days & Deadlines Between Dates</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Calculate Exact Days & Deadlines Between Dates</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Start Date and End Date:</strong> Select your start and end calendar dates—or switch to Date + Days offset mode to project future or past deadlines.</li>
           <li><strong class="text-workspace-text">Review Calendar & Business Day Breakdown:</strong> Check exact total days, weeks + remainder days, months/years approximation, and weekday/weekend counts.</li>
@@ -372,7 +372,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Calendar Math, Leap Years & Business Days</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Calendar Math, Leap Years & Business Days</h2>
         <p>Date duration math is error-prone when crossing 28-, 30-, and 31-day months or February 29 leap years.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Inclusive vs. Exclusive Counting:</strong> Hotel nights and billing deltas use exclusive intervals (End − Start), while project schedules often include both endpoints.</li>
@@ -382,18 +382,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does the calculator handle leap years and February?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the calculator handle leap years and February?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The algorithm uses standard astronomical UTC Gregorian calendar rules, automatically accounting for 29-day leap Februaries and variable month lengths.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I calculate business days excluding weekends?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I calculate business days excluding weekends?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can toggle business day calculations to count only Monday through Friday, ideal for legal filing deadlines and sprint scheduling.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is this tool available offline?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is this tool available offline?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. Because TabKit is built as a local PWA, all date calculations run on your device without requiring an active internet connection.</p>
           </div>
         </div>
@@ -402,7 +402,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -410,18 +410,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Project Management Sprint & Milestone Scheduling</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Project Management Sprint & Milestone Scheduling</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Technical program managers and scrum masters calculate exact calendar durations and business workdays (excluding weekends) between milestone kickoffs and release targets to plan realistic sprint capacities.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Legal Contract Windows & Statutory Notice Periods</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legal Contract Windows & Statutory Notice Periods</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days" or "10 business days prior to renewal") for commercial contracts, lease options, and warranty windows.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">SLA Uptime & Support Resolution Measurement</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">SLA Uptime & Support Resolution Measurement</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Operations and customer support teams compute resolution windows and SLA compliance thresholds down to exact days, hours, and minutes for customer incident post-mortems.</p>
             </div>
           </div>
@@ -429,7 +429,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -472,7 +472,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Daylight Saving Time (DST) 23-Hour and 25-Hour Day Calculations</h4>
@@ -493,10 +493,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Time Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Unix Timestamp &rarr;</a>
-          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Time Zone Converter &rarr;</a>
-          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Pomodoro Timer &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Percentage Calculator &rarr;</a>
+          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
+          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Time Zone Converter &rarr;</a>
+          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro Timer &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
         </div>
       </div>
     </article>

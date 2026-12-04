@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
   {
@@ -122,8 +122,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">SHA-256 Hash Generator</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">SHA-256 Hash Generator</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Type or paste a string to generate SHA-256, SHA-384, and SHA-512 cryptographic hashes in real-time.
       </p>
@@ -166,7 +166,7 @@
           </div>
           <div class="relative">
             <input id="hash_sha256" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-3 pr-16 text-xs sm:text-xs font-mono text-workspace-accent focus:outline-none select-all shadow-inner" placeholder="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" />
-            <button onclick="copyHash('hash_sha256')" class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition-all">Copy</button>
+            <button onclick="copyHash('hash_sha256')" class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
           </div>
         </div>
 
@@ -176,7 +176,7 @@
           </div>
           <div class="relative">
             <input id="hash_sha384" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-3 pr-16 text-xs sm:text-xs font-mono text-workspace-accent focus:outline-none select-all shadow-inner" placeholder="38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b" />
-            <button onclick="copyHash('hash_sha384')" class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition-all">Copy</button>
+            <button onclick="copyHash('hash_sha384')" class="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
           </div>
         </div>
 
@@ -186,7 +186,7 @@
           </div>
           <div class="relative">
             <textarea id="hash_sha512" readonly class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-3 pr-16 text-xs sm:text-xs font-mono text-workspace-accent focus:outline-none resize-none shadow-inner" placeholder="cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"></textarea>
-            <button onclick="copyHash('hash_sha512')" class="absolute right-1.5 top-1.5 h-8 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition-all">Copy</button>
+            <button onclick="copyHash('hash_sha512')" class="absolute right-1.5 top-1.5 h-8 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
           </div>
         </div>
       </div>
@@ -196,7 +196,7 @@
     <!-- SEO Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-6 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-2">Why compute Hashes in the Browser?</h2>
+        <h2 class="text-xl font-semibold text-white mb-2">Why compute Hashes in the Browser?</h2>
         <p>
           Cryptographic hash functions like SHA-256 are one-way algorithms that transform an input string of any length into a fixed-size signature. Developers use this for verifying data integrity, storing passwords securely, and signing API requests.
         </p>
@@ -208,7 +208,7 @@
       <!-- FAQ Accordion -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Compute Cryptographic SHA Digests Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Compute Cryptographic SHA Digests Locally</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Text or Drop Any Binary File:</strong> Paste sensitive strings, webhook secrets, or load local installer/ISO files for byte-level hashing.</li>
           <li><strong class="text-workspace-text">Review Computed SHA-256 / SHA-384 / SHA-512 Hex:</strong> Inspect lowercase hexadecimal digest outputs generated via Web Crypto SubtleCrypto without uploading the file.</li>
@@ -217,7 +217,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">SHA-2 Integrity Verification vs. Password Hashing</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">SHA-2 Integrity Verification vs. Password Hashing</h2>
         <p>SHA-256 produces a deterministic 256-bit (64-hex-character) fingerprint where changing even a single bit flips roughly half the output bits.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">File Checksum Verification:</strong> Always verify SHA-256 digests published alongside software releases to detect corrupted downloads or tampered mirror binaries before running executables.</li>
@@ -227,18 +227,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is it safe to generate hashes for sensitive passwords or API keys here?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is it safe to generate hashes for sensitive passwords or API keys here?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. This tool computes cryptographic hashes strictly client-side using the browser Web Crypto API (crypto.subtle.digest). No strings or hashes are ever transmitted across the internet.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the difference between SHA-256, SHA-384, and SHA-512?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between SHA-256, SHA-384, and SHA-512?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">All three belong to the SHA-2 family. SHA-256 produces a 256-bit (64 hex character) hash, SHA-384 produces a 384-bit (96 hex character) hash, and SHA-512 produces a 512-bit (128 hex character) hash offering higher collision resistance.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can a SHA-256 hash be decrypted back to the original text?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can a SHA-256 hash be decrypted back to the original text?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Cryptographic hash functions are one-way mathematical algorithms designed to be irreversible.</p>
           </div>
         </div>
@@ -248,7 +248,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -256,18 +256,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Release Asset & Software Checksum Verification</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Release Asset & Software Checksum Verification</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Security engineers and developers downloading compiled software binaries, OS ISO images, and container tarballs must verify file integrity against official publisher checksums. Generating a SHA-256 hash locally confirms the downloaded file has not been corrupted during transmission or compromised by a man-in-the-middle (MITM) tampering attack.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Content-Addressable Storage & Deduplication</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Content-Addressable Storage & Deduplication</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Distributed systems like IPFS, Git, and cloud storage systems rely on content hashes to uniquely identify objects. By calculating the SHA-256 digest of documents, databases can instantly identify duplicate uploads and store files under deterministic content-addressed keys without inspecting file names.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Cryptographic Proof of Existence & Timestamping</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cryptographic Proof of Existence & Timestamping</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Organizations frequently need to prove that a specific contract, code release, or design document existed at an exact point in time without publicly exposing the proprietary document contents. Hashing the file generates a permanent 64-character fingerprint that can be recorded on public ledgers or shared with auditors.</p>
             </div>
           </div>
@@ -275,7 +275,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -318,7 +318,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Cross-Platform Line Ending Differences (CRLF vs LF)</h4>
@@ -340,10 +340,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Security &amp; Dev Tools</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Encoder/Decoder &rarr;</a>
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Password Generator &rarr;</a>
-          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">UUID Generator &rarr;</a>
-          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JWT Decoder &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Encoder/Decoder &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
+          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">UUID Generator &rarr;</a>
+          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT Decoder &rarr;</a>
         </div>
       </div>
     </article>
@@ -357,7 +357,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));

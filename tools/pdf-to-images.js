@@ -54,7 +54,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
-        <button id="${toolId}_btnDownloadAll" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download All Pages</button>
+        <button id="${toolId}_btnDownloadAll" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download All Pages</button>
       </div>
     </div>
   `,
@@ -162,7 +162,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
 
         // Add thumbnail card to grid
         const card = document.createElement('div');
-        card.className = 'border border-workspace-border rounded-lg bg-workspace-surface p-1.5 flex flex-col items-center hover:border-workspace-accent transition-all cursor-pointer group';
+        card.className = 'border border-workspace-border rounded-lg bg-workspace-surface p-1.5 flex flex-col items-center hover:border-workspace-accent transition cursor-pointer group';
         card.innerHTML = `
           <div class="w-full aspect-[3/4] bg-workspace-bg rounded overflow-hidden flex items-center justify-center mb-1">
             <img src="${dataUrl}" alt="Page ${i}" class="w-full h-full object-contain">

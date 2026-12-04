@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -121,8 +121,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -142,7 +142,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">HEX to RGB Color Converter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">HEX to RGB Color Converter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Input a HEX code or use the color picker to instantly generate CSS-ready RGB and HSL syntax strings.
       </p>
@@ -160,7 +160,7 @@
         
         <div class="flex-1">
           <label class="block text-xs font-mono text-workspace-muted mb-1">HEX Color Code</label>
-          <input aria-label="HEX color value" id="col_hex" type="text" value="#10B981" oninput="updateColor('hex')" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-lg font-mono text-workspace-text focus:border-workspace-accent focus:outline-none font-bold" />
+          <input aria-label="HEX color value" id="col_hex" type="text" value="#10B981" oninput="updateColor('hex')" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2.5 text-lg font-mono text-workspace-text focus:border-workspace-accent focus:outline-none font-semibold" />
         </div>
       </div>
 
@@ -172,7 +172,7 @@
           </div>
           <div class="relative flex">
             <input aria-label="RGB color value" id="col_rgb" readonly value="rgb(16, 185, 129)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
-            <button onclick="copyColor('col_rgb')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-bold font-sans text-workspace-text rounded-r-lg transition-all">Copy</button>
+            <button onclick="copyColor('col_rgb')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-semibold font-sans text-workspace-text rounded-r-lg transition">Copy</button>
           </div>
         </div>
 
@@ -182,7 +182,7 @@
           </div>
           <div class="relative flex">
             <input aria-label="HSL color value" id="col_hsl" readonly value="hsl(160, 84%, 39%)" class="w-full bg-workspace-bg border border-workspace-border rounded-l-lg p-3 text-sm font-mono text-workspace-accent focus:outline-none select-all" />
-            <button onclick="copyColor('col_hsl')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-bold font-sans text-workspace-text rounded-r-lg transition-all">Copy</button>
+            <button onclick="copyColor('col_hsl')" class="px-4 bg-workspace-surface hover:bg-workspace-borderLight border-y border-r border-workspace-border text-xs font-semibold font-sans text-workspace-text rounded-r-lg transition">Copy</button>
           </div>
         </div>
       </div>
@@ -192,7 +192,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Universal Color Converter: HEX, RGB, HSL, & CMYK</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Universal Color Converter: HEX, RGB, HSL, & CMYK</h2>
         <p>
           Working across web development, user interface design, and print production requires seamless translation between diverse color spaces. <strong>HEX (Hexadecimal)</strong> and <strong>RGB (Red, Green, Blue)</strong> define colors via digital screen light emission. <strong>HSL (Hue, Saturation, Lightness)</strong> models colors in a human-intuitive coordinate space, making theme adjustments and shading calculations straightforward.
         </p>
@@ -203,7 +203,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert Between HEX, RGB, and HSL Color Values</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Between HEX, RGB, and HSL Color Values</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter a Color in HEX, RGB, or Picker:</strong> Type a 3- or 6-digit hex code (e.g., #06B6D4), adjust RGB sliders, or drag inside the visual swatch picker.</li>
           <li><strong class="text-workspace-text">Read Synchronized CSS Formats:</strong> View instantaneous conversions across #RRGGBB hex, rgb(r, g, b), and hsl(h, s%, l%) notation.</li>
@@ -212,7 +212,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">HEX, RGB & HSL Color Model Mechanics</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">HEX, RGB & HSL Color Model Mechanics</h2>
         <p>All three CSS formats express the same 24-bit sRGB color space, optimized for different workflows from compact hex tokens to intuitive lightness tuning.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Hex Shorthand Expansion (#RGB):</strong> A 3-character hex token like #0CF duplicates each nibble to form #00CCFF; 8-character #RRGGBBAA adds an alpha byte at the end.</li>
@@ -222,18 +222,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What does an 8-digit HEX code represent?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What does an 8-digit HEX code represent?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">An 8-digit HEX code includes two additional hexadecimal characters at the end to represent the alpha (opacity) channel. For example, <code class="text-workspace-accent font-mono">#10B98180</code> defines a color with 50% opacity.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Why do UI developers frequently prefer HSL over HEX?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Why do UI developers frequently prefer HSL over HEX?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">HSL makes generating hover states, active button shades, and dark-mode themes simple because you can adjust the Lightness percentage directly without recalculating red, green, and blue ratios.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How accurate is the CMYK conversion for printing?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How accurate is the CMYK conversion for printing?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The algorithm uses standard subtractive color space formulas. For production print runs, always verify with your commercial printer's specific ICC color profile to account for ink absorption and paper stock.</p>
           </div>
         </div>
@@ -243,7 +243,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -251,18 +251,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Cross-Stack Design Token Synchronization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Stack Design Token Synchronization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Frontend developers translating Figma design tokens into production code convert color definitions across CSS Hex (#10b981), RGB (rgb(16, 185, 129)), HSL (hsl(161, 84%, 39%)), and modern CSS Color 4 OKLCH formats, maintaining 100% numerical parity across platforms.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Alpha Channel Opacity Calculation & Hex Transparency</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Alpha Channel Opacity Calculation & Hex Transparency</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Modern CSS supports 8-digit hexadecimal colors (e.g. #10b98180). Converting 8-digit hex into rgba(16, 185, 129, 0.5) with exact floating-point precision facilitates seamless opacity adjustments in Tailwind CSS custom utility classes.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Mobile & Native Application Color Format Mapping</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Mobile & Native Application Color Format Mapping</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Translating web hex codes into native platform color models—such as Android ARGB integers (0xFF10B981) or iOS SwiftUI Color(.sRGB, red:green:blue:opacity)—streamlines cross-platform mobile application development.</p>
             </div>
           </div>
@@ -270,7 +270,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -313,7 +313,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">3-Digit vs 6-Digit Hex Shorthand Expansion Rules</h4>
@@ -334,10 +334,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Design Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">SVG Optimizer &rarr;</a>
-          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSS Minifier &rarr;</a>
-          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Social Previewer &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image Compressor &rarr;</a>
+          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG Optimizer &rarr;</a>
+          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS Minifier &rarr;</a>
+          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social Previewer &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
         </div>
       </div>
     </article>
@@ -351,7 +351,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));

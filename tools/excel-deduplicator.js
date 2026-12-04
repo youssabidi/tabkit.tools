@@ -44,15 +44,15 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       <div id="${toolId}_statsBanner" class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
           <span class="text-xs text-workspace-muted block">TOTAL ROWS</span>
-          <span id="${toolId}_statOriginal" class="font-bold text-sm text-workspace-text">0</span>
+          <span id="${toolId}_statOriginal" class="font-semibold text-sm text-workspace-text">0</span>
         </div>
         <div>
           <span class="text-xs text-red-400 block">DUPLICATES REMOVED</span>
-          <span id="${toolId}_statRemoved" class="font-bold text-sm text-red-400">0</span>
+          <span id="${toolId}_statRemoved" class="font-semibold text-sm text-red-400">0</span>
         </div>
         <div>
           <span class="text-xs text-emerald-400 block">CLEAN ROWS</span>
-          <span id="${toolId}_statClean" class="font-bold text-sm text-emerald-400">0</span>
+          <span id="${toolId}_statClean" class="font-semibold text-sm text-emerald-400">0</span>
         </div>
       </div>
 
@@ -70,8 +70,8 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a file to clean</span>
         <div class="flex items-center gap-2">
-          <button id="${toolId}_btnDownloadCsv" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition-all">Export CSV</button>
-          <button id="${toolId}_btnDownloadXlsx" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-bold hover:brightness-110 disabled:opacity-40 transition-all">Download .xlsx</button>
+          <button id="${toolId}_btnDownloadCsv" disabled class="px-2.5 py-1.5 rounded-lg border border-workspace-border text-workspace-text hover:bg-workspace-surface disabled:opacity-40 transition">Export CSV</button>
+          <button id="${toolId}_btnDownloadXlsx" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download .xlsx</button>
         </div>
       </div>
     </div>

@@ -32,7 +32,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
-        <button id="${toolId}_btnExtract" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all">Extract & Save</button>
+        <button id="${toolId}_btnExtract" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition">Extract & Save</button>
       </div>
     </div>
   `,
@@ -98,9 +98,9 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
         const isSelected = selectedPagesSet.has(i);
         const chip = document.createElement('button');
         chip.type = 'button';
-        chip.className = `px-2 py-0.5 rounded text-xs font-mono border transition-all ${
+        chip.className = `px-2 py-0.5 rounded text-xs font-mono border transition ${
           isSelected 
-            ? 'bg-workspace-accent/20 border-workspace-accent text-workspace-accent font-bold' 
+            ? 'bg-workspace-accent/20 border-workspace-accent text-workspace-accent font-semibold' 
             : 'bg-workspace-surface border-workspace-border text-workspace-muted hover:text-workspace-text opacity-60 line-through'
         }`;
         chip.textContent = `P${i}`;

@@ -48,7 +48,7 @@ function showToast(message, type = 'info') {
     document.body.appendChild(container);
   }
   const toast = document.createElement('div');
-  toast.className = 'pointer-events-auto px-3.5 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+  toast.className = 'pointer-events-auto px-3.5 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
   const indicator = type === 'error' ? 'text-workspace-danger' : 'text-workspace-accent';
   toast.innerHTML = `<span class="${indicator}">●</span><span>${escapeHtml(message)}</span>`;
   container.appendChild(toast);
@@ -382,14 +382,14 @@ function syntaxHighlightJson(json) {
     let cls = 'text-amber-500 font-mono'; // number
     if (/^"/.test(match)) {
       if (/:$/.test(match)) {
-        cls = 'text-sky-400 font-bold font-mono'; // key
+        cls = 'text-sky-400 font-semibold font-mono'; // key
       } else {
         cls = 'text-emerald-400 font-mono'; // string
       }
     } else if (/true|false/.test(match)) {
-      cls = 'text-purple-400 font-bold font-mono'; // boolean
+      cls = 'text-purple-400 font-semibold font-mono'; // boolean
     } else if (/null/.test(match)) {
-      cls = 'text-rose-400 font-bold font-mono'; // null
+      cls = 'text-rose-400 font-semibold font-mono'; // null
     }
     return '<span class="' + cls + '">' + match + '</span>';
   });

@@ -15,7 +15,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
         </div>
         <div class="flex items-center justify-between text-xs font-mono">
           <span class="text-workspace-muted">Drag Hour:</span>
-          <span id="${toolId}_selectedHour" class="text-workspace-accent font-bold text-sm">12:00 UTC</span>
+          <span id="${toolId}_selectedHour" class="text-workspace-accent font-semibold text-sm">12:00 UTC</span>
         </div>
         <input id="${toolId}_slider" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer bg-workspace-bg rounded-lg h-2" />
         <div id="${toolId}_zonesContainer" class="space-y-1.5 max-h-56 overflow-y-auto font-mono text-xs"></div>
@@ -63,13 +63,13 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
             <div class="flex items-center justify-between p-2 rounded bg-workspace-bg border border-workspace-border">
               <div>
                 <div class="flex items-center gap-1.5">
-                  <span class="text-workspace-text font-bold">${title}</span>
+                  <span class="text-workspace-text font-semibold">${title}</span>
                   <span class="text-workspace-muted text-xs">— ${subtitle}</span>
                 </div>
                 <span class="text-xs text-workspace-muted">${escIana}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="font-bold text-sm ${isWork ? 'text-workspace-accent' : 'text-workspace-muted'}">${timeStr}</span>
+                <span class="font-semibold text-sm ${isWork ? 'text-workspace-accent' : 'text-workspace-muted'}">${timeStr}</span>
                 <button data-remove-iana="${escIana}" title="Remove zone" class="text-workspace-muted hover:text-workspace-danger p-0.5 rounded text-xs leading-none">×</button>
               </div>
             </div>
@@ -125,7 +125,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
               results.innerHTML = matches.map(item => `
                 <div data-pick-iana="${item.iana}" class="p-2 hover:bg-workspace-surfaceHover rounded cursor-pointer flex items-center justify-between">
                   <div>
-                    <span class="font-bold text-workspace-text">${item.city}</span>
+                    <span class="font-semibold text-workspace-text">${item.city}</span>
                     <span class="text-workspace-muted text-xs"> (${item.country})</span>
                   </div>
                   <span class="text-xs font-mono text-workspace-accent">${item.iana}</span>

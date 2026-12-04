@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Random Name Picker</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Random Name Picker</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Choose a random winner from a list of names, or roll a random number between a range.
       </p>
@@ -154,26 +154,26 @@
       
       <!-- Name Picker -->
       <div>
-        <h2 class="text-sm font-bold text-workspace-text mb-3 font-mono flex items-center gap-2">
+        <h2 class="text-sm font-semibold text-workspace-text mb-3 font-mono flex items-center gap-2">
           <span class="w-4 h-px bg-workspace-accent"></span> List Picker
         </h2>
         <div class="flex flex-col space-y-4 p-5 bg-workspace-bg border border-workspace-border rounded-xl">
           <textarea id="rnd_list" class="w-full h-40 bg-workspace-surface border border-workspace-border rounded-xl p-4 text-sm text-workspace-text focus:border-workspace-accent focus:outline-none resize-y leading-relaxed" placeholder="Paste your list here (one item per line)..."></textarea>
           
-          <button onclick="pickRandom()" class="w-full py-3.5 bg-workspace-accent text-black font-extrabold text-sm rounded-xl hover:bg-workspace-accentHover transition-all shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+          <button onclick="pickRandom()" class="w-full py-3.5 bg-workspace-accent text-black font-semibold text-sm rounded-xl hover:bg-workspace-accentHover transition shadow-[0_0_15px_rgba(16,185,129,0.2)]">
             Pick Random Winner
           </button>
           
           <div class="bg-workspace-surface/50 border border-workspace-border rounded-xl p-4 text-center min-h-[4rem] flex flex-col items-center justify-center">
             <span class="text-xs text-workspace-muted mb-1 font-mono">Result</span>
-            <div id="rnd_listRes" class="text-xl sm:text-2xl font-bold text-workspace-accent truncate w-full px-2">--</div>
+            <div id="rnd_listRes" class="text-xl sm:text-2xl font-semibold text-workspace-accent truncate w-full px-2">--</div>
           </div>
         </div>
       </div>
 
       <!-- Number Generator -->
       <div>
-        <h2 class="text-sm font-bold text-workspace-text mb-3 font-mono flex items-center gap-2">
+        <h2 class="text-sm font-semibold text-workspace-text mb-3 font-mono flex items-center gap-2">
           <span class="w-4 h-px bg-workspace-accent"></span> Number Generator
         </h2>
         <div class="p-5 bg-workspace-bg border border-workspace-border rounded-xl flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -184,12 +184,12 @@
             <input aria-label="Maximum number" id="rnd_max" type="number" inputmode="numeric" pattern="[0-9]*" value="100" class="w-24 bg-workspace-surface border border-workspace-border rounded-lg px-3 py-2 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono text-center">
           </div>
           
-          <button onclick="rollNumber()" class="w-full sm:w-auto px-6 py-2.5 bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-text font-bold rounded-lg transition-colors">
+          <button onclick="rollNumber()" class="w-full sm:w-auto px-6 py-2.5 bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-text font-semibold rounded-lg transition-colors">
             Roll
           </button>
           
           <div class="bg-workspace-surface border border-workspace-border px-6 py-2 rounded-lg min-w-[80px] text-center">
-            <span id="rnd_numRes" class="font-bold text-workspace-accent text-xl font-mono">--</span>
+            <span id="rnd_numRes" class="font-semibold text-workspace-accent text-xl font-mono">--</span>
           </div>
         </div>
       </div>
@@ -199,18 +199,18 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Fair, Unbiased Random Selection for Contests & Teams</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Fair, Unbiased Random Selection for Contests & Teams</h2>
         <p>
           Choosing a random winner for social media giveaways, selecting students for classroom participation, or assigning agile sprint standup order requires a demonstrably fair and unbiased randomization algorithm. Standard pseudo-random functions found in common scripting languages can exhibit statistical clustering over repeated trials.
         </p>
         <p class="mt-3">
-          TabKit's Random Name Picker and Number Generator utilizes the browser's native <code class="text-workspace-accent font-mono font-bold">crypto.getRandomValues()</code> Web Cryptography API. This provides cryptographically secure randomness generated directly by your operating system's entropy pool, ensuring statistically uniform distribution and total impartiality.
+          TabKit's Random Name Picker and Number Generator utilizes the browser's native <code class="text-workspace-accent font-mono font-semibold">crypto.getRandomValues()</code> Web Cryptography API. This provides cryptographically secure randomness generated directly by your operating system's entropy pool, ensuring statistically uniform distribution and total impartiality.
         </p>
       </div>
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Pick Unbiased Winners or Randomize Lists</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Pick Unbiased Winners or Randomize Lists</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter One Participant or Item Per Line:</strong> Paste classroom rosters, giveaway entrants, standup speaker names, or team pairings into the entry box.</li>
           <li><strong class="text-workspace-text">Choose Draw Options & Click Roll:</strong> Pick a random winner using browser crypto-backed randomness, optionally removing drawn names so duplicates never win twice.</li>
@@ -219,7 +219,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Fairness & Duplicate-Handling Tips for Raffles</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Fairness & Duplicate-Handling Tips for Raffles</h2>
         <p>Using `crypto.getRandomValues` prevents the subtle modulo bias and predictable cycling common in naive Math.random() wheel animations.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Clean Whitespace & Blank Lines:</strong> Remove accidental blank trailing lines or extra spaces around pasted email addresses so blank slots do not appear in the draw pool.</li>
@@ -230,18 +230,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does TabKit guarantee fair and unbiased random picking?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does TabKit guarantee fair and unbiased random picking?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Rather than using predictable pseudo-random seeds, TabKit taps directly into your device's hardware entropy pool via the Web Crypto API, guaranteeing every participant has an equal probability of selection.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I pick multiple unique winners from the same list?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I pick multiple unique winners from the same list?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can paste any list of names or entries, draw winners sequentially, or remove drawn names to conduct multi-round prize giveaways without duplicate winners.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my contestant list or participant data saved anywhere?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my contestant list or participant data saved anywhere?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Everything runs strictly in volatile browser memory. When you reload or close the tab, your list is completely cleared with zero records kept.</p>
           </div>
         </div>
@@ -251,7 +251,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -259,18 +259,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Agile Scrum Standup & Retrospective Moderation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Agile Scrum Standup & Retrospective Moderation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Scrum masters and engineering team leads randomly select speaker order in daily standup meetings and retrospective discussions to promote engagement and eliminate speaking hierarchy biases.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Verifiable Giveaway & Community Raffle Drawings</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Verifiable Giveaway & Community Raffle Drawings</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Community managers conduct transparent, unbiased drawings for webinar prizes, conference ticket giveaways, and community contests with provable randomness.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Fair Code Review & On-Call Rotation Distribution</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Fair Code Review & On-Call Rotation Distribution</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineering teams select random code reviewers from active contributor pools to distribute review workloads evenly across senior and junior team members.</p>
             </div>
           </div>
@@ -278,7 +278,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -321,7 +321,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Pseudo-Random Math.random() Clustering Artifacts</h4>
@@ -342,10 +342,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Randomization Tools</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Password Generator &rarr;</a>
-          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">UUID Generator &rarr;</a>
-          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Pomodoro Timer &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Percentage Calculator &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
+          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">UUID Generator &rarr;</a>
+          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro Timer &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
         </div>
       </div>
     </article>

@@ -17,7 +17,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
 
       <div class="flex items-center justify-between border-b border-workspace-border pb-1">
         <div class="flex gap-1" id="${toolId}_tabs">
-          <button data-lang="fetch" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">fetch</button>
+          <button data-lang="fetch" class="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent">fetch</button>
           <button data-lang="axios" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">axios</button>
           <button data-lang="python" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">python</button>
           <button data-lang="go" class="px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">go</button>
@@ -228,7 +228,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
           tabsContainer.querySelectorAll('button').forEach(b => {
             b.className = "px-2 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
           });
-          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+          btn.className = "px-2 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent";
           activeLang = btn.dataset.lang;
           update();
         };

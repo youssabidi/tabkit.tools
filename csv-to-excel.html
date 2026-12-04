@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -138,7 +138,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Convert CSV to Excel (.xlsx)</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Convert CSV to Excel (.xlsx)</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Turn raw comma-separated (CSV), tab-separated (TSV), or semicolon-delimited text into native Microsoft Excel (.xlsx) spreadsheets without launching Microsoft Office.
       </p>
@@ -151,18 +151,18 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Convert CSV Spreadsheets to Microsoft Excel (.xlsx)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert CSV Spreadsheets to Microsoft Excel (.xlsx)</h2>
         <p>
           While CSV (Comma-Separated Values) is a ubiquitous plain-text format for data exports, opening CSV files directly in Microsoft Excel can introduce formatting errors, such as stripped leading zeroes on phone numbers, misidentified currency symbols, and unintended date conversions.
         </p>
         <p class="mt-3">
-          This client-side converter converts raw CSV text or files into genuine Microsoft Excel OpenXML workbooks (<code class="text-workspace-accent font-mono font-bold">.xlsx</code>). The file conversion generates a valid multi-column spreadsheet format locally without relying on external cloud APIs. Your sensitive customer records, proprietary sales pipelines, and payroll data remain strictly private on your device.
+          This client-side converter converts raw CSV text or files into genuine Microsoft Excel OpenXML workbooks (<code class="text-workspace-accent font-mono font-semibold">.xlsx</code>). The file conversion generates a valid multi-column spreadsheet format locally without relying on external cloud APIs. Your sensitive customer records, proprietary sales pipelines, and payroll data remain strictly private on your device.
         </p>
       </div>
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert Delimited CSV/TSV Files to .xlsx</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Delimited CSV/TSV Files to .xlsx</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Text or Load a .csv/.tsv File:</strong> Select your raw delimited file or paste spreadsheet text directly into the workspace.</li>
           <li><strong class="text-workspace-text">Choose Delimiter Detection Mode:</strong> Leave Auto-Detect enabled or pick Comma (,), Tab (\t), Semicolon (;), or Pipe (|) for regional European exports.</li>
@@ -171,7 +171,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Avoiding Excel CSV Import Pitfalls</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Avoiding Excel CSV Import Pitfalls</h2>
         <p>Double-clicking raw CSVs in desktop Excel often corrupts UTF-8 characters, truncates long tracking numbers into scientific notation, and drops leading zeros.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">European Semicolon Separators:</strong> Many German, French, and Spanish exports use semicolons because commas serve as decimal separators; pick (;) explicitly when columns fail to split.</li>
@@ -181,18 +181,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Why should I convert CSV to XLSX instead of opening CSV directly?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Why should I convert CSV to XLSX instead of opening CSV directly?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Converting to genuine XLSX preserves exact string data types, prevents Excel from automatically dropping leading zeroes from postal codes or account numbers, and ensures seamless compatibility across Microsoft Excel, Google Sheets, and Apple Numbers.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my spreadsheet uploaded to any server or third party?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my spreadsheet uploaded to any server or third party?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. All file reading, string parsing, and binary workbook packaging occur entirely in your local browser window. TabKit has no backend server, so nothing is uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this tool support international CSV delimiters like semicolons?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool support international CSV delimiters like semicolons?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The converter automatically detects whether your input file utilizes standard commas, semicolons (common in European regional locales), or tab characters as column separators.</p>
           </div>
         </div>
@@ -202,7 +202,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -210,18 +210,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Executive & Stakeholder Reporting Presentation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Executive & Stakeholder Reporting Presentation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Data engineers and business analysts convert raw database CSV exports and log extracts into formatted Microsoft Excel (.xlsx) workbooks for non-technical leadership and external clients who expect professional spreadsheet presentation.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Preventing Auto-Formatting Truncation of Leading Zeros</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Preventing Auto-Formatting Truncation of Leading Zeros</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Opening CSV files directly in desktop Microsoft Excel causes Excel to automatically format numeric-looking text columns as numbers, destroying leading zeros in postal codes, employee IDs, and bank routing numbers. Pre-converting to native .xlsx with explicit text cell types preserves leading zeros.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Consolidating Multiple CSV Files into Multi-Sheet Workbooks</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Consolidating Multiple CSV Files into Multi-Sheet Workbooks</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Operations teams combine disparate daily or regional CSV exports into a single organized multi-tab Excel workbook for centralized record-keeping and streamlined file sharing.</p>
             </div>
           </div>
@@ -229,7 +229,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -272,7 +272,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">The Notorious Excel Leading Zero Truncation Defect</h4>
@@ -293,13 +293,13 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Bank Statement to Excel &rarr;</a>
-          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel to JSON &rarr;</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Remove Duplicate Rows &rarr;</a>
-          <a href="/excel-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel to CSV &rarr;</a>
-          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Clean Empty Rows &rarr;</a>
-          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Transpose Excel &rarr;</a>
-          <a href="/csv-json-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to JSON &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank Statement to Excel &rarr;</a>
+          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to JSON &rarr;</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove Duplicate Rows &rarr;</a>
+          <a href="/excel-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to CSV &rarr;</a>
+          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean Empty Rows &rarr;</a>
+          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose Excel &rarr;</a>
+          <a href="/csv-json-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to JSON &rarr;</a>
         </div>
       </div>
     </article>

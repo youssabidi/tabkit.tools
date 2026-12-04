@@ -85,16 +85,16 @@ window.TOOLS_REGISTRY['json-formatter'] = Object.assign(window.TOOLS_REGISTRY['j
       
       <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-workspace-border">
         <div class="flex items-center gap-1.5">
-          <button onclick="formatJsonTool('${toolId}', false)" class="px-2.5 py-1 bg-workspace-accent/15 border border-workspace-accent/30 hover:bg-workspace-accent/25 text-workspace-accent rounded-lg text-xs font-semibold transition-all">Format</button>
-          <button id="${toolId}_viewToggle" onclick="toggleJsonPreview('${toolId}')" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition-all">Highlight</button>
-          <button onclick="formatJsonTool('${toolId}', true)" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg text-xs font-mono transition-all">Minify</button>
+          <button onclick="formatJsonTool('${toolId}', false)" class="px-2.5 py-1 bg-workspace-accent/15 border border-workspace-accent/30 hover:bg-workspace-accent/25 text-workspace-accent rounded-lg text-xs font-semibold transition">Format</button>
+          <button id="${toolId}_viewToggle" onclick="toggleJsonPreview('${toolId}')" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition">Highlight</button>
+          <button onclick="formatJsonTool('${toolId}', true)" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text rounded-lg text-xs font-mono transition">Minify</button>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button onclick="sendJsonToTs('${toolId}')" title="Send JSON to TypeScript generator" class="px-2 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 rounded-lg text-xs font-mono transition-all flex items-center gap-1">
+          <button onclick="sendJsonToTs('${toolId}')" title="Send JSON to TypeScript generator" class="px-2 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 rounded-lg text-xs font-mono transition flex items-center gap-1">
             <span>&rarr; TS</span>
           </button>
-          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition-all">Copy</button>
+          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition">Copy</button>
         </div>
       </div>
     </div>

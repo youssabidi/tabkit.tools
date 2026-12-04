@@ -56,7 +56,7 @@ function runTextDiff(toolId) {
     const safeText = escapeHtml(line.text);
     return `<div class="flex gap-2 px-1 rounded ${bgClass}">
       <span class="text-workspace-muted select-none w-6 text-right border-r border-workspace-borderLight pr-1">${num}</span>
-      <span class="select-none font-bold ${colorClass}">${prefix}</span>
+      <span class="select-none font-semibold ${colorClass}">${prefix}</span>
       <span class="${colorClass} whitespace-pre-wrap break-all">${safeText || ' '}</span>
     </div>`;
   }).join('');
@@ -88,7 +88,7 @@ window.TOOLS_REGISTRY['text-diff-checker'] = Object.assign(window.TOOLS_REGISTRY
             <textarea id="${toolId}_diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Original text..."></textarea>
             <textarea id="${toolId}_diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Modified text..."></textarea>
           </div>
-          <button onclick="runTextDiff('${toolId}')" class="w-full py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-xs rounded text-workspace-text font-mono transition-all">Compute Accurate Diff</button>
+          <button onclick="runTextDiff('${toolId}')" class="w-full py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-xs rounded text-workspace-text font-mono transition">Compute Accurate Diff</button>
           <div id="${toolId}_diffOutput" class="max-h-28 overflow-y-auto p-2 bg-workspace-bg border border-workspace-border rounded text-xs font-mono space-y-0.5"></div>
         </div>
       </div>

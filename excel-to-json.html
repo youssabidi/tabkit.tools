@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -138,7 +138,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Excel to JSON Converter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Excel to JSON Converter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Transform Microsoft Excel spreadsheets into clean, API-ready JSON data. Choose between Arrays of Objects, 2D Arrays, or Keyed Objects with customizable indentation formatting.
       </p>
@@ -150,7 +150,7 @@
 
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Convert Excel Spreadsheets to Structured JSON Objects</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert Excel Spreadsheets to Structured JSON Objects</h2>
         <p>
           Software engineers frequently need to import business data from client Excel workbooks into web applications, NoSQL databases (like MongoDB), and REST APIs. Manually parsing rows and typing JSON keys is labor-intensive and causes data mapping errors.
         </p>
@@ -160,7 +160,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert Excel Worksheets to Structured JSON</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Excel Worksheets to Structured JSON</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Select an .xlsx or .xls Workbook:</strong> Drop your spreadsheet file and select the target sheet tab from the dropdown menu.</li>
           <li><strong class="text-workspace-text">Choose JSON Shape & Indentation:</strong> Output Array of Objects [{...}] (keyed by column headers), 2D Array [[...]], or Keyed by 1st Column with 2- or 4-space formatting.</li>
@@ -169,7 +169,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Mapping Spreadsheet Headers to Clean JSON Keys</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Mapping Spreadsheet Headers to Clean JSON Keys</h2>
         <p>Turning human-edited Excel sheets into typed JSON payloads works best when header rows follow consistent naming before export.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Clean Row-1 Headers:</strong> Avoid merged header cells or duplicate column titles in Row 1; duplicate headers overwrite earlier properties when building object keys.</li>
@@ -179,18 +179,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How are column headers mapped to JSON keys?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How are column headers mapped to JSON keys?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The first row of your spreadsheet is treated as the header row. Each column title becomes the property key for every row object in the resulting JSON array.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I copy the JSON or download it as a .json file?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the JSON or download it as a .json file?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Both options are provided. You can copy the formatted JSON string directly to your clipboard or download it as a standalone file.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is there a row or file size limit?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is there a row or file size limit?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Because execution is client-side, performance is limited only by your computer memory, allowing datasets with tens of thousands of rows to convert rapidly.</p>
           </div>
         </div>
@@ -199,7 +199,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -207,18 +207,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">E-Commerce Product Catalog & Inventory Hydration</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Product Catalog & Inventory Hydration</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Web developers converting supplier product spreadsheets, pricing matrices, and inventory lists into JSON arrays can directly hydrate frontend search indexes, Algolia engines, and Shopify/WooCommerce product databases.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Microservice Database Seeding & Integration Testing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Microservice Database Seeding & Integration Testing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Backend engineering teams transform business department spreadsheets into structured JSON fixtures to seed staging databases and execute end-to-end integration tests without manual data entry.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Multilingual i18n Translation Syncing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multilingual i18n Translation Syncing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Localization managers maintain translations in Excel spreadsheets with language columns (en, es, fr, de). Converting rows to nested JSON files generates production-ready locale files for i18next and react-intl.</p>
             </div>
           </div>
@@ -226,7 +226,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -269,7 +269,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Column Header Collisions and Trailing Whitespace</h4>
@@ -290,14 +290,14 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Data Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to Excel &rarr;</a>
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Bank Statement to Excel &rarr;</a>
-          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Transpose Excel &rarr;</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Remove Duplicate Rows &rarr;</a>
-          <a href="/json-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON to Excel &rarr;</a>
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON Formatter &rarr;</a>
-          <a href="/json-to-typescript" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON to TypeScript &rarr;</a>
-          <a href="/csv-json-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to JSON &rarr;</a>
+          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank Statement to Excel &rarr;</a>
+          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose Excel &rarr;</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove Duplicate Rows &rarr;</a>
+          <a href="/json-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to Excel &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>
+          <a href="/json-to-typescript" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to TypeScript &rarr;</a>
+          <a href="/csv-json-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to JSON &rarr;</a>
         </div>
       </div>
     </article>

@@ -351,7 +351,7 @@ class TabkitFooter extends HTMLElement {
         <div class="tabkit-related-tools max-w-4xl mx-auto px-4 pt-8 pb-2 w-full text-left">
           <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-workspace-border text-xs font-mono">
             <div class="flex items-center gap-2">
-              <span class="font-bold text-workspace-text text-xs">Related Offline Utilities</span>
+              <span class="font-semibold text-workspace-text text-xs">Related Offline Utilities</span>
               <span class="text-xs text-workspace-muted hidden sm:inline">(${currentTool.c})</span>
             </div>
             <a data-tk-href="/#${catSlug}" class="text-workspace-muted hover:text-workspace-accent text-xs transition-colors flex items-center gap-1 group">
@@ -363,8 +363,8 @@ class TabkitFooter extends HTMLElement {
             ${chosenIds.map(id => {
               const t = TABKIT_TOOLS_MAP[id];
               return `
-                <a data-tk-href="/${id}" class="spotlight-card card-specular p-3.5 rounded-2xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surfaceHover transition-all flex flex-col justify-between group shadow-sm">
-                  <div class="text-xs font-bold text-workspace-text group-hover:text-workspace-accent transition-colors line-clamp-1">${t.n}</div>
+                <a data-tk-href="/${id}" class="spotlight-card card-specular p-3.5 rounded-2xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surfaceHover transition flex flex-col justify-between group shadow-sm">
+                  <div class="text-xs font-semibold text-workspace-text group-hover:text-workspace-accent transition-colors line-clamp-1">${t.n}</div>
                   <div class="text-xs font-mono text-workspace-muted mt-3 flex items-center justify-between">
                     <span class="text-emerald-400/90 font-medium">100% Private</span>
                     <span class="group-hover:translate-x-0.5 transition-transform text-workspace-accent">&rarr;</span>
@@ -428,7 +428,7 @@ class ToolHeader extends HTMLElement {
         <div class="flex items-center gap-2.5 sm:gap-3 truncate">
           <a href="/" class="flex items-center gap-2 group shrink-0">
             <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform">
-            <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
+            <span class="font-semibold text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
           </a>
 
           <span class="text-workspace-borderLight text-xs hidden sm:inline">&bull;</span>
@@ -443,24 +443,24 @@ class ToolHeader extends HTMLElement {
         <!-- Action Buttons -->
         <div class="flex items-center gap-2 sm:gap-2.5 font-mono text-xs shrink-0">
           ${currentId && TABKIT_TOOLS_MAP[currentId] ? `
-            <button onclick="pinCurrentToolToWorkbench('${currentId}')" class="btn-tactile inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-accent/60 bg-workspace-bg/80 hover:bg-workspace-surfaceHover text-workspace-text hover:text-workspace-accent transition-all text-xs shadow-xs" title="Pin this tool into your multi-deck workbench">
+            <button onclick="pinCurrentToolToWorkbench('${currentId}')" class="btn-tactile inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-accent/60 bg-workspace-bg/80 hover:bg-workspace-surfaceHover text-workspace-text hover:text-workspace-accent transition text-xs shadow-xs" title="Pin this tool into your multi-deck workbench">
               <svg aria-hidden="true" class="w-3.5 h-3.5 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               <span class="hidden md:inline">Pin to Workbench</span>
             </button>
           ` : ''}
 
-          <button onclick="copyCitation('${toolName.replace(/'/g, "\\'")}')" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-borderLight bg-workspace-bg/80 text-workspace-muted hover:text-workspace-text transition-all text-xs" title="Copy Markdown citation to clipboard">
+          <button onclick="copyCitation('${toolName.replace(/'/g, "\\'")}')" class="btn-tactile hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-workspace-border hover:border-workspace-borderLight bg-workspace-bg/80 text-workspace-muted hover:text-workspace-text transition text-xs" title="Copy Markdown citation to clipboard">
             <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
             <span class="hidden lg:inline">Cite</span>
           </button>
 
-          <button onclick="toggleTheme()" class="btn-tactile p-2 rounded-xl border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-accent transition-all" title="Toggle Theme" aria-label="Toggle visual theme">
+          <button onclick="toggleTheme()" class="btn-tactile p-2 rounded-xl border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-accent transition" title="Toggle Theme" aria-label="Toggle visual theme">
             <svg aria-hidden="true" class="w-3.5 h-3.5 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
           </button>
 
-          <a href="/" class="btn-tactile px-3 py-1.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold transition-all flex items-center gap-1.5 text-xs shadow-sm">
+          <a href="/" class="btn-tactile px-3 py-1.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold transition flex items-center gap-1.5 text-xs shadow-sm">
             <span>&larr;</span>
             <span class="hidden xs:inline">Workbench</span>
           </a>
@@ -497,25 +497,25 @@ function copyCitation(toolName) {
       <div class="flex items-center justify-between border-b border-workspace-border pb-3">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
-          <h3 class="text-sm font-bold text-workspace-text font-mono">Cite &amp; Embed ${name}</h3>
+          <h3 class="text-sm font-semibold text-workspace-text font-mono">Cite &amp; Embed ${name}</h3>
         </div>
         <button type="button" onclick="document.getElementById('citeModal').classList.add('hidden')" class="text-workspace-muted hover:text-workspace-text text-sm font-mono">&times; ESC</button>
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-mono font-bold text-workspace-muted">1. GitHub README Badge</label>
+        <label class="block text-xs font-mono font-semibold text-workspace-muted">1. GitHub README Badge</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" class="h-5 shrink-0" />
           <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-bold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-mono font-bold text-workspace-muted">2. Plain Markdown Citation</label>
+        <label class="block text-xs font-mono font-semibold text-workspace-muted">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-bold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 

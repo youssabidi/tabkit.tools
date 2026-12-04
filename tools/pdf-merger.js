@@ -19,7 +19,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
       <!-- File List -->
       <div class="space-y-1.5 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border flex-1 flex flex-col min-h-[140px]">
         <div class="flex justify-between items-center text-xs font-mono pb-1 border-b border-workspace-border">
-          <span class="text-workspace-muted">Files to Merge (<span id="${toolId}_countBadge" class="text-workspace-accent font-bold">0</span>):</span>
+          <span class="text-workspace-muted">Files to Merge (<span id="${toolId}_countBadge" class="text-workspace-accent font-semibold">0</span>):</span>
           <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-workspace-danger text-xs hidden transition-colors">Clear All</button>
         </div>
         
@@ -31,7 +31,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Add at least 2 PDFs</span>
-        <button id="${toolId}_btnMerge" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Merge & Save</button>
+        <button id="${toolId}_btnMerge" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Merge & Save</button>
       </div>
     </div>
   `,

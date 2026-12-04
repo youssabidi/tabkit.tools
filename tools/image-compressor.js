@@ -41,7 +41,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_stats" class="text-workspace-muted text-xs">No files selected</span>
         <div class="flex items-center gap-1.5">
-          <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all">Download</button>
+          <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition">Download</button>
         </div>
       </div>
     </div>
@@ -127,7 +127,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         batchList.innerHTML = processedResults.map((r, idx) => `
           <div class="flex items-center justify-between p-1 rounded bg-workspace-surface/50 border border-workspace-border">
             <span class="truncate max-w-[130px] text-workspace-text">${escapeHtml(r.name)}</span>
-            <span class="text-workspace-accent font-bold">${r.kept ? 'Already smaller as is' : formatBytes(r.compSize)}</span>
+            <span class="text-workspace-accent font-semibold">${r.kept ? 'Already smaller as is' : formatBytes(r.compSize)}</span>
           </div>
         `).join('');
       }

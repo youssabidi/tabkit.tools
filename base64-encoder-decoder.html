@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
   {
@@ -122,8 +122,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Base64 Encoder / Decoder</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Base64 Encoder / Decoder</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Safely encode sensitive strings or decode Base64 API responses entirely in your browser memory.
       </p>
@@ -170,15 +170,15 @@
       
       <!-- Action Buttons -->
       <div class="flex flex-wrap items-center gap-3 pt-2">
-        <button onclick="convertBase64('encode')" class="flex-1 py-3 bg-workspace-accent text-black font-bold border border-workspace-accent hover:bg-workspace-accentHover rounded-xl text-sm transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Encode to Base64</button>
-        <button onclick="convertBase64('decode')" class="flex-1 py-3 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-xl text-sm font-bold transition-all">Decode from Base64</button>
+        <button onclick="convertBase64('encode')" class="flex-1 py-3 bg-workspace-accent text-black font-semibold border border-workspace-accent hover:bg-workspace-accentHover rounded-xl text-sm transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Encode to Base64</button>
+        <button onclick="convertBase64('decode')" class="flex-1 py-3 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-xl text-sm font-semibold transition">Decode from Base64</button>
       </div>
     </div>
 
     <!-- SEO Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Why encode Base64 locally?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why encode Base64 locally?</h2>
         <p>
           Base64 is a common format used to encode binary data or complex strings (like JSON Web Tokens, API Keys, or email attachments) into safe, printable ASCII text.
         </p>
@@ -190,7 +190,7 @@
       <!-- RFC 4648 Technical Deep Dive -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">RFC 4648 Conversion Logic</h3>
+          <h3 class="text-base font-semibold text-white mb-2">RFC 4648 Conversion Logic</h3>
           <p class="text-xs text-workspace-muted mb-3 leading-relaxed">
             Base64 groups binary data into 24-bit chunks (three 8-bit bytes) and splits them into four 6-bit units. Each 6-bit unit maps to one of 64 characters in the index table (<code class="text-workspace-text font-mono">A-Z, a-z, 0-9, +, /</code>):
           </p>
@@ -201,13 +201,13 @@
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Standard Base64 vs Base64URL</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Standard Base64 vs Base64URL</h3>
           <p class="text-xs text-workspace-muted leading-relaxed mb-2">
             In URL query strings and JWT headers, the standard <code class="text-workspace-text font-mono">+</code> and <code class="text-workspace-text font-mono">/</code> characters cause encoding conflicts. The Base64URL standard replaces them:
           </p>
           <ul class="text-xs space-y-1 font-mono text-workspace-muted">
-            <li><span class="text-workspace-accent font-bold">+</span> is replaced with <span class="text-sky-400 font-bold">-</span> (minus)</li>
-            <li><span class="text-workspace-accent font-bold">/</span> is replaced with <span class="text-sky-400 font-bold">_</span> (underscore)</li>
+            <li><span class="text-workspace-accent font-semibold">+</span> is replaced with <span class="text-sky-400 font-semibold">-</span> (minus)</li>
+            <li><span class="text-workspace-accent font-semibold">/</span> is replaced with <span class="text-sky-400 font-semibold">_</span> (underscore)</li>
             <li>Padding <code class="text-workspace-text font-mono">=</code> is typically stripped</li>
           </ul>
         </div>
@@ -216,7 +216,7 @@
       <!-- FAQ Accordion -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Encode and Decode UTF-8 Strings in Base64</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Encode and Decode UTF-8 Strings in Base64</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Text or Base64 Input:</strong> Type or paste plain UTF-8 text (including emojis or non-ASCII scripts) or an encoded Base64 string into the input box.</li>
           <li><strong class="text-workspace-text">Choose Encode or Decode Mode:</strong> Click Encode to Base64 to convert raw text, or Decode Base64 to recover the underlying UTF-8 payload.</li>
@@ -225,7 +225,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Base64 Alphabet, Padding & Unicode Behavior</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Base64 Alphabet, Padding & Unicode Behavior</h2>
         <p>Native JavaScript btoa()/atob() fails on characters outside Latin-1. Encoding through UTF-8 byte arrays preserves multilingual characters and symbols safely.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">3-Byte to 4-Character Expansion:</strong> Base64 encodes every 3 bytes of binary data into 4 printable ASCII characters (A–Z, a–z, 0–9, +, /), increasing payload size by ~33%.</li>
@@ -235,18 +235,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my text data or decoded secret sent to any remote server?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text data or decoded secret sent to any remote server?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Base64 encoding and decoding are executed 100% locally in your browser using client-side JavaScript. Zero bytes are uploaded to the cloud.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this tool support UTF-8 characters and emojis?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool support UTF-8 characters and emojis?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The encoding and decoding engines handle full UTF-8 byte sequences, allowing safe conversion of multilingual text, Arabic, Chinese, and emojis.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is Base64 considered encryption?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is Base64 considered encryption?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Base64 is an encoding format designed for safe data transport over ASCII-only protocols, not cryptographic encryption.</p>
           </div>
         </div>
@@ -256,7 +256,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -264,18 +264,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Data URI Inlining for Web Assets & SVG Icons</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Data URI Inlining for Web Assets & SVG Icons</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Front-end performance optimization often requires inlining small vector icons, WebP thumbnails, and critical fonts directly into CSS stylesheets or HTML markup. Encoding binary assets into Base64 data URIs (e.g. data:image/svg+xml;base64,...) eliminates extra HTTP request round-trips, reduces DNS lookups, and prevents layout shift (CLS) during initial render of critical above-the-fold content.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">HTTP Basic Authentication & Authorization Headers</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">HTTP Basic Authentication & Authorization Headers</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Modern REST and GraphQL APIs frequently use HTTP Basic Auth (RFC 7617) for internal microservice communication and webhooks. Developers must concatenate username and password with a colon (username:password) and encode the resulting string into Base64 for the Authorization header. Conducting this encoding in-browser prevents confidential service credentials from entering third-party server access logs.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Binary Transport Over Text-Only Protocols</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Binary Transport Over Text-Only Protocols</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Legacy message queues, SMTP email MIME attachments (RFC 2045), and raw JSON payloads are fundamentally restricted to 7-bit or 8-bit ASCII characters. Base64 bridges the gap by safely packing arbitrary binary blobs—such as compiled binaries, cryptographic certificates, or compressed gzip archives—into ASCII-safe strings that traverse firewalls, mail transfer agents, and proxies without truncation or encoding corruption.</p>
             </div>
           </div>
@@ -283,7 +283,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -326,7 +326,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">UTF-8 Multi-byte Character Corruption</h4>
@@ -348,10 +348,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image to Base64 &rarr;</a>
-          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JWT Decoder &rarr;</a>
-          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">SHA-256 Hash Generator &rarr;</a>
-          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">URL Cleaner &rarr;</a>
+          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
+          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT Decoder &rarr;</a>
+          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Hash Generator &rarr;</a>
+          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">URL Cleaner &rarr;</a>
         </div>
       </div>
     </article>
@@ -365,7 +365,7 @@
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       const color = type === 'error' ? 'text-workspace-danger' : 'text-workspace-accent';
       toast.innerHTML = `<span class="${color}">●</span><span>${message}</span>`;
       container.appendChild(toast);

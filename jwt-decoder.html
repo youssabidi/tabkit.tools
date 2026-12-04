@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -123,9 +123,9 @@
   }
   </script>
 
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">JSON Web Token (JWT) Decoder</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">JSON Web Token (JWT) Decoder</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Decode and inspect JWT header and payload claims securely in your browser with expiration validation.</p>
     </div>
 
@@ -155,7 +155,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Decode JSON Web Tokens (JWT) Privately In-Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Decode JSON Web Tokens (JWT) Privately In-Browser</h2>
         <p>
           JSON Web Tokens (JWT, RFC 7519) secure modern OAuth 2.0, OpenID Connect, and distributed API microservice architectures. Inspecting token claims (such as expiration dates, user IDs, and assigned role scopes) is a routine debugging task for software engineers and security professionals.
         </p>
@@ -167,28 +167,28 @@
       <!-- JWT Technical Architecture Breakdown -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">RFC 7519 Token Structure</h3>
+          <h3 class="text-base font-semibold text-white mb-2">RFC 7519 Token Structure</h3>
           <p class="text-xs text-workspace-muted mb-3">A JSON Web Token consists of three distinct segments separated by dots (<code class="text-workspace-accent font-mono">.</code>):</p>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
-            <li><span class="text-rose-400 font-bold">Header:</span> Defines the token type (<code class="text-workspace-text">JWT</code>) and cryptographic signing algorithm (e.g. <code class="text-workspace-text">RS256</code>, <code class="text-workspace-text">ES256</code>, <code class="text-workspace-text">HS256</code>).</li>
-            <li><span class="text-purple-400 font-bold">Payload:</span> Contains the identity claims, user attributes, permissions, and session timestamps.</li>
-            <li><span class="text-sky-400 font-bold">Signature:</span> Cryptographic hash ensuring token integrity against tampering.</li>
+            <li><span class="text-rose-400 font-semibold">Header:</span> Defines the token type (<code class="text-workspace-text">JWT</code>) and cryptographic signing algorithm (e.g. <code class="text-workspace-text">RS256</code>, <code class="text-workspace-text">ES256</code>, <code class="text-workspace-text">HS256</code>).</li>
+            <li><span class="text-purple-400 font-semibold">Payload:</span> Contains the identity claims, user attributes, permissions, and session timestamps.</li>
+            <li><span class="text-sky-400 font-semibold">Signature:</span> Cryptographic hash ensuring token integrity against tampering.</li>
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Standard Registered Claims</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Standard Registered Claims</h3>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
-            <li><span class="text-workspace-accent font-bold">exp:</span> Expiration Time (Unix timestamp after which token is rejected)</li>
-            <li><span class="text-workspace-accent font-bold">iat:</span> Issued At timestamp denoting token generation time</li>
-            <li><span class="text-workspace-accent font-bold">iss:</span> Principal issuer URI that created the token</li>
-            <li><span class="text-workspace-accent font-bold">sub:</span> Subject identifier (unique user ID or system principal)</li>
-            <li><span class="text-workspace-accent font-bold">aud:</span> Audience intended recipients for this token</li>
+            <li><span class="text-workspace-accent font-semibold">exp:</span> Expiration Time (Unix timestamp after which token is rejected)</li>
+            <li><span class="text-workspace-accent font-semibold">iat:</span> Issued At timestamp denoting token generation time</li>
+            <li><span class="text-workspace-accent font-semibold">iss:</span> Principal issuer URI that created the token</li>
+            <li><span class="text-workspace-accent font-semibold">sub:</span> Subject identifier (unique user ID or system principal)</li>
+            <li><span class="text-workspace-accent font-semibold">aud:</span> Audience intended recipients for this token</li>
           </ul>
         </div>
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Inspect JSON Web Token (JWT) Headers & Claims</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Inspect JSON Web Token (JWT) Headers & Claims</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste an Encoded JWT String:</strong> Insert a three-part dot-separated token (eyJhbGci...) into the decoder input box.</li>
           <li><strong class="text-workspace-text">Read Decoded Header, Payload & Timestamps:</strong> Inspect signing algorithm (alg), token type (typ), subject/scope claims, and human-readable exp/iat expiration status.</li>
@@ -197,7 +197,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">JWT Structure & Security Verification Warnings</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">JWT Structure & Security Verification Warnings</h2>
         <p>A standard JWS token consists of Base64Url-encoded Header.Payload.Signature segments; the payload is signed for integrity, NOT encrypted against reading.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Never Store Secrets Inside JWT Payloads:</strong> Anyone holding a JWT can Base64Url-decode its payload locally with zero keys—never embed passwords, SSNs, or private API keys inside claims.</li>
@@ -207,18 +207,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this tool verify the JWT signature?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool verify the JWT signature?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">This utility inspects and decodes the token header and payload claims. Signature verification requires server-side public keys, but local inspection lets you examine tokens without sharing secrets.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does the tool calculate expiration time?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the tool calculate expiration time?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The tool parses the standard "exp" timestamp claim and compares it with your computer local clock to indicate whether the token is active or expired.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are authorization tokens sent to any external server?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are authorization tokens sent to any external server?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Never. Decoding runs 100% locally in your browser memory. Your authentication tokens remain confidential.</p>
           </div>
         </div>
@@ -227,7 +227,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -235,18 +235,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">OAuth 2.0 & OpenID Connect (OIDC) Authentication Debugging</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">OAuth 2.0 & OpenID Connect (OIDC) Authentication Debugging</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">When developing single-page applications or microservices authenticated via identity providers (Auth0, Okta, Keycloak, Firebase, AWS Cognito), engineers must inspect JSON Web Tokens to verify claims (sub, iss, aud, exp, nbf, and custom scopes) are correctly populated and mapped.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Microservice Role-Based Access Control (RBAC) Audits</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Microservice Role-Based Access Control (RBAC) Audits</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Security architects verify that user roles, organization tenants, and permission arrays embedded in JWT payloads conform to least privilege policies, confirming that administrative privileges are not inadvertently granted to unprivileged callers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Token Expiration & Clock Skew Troubleshooting</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Token Expiration & Clock Skew Troubleshooting</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Diagnosing sporadic HTTP 401 Unauthorized errors in API gateways often reveals expired tokens or clock skew between authentication servers and API verification nodes. Inspecting the exp claim confirms token validity windows.</p>
             </div>
           </div>
@@ -254,7 +254,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -297,7 +297,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Pasting Production Bearer Tokens into Remote Web Decoders</h4>
@@ -318,10 +318,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Security Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Converter &rarr;</a>
-          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">SHA-256 Generator &rarr;</a>
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON Formatter &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">cURL Converter &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
+          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Generator &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
         </div>
       </div>
     </article>

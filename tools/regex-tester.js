@@ -49,7 +49,7 @@ function testRegexTool(toolId) {
     ranges.forEach(([index, length]) => {
       if (index > lastIndex) frag.appendChild(document.createTextNode(text.substring(lastIndex, index)));
       const mark = document.createElement('mark');
-      mark.className = 'bg-amber-400/30 text-amber-300 font-bold px-0.5 rounded border border-amber-400/40';
+      mark.className = 'bg-amber-400/30 text-amber-300 font-semibold px-0.5 rounded border border-amber-400/40';
       mark.textContent = text.substr(index, length);
       frag.appendChild(mark);
       lastIndex = index + length;
@@ -59,12 +59,12 @@ function testRegexTool(toolId) {
     highlight.appendChild(frag);
     const n = ranges.length;
     matchCount.textContent = `${n >= 10000 ? '10,000+' : n} match${n === 1 ? '' : 'es'}`;
-    matchCount.className = n > 0 ? 'text-workspace-accent font-bold' : 'text-workspace-muted';
+    matchCount.className = n > 0 ? 'text-workspace-accent font-semibold' : 'text-workspace-muted';
   };
 
   const fail = (message) => {
     matchCount.textContent = message;
-    matchCount.className = 'text-workspace-danger font-bold';
+    matchCount.className = 'text-workspace-danger font-semibold';
     highlight.textContent = text;
   };
 

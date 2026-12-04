@@ -20,7 +20,7 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
           <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
             <span id="${toolId}_outLabel">TypeScript</span>
             <div class="flex gap-1">
-              <button id="${toolId}_modeTs" class="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent">TS</button>
+              <button id="${toolId}_modeTs" class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent">TS</button>
               <button id="${toolId}_modeZod" class="px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">Zod</button>
             </div>
           </div>
@@ -162,13 +162,13 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
     if (modeTs && modeZod) {
       modeTs.onclick = () => {
         currentMode = 'ts';
-        modeTs.className = "px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+        modeTs.className = "px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent";
         modeZod.className = "px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
         convert();
       };
       modeZod.onclick = () => {
         currentMode = 'zod';
-        modeZod.className = "px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-workspace-surface text-workspace-accent";
+        modeZod.className = "px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-workspace-surface text-workspace-accent";
         modeTs.className = "px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text";
         convert();
       };

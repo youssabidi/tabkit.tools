@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
   <!-- Google Structured Data (JSON-LD) for SEO Rich Snippets -->
   <script type="application/ld+json">
   {
@@ -116,8 +116,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -140,7 +140,7 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 md:py-12">
     <!-- Header Hero -->
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">
         Excel &amp; Google Sheets Formula Builder
       </h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
@@ -171,7 +171,7 @@
             <span>Back to list</span>
           </button>
           <div class="flex-1">
-            <h2 id="builderTitle" class="font-bold text-workspace-accent text-base font-mono"></h2>
+            <h2 id="builderTitle" class="font-semibold text-workspace-accent text-base font-mono"></h2>
             <p id="builderDesc" class="text-xs text-workspace-muted"></p>
           </div>
         </div>
@@ -182,7 +182,7 @@
           <label class="block text-xs font-mono text-workspace-muted mb-1.5">Generated Formula</label>
           <div class="relative">
             <textarea aria-label="Generated formula" id="builderOutput" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-xl p-3 pr-20 text-sm font-mono text-workspace-accent focus:outline-none resize-none h-20 leading-relaxed"></textarea>
-            <button id="btnCopy" class="absolute right-2 top-2 px-3 py-1.5 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded-lg transition-all font-semibold flex items-center gap-1">
+            <button id="btnCopy" class="absolute right-2 top-2 px-3 py-1.5 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded-lg transition font-semibold flex items-center gap-1">
               <span>Copy</span>
             </button>
           </div>
@@ -193,7 +193,7 @@
     <!-- SEO Explanatory Content Section (Great for Google Ranking) -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Why Use an Interactive Formula Generator?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why Use an Interactive Formula Generator?</h2>
         <p>
           Formulas in spreadsheets like Microsoft Excel and Google Sheets can be finicky. Missing a comma, forgetting double quotes around text criteria, or ordering your search arguments incorrectly can lead to frustrating errors like <code class="text-workspace-accent">#N/A</code>, <code class="text-workspace-accent">#VALUE!</code>, or <code class="text-workspace-accent">#REF!</code>. 
         </p>
@@ -204,13 +204,13 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Modern Lookups (XLOOKUP vs VLOOKUP)</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Modern Lookups (XLOOKUP vs VLOOKUP)</h3>
           <p class="text-xs text-workspace-muted">
             For decades, <strong class="text-white">VLOOKUP</strong> was standard, but required column counting and broke whenever new columns were added. Modern Excel and Google Sheets support <strong class="text-white">XLOOKUP</strong>, which searches any direction and handles missing values natively without extra <code class="text-workspace-accent">IFERROR</code> functions.
           </p>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Multi-Condition Math (SUMIFS &amp; COUNTIFS)</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Multi-Condition Math (SUMIFS &amp; COUNTIFS)</h3>
           <p class="text-xs text-workspace-muted">
             Rather than creating pivot tables for simple totals, <strong class="text-white">SUMIFS</strong> and <strong class="text-white">COUNTIFS</strong> let you aggregate numbers across multiple criteria (e.g. summing total sales where status is "Complete" and region is "North America").
           </p>
@@ -218,7 +218,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Look Up & Copy Tested Excel Formula Patterns</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Look Up & Copy Tested Excel Formula Patterns</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Browse or Filter Formula Categories:</strong> Find formulas for lookups (XLOOKUP, INDEX/MATCH), conditional math (SUMIFS, COUNTIFS), dates, or text cleanup.</li>
           <li><strong class="text-workspace-text">Review Syntax & Real Arguments:</strong> Inspect required vs. optional parameters and real cell-range examples to match your worksheet structure.</li>
@@ -227,7 +227,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Formula Compatibility Between Excel & Google Sheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Formula Compatibility Between Excel & Google Sheets</h2>
         <p>While core functions share identical signatures, newer dynamic array functions behave differently on older desktop Office builds.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">XLOOKUP vs. VLOOKUP:</strong> XLOOKUP supports left-to-right and right-to-left lookups without fragile column-index counting, while INDEX/MATCH stays compatible with Excel 2016 and older.</li>
@@ -238,14 +238,14 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-4">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-            <h3 class="font-bold text-white text-xs mb-1">Does this formula generator work with Google Sheets?</h3>
+            <h3 class="font-semibold text-white text-xs mb-1">Does this formula generator work with Google Sheets?</h3>
             <p class="text-xs text-workspace-muted">Yes. Almost all standard functions supported here (including XLOOKUP, FILTER, UNIQUE, SUMIFS, and TEXTJOIN) share identical syntax between Google Sheets and modern Microsoft Excel.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-            <h3 class="font-bold text-white text-xs mb-1">Are my spreadsheet formulas uploaded to any servers?</h3>
+            <h3 class="font-semibold text-white text-xs mb-1">Are my spreadsheet formulas uploaded to any servers?</h3>
             <p class="text-xs text-workspace-muted">No. Everything executes locally in your browser session. Zero data is tracked, saved, or uploaded.</p>
           </div>
         </div>
@@ -254,7 +254,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -262,18 +262,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Complex Financial Modeling & Multi-Condition Logic</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Complex Financial Modeling & Multi-Condition Logic</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts and investment bankers build sophisticated forecasting models requiring nested IFS, XLOOKUP, and INDEX(MATCH()) functions. Synthesizing these formulas with verified syntax prevents calculation breaks in mission-critical cash flow sheets and portfolio models.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Modern Dynamic Array Automation (FILTER, UNIQUE, SORT)</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Modern Dynamic Array Automation (FILTER, UNIQUE, SORT)</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Microsoft 365 introduced dynamic array formulas that automatically spill results across adjacent cells. Utilizing modern formulas like FILTER and UNIQUE replaces brittle legacy VBA macros, creating self-updating reporting dashboards that perform efficiently across platforms.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Cross-Worksheet & Structured Table Referencing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Worksheet & Structured Table Referencing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Enterprise spreadsheets frequently partition data across multiple tabbed worksheets with spaces in names (e.g. 'Q4 Financials'!$A$1). The formula builder ensures correct quotation and table structured syntax (e.g. Table1[@[Unit Price]]), eliminating syntax errors.</p>
             </div>
           </div>
@@ -281,7 +281,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -324,7 +324,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">The European Semicolon vs Comma Parameter Separator Issue</h4>
@@ -356,7 +356,7 @@
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition-all duration-300 opacity-0 translate-y-2';
+      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
       toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
       container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
@@ -509,10 +509,10 @@
       }
 
       listContainer.innerHTML = filtered.map(f => `
-        <button data-fid="${f.id}" class="w-full text-left p-3 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surface transition-all flex items-center justify-between group">
+        <button data-fid="${f.id}" class="w-full text-left p-3 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surface transition flex items-center justify-between group">
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-bold text-workspace-text group-hover:text-workspace-accent font-mono text-sm">${f.name}</span>
+              <span class="font-semibold text-workspace-text group-hover:text-workspace-accent font-mono text-sm">${f.name}</span>
               <span class="text-xs px-2 py-0.5 rounded-full bg-workspace-surface border border-workspace-border text-workspace-muted font-mono">${f.cat}</span>
             </div>
             <div class="text-xs text-workspace-muted mt-1 leading-relaxed">${f.desc}</div>

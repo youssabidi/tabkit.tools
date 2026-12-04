@@ -19,7 +19,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
           <option value="0 0 * * 0">Every Sunday at midnight (0 0 * * 0)</option>
           <option value="0 0 1 * *">First day of every month at midnight (0 0 1 * *)</option>
         </select>
-        <button id="${toolId}_btnCopy" type="button" class="btn-tactile px-3 py-2 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-black font-bold font-mono text-xs shrink-0 flex items-center gap-1 shadow-xs">
+        <button id="${toolId}_btnCopy" type="button" class="btn-tactile px-3 py-2 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0 flex items-center gap-1 shadow-xs">
           <span>Copy</span>
         </button>
       </div>
@@ -28,27 +28,27 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       <div class="grid grid-cols-5 gap-1.5 bg-workspace-bg/60 p-2.5 rounded-2xl border border-workspace-border text-center">
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-1">Minute</label>
-          <input id="${toolId}_min" type="text" value="*/5" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-bold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_min" type="text" value="*/5" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
           <span class="text-xs text-workspace-muted font-mono">0-59</span>
         </div>
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-1">Hour</label>
-          <input id="${toolId}_hour" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-bold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_hour" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
           <span class="text-xs text-workspace-muted font-mono">0-23</span>
         </div>
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-1">Day/Mo</label>
-          <input id="${toolId}_dom" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-bold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_dom" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
           <span class="text-xs text-workspace-muted font-mono">1-31</span>
         </div>
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-1">Month</label>
-          <input id="${toolId}_month" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-bold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_month" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
           <span class="text-xs text-workspace-muted font-mono">1-12</span>
         </div>
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-1">Day/Wk</label>
-          <input id="${toolId}_dow" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-bold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_dow" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" />
           <span class="text-xs text-workspace-muted font-mono">0-6 (Sun-Sat)</span>
         </div>
       </div>
@@ -57,7 +57,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       <div class="space-y-2 bg-workspace-surface/80 p-3 rounded-2xl border border-workspace-border">
         <div class="flex items-center justify-between">
           <span class="text-xs font-mono text-workspace-muted">Crontab Expression:</span>
-          <span id="${toolId}_cronDisplay" class="font-mono text-sm font-bold text-white bg-workspace-bg px-2.5 py-0.5 rounded-lg border border-workspace-borderLight select-all">*/5 * * * *</span>
+          <span id="${toolId}_cronDisplay" class="font-mono text-sm font-semibold text-white bg-workspace-bg px-2.5 py-0.5 rounded-lg border border-workspace-borderLight select-all">*/5 * * * *</span>
         </div>
         <div class="text-xs text-emerald-400 font-medium flex items-start gap-1.5 pt-1 border-t border-workspace-border/50">
           

@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -138,7 +138,7 @@
   <tool-header tool-name="chmod-calculator"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Visual chmod Permissions Calculator</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Visual chmod Permissions Calculator</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p>
     </div>
     <!-- Increased height to comfortably fit file droppers and controls -->
@@ -149,7 +149,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Understanding Linux File Permissions (chmod)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Understanding Linux File Permissions (chmod)</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do Linux chmod permissions work?</strong>
           Linux file permissions assign read (4), write (2), and execute (1) rights to three distinct entities: Owner, Group, and Others. Octal values sum these bits; for example, <code class="text-emerald-400">chmod 755</code> grants full read/write/execute rights (7) to the owner, and read/execute rights (5) to group members and public users.
@@ -158,23 +158,23 @@
           Linux and Unix-like operating systems regulate file access using a permissions model divided across three user categories: <strong>User (Owner)</strong>, <strong>Group</strong>, and <strong>Others (Public)</strong>. Each category supports three distinct operations: <strong>Read (r = 4)</strong>, <strong>Write (w = 2)</strong>, and <strong>Execute (x = 1)</strong>.
         </p>
         <p class="mt-3">
-          By combining these numeric values, you form a three-digit <strong>octal notation</strong> representing total permissions. For instance, <code class="text-workspace-accent font-mono font-bold">chmod 755</code> grants full read, write, and execute permissions (4+2+1=7) to the owner, while group members and public users receive read and execute access (4+0+1=5). This visual calculator allows you to toggle checkboxes and instantly view the corresponding octal digits and symbolic string (e.g. <code class="text-workspace-accent font-mono font-bold">-rwxr-xr-x</code>) in real time.
+          By combining these numeric values, you form a three-digit <strong>octal notation</strong> representing total permissions. For instance, <code class="text-workspace-accent font-mono font-semibold">chmod 755</code> grants full read, write, and execute permissions (4+2+1=7) to the owner, while group members and public users receive read and execute access (4+0+1=5). This visual calculator allows you to toggle checkboxes and instantly view the corresponding octal digits and symbolic string (e.g. <code class="text-workspace-accent font-mono font-semibold">-rwxr-xr-x</code>) in real time.
         </p>
       </div>
 
       <!-- Quick Reference Matrix -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Standard Server File Modes</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Standard Server File Modes</h3>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
-            <li><span class="text-workspace-accent font-bold">644 (-rw-r--r--):</span> Standard web server static files (.html, .css, images)</li>
-            <li><span class="text-workspace-accent font-bold">755 (-rwxr-xr-x):</span> Public web directories and executable scripts</li>
-            <li><span class="text-workspace-accent font-bold">600 (-rw-------):</span> Confidential files, private SSH keys (id_rsa), credentials</li>
-            <li><span class="text-workspace-accent font-bold">700 (-rwx------):</span> Private system directories (.ssh folder, root scripts)</li>
+            <li><span class="text-workspace-accent font-semibold">644 (-rw-r--r--):</span> Standard web server static files (.html, .css, images)</li>
+            <li><span class="text-workspace-accent font-semibold">755 (-rwxr-xr-x):</span> Public web directories and executable scripts</li>
+            <li><span class="text-workspace-accent font-semibold">600 (-rw-------):</span> Confidential files, private SSH keys (id_rsa), credentials</li>
+            <li><span class="text-workspace-accent font-semibold">700 (-rwx------):</span> Private system directories (.ssh folder, root scripts)</li>
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Symbolic Operator Commands</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Symbolic Operator Commands</h3>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
             <li><code class="text-sky-400">chmod u+x file</code> — Add execute permission for file owner</li>
             <li><code class="text-sky-400">chmod g-w file</code> — Remove write permission from group</li>
@@ -186,7 +186,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Calculate Linux File Permissions (Octal & Symbolic)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Calculate Linux File Permissions (Octal & Symbolic)</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Select Owner, Group & Public Bits:</strong> Toggle Read (4), Write (2), and Execute (1) checkboxes for User, Group, and Others—or pick a quick preset such as 755 or 600.</li>
           <li><strong class="text-workspace-text">Verify Octal & Symbolic Notation:</strong> Confirm both the 3-digit octal number (e.g., 755) and symbolic rwxr-xr-x string update live.</li>
@@ -195,7 +195,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Linux Permission Security Baselines</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Linux Permission Security Baselines</h2>
         <p>Overly permissive modes like 777 are a common root cause of privilege escalation and rejected SSH connections on Unix and Linux hosts.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">SSH & TLS Key Strictness (600):</strong> OpenSSH refuses private keys readable by group or world; always set ~/.ssh/id_ed25519 to 600 and directories like ~/.ssh to 700.</li>
@@ -205,18 +205,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the difference between 755 and 644 permissions?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between 755 and 644 permissions?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Permission 644 grants read and write access to the file owner, and read-only access to everyone else, making it the industry standard for public web server files like HTML and images. Permission 755 adds execute rights for everyone, which is required for directories and executable binaries or scripts.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Why is chmod 777 dangerous in production?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Why is chmod 777 dangerous in production?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Assigning 777 grants full read, write, and execute permissions to every user on the system, including anonymous or compromised service accounts. Any compromised process can overwrite, alter, or inject malicious shell code directly into the file.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How can I apply permissions recursively in the terminal?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How can I apply permissions recursively in the terminal?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">To apply a permission set across an entire directory and all nested child files, use the recursive flag: <code class="text-workspace-accent font-mono">chmod -R 755 /path/to/directory</code>. Be cautious when applying recursive flags to avoid accidentally exposing sensitive configuration files.</p>
           </div>
         </div>
@@ -226,7 +226,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -234,18 +234,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Linux Server Hardening & Least Privilege Access</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Linux Server Hardening & Least Privilege Access</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps and systems engineers routinely audit file permissions on production web servers running Nginx, Apache, or Node.js. Setting precise numeric modes—such as 640 on configuration files, 750 on web directories, and 600 on SSH private keys (~/.ssh/id_rsa)—enforces the principle of least privilege, preventing unauthorized read access across unprivileged service accounts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Rootless Docker Container & Kubernetes Deployment</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Rootless Docker Container & Kubernetes Deployment</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Security benchmarks require container workloads to execute as non-root users (UID 1000). When crafting Dockerfiles or Kubernetes SecurityContexts, developers must configure appropriate ownership and sticky bits so non-root worker processes can write to runtime directories (/tmp or /app/cache) without granting dangerous root escalation permissions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Resolving Web Server HTTP 403 Forbidden Errors</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Resolving Web Server HTTP 403 Forbidden Errors</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">In POSIX file systems, web servers require the execute bit (x) on every parent directory in a path to traverse into child folders. A common cause of persistent 403 Forbidden errors is assigning 644 permissions to directories instead of 755. This calculator allows administrators to quickly construct correct directory masks.</p>
             </div>
           </div>
@@ -253,7 +253,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -296,7 +296,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">The Critical Difference Between File and Directory Execute Bits</h4>
@@ -317,10 +317,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Unix Timestamp &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Converter &rarr;</a>
-          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">SHA-256 Generator &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">cURL Converter &rarr;</a>
+          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
+          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Generator &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
         </div>
       </div>
     </article>

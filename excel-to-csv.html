@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -138,7 +138,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Excel to CSV Converter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Excel to CSV Converter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Convert Microsoft Excel (.xlsx, .xls) workbooks to standardized CSV format in milliseconds. Choose any sheet, customize delimiters (comma, semicolon, tab), and copy or download with total data privacy.
       </p>
@@ -150,9 +150,9 @@
 
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Convert Excel (.xlsx) Spreadsheets to Clean CSV</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert Excel (.xlsx) Spreadsheets to Clean CSV</h2>
         <p>
-          Relational databases, data science libraries (such as Python Pandas), and command-line data pipelines require plain-text Comma-Separated Values (CSV). Converting binary Microsoft Excel workbooks (<code class="text-workspace-accent font-mono font-bold">.xlsx</code> or <code class="text-workspace-accent font-mono font-bold">.xls</code>) into standardized CSV is an everyday requirement.
+          Relational databases, data science libraries (such as Python Pandas), and command-line data pipelines require plain-text Comma-Separated Values (CSV). Converting binary Microsoft Excel workbooks (<code class="text-workspace-accent font-mono font-semibold">.xlsx</code> or <code class="text-workspace-accent font-mono font-semibold">.xls</code>) into standardized CSV is an everyday requirement.
         </p>
         <p class="mt-3">
           TabKit converts Excel spreadsheets to CSV locally using client-side OpenXML parsing. It supports sheet selection, formats dates and numerical fields cleanly, handles commas inside quoted text, and exports UTF-8 encoded CSV files with zero cloud latency and total privacy.
@@ -160,7 +160,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Export Excel Workbooks (.xlsx/.xls) to CSV</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Export Excel Workbooks (.xlsx/.xls) to CSV</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop Your Excel File:</strong> Load a multi-sheet .xlsx or .xls workbook locally using in-browser SheetJS parsing.</li>
           <li><strong class="text-workspace-text">Pick Worksheet & Delimiter:</strong> Choose which workbook tab to export and select Comma (,), Semicolon (;), Tab (\t), or Pipe (|) delimiting.</li>
@@ -169,7 +169,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Multi-Sheet Exports & UTF-8 CSV Rules</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Multi-Sheet Exports & UTF-8 CSV Rules</h2>
         <p>Unlike .xlsx, plain CSV stores only a single flat grid of values without formulas, cell colors, or multiple tabs.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Evaluated Formula Values:</strong> Converting Excel to CSV writes the cached evaluated cell results (numbers/text) rather than underlying =SUM() formulas.</li>
@@ -180,18 +180,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does the converter handle multi-sheet workbooks?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the converter handle multi-sheet workbooks?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The tool lets you select any individual worksheet from your workbook to convert and export as an independent CSV table.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does the exported CSV support international characters and Arabic?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the exported CSV support international characters and Arabic?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. All CSV exports use standard UTF-8 encoding with optional BOM (Byte Order Mark) to ensure proper rendering across Microsoft Excel, Google Sheets, and Unix systems.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my spreadsheet data sent to external servers?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my spreadsheet data sent to external servers?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. All file reading, decompression, and CSV string generation execute directly on your device CPU.</p>
           </div>
         </div>
@@ -200,7 +200,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -208,18 +208,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">High-Speed Database Bulk Ingestion (COPY / LOAD DATA)</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">High-Speed Database Bulk Ingestion (COPY / LOAD DATA)</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Database administrators importing large datasets into PostgreSQL, MySQL, ClickHouse, or Snowflake convert proprietary Excel workbooks (.xlsx) into plain CSV format to leverage ultra-fast native bulk copy operations that bypass ORM overhead.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Data Science & Machine Learning Pipeline Preparation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Data Science & Machine Learning Pipeline Preparation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Data scientists converting multi-tab Excel files into plain CSVs streamline data ingestion into Python Pandas, NumPy, and R scripts, eliminating the need to install heavy binary Excel reader dependencies in production Docker containers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Legacy Enterprise System Compatibility</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legacy Enterprise System Compatibility</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Integrating modern spreadsheet data with legacy enterprise accounting and ERP systems that lack modern OpenXML (.xlsx) decompression libraries requires clean, standardized RFC 4180 CSV exports.</p>
             </div>
           </div>
@@ -227,7 +227,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -270,7 +270,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Excel Serial Date Number Corruption</h4>
@@ -291,10 +291,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to Excel &rarr;</a>
-          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel to JSON &rarr;</a>
-          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Clean Empty Rows &rarr;</a>
-          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Transpose Excel &rarr;</a>
+          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
+          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to JSON &rarr;</a>
+          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean Empty Rows &rarr;</a>
+          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose Excel &rarr;</a>
         </div>
       </div>
     </article>

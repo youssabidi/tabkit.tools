@@ -54,7 +54,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF</span>
-        <button id="${toolId}_btnPaginate" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-bold rounded-lg transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)]">Add Numbers & Save</button>
+        <button id="${toolId}_btnPaginate" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Add Numbers & Save</button>
       </div>
     </div>
   `,

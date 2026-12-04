@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -137,7 +137,7 @@
   <tool-header tool-name="cron-expression-generator"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Cron Expression Generator &amp; Explainer</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Cron Expression Generator &amp; Explainer</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p>
     </div>
 
@@ -149,7 +149,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Understanding Crontab Syntax &amp; Expressions</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Understanding Crontab Syntax &amp; Expressions</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">What is a cron expression?</strong>
           A cron expression is a string of five space-separated fields used in Unix, Linux, Kubernetes, and cloud schedulers to define automated task execution intervals. The five standard fields correspond to: Minute (0-59), Hour (0-23), Day of Month (1-31), Month (1-12), and Day of Week (0-6, where 0 represents Sunday).
@@ -158,24 +158,24 @@
           Automating recurring background tasks, database backups, cache invalidations, and batch scripts is a cornerstone of modern system administration and cloud engineering. The standard Unix crontab daemon interprets five positional arguments to determine the exact minute a scheduled job triggers.
         </p>
         <p class="mt-3">
-          While cron expressions are compact and versatile, complex schedules combining step values (e.g. <code class="text-workspace-accent font-mono font-bold">*/15</code>), comma-separated lists, and weekday ranges can lead to unintended execution frequencies. TabKit's Cron Expression Generator translates raw five-field syntax into plain, unambiguous English in real time and calculates the next three scheduled execution timestamps directly in your browser.
+          While cron expressions are compact and versatile, complex schedules combining step values (e.g. <code class="text-workspace-accent font-mono font-semibold">*/15</code>), comma-separated lists, and weekday ranges can lead to unintended execution frequencies. TabKit's Cron Expression Generator translates raw five-field syntax into plain, unambiguous English in real time and calculates the next three scheduled execution timestamps directly in your browser.
         </p>
       </div>
 
       <!-- Quick Reference Matrix -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Standard Five-Field Syntax</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Standard Five-Field Syntax</h3>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
-            <li><span class="text-workspace-accent font-bold">Field 1 (Minute):</span> 0-59 (supports *, */n, n-m, n,m)</li>
-            <li><span class="text-workspace-accent font-bold">Field 2 (Hour):</span> 0-23 (24-hour UTC or local time)</li>
-            <li><span class="text-workspace-accent font-bold">Field 3 (Day of Month):</span> 1-31 (calendar day)</li>
-            <li><span class="text-workspace-accent font-bold">Field 4 (Month):</span> 1-12 (January through December)</li>
-            <li><span class="text-workspace-accent font-bold">Field 5 (Day of Week):</span> 0-6 (0=Sun, 1=Mon, 6=Sat)</li>
+            <li><span class="text-workspace-accent font-semibold">Field 1 (Minute):</span> 0-59 (supports *, */n, n-m, n,m)</li>
+            <li><span class="text-workspace-accent font-semibold">Field 2 (Hour):</span> 0-23 (24-hour UTC or local time)</li>
+            <li><span class="text-workspace-accent font-semibold">Field 3 (Day of Month):</span> 1-31 (calendar day)</li>
+            <li><span class="text-workspace-accent font-semibold">Field 4 (Month):</span> 1-12 (January through December)</li>
+            <li><span class="text-workspace-accent font-semibold">Field 5 (Day of Week):</span> 0-6 (0=Sun, 1=Mon, 6=Sat)</li>
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-bold text-white mb-2">Popular Crontab Recipes</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Popular Crontab Recipes</h3>
           <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
             <li><code class="text-sky-400">*/15 * * * *</code> — Runs every 15 minutes</li>
             <li><code class="text-sky-400">0 0 * * *</code> — Runs every midnight (daily rollup)</li>
@@ -186,7 +186,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Build & Verify 5-Field Crontab Schedules</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Build & Verify 5-Field Crontab Schedules</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Pick a Preset or Edit the 5 Fields:</strong> Start from a common preset like */5 * * * * or edit Minute (0–59), Hour (0–23), Day/Mo (1–31), Month (1–12), and Day/Wk (0–6) directly.</li>
           <li><strong class="text-workspace-text">Confirm Plain-English Translation & Next Runs:</strong> Read the human-readable schedule summary and inspect the calculated upcoming execution timestamps below the builder.</li>
@@ -195,7 +195,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Standard Vixie Cron Rules & Timezone Traps</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Standard Vixie Cron Rules & Timezone Traps</h2>
         <p>Classic 5-field cron omits seconds and evaluates schedules against the host or runner system clock unless a specific TZ variable is declared.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Day-of-Month + Day-of-Week OR Rule:</strong> In standard Vixie cron, when BOTH Day-of-Month and Day-of-Week are non-wildcard values, the job runs when EITHER matches—not only when both match.</li>
@@ -205,18 +205,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What does */5 mean in crontab syntax?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What does */5 mean in crontab syntax?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The slash operator indicates a step value. When used in the minute field as */5, it evaluates to every 5th minute throughout the hour (0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55).</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does crontab support seconds by default?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does crontab support seconds by default?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Standard Unix and Linux crontab uses 5 fields (minute, hour, day of month, month, day of week) and does not evaluate seconds. Schedulers like Quartz or Spring Framework support an optional 6th field for seconds, but classic system crontab intervals resolve to one minute minimum.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How do timezones affect cron jobs in Docker and Kubernetes?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How do timezones affect cron jobs in Docker and Kubernetes?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Most container base images default system time to UTC. If you configure a cron job for 0 9 * * * expecting 9:00 AM local time, it will trigger at 9:00 AM UTC unless you explicitly pass the TZ environment variable or set the timeZone property in Kubernetes CronJob specs.</p>
           </div>
         </div>
@@ -226,7 +226,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -234,18 +234,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Cloud Infrastructure & Serverless Job Scheduling</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cloud Infrastructure & Serverless Job Scheduling</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers configuring AWS EventBridge rules, Google Cloud Scheduler, or Azure Logic Apps require precise cron expressions to trigger scheduled serverless functions, database backup snapshots, and nightly ETL batch pipelines without execution overlap.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Kubernetes CronJob Definition & Lifecycle Management</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Kubernetes CronJob Definition & Lifecycle Management</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Crafting production-ready Kubernetes CronJob manifests (e.g. schedule: "0 3 * * 1-5") demands accurate 5-field syntax to ensure containerized maintenance routines run only during scheduled maintenance windows without consuming cluster node resources during peak traffic.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">System Administration & Linux Crontab Automation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">System Administration & Linux Crontab Automation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">System administrators automating periodic server maintenance tasks via crontab -e use cron generators to validate schedules for log rotation (logrotate), SSL certificate renewals (Certbot), and malware database updates.</p>
             </div>
           </div>
@@ -253,7 +253,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -296,7 +296,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Day of Week Numbering Discrepancies (0 vs 7 vs 1)</h4>
@@ -317,10 +317,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Unix Timestamp &rarr;</a>
-          <a href="/chmod-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">chmod Calculator &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">cURL Converter &rarr;</a>
-          <a href="/regex-tester" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Regex Tester &rarr;</a>
+          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
+          <a href="/chmod-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">chmod Calculator &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
+          <a href="/regex-tester" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Regex Tester &rarr;</a>
         </div>
       </div>
     </article>

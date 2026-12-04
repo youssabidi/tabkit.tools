@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -123,9 +123,9 @@
   }
   </script>
 
-  <script src="utils.js?v=25750eda"></script>
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -143,7 +143,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">CSV ↔ JSON Converter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">CSV ↔ JSON Converter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally.</p>
     </div>
 
@@ -156,7 +156,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Bidirectional CSV and JSON Data Transformation</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Bidirectional CSV and JSON Data Transformation</h2>
         <p>
           Converting between tabular <strong>Comma-Separated Values (CSV)</strong> and <strong>JavaScript Object Notation (JSON)</strong> is an essential routine for software engineers, data analysts, and product managers. CSV files provide compact rows ideal for spreadsheets, whereas JSON objects represent structured key-value arrays expected by modern REST APIs and databases.
         </p>
@@ -167,7 +167,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert Between CSV and JSON Arrays</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Between CSV and JSON Arrays</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste CSV Rows or JSON Objects:</strong> Drop tabular CSV text (with a header row) or a JSON array of objects into the editor panel.</li>
           <li><strong class="text-workspace-text">Click Convert & Verify Schema:</strong> Toggle conversion direction with Convert to switch cleanly between comma-delimited text and structured JSON objects.</li>
@@ -176,7 +176,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Delimiter Escaping & Type Preservation Tips</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Delimiter Escaping & Type Preservation Tips</h2>
         <p>CSV is an untyped plain-text grid while JSON preserves numbers, booleans, nulls, and nested keys—requiring careful boundary handling when round-tripping.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Quoted Fields with Commas:</strong> Values containing embedded commas or line breaks (such as street addresses) must be wrapped in double quotes per RFC 4180 so columns do not shift.</li>
@@ -186,18 +186,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this converter handle commas inside quoted spreadsheet cells?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this converter handle commas inside quoted spreadsheet cells?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The parser adheres strictly to RFC 4180 standards. Any cell enclosed within quotation marks that contains commas or escaped quotes is properly extracted as a single unbroken field rather than splitting into new columns.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does TabKit guarantee data privacy?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does TabKit guarantee data privacy?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Unlike cloud-based conversion websites that transmit your files to remote servers, TabKit executes all data parsing directly in your browser's V8 JavaScript engine. No data packets are ever sent across the network, and nothing is logged or cached.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I convert large CSV datasets with thousands of rows?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I convert large CSV datasets with thousands of rows?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. Because processing utilizes your local device hardware acceleration and native JavaScript array streaming, datasets with tens of thousands of rows convert in a fraction of a second without server timeouts or file size limits.</p>
           </div>
         </div>
@@ -207,7 +207,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -215,18 +215,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Database Seed & Migration Fixture Generation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Database Seed & Migration Fixture Generation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Developers migrating spreadsheet data into document databases (MongoDB, DynamoDB) or relational JSONB columns convert CSV exports into structured JSON arrays, accelerating test database seeding and automated integration testing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Data Pipeline ETL Ingestion & Microservice Integration</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Data Pipeline ETL Ingestion & Microservice Integration</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Data engineering pipelines consuming legacy vendor CSV reports translate rows into standardized JSON payloads for ingestion into REST APIs, Kafka topics, and serverless webhook receivers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Frontend Mock Data & Storybook Component Prototyping</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Frontend Mock Data & Storybook Component Prototyping</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Frontend developers convert sample CSV spreadsheets into JSON fixtures to populate UI mock states, table prototypes, and Storybook components before backend APIs are deployed.</p>
             </div>
           </div>
@@ -234,7 +234,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -277,7 +277,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">RFC 4180 Escaped Commas and Internal Newlines</h4>
@@ -298,10 +298,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Data Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to Excel &rarr;</a>
-          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel to JSON &rarr;</a>
-          <a href="/json-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON to Excel &rarr;</a>
-          <a href="/excel-to-markdown" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel to Markdown &rarr;</a>
+          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
+          <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to JSON &rarr;</a>
+          <a href="/json-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to Excel &rarr;</a>
+          <a href="/excel-to-markdown" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to Markdown &rarr;</a>
         </div>
       </div>
     </article>

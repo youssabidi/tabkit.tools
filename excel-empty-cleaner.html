@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -138,7 +138,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Empty Rows & Whitespace Stripper</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Empty Rows & Whitespace Stripper</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Eliminate invisible trailing whitespace, empty rows, and ghost columns that cause formula crashes and SQL import errors.
       </p>
@@ -151,7 +151,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Clean and Remove Blank Rows & Columns from Spreadsheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Clean and Remove Blank Rows & Columns from Spreadsheets</h2>
         <p>
           Spreadsheet exports generated from legacy enterprise software and database queries frequently include hundreds of ghost rows, trailing empty cells, and blank divider columns. These empty records cause ETL pipeline errors, inflate workbook file sizes, and break automated charting or pivot tables.
         </p>
@@ -162,7 +162,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Strip Blank Rows & Excess Whitespace in Excel</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Strip Blank Rows & Excess Whitespace in Excel</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your Messy Spreadsheet:</strong> Open any .xlsx or .csv file containing blank spacer lines, trailing spaces, or ragged formatting.</li>
           <li><strong class="text-workspace-text">Configure Trim & Blank-Row Options:</strong> Enable whitespace trimming and empty-row pruning while previewing cleaned row counts live.</li>
@@ -171,7 +171,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Why Invisible Whitespace Breaks Spreadsheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why Invisible Whitespace Breaks Spreadsheets</h2>
         <p>Legacy PDF-to-CSV exports and human-edited spreadsheets commonly leave whitespace-only cells that look empty visually but still fail VLOOKUP and ISBLANK checks.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Whitespace-Only Ghost Rows:</strong> A row containing a single space character passes naive emptiness tests; trimming cell contents first ensures truly blank lines are pruned.</li>
@@ -182,18 +182,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">How does this tool distinguish between genuinely empty rows and space characters?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does this tool distinguish between genuinely empty rows and space characters?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The cleaning algorithm evaluates both null values and whitespace-padded strings (e.g. accidental spaces entered by keyboard). Only rows that contain zero valid data across all columns are stripped from the workbook.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are my confidential business spreadsheets stored on any server?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential business spreadsheets stored on any server?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Every spreadsheet transformation runs entirely inside client-side JavaScript memory. No data is sent over the internet or saved to remote databases.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I clean large Excel files with multiple worksheets?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I clean large Excel files with multiple worksheets?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. TabKit handles multi-sheet workbooks smoothly, scanning and compacting each sheet before packaging the cleaned output into a fresh, downloadable file.</p>
           </div>
         </div>
@@ -203,7 +203,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -211,18 +211,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Machine Learning Training Data Preprocessing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Machine Learning Training Data Preprocessing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Data scientists cleaning raw spreadsheet datasets strip completely empty rows, phantom columns, and sparse noise before ingestion into Pandas and PyTorch training pipelines, preventing NaN propagation errors during model training.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">CRM & Contact Database Sanitization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">CRM & Contact Database Sanitization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Sales operations professionals purge blank rows and orphaned records from contact exports before importing into CRM platforms, avoiding import errors and preserving clean contact counts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Inflated File Size Reduction & Ghost Cell Elimination</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Inflated File Size Reduction & Ghost Cell Elimination</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Users frequently apply formatting to empty cells thousands of rows below their data, causing Excel to save millions of blank cells and inflating file sizes from 200KB to over 50MB. Sanitizing the sheet resets the used range, slashing file size.</p>
             </div>
           </div>
@@ -230,7 +230,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -273,7 +273,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">The Excel Ghost Rows and Used Range Ballooning Defect</h4>
@@ -294,10 +294,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Excel Deduplicator &rarr;</a>
-          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Transpose Excel &rarr;</a>
-          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">CSV to Excel &rarr;</a>
-          <a href="/excel-formula-builder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Formula Builder &rarr;</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator &rarr;</a>
+          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose Excel &rarr;</a>
+          <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
+          <a href="/excel-formula-builder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Formula Builder &rarr;</a>
         </div>
       </div>
     </article>

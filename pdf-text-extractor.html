@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -138,7 +138,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">PDF Text & Markdown Extractor</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">PDF Text & Markdown Extractor</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Pull selectable text and formatted paragraphs from multi-page PDF documents. View live word counts, add page markers, and export to plain text (.txt) or markdown (.md).
       </p>
@@ -150,7 +150,7 @@
 
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Extract Plain Text from PDF Documents In-Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Extract Plain Text from PDF Documents In-Browser</h2>
         <p>
           Copying text from complex multi-column PDF files using standard PDF readers often introduces broken line wraps, hyphenated words, and missing characters. Extracting clean, unformatted plain text is essential for research, data pipelines, and text analysis.
         </p>
@@ -160,7 +160,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Extract Plain Text & Markdown from PDFs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Extract Plain Text & Markdown from PDFs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load a Text-Based PDF Document:</strong> Drop research papers, ebooks, specs, or contracts to parse PDF.js text layers page by page inside the browser.</li>
           <li><strong class="text-workspace-text">Review Extracted Output Structure:</strong> Inspect recovered paragraphs, page markers, and line breaks cleanly inside the output preview box.</li>
@@ -169,7 +169,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Handling Multi-Column Layouts & Scanned PDFs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Handling Multi-Column Layouts & Scanned PDFs</h2>
         <p>PDFs position glyphs by X/Y page coordinates rather than semantic HTML tags, making reading-order reconstruction the main technical challenge.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Two-Column Academic Papers:</strong> Coordinate-sorted extraction keeps left and right column streams readable instead of merging horizontal sentences across columns.</li>
@@ -180,18 +180,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can this tool extract text from scanned paper photos?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can this tool extract text from scanned paper photos?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">This tool extracts native digital text embedded in PDF files. Scanned images without an embedded text layer require OCR processing.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this support international languages and Arabic?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this support international languages and Arabic?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The text extractor reads full Unicode character streams, preserving multilingual text and right-to-left scripts.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is my confidential PDF text stored or transmitted?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my confidential PDF text stored or transmitted?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Extraction runs entirely in your browser memory. Zero bytes are uploaded to any server.</p>
           </div>
         </div>
@@ -200,7 +200,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -208,18 +208,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Automated Document Ingestion & NLP Data Pipelines</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Automated Document Ingestion & NLP Data Pipelines</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Machine learning engineers extract raw text from contracts, financial reports, and whitepapers for natural language processing, vector embedding generation, and semantic search indexing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Accessibility & Screen-Reader Processing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Accessibility & Screen-Reader Processing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting visual PDF documents into structured text enables screen readers and text-to-speech assistive tools to read documents aloud to visually impaired users.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Content Recovery from Orphaned PDF Files</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Content Recovery from Orphaned PDF Files</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Recovering textual content from legacy PDF archives whose original word processor files were lost allows teams to update documentation without re-typing text.</p>
             </div>
           </div>
@@ -227,7 +227,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -270,7 +270,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Multi-Column Reading Order Scrambling</h4>
@@ -291,10 +291,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">PDF Splitter &rarr;</a>
-          <a href="/pdf-to-images" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">PDF to Images &rarr;</a>
-          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Text Diff Checker &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Markdown Preview &rarr;</a>
+          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Splitter &rarr;</a>
+          <a href="/pdf-to-images" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF to Images &rarr;</a>
+          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Text Diff Checker &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Preview &rarr;</a>
         </div>
       </div>
     </article>

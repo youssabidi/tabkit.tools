@@ -69,7 +69,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -95,12 +95,12 @@
     <div class="flex items-center gap-3 shrink-0">
       <a href="/" class="flex items-center gap-2 group">
         <img src="/favicon.svg?v=2" alt="" width="28" height="28" class="w-7 h-7 rounded-lg transition-transform">
-        <span class="font-bold tracking-tight text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
+        <span class="font-semibold text-workspace-text text-sm">tabkit<span class="text-workspace-accent font-mono font-medium">.tools</span></span>
       </a>
     </div>
 
     <!-- Center Search Bar (Spotlight Style) -->
-    <button id="btnOpenCommandPalette" type="button" class="btn-tactile hidden sm:flex items-center justify-between w-full max-w-xs md:max-w-md px-3.5 py-1.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs text-workspace-muted transition-all group shadow-inner">
+    <button id="btnOpenCommandPalette" type="button" class="btn-tactile hidden sm:flex items-center justify-between w-full max-w-xs md:max-w-md px-3.5 py-1.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs text-workspace-muted transition group shadow-inner">
       <div class="flex items-center gap-2">
         <svg aria-hidden="true" class="w-3.5 h-3.5 text-workspace-muted group-hover:text-workspace-accent transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
@@ -174,7 +174,7 @@
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
             <span>Reset Decks</span>
           </button>
-          <button id="btnInstallApp" onclick="installPwaApp()" class="hidden w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-accent/15 text-workspace-accent font-bold transition-colors flex items-center gap-2">
+          <button id="btnInstallApp" onclick="installPwaApp()" class="hidden w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-accent/15 text-workspace-accent font-semibold transition-colors flex items-center gap-2">
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             <span>Install App</span>
           </button>
@@ -183,7 +183,7 @@
       <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
 
       <!-- Add Tool Button -->
-      <button id="btnOpenToolCatalog" type="button" aria-label="Add Tool" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-bold transition-all shadow-sm">
+      <button id="btnOpenToolCatalog" type="button" aria-label="Add Tool" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-semibold transition shadow-sm">
         <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         <span class="hidden sm:inline">Add Tool</span>
       </button>
@@ -198,7 +198,7 @@
     <div id="workspaceTabsBar" class="flex items-center justify-between gap-3 max-w-[1700px] mx-auto mb-6 pb-2 border-b border-workspace-border">
       <div id="workspaceTabsList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="createNewWorkspacePrompt()" class="px-3 py-1.5 text-xs font-mono rounded-xl border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted bg-workspace-surface transition-all flex items-center gap-1.5 shadow-sm" title="Create a new custom deck">
+        <button onclick="createNewWorkspacePrompt()" class="px-3 py-1.5 text-xs font-mono rounded-xl border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted bg-workspace-surface transition flex items-center gap-1.5 shadow-sm" title="Create a new custom deck">
           <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
           <span class="hidden sm:inline">New Deck</span>
         </button>
@@ -209,7 +209,7 @@
     <!-- Empty Workspace State (Now visible by default if no tools are pinned to prevent blank screens) -->
     <div id="emptyWorkspaceState" class="max-w-5xl mx-auto my-6 sm:my-10 p-8 sm:p-12 rounded-2xl border border-workspace-border bg-workspace-surface shadow-sm text-center relative overflow-hidden">
       
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-workspace-text tracking-tight mb-4 relative z-10">
+      <h1 class="text-3xl sm:text-5xl font-semibold text-workspace-text tracking-tight mb-4 relative z-10">
         Free In-Browser Developer Tools & Utilities
       </h1>
       
@@ -218,16 +218,16 @@
       </p>
 
       <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10 relative z-10">
-        <button id="btnLoadStarterDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-xs sm:text-sm font-bold text-black transition-colors shadow-sm">
+        <button id="btnLoadStarterDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-accent hover:bg-workspace-accentHover text-xs sm:text-sm font-semibold text-black transition-colors shadow-sm">
           Developer Kit
         </button>
-        <button id="btnLoadFinanceDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadFinanceDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-semibold text-workspace-text transition shadow-inner">
           Spreadsheets &amp; Finance
         </button>
-        <button id="btnLoadPdfDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-bold text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadPdfDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs sm:text-sm font-semibold text-workspace-text transition shadow-inner">
           PDF Suite
         </button>
-        <button id="btnLoadEverydayDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs sm:text-sm font-bold text-workspace-muted hover:text-workspace-text transition-all shadow-inner">
+        <button id="btnLoadEverydayDeck" type="button" class="px-4 sm:px-5 py-2.5 rounded-xl bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover text-xs sm:text-sm font-semibold text-workspace-muted hover:text-workspace-text transition shadow-inner">
           Everyday Utilities
         </button>
       </div>
@@ -237,10 +237,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-2 border-b border-workspace-border">
           <div class="flex items-center gap-2">
             <div class="w-2 h-2 rounded-full bg-workspace-accent"></div>
-            <h2 id="catalogHeaderTitle" class="text-xs font-bold text-workspace-text font-mono">
-              Suggested Tools
+            <h2 id="catalogHeaderTitle" class="text-xs font-semibold text-workspace-text font-mono">
+              Suggested tools
             </h2>
-            <span id="catalogCountLabel" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">8 Suggestions</span>
+            <span id="catalogCountLabel" class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">8 tools</span>
           </div>
           <div class="relative w-full sm:w-72">
             <input id="catalogSearchInput" type="text" placeholder="Filter tools..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl pl-9 pr-3 py-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none transition-colors" />
@@ -250,7 +250,7 @@
 
         <!-- Recent Tools Strip (Auto-populated if user has visited/pinned tools) -->
         <div id="recentToolsStrip" class="hidden items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3 text-xs font-mono">
-          <span class="text-workspace-muted text-xs font-bold shrink-0 flex items-center gap-1">
+          <span class="text-workspace-muted text-xs font-semibold shrink-0 flex items-center gap-1">
             <svg aria-hidden="true" class="w-3 h-3 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             Recent:
           </span>
@@ -262,155 +262,155 @@
 
         <!-- Balanced Uniform Grid -->
         <div id="emptyStateCatalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/date-calculator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Days Between Dates Calculator">Days Between Dates Calculator</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
+                <a href="/date-calculator" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Days Between Dates Calculator">Days Between Dates Calculator</a>
+                <span class="text-xs text-workspace-muted">Productivity &amp; Math</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Calculate days between dates or add/subtract days from a date.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/date-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('date-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('date-calculator')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/secure-password-generator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Secure Password Generator">Secure Password Generator</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Privacy &amp; Security</span>
+                <a href="/secure-password-generator" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Secure Password Generator">Secure Password Generator</a>
+                <span class="text-xs text-workspace-muted">Privacy &amp; Security</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate cryptographically secure passwords or numeric PIN codes.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/secure-password-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('secure-password-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('secure-password-generator')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/qr-code-generator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Free QR Code Generator">Free QR Code Generator</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
+                <a href="/qr-code-generator" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Free QR Code Generator">Free QR Code Generator</a>
+                <span class="text-xs text-workspace-muted">Media &amp; Design</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/qr-code-generator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('qr-code-generator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('qr-code-generator')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/image-compressor" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Media &amp; Design</span>
+                <a href="/image-compressor" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side Image Compressor &amp; WebP">Client-Side Image Compressor &amp; WebP</a>
+                <span class="text-xs text-workspace-muted">Media &amp; Design</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Compress PNG, JPEG, and WebP images locally inside your browser.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/image-compressor" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('image-compressor')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('image-compressor')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/json-formatter" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone JSON Formatter &amp; Validator">JSON Formatter &amp; Validator</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
+                <a href="/json-formatter" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone JSON Formatter &amp; Validator">JSON Formatter &amp; Validator</a>
+                <span class="text-xs text-workspace-muted">Text &amp; Data</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Format, validate, and minify JSON strings instantly.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/json-formatter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('json-formatter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('json-formatter')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/pdf-merger" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Documents &amp; PDF</span>
+                <a href="/pdf-merger" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Client-Side PDF Merger &amp; Combiner">Client-Side PDF Merger &amp; Combiner</a>
+                <span class="text-xs text-workspace-muted">Documents &amp; PDF</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Combine multiple PDF documents into a single file locally in your browser.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/pdf-merger" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('pdf-merger')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('pdf-merger')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/percentage-calculator" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Online Percentage Calculator">Online Percentage Calculator</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Productivity &amp; Math</span>
+                <a href="/percentage-calculator" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Online Percentage Calculator">Online Percentage Calculator</a>
+                <span class="text-xs text-workspace-muted">Productivity &amp; Math</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Everyday percentage calculator for discounts, tips, and fractions.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/percentage-calculator" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('percentage-calculator')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('percentage-calculator')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a href="/case-converter" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Case Converter &amp; Word Counter">Case Converter &amp; Word Counter</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">Text &amp; Data</span>
+                <a href="/case-converter" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone Case Converter &amp; Word Counter">Case Converter &amp; Word Counter</a>
+                <span class="text-xs text-workspace-muted">Text &amp; Data</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">Deduplicate lines, toggle cases, and count words and characters without uploads.</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a href="/case-converter" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('case-converter')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('case-converter')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
@@ -422,7 +422,7 @@
             <div class="w-2 h-2 rounded-full bg-workspace-accent"></div>
             <span>Showing 8 curated suggestions &bull; 60 offline utilities available</span>
           </div>
-          <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
+          <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-semibold text-workspace-text hover:text-workspace-accent transition flex items-center gap-2 group shadow-sm">
             <span>Browse All 65 Tools</span>
             <svg aria-hidden="true" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
@@ -433,7 +433,7 @@
     <!-- ==================== ALL INDEPENDENT TOOLS DIRECTORY (SEO HUB) ==================== -->
     <section class="max-w-5xl mx-auto my-12 p-8 sm:p-10 rounded-2xl border border-workspace-border bg-workspace-surface relative z-10">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-workspace-text tracking-tight mb-2">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-workspace-text tracking-tight mb-2">
           Offline Web Tools Directory
         </h2>
         <p class="text-xs sm:text-sm text-workspace-muted leading-relaxed">
@@ -442,10 +442,10 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start gap-4">
-          <div id="documents-pdf" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="documents-pdf" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Documents & PDF</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Documents & PDF</h3>
               <span data-category-badge="Documents & PDF" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">17</span>
             </div>
             <ul class="space-y-1.5">
@@ -570,10 +570,10 @@
               </li>
             </ul>
           </div>
-          <div id="developer-code" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="developer-code" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Developer & Code</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Developer & Code</h3>
               <span data-category-badge="Developer & Code" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
@@ -642,10 +642,10 @@
               </li>
             </ul>
           </div>
-          <div id="privacy-security" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="privacy-security" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Privacy & Security</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Privacy & Security</h3>
               <span data-category-badge="Privacy & Security" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">6</span>
             </div>
             <ul class="space-y-1.5">
@@ -693,10 +693,10 @@
               </li>
             </ul>
           </div>
-          <div id="text-data" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="text-data" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Text & Data</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Text & Data</h3>
               <span data-category-badge="Text & Data" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">15</span>
             </div>
             <ul class="space-y-1.5">
@@ -807,10 +807,10 @@
               </li>
             </ul>
           </div>
-          <div id="media-design" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="media-design" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Media & Design</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Media & Design</h3>
               <span data-category-badge="Media & Design" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
@@ -879,10 +879,10 @@
               </li>
             </ul>
           </div>
-          <div id="productivity-math" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition-all space-y-3">
+          <div id="productivity-math" class="scroll-mt-20 spotlight-card card-specular p-5 sm:p-6 rounded-3xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-borderLight transition space-y-3">
             <div class="flex items-center gap-2 border-b border-workspace-border pb-2.5">
               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
-              <h3 class="text-xs font-bold font-mono text-workspace-text">Productivity & Math</h3>
+              <h3 class="text-xs font-semibold font-mono text-workspace-text">Productivity & Math</h3>
               <span data-category-badge="Productivity & Math" class="ml-auto text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-workspace-muted">9</span>
             </div>
             <ul class="space-y-1.5">
@@ -958,7 +958,7 @@
     <!-- ==================== WORKBENCH FAQ SECTION ==================== -->
     <section class="max-w-5xl mx-auto my-12 p-8 sm:p-10 rounded-2xl border border-workspace-border bg-workspace-surface relative z-10">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-2">
           Frequently Asked Questions
         </h2>
         <p class="text-xs sm:text-sm text-workspace-muted leading-relaxed">
@@ -968,7 +968,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
-          <h3 class="font-bold text-white flex items-center gap-2">
+          <h3 class="font-semibold text-white flex items-center gap-2">
             <span class="text-workspace-accent font-mono text-xs">01.</span>
             What is TabKit Tools and how does it work?
           </h3>
@@ -978,7 +978,7 @@
         </div>
 
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
-          <h3 class="font-bold text-white flex items-center gap-2">
+          <h3 class="font-semibold text-white flex items-center gap-2">
             <span class="text-workspace-accent font-mono text-xs">02.</span>
             Do my files or documents get uploaded to any server?
           </h3>
@@ -988,7 +988,7 @@
         </div>
 
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
-          <h3 class="font-bold text-white flex items-center gap-2">
+          <h3 class="font-semibold text-white flex items-center gap-2">
             <span class="text-workspace-accent font-mono text-xs">03.</span>
             Can TabKit Tools work completely offline?
           </h3>
@@ -998,7 +998,7 @@
         </div>
 
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
-          <h3 class="font-bold text-white flex items-center gap-2">
+          <h3 class="font-semibold text-white flex items-center gap-2">
             <span class="text-workspace-accent font-mono text-xs">04.</span>
             Is TabKit Tools free for commercial &amp; business work?
           </h3>
@@ -1045,7 +1045,7 @@
 
   <!-- ==================== COMMAND PALETTE MODAL ==================== -->
   <div id="commandPaletteModal" class="fixed inset-0 bg-black/75 z-50 hidden items-start justify-center pt-14 sm:pt-20 px-4">
-    <div class="w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl overflow-hidden transform transition-all">
+    <div class="w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl overflow-hidden transform transition">
       <div class="p-4 border-b border-workspace-border flex items-center gap-3 bg-workspace-bg/50">
         <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <circle cx="11" cy="11" r="8"></circle>
@@ -1056,13 +1056,13 @@
       </div>
       <!-- Quick Category Filter Pills -->
       <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-mono shrink-0 select-none">
-        <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition-all">All (65)</button>
-        <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">PDF &amp; Docs</button>
-        <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Developer</button>
-        <button type="button" onclick="setCommandCategoryFilter('Privacy & Security')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Privacy</button>
-        <button type="button" onclick="setCommandCategoryFilter('Text & Data')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Text &amp; Data</button>
-        <button type="button" onclick="setCommandCategoryFilter('Media & Design')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Media &amp; Design</button>
-        <button type="button" onclick="setCommandCategoryFilter('Productivity & Math')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all">Productivity</button>
+        <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition">All (65)</button>
+        <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">PDF &amp; Docs</button>
+        <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Developer</button>
+        <button type="button" onclick="setCommandCategoryFilter('Privacy & Security')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Privacy</button>
+        <button type="button" onclick="setCommandCategoryFilter('Text & Data')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Text &amp; Data</button>
+        <button type="button" onclick="setCommandCategoryFilter('Media & Design')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Media &amp; Design</button>
+        <button type="button" onclick="setCommandCategoryFilter('Productivity & Math')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Productivity</button>
       </div>
       <div id="commandResultsList" class="max-h-96 overflow-y-auto p-2 space-y-1 bg-workspace-surface"></div>
     </div>
@@ -1075,7 +1075,7 @@
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-workspace-border shrink-0 bg-workspace-bg/40">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
-          <h2 id="focusModalTitle" class="text-sm font-bold text-workspace-text font-mono">Tool Name</h2>
+          <h2 id="focusModalTitle" class="text-sm font-semibold text-workspace-text font-mono">Tool Name</h2>
           <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent">Focus Mode</span>
         </div>
         <div class="flex items-center gap-2">
@@ -1095,8 +1095,8 @@
 
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -1251,9 +1251,9 @@
         const isActive = w.id === workspacesData.activeId;
         const safeId = escapeHtml(String(w.id).replace(/[^a-z0-9_-]/gi, ''));
         return `
-          <div onclick="switchWorkspace('${safeId}')" ondblclick="renameWorkspace('${safeId}', event)" title="Click to switch, double-click to rename" class="group cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition-all shrink-0 select-none ${
+          <div onclick="switchWorkspace('${safeId}')" ondblclick="renameWorkspace('${safeId}', event)" title="Click to switch, double-click to rename" class="group cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition shrink-0 select-none ${
  isActive 
- ? 'bg-workspace-surface border-workspace-borderLight text-workspace-text font-bold shadow-sm tab-pill-active' 
+ ? 'bg-workspace-surface border-workspace-borderLight text-workspace-text font-semibold shadow-sm tab-pill-active' 
  : 'border-transparent text-workspace-muted hover:text-workspace-text hover:bg-workspace-surface/60'
  }">
             <span class="${isActive ? 'text-workspace-accent font-semibold' : ''}">${escapeHtml(w.name)}</span>
@@ -1437,7 +1437,7 @@
             <div class="flex items-center justify-between pb-3 border-b border-workspace-border mb-4 h-10 shrink-0 cursor-grab active:cursor-grabbing" title="Drag card to reorder">
               <div class="flex items-center gap-2.5 overflow-hidden mr-2">
                 <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-                <h3 class="text-xs font-bold text-workspace-text font-mono truncate select-none">${tool.name}</h3>
+                <h3 class="text-xs font-semibold text-workspace-text font-mono truncate select-none">${tool.name}</h3>
               </div>
               <div class="flex items-center gap-1 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity">
                 <button onclick="openFocusModal('${toolId}')" title="Focus View" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
@@ -1691,7 +1691,7 @@
           return `
             <button type="button" onclick="pinTool('${id}')" class="px-2.5 py-1 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-xs font-mono text-workspace-text transition flex items-center gap-1.5 shrink-0" title="Pin ${escapeHtml(t.name)}">
               <span>${escapeHtml(t.name)}</span>
-              <span class="text-workspace-accent text-xs font-bold">+</span>
+              <span class="text-workspace-accent text-xs font-semibold">+</span>
             </button>
           `;
         }).join('');
@@ -1716,7 +1716,7 @@
         pillsContainer.innerHTML = CORE_CATEGORIES.map(cat => {
           const isActive = selectedCatalogCategory === cat;
           return `
-            <button onclick="setCatalogCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono shrink-0 transition-all border flex items-center gap-2 select-none ${
+            <button onclick="setCatalogCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono shrink-0 transition border flex items-center gap-2 select-none ${
  isActive 
  ? 'bg-workspace-accent/15 border-workspace-accent text-workspace-accent font-semibold shadow-sm' 
  : 'bg-workspace-surface border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text'
@@ -1754,7 +1754,7 @@
         if (isFiltered) {
           headerTitle.textContent = selectedCatalogCategory !== 'All' ? selectedCatalogCategory : 'Search Results';
         } else if (isShowingSuggestions) {
-          headerTitle.textContent = 'Suggested Tools';
+          headerTitle.textContent = 'Suggested tools';
         } else {
           headerTitle.textContent = 'Tool Directory';
         }
@@ -1762,7 +1762,7 @@
 
       if (countLabel) {
         if (isShowingSuggestions) {
-          countLabel.textContent = `${displayTools.length} Suggestions`;
+          countLabel.textContent = `${displayTools.length} tools`;
         } else {
           countLabel.textContent = `${displayTools.length} Tool${displayTools.length === 1 ? '' : 's'}`;
         }
@@ -1774,7 +1774,7 @@
           <div class="col-span-full p-8 text-center bg-workspace-bg border border-workspace-border rounded-2xl text-workspace-muted font-mono text-xs">
             No tools found matching "${escapeHtml(catalogSearchQuery)}". Try clearing your search or switching categories.
             <div class="mt-3">
-              <button type="button" onclick="resetCatalogFilters()" class="px-3.5 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent text-xs hover:bg-workspace-accent hover:text-black transition-all">Clear Filters</button>
+              <button type="button" onclick="resetCatalogFilters()" class="px-3.5 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent text-xs hover:bg-workspace-accent hover:text-black transition">Clear Filters</button>
             </div>
           </div>
         `;
@@ -1785,22 +1785,22 @@
       // Render balanced, uniform cards
       catalogContainer.innerHTML = displayTools.map(t => {
         return `
-          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition-all duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
+          <div class="w-full p-4 rounded-2xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight hover:bg-workspace-surfaceHover transition duration-200 group flex flex-col justify-between min-h-[135px] tool-card">
             <div>
               <div class="flex flex-col-reverse items-start gap-1.5 mb-1.5">
-                <a data-tk-href="${t.standaloneUrl}" class="inline-block py-1 -my-1 text-sm font-bold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>
-                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-workspace-bg border border-workspace-border text-workspace-muted">${escapeHtml(t.category || 'Tool')}</span>
+                <a data-tk-href="${t.standaloneUrl}" class="inline-block py-1 -my-1 text-sm font-semibold text-workspace-text hover:text-workspace-accent transition-colors leading-snug" title="Open standalone ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>
+                <span class="text-xs text-workspace-muted">${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <p class="text-xs text-workspace-muted leading-relaxed line-clamp-2">${escapeHtml(t.description)}</p>
             </div>
-            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs font-mono mt-3">
+            <div class="flex items-center justify-between pt-2.5 border-t border-workspace-border/60 text-xs mt-3">
               <a data-tk-href="${t.standaloneUrl}" class="py-1.5 text-workspace-muted hover:text-workspace-accent transition-colors flex items-center gap-1" title="Open independent page">
-                <span>Open Page</span>
+                <span>Open page</span>
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               </a>
-              <button type="button" onclick="pinTool('${t.id}')" class="px-3 py-1.5 rounded-lg bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold transition-all flex items-center gap-1 shadow-sm" title="Pin to active deck">
+              <button type="button" onclick="pinTool('${t.id}')" class="px-3 py-1.5 rounded-lg border border-workspace-border text-workspace-muted hover:text-workspace-text hover:bg-workspace-surfaceHover font-medium transition-colors flex items-center gap-1" title="Pin to active deck">
                 <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                <span>Pin to Deck</span>
+                <span>Pin to deck</span>
               </button>
             </div>
           </div>
@@ -1818,8 +1818,8 @@
                 <span>Filtered results: showing ${displayTools.length} tool${displayTools.length === 1 ? '' : 's'}</span>
               </div>
               <button type="button" onclick="resetCatalogFilters()" class="text-workspace-accent hover:underline flex items-center gap-1.5 transition-colors">
-                <span>Reset to Suggestions</span>
-                <span class="text-sm font-bold">&times;</span>
+                <span>Reset to suggestions</span>
+                <span class="text-sm font-semibold">&times;</span>
               </button>
             </div>
           `;
@@ -1829,7 +1829,7 @@
               <div class="w-2 h-2 rounded-full bg-workspace-accent"></div>
               <span>Showing ${displayTools.length} curated suggestions &bull; ${allTools.length} offline utilities available</span>
             </div>
-            <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
+            <button type="button" onclick="toggleCatalogExpansion(true)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-semibold text-workspace-text hover:text-workspace-accent transition flex items-center gap-2 group shadow-sm">
               <span>Browse All ${allTools.length} Tools</span>
               <svg aria-hidden="true" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </button>
@@ -1840,8 +1840,8 @@
               <div class="w-2 h-2 rounded-full bg-workspace-accent"></div>
               <span>Showing all ${allTools.length} offline utilities</span>
             </div>
-            <button type="button" onclick="toggleCatalogExpansion(false)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-bold text-workspace-text hover:text-workspace-accent transition-all flex items-center gap-2 group shadow-sm">
-              <span>Show Curated Suggestions</span>
+            <button type="button" onclick="toggleCatalogExpansion(false)" class="px-5 py-2.5 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-accent hover:bg-workspace-surfaceHover text-xs font-mono font-semibold text-workspace-text hover:text-workspace-accent transition flex items-center gap-2 group shadow-sm">
+              <span>Show suggestions</span>
               <svg aria-hidden="true" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
             </button>
           `;
@@ -1928,12 +1928,12 @@
         const isPinned = activePinnedTools.includes(t.id);
         const isSelected = idx === selectedCommandIndex;
         return `
-          <div id="cmd_item_${idx}" class="w-full p-3 rounded-2xl flex items-center justify-between group transition-all border ${
+          <div id="cmd_item_${idx}" class="w-full p-3 rounded-2xl flex items-center justify-between group transition border ${
  isSelected ? 'bg-workspace-accent/10 border-workspace-accent/60' : 'border-workspace-border/40 hover:bg-workspace-surfaceHover hover:border-workspace-borderLight'
  } mb-1.5">
             <div class="cursor-pointer flex-1 min-w-0 pr-3" onclick="pinTool('${t.id}'); closeCommandPalette();">
               <div class="flex items-center gap-2 truncate">
-                <span class="font-bold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">${escapeHtml(t.name)}</span>
+                <span class="font-semibold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">${escapeHtml(t.name)}</span>
                 <span class="hidden sm:inline-block text-xs font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
               </div>
               <div class="text-xs text-workspace-muted truncate mt-0.5">${escapeHtml(t.description)}</div>
@@ -2206,9 +2206,9 @@
                         (cat === 'Media & Design' && text.includes('Media')) ||
                         (cat === 'Productivity & Math' && text.includes('Productivity'));
         if (matches) {
-          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold transition-all';
+          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold transition';
         } else {
-          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition-all';
+          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition';
         }
       });
       const input = document.getElementById('commandInput');

@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -139,7 +139,7 @@
 
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">PDF Watermark &amp; Stamp Tool</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">PDF Watermark &amp; Stamp Tool</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">
         Stamp confidential notices, draft markers, or client identifiers across your documents before sharing. Fast, fully client-side, and customizable.
       </p>
@@ -152,7 +152,7 @@
     <!-- SEO & Explainer Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Stamp Watermarks (Confidential, Draft, Copy) on PDF Files</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Stamp Watermarks (Confidential, Draft, Copy) on PDF Files</h2>
         <p>
           Protecting intellectual property, preventing unauthorized document redistribution, and marking review status requires conspicuous visual watermarks across all document pages before distribution.
         </p>
@@ -165,7 +165,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Stamp Diagonal Text Watermarks Across PDFs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Stamp Diagonal Text Watermarks Across PDFs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop the Target PDF Document:</strong> Load draft contracts, pitch decks, or client proofs into the local watermarker workspace.</li>
           <li><strong class="text-workspace-text">Pick Stamp Text, Color & Opacity:</strong> Choose presets (CONFIDENTIAL, DRAFT, COPY, FOR REVIEW) or custom text, then pick Red/Gray color and opacity balance.</li>
@@ -174,7 +174,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Watermark Placement & Readability Trade-Offs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Watermark Placement & Readability Trade-Offs</h2>
         <p>Effective document watermarks deter unauthorized sharing while leaving underlying contract clauses and numbers legible for reviewers.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Balancing Opacity (15%–30%):</strong> Keep watermark opacity low enough so dark body copy stays readable underneath, especially when contracts will be printed in grayscale.</li>
@@ -186,18 +186,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Can I customize the opacity and rotation of the watermark?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I customize the opacity and rotation of the watermark?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can adjust the transparency so the underlying document text remains fully legible while prominently displaying the watermark.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is the watermark stamped across all pages automatically?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is the watermark stamped across all pages automatically?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The watermark is applied across all document pages in a consistent diagonal orientation.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are my confidential PDF files stored or transmitted?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF files stored or transmitted?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. Everything executes in client-side WebAssembly and JavaScript memory. Nothing is uploaded to any server.</p>
           </div>
         </div>
@@ -206,7 +206,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -214,18 +214,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Confidentiality & Embargo Enforcement</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Confidentiality & Embargo Enforcement</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Investment bankers and corporate executives apply prominent diagonal "CONFIDENTIAL", "DRAFT", or "DO NOT DISTRIBUTE" watermarks across unannounced pitch decks and financial forecasts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Intellectual Property & Copyright Stamping</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Intellectual Property & Copyright Stamping</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Photographers, architects, and publishers embed ownership identifiers and copyright notices across preview documents before public client distribution.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Authorized Recipient Leak Tracing</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Authorized Recipient Leak Tracing</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Stamping recipient names or email addresses ("Prepared for Jane Doe") across distributed materials creates accountability and deters unauthorized leaks.</p>
             </div>
           </div>
@@ -233,7 +233,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -276,7 +276,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Excessive Opacity Obscuring Underlying Text</h4>
@@ -297,10 +297,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Password Protect PDF &rarr;</a>
-          <a href="/pdf-sign-stamp" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Sign & Stamp PDF &rarr;</a>
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">PDF Merger &rarr;</a>
-          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">PDF Page Numberer &rarr;</a>
+          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Protect PDF &rarr;</a>
+          <a href="/pdf-sign-stamp" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Sign & Stamp PDF &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
+          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Page Numberer &rarr;</a>
         </div>
       </div>
     </article>

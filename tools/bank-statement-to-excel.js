@@ -88,7 +88,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
           </svg>
           <div class="truncate">
-            <div id="${toolId}_fileName" class="font-bold text-workspace-text truncate">statement.pdf</div>
+            <div id="${toolId}_fileName" class="font-semibold text-workspace-text truncate">statement.pdf</div>
             <div id="${toolId}_fileInfo" class="text-xs text-workspace-muted font-mono">Ready to parse</div>
           </div>
         </div>
@@ -106,22 +106,22 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         <div class="grid grid-cols-3 gap-2">
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
             <div class="text-xs text-workspace-muted font-mono">Transactions</div>
-            <div id="${toolId}_statCount" class="text-base font-extrabold text-white font-mono">0</div>
+            <div id="${toolId}_statCount" class="text-base font-semibold text-white font-mono">0</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
             <div class="text-xs text-workspace-muted font-mono">Total Debits</div>
-            <div id="${toolId}_statDebits" class="text-base font-extrabold text-amber-400 font-mono">$0.00</div>
+            <div id="${toolId}_statDebits" class="text-base font-semibold text-amber-400 font-mono">$0.00</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
             <div class="text-xs text-workspace-muted font-mono">Total Credits</div>
-            <div id="${toolId}_statCredits" class="text-base font-extrabold text-emerald-400 font-mono">$0.00</div>
+            <div id="${toolId}_statCredits" class="text-base font-semibold text-emerald-400 font-mono">$0.00</div>
           </div>
         </div>
 
         <!-- Scrollable Table Preview -->
         <div class="flex-1 border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[220px] max-h-[300px]">
           <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-xs">
-            <span class="font-bold text-workspace-text">Extracted Transactions Preview</span>
+            <span class="font-semibold text-workspace-text">Extracted Transactions Preview</span>
             <span class="text-workspace-muted font-mono text-xs">Showing parsed rows</span>
           </div>
           <div class="flex-1 overflow-auto">
@@ -144,13 +144,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
 
         <!-- Export Buttons -->
         <div class="flex items-center space-x-2 pt-1">
-          <button id="${toolId}_btnDownloadXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-bold py-2.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-xs">
+          <button id="${toolId}_btnDownloadXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-semibold py-2.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-xs">
             <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             <span>Download Excel (.xlsx)</span>
           </button>
-          <button id="${toolId}_btnDownloadCsv" class="px-4 py-2.5 rounded-xl border border-workspace-border bg-workspace-surface hover:bg-workspace-border text-workspace-text font-bold transition-all text-xs font-mono">
+          <button id="${toolId}_btnDownloadCsv" class="px-4 py-2.5 rounded-xl border border-workspace-border bg-workspace-surface hover:bg-workspace-border text-workspace-text font-semibold transition text-xs font-mono">
             Download CSV
           </button>
         </div>
@@ -338,7 +338,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         renderResults(parsedRows);
       } catch (err) {
         console.error('PDF parsing error:', err);
-        status.innerHTML = `<span class="text-red-400 font-bold">Error parsing PDF:</span> ${escapeHtml(err.message || 'Could not parse text table.')}`;
+        status.innerHTML = `<span class="text-red-400 font-semibold">Error parsing PDF:</span> ${escapeHtml(err.message || 'Could not parse text table.')}`;
       }
     }
 
@@ -365,7 +365,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           <tr>
             <td colspan="5" class="py-6 text-center text-workspace-muted font-mono space-y-2">
               <p>No transactions detected via text layer.</p>
-              <button id="${toolId}_btnManualOcr" class="mt-2 bg-workspace-accent/20 hover:bg-workspace-accent text-workspace-accent hover:text-black border border-workspace-accent/50 px-3 py-1.5 rounded-lg font-bold transition-all text-xs font-mono">
+              <button id="${toolId}_btnManualOcr" class="mt-2 bg-workspace-accent/20 hover:bg-workspace-accent text-workspace-accent hover:text-black border border-workspace-accent/50 px-3 py-1.5 rounded-lg font-semibold transition text-xs font-mono">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Run WebAssembly OCR (Scan Page Images)
               </button>
             </td>

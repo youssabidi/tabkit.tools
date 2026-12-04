@@ -17,7 +17,7 @@ function parseMarkdownToHtml(md) {
       }
       return label;
     });
-    s = s.replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (m, a, b) => `<strong class="font-bold text-workspace-text">${a || b}</strong>`);
+    s = s.replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (m, a, b) => `<strong class="font-semibold text-workspace-text">${a || b}</strong>`);
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em class="italic">$2</em>');
     s = s.replace(/~~([^~]+)~~/g, '<del class="line-through text-workspace-muted">$1</del>');
     return s;
@@ -46,9 +46,9 @@ function parseMarkdownToHtml(md) {
     if (h) {
       flushPara();
       const lvl = h[1].length;
-      const cls = lvl === 1 ? 'text-lg font-extrabold text-workspace-text mt-4 mb-2 border-b border-workspace-border pb-1'
-        : lvl === 2 ? 'text-base font-bold text-workspace-text mt-4 mb-1.5 border-b border-workspace-border pb-1'
-        : 'text-sm font-bold text-workspace-text mt-3 mb-1';
+      const cls = lvl === 1 ? 'text-lg font-semibold text-workspace-text mt-4 mb-2 border-b border-workspace-border pb-1'
+        : lvl === 2 ? 'text-base font-semibold text-workspace-text mt-4 mb-1.5 border-b border-workspace-border pb-1'
+        : 'text-sm font-semibold text-workspace-text mt-3 mb-1';
       out.push(`<h${lvl} class="${cls}">${inline(h[2])}</h${lvl}>`);
       continue;
     }
@@ -65,7 +65,7 @@ function parseMarkdownToHtml(md) {
       flushPara();
       const head = cells(line);
       const aligns = cells(lines[i + 1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : 'left');
-      const th = head.map((c, k) => `<th class="px-2 py-1 border border-workspace-border font-bold" style="text-align:${aligns[k] || 'left'}">${inline(c)}</th>`).join('');
+      const th = head.map((c, k) => `<th class="px-2 py-1 border border-workspace-border font-semibold" style="text-align:${aligns[k] || 'left'}">${inline(c)}</th>`).join('');
       const body = [];
       i += 2;
       while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
@@ -144,9 +144,9 @@ window.TOOLS_REGISTRY['markdown-preview'] = Object.assign(window.TOOLS_REGISTRY[
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span class="text-workspace-muted text-xs">Live HTML Generator</span>
         <div class="flex items-center gap-1.5">
-          <button onclick="chainMarkdownHtmlTo('${toolId}', 'css-html-minifier')" title="Send rendered HTML to Minifier" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition-all">&rarr; Minify</button>
-          <button onclick="copyMarkdownHtml('${toolId}')" class="px-2.5 py-1 bg-workspace-accent/15 border border-workspace-accent/40 text-workspace-accent hover:bg-workspace-accent hover:text-black rounded-lg transition-all font-semibold">Copy HTML</button>
-          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition-all">Copy MD</button>
+          <button onclick="chainMarkdownHtmlTo('${toolId}', 'css-html-minifier')" title="Send rendered HTML to Minifier" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition">&rarr; Minify</button>
+          <button onclick="copyMarkdownHtml('${toolId}')" class="px-2.5 py-1 bg-workspace-accent/15 border border-workspace-accent/40 text-workspace-accent hover:bg-workspace-accent hover:text-black rounded-lg transition font-semibold">Copy HTML</button>
+          <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg transition">Copy MD</button>
         </div>
       </div>
     </div>

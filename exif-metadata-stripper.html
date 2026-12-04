@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -138,7 +138,7 @@
   <tool-header tool-name="exif-metadata-stripper"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Photo EXIF & GPS Metadata Stripper</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Photo EXIF & GPS Metadata Stripper</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p>
     </div>
     <!-- Increased height to comfortably fit file droppers and controls -->
@@ -149,7 +149,7 @@
     <!-- SEO Educational Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Strip Hidden EXIF Metadata and GPS Geolocation from Photos</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Strip Hidden EXIF Metadata and GPS Geolocation from Photos</h2>
         <p>
           Whenever you take a photo with a modern smartphone or digital camera, the device automatically attaches extensive invisible metadata formatted in <strong>Exchangeable Image File Format (EXIF)</strong>. This embedded header often contains your exact GPS latitude and longitude coordinates, camera serial numbers, exact timestamps, altitude, and device hardware specifications.
         </p>
@@ -160,7 +160,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Strip EXIF, GPS & Camera Tags from Photos</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Strip EXIF, GPS & Camera Tags from Photos</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop JPEG, PNG, or WebP Photos:</strong> Load photos taken from smartphones or DSLRs directly into the browser inspector.</li>
           <li><strong class="text-workspace-text">Audit Embedded EXIF Tags:</strong> Inspect hidden GPS latitude/longitude coordinates, camera serial/model, lens settings, and capture timestamps if present.</li>
@@ -169,7 +169,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Why Photo Metadata Leaks Location & Device Identity</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why Photo Metadata Leaks Location & Device Identity</h2>
         <p>Modern smartphones embed exact GPS coordinates, altitude, timestamp, and device model inside APP1/EXIF binary segments by default.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">How Canvas Re-Encoding Scrubs Metadata:</strong> Drawing the decoded image onto an HTML5 Canvas and exporting a fresh Blob omits all binary APP1/IPTC/XMP segments automatically.</li>
@@ -179,18 +179,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What metadata tags does this tool remove?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What metadata tags does this tool remove?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">The stripper strips all GPS coordinates, device serial numbers, camera model and make, exposure settings, shutter count, date/time stamps, software versions, and embedded thumbnail previews.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does removing EXIF metadata reduce photo visual quality?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does removing EXIF metadata reduce photo visual quality?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">No. The metadata stripper parses and removes only the non-visual header chunks of the file. The visual pixel data remains completely untouched and visually lossless.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Why is in-browser metadata stripping safer than online tools?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Why is in-browser metadata stripping safer than online tools?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Traditional online metadata cleaners require you to upload your personal photos to their servers, where the images may be logged, analyzed, or cached. TabKit performs every operation client-side on your own device.</p>
           </div>
         </div>
@@ -200,7 +200,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -208,18 +208,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Source Protection & Investigative Journalism</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Source Protection & Investigative Journalism</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Reporters, whistleblowers, and human rights investigators frequently handle photos taken in sensitive or hostile environments. Modern smartphones automatically embed exact GPS latitude, longitude, altitude, and device hardware IDs into image files. Stripping this metadata locally before publishing or distributing documents is critical to preventing physical location tracking and protecting informant safety.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Marketplace & Real Estate Listing Sanitization</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Marketplace & Real Estate Listing Sanitization</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Platforms accepting user-generated media (such as classified ad boards, real estate listings, and peer-to-peer marketplaces) must strip EXIF data to prevent buyer/seller privacy violations. If photos taken inside private residences retain GPS metadata, malicious actors can extract the exact home address of users who believed their personal information was private.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">GDPR, CCPA & Privacy Regulatory Compliance</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">GDPR, CCPA & Privacy Regulatory Compliance</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Under European GDPR and California CCPA regulations, embedded GPS coordinates, camera serial numbers, and capture timestamps qualify as Personally Identifiable Information (PII). Organizations processing customer identification photos or warranty claim uploads must sanitize images to maintain audit-ready compliance and prevent inadvertent PII storage.</p>
             </div>
           </div>
@@ -227,7 +227,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -270,7 +270,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Orientation Metadata (EXIF Tag 0x0112) Inversion</h4>
@@ -291,10 +291,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Image Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image Compressor &rarr;</a>
-          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Image to Base64 &rarr;</a>
-          <a href="/pdf-metadata-editor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">PDF Metadata Editor &rarr;</a>
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Password Generator &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
+          <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
+          <a href="/pdf-metadata-editor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Metadata Editor &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
         </div>
       </div>
     </article>

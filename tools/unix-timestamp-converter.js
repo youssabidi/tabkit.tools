@@ -12,7 +12,7 @@ window.TOOLS_REGISTRY['unix-timestamp-converter'] = Object.assign(window.TOOLS_R
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-workspace-accent animate-pulse"></span>
           <span class="text-xs font-mono text-workspace-muted">Current Epoch:</span>
-          <span id="${toolId}_currentEpoch" class="font-mono font-bold text-workspace-text text-sm">...</span>
+          <span id="${toolId}_currentEpoch" class="font-mono font-semibold text-workspace-text text-sm">...</span>
         </div>
         <button id="${toolId}_btnCopyNow" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-workspace-accent transition-colors">Copy</button>
       </div>

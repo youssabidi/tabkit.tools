@@ -127,10 +127,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -147,7 +147,7 @@
   <tool-header tool-name="curl-converter"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">cURL to Fetch, Axios &amp; Python</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">cURL to Fetch, Axios &amp; Python</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Paste cURL commands from your terminal, Chrome DevTools Network tab, or Postman to generate clean code.</p>
     </div>
     
@@ -158,9 +158,9 @@
     <!-- SEO & Explainer Content -->
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Convert cURL Commands to JavaScript, Python, & Go</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert cURL Commands to JavaScript, Python, & Go</h2>
         <p>
-          Browser Developer Tools and API documentation commonly provide HTTP requests as command-line <code class="text-workspace-accent font-mono font-bold">curl</code> syntax. Translating these commands into native programming language HTTP clients (such as JavaScript <code class="text-workspace-accent font-mono">fetch</code> or <code class="text-workspace-accent font-mono">axios</code>, Python <code class="text-workspace-accent font-mono">requests</code>, or Go) by hand takes valuable developer time.
+          Browser Developer Tools and API documentation commonly provide HTTP requests as command-line <code class="text-workspace-accent font-mono font-semibold">curl</code> syntax. Translating these commands into native programming language HTTP clients (such as JavaScript <code class="text-workspace-accent font-mono">fetch</code> or <code class="text-workspace-accent font-mono">axios</code>, Python <code class="text-workspace-accent font-mono">requests</code>, or Go) by hand takes valuable developer time.
         </p>
         <p class="mt-3">
           TabKit converts cURL commands into clean, production-ready code snippets locally. It parses request methods (GET, POST, PUT, DELETE), custom headers, authentication tokens (Bearer, Basic), URL query parameters, and JSON payloads without sending your private authorization keys or internal endpoints to any server.
@@ -168,7 +168,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert cURL Commands to Application Code</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert cURL Commands to Application Code</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste a cURL Command or Load Sample:</strong> Copy a terminal command or Chrome DevTools "Copy as cURL" snippet into the editor.</li>
           <li><strong class="text-workspace-text">Pick Target Language Runtime:</strong> Switch tabs between JavaScript fetch, Axios, Python requests, or Go net/http.</li>
@@ -177,7 +177,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">DevTools cURL Flags & Auth Hygiene</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">DevTools cURL Flags & Auth Hygiene</h2>
         <p>Browser DevTools "Copy as cURL" exports verbose session cookies and anti-CSRF headers that often need trimming before committing code.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Handling -d, --data-raw & -F:</strong> Form URL-encoded bodies (-d key=val) and raw JSON (-H "Content-Type: application/json" --data-raw) map differently across fetch and Python requests.</li>
@@ -188,18 +188,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Are authorization tokens and API keys safe in this converter?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are authorization tokens and API keys safe in this converter?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. Because all parsing runs inside client-side JavaScript, sensitive headers (like Bearer tokens or Cookies) never leave your device.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Does this support multiline cURL commands with backslashes?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this support multiline cURL commands with backslashes?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. The parser normalizes multiline terminal copies, stripping escaped line breaks and trailing shell formatting automatically.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Which programming languages are supported?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Which programming languages are supported?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">You can convert cURL requests directly to JavaScript (Fetch API), Python (Requests library), Node.js, and standard HTTP specifications.</p>
           </div>
         </div>
@@ -208,7 +208,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -216,18 +216,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Browser Network Tab to Production Code Conversion</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Browser Network Tab to Production Code Conversion</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">When reverse-engineering internal APIs or automating web workflows, developers frequently use "Copy as cURL" from Chrome or Firefox DevTools. This tool translates complex multi-line cURL commands—including cookies, headers, and request bodies—into clean, production-ready JavaScript (fetch/axios), Python (requests/httpx), Go, or PHP code within seconds.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">API Integration Testing & Script Automation</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">API Integration Testing & Script Automation</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Quality assurance and backend engineers migrating manual testing workflows into automated test suites can convert cURL examples directly into programmatic HTTP clients for Jest, pytest, or Postman collections, eliminating repetitive manual request construction.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Secure Webhook Reproduction & Debugging</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Secure Webhook Reproduction & Debugging</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Reproducing complex webhooks from third-party payment providers (Stripe, PayPal, Adyen) or CI systems requires exact HTTP header reproduction. Converting commands locally protects client secrets and live signature tokens from third-party server exposure.</p>
             </div>
           </div>
@@ -235,7 +235,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -278,7 +278,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Windows CMD vs Bash Shell Quoting Incompatibilities</h4>
@@ -299,10 +299,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related API Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JWT Decoder &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Converter &rarr;</a>
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON Formatter &rarr;</a>
-          <a href="/json-to-typescript" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">JSON to TypeScript &rarr;</a>
+          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT Decoder &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>
+          <a href="/json-to-typescript" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to TypeScript &rarr;</a>
         </div>
       </div>
     </article>

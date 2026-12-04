@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=0ae952be" />
-  <script src="components.js?v=092c3f7d"></script>
-  <script src="utils.js?v=25750eda"></script>
-  <script src="registry.js?v=a6641e10"></script>
+  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <script src="components.js?v=43dd86b1"></script>
+  <script src="utils.js?v=d35d56a3"></script>
+  <script src="registry.js?v=69c211f4"></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -138,7 +138,7 @@
   <tool-header tool-name="unix-timestamp-converter"></tool-header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
     <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">Unix Timestamp & Epoch Converter</h1>
+      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Unix Timestamp & Epoch Converter</h1>
       <p class="text-sm text-workspace-muted leading-relaxed">Convert between Unix timestamps (seconds & milliseconds), UTC dates, local timezones, and relative time.</p>
     </div>
     <!-- Increased height to comfortably fit file droppers and controls -->
@@ -148,7 +148,7 @@
   
     <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-bold text-white mb-3">Convert Unix Epoch Timestamps to Human-Readable Dates</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert Unix Epoch Timestamps to Human-Readable Dates</h2>
         <p>
           Unix timestamps count the number of elapsed seconds since January 1, 1970 UTC (the Unix Epoch). Server logs, database timestamps, and API responses frequently store time in epoch seconds or milliseconds for universal storage.
         </p>
@@ -161,7 +161,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">How to Convert Unix Epoch Timestamps & ISO-8601 Dates</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Unix Epoch Timestamps & ISO-8601 Dates</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Epoch Integer or Click Now:</strong> Paste a Unix timestamp (seconds or milliseconds) or type a human-readable date string into the converter.</li>
           <li><strong class="text-workspace-text">Compare UTC & Local Timezone Output:</strong> Read synchronized ISO-8601 UTC output, local browser date/time, and relative elapsed age side by side.</li>
@@ -170,7 +170,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-3">Seconds vs. Milliseconds & the Year 2038 Limit</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Seconds vs. Milliseconds & the Year 2038 Limit</h2>
         <p>APIs split almost evenly between 10-digit Unix seconds (Stripe, POSIX, JWTs) and 13-digit JavaScript milliseconds (Date.now(), browser Telemetry).</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Detecting 10-Digit vs. 13-Digit Epochs:</strong> Modern 10-digit timestamps sit around 1.7 billion seconds (~1.7×10^9), while 13-digit millisecond values exceed 1.7×10^12—passing ms into a seconds parser places dates in year 56,000+.</li>
@@ -181,18 +181,18 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the difference between seconds and milliseconds timestamps?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between seconds and milliseconds timestamps?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Standard Unix timestamps use 10-digit seconds, while JavaScript and modern databases often use 13-digit millisecond timestamps. The converter automatically detects both formats.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">What is the Year 2038 Problem?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the Year 2038 Problem?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Legacy 32-bit signed integers will overflow on January 19, 2038. Modern 64-bit systems and JavaScript safely support timestamps far into the future.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-bold text-workspace-text mb-1">Is this timestamp tool available offline?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is this timestamp tool available offline?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Yes. All epoch math computes locally in client-side JavaScript without external API calls.</p>
           </div>
         </div>
@@ -201,7 +201,7 @@
       <!-- Enterprise Technical Architecture & Deep Dive -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-bold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
           </p>
@@ -209,18 +209,18 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-bold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Cloud Infrastructure Log Ingestion & Incident Root-Cause Analysis</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cloud Infrastructure Log Ingestion & Incident Root-Cause Analysis</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">Site Reliability Engineers (SREs) investigating production outages must correlate events across distributed log streams (AWS CloudWatch, Datadog, Kubernetes journald). Converting raw Unix epoch timestamps into synchronized UTC and local timezone representations accelerates incident mitigation.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">Database Indexing & Time-Series Range Querying</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Database Indexing & Time-Series Range Querying</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">High-throughput relational databases (PostgreSQL, MySQL) and time-series engines (ClickHouse, TimescaleDB, Redis sorted sets) store dates as 32-bit or 64-bit integer timestamps to maximize B-tree indexing efficiency. Converting calendar dates to Unix timestamps allows developers to construct high-performance range queries.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-bold text-workspace-text mb-2">JWT Expiration (exp) and Not-Before (nbf) Verification</h4>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">JWT Expiration (exp) and Not-Before (nbf) Verification</h4>
               <p class="text-xs text-workspace-muted leading-relaxed">OAuth 2.0 and OpenID Connect tokens store authorization expiration windows as Unix timestamps in seconds. Decoupling and verifying these claims helps developers diagnose subtle authentication failures caused by clock skew or unexpected session timeouts.</p>
             </div>
           </div>
@@ -228,7 +228,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -271,7 +271,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-bold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">The Milliseconds vs Seconds Scale Confusion</h4>
@@ -292,10 +292,10 @@
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Time Utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs font-mono">
-          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Date Calculator &rarr;</a>
-          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Time Zone Converter &rarr;</a>
-          <a href="/chmod-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">chmod Calculator &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition-all">Base64 Converter &rarr;</a>
+          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Date Calculator &rarr;</a>
+          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Time Zone Converter &rarr;</a>
+          <a href="/chmod-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">chmod Calculator &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
         </div>
       </div>
     </article>

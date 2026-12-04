@@ -36,13 +36,13 @@ window.TOOLS_REGISTRY['random-name-picker'] = Object.assign(window.TOOLS_REGISTR
           <span class="text-workspace-muted">to</span>
           <input id="${toolId}_max" type="number" inputmode="numeric" pattern="[0-9]*" value="100" class="w-20 bg-workspace-surface border border-workspace-border rounded p-1.5 text-workspace-text focus:outline-none" placeholder="Max">
           <button onclick="rollNumber('${toolId}')" class="flex-1 bg-workspace-surface border border-workspace-border py-1.5 rounded hover:text-workspace-accent transition-colors">Roll</button>
-          <div id="${toolId}_numRes" class="w-12 text-center font-mono text-base font-bold text-workspace-accent">--</div>
+          <div id="${toolId}_numRes" class="w-12 text-center font-mono text-base font-semibold text-workspace-accent">--</div>
         </div>
         
         <div class="flex-1 flex flex-col space-y-2">
           <textarea id="${toolId}_list" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-workspace-text focus:outline-none resize-none" placeholder="Paste a list of names or items (one per line)..."></textarea>
-          <button onclick="pickRandom('${toolId}')" class="w-full py-2 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent font-medium rounded-lg transition-all">Pick Random Item</button>
-          <div id="${toolId}_listRes" class="text-center font-bold text-workspace-accent py-1 truncate text-sm">--</div>
+          <button onclick="pickRandom('${toolId}')" class="w-full py-2 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent font-medium rounded-lg transition">Pick Random Item</button>
+          <div id="${toolId}_listRes" class="text-center font-semibold text-workspace-accent py-1 truncate text-sm">--</div>
         </div>
       </div>
     `,
