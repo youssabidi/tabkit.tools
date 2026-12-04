@@ -17,8 +17,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5e18797c" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -124,8 +124,8 @@
   </script>
 
   <script src="utils.js?v=d35d56a3"></script>
-  <script src="components.js?v=43dd86b1"></script>
-  <script src="registry.js?v=69c211f4"></script>
+  <script src="components.js?v=a4d57bd3"></script>
+  <script src="registry.js?v=89acb5af"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -148,7 +148,7 @@
     </div>
 
     <!-- The Tool Card -->
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-3xl mx-auto min-h-[420px] flex flex-col">
+    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-3xl mx-auto min-h-[320px] sm:min-h-[420px] flex flex-col">
       <div id="tool-container" class="flex-1 w-full relative"></div>
     </div>
 
@@ -168,7 +168,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">Common Regex Tokens &amp; Classes</h3>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">\d</span> — Any digit (equivalent to [0-9])</li>
             <li><span class="text-workspace-accent font-semibold">\w</span> — Any word character (alphanumeric + underscore)</li>
             <li><span class="text-workspace-accent font-semibold">\s</span> — Any whitespace character (spaces, tabs, newlines)</li>
@@ -179,7 +179,7 @@
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">Production-Ready Regex Patterns</h3>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><strong>Email:</strong> <span class="text-sky-400">^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$</span></li>
             <li><strong>UUID v4:</strong> <span class="text-sky-400">^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</span></li>
             <li><strong>IPv4 Address:</strong> <span class="text-sky-400">^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$</span></li>
@@ -257,7 +257,7 @@
         <div>
           <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
                   <th class="p-3">Evaluation Parameter</th>
@@ -318,7 +318,7 @@
 
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <div class="flex flex-wrap gap-2 text-xs">
           <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case Converter &rarr;</a>
           <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Text Diff Checker &rarr;</a>
           <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>

@@ -17,8 +17,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5e18797c" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -124,8 +124,8 @@
   </script>
 
   <script src="utils.js?v=d35d56a3"></script>
-  <script src="components.js?v=43dd86b1"></script>
-  <script src="registry.js?v=69c211f4"></script>
+  <script src="components.js?v=a4d57bd3"></script>
+  <script src="registry.js?v=89acb5af"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -148,7 +148,7 @@
     </div>
 
     <!-- The Tool Card -->
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-3xl mx-auto min-h-[420px] flex flex-col">
+    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-3xl mx-auto min-h-[320px] sm:min-h-[420px] flex flex-col">
       <div id="tool-container" class="flex-1 w-full relative"></div>
     </div>
 
@@ -169,7 +169,7 @@
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">RFC 7519 Token Structure</h3>
           <p class="text-xs text-workspace-muted mb-3">A JSON Web Token consists of three distinct segments separated by dots (<code class="text-workspace-accent font-mono">.</code>):</p>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-rose-400 font-semibold">Header:</span> Defines the token type (<code class="text-workspace-text">JWT</code>) and cryptographic signing algorithm (e.g. <code class="text-workspace-text">RS256</code>, <code class="text-workspace-text">ES256</code>, <code class="text-workspace-text">HS256</code>).</li>
             <li><span class="text-purple-400 font-semibold">Payload:</span> Contains the identity claims, user attributes, permissions, and session timestamps.</li>
             <li><span class="text-sky-400 font-semibold">Signature:</span> Cryptographic hash ensuring token integrity against tampering.</li>
@@ -177,7 +177,7 @@
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">Standard Registered Claims</h3>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">exp:</span> Expiration Time (Unix timestamp after which token is rejected)</li>
             <li><span class="text-workspace-accent font-semibold">iat:</span> Issued At timestamp denoting token generation time</li>
             <li><span class="text-workspace-accent font-semibold">iss:</span> Principal issuer URI that created the token</li>
@@ -256,7 +256,7 @@
         <div>
           <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
                   <th class="p-3">Evaluation Parameter</th>
@@ -317,7 +317,7 @@
 
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Security Utilities</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <div class="flex flex-wrap gap-2 text-xs">
           <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
           <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Generator &rarr;</a>
           <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>

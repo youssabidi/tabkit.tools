@@ -73,12 +73,12 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       </div>
 
       <!-- OCR Toggle Banner -->
-      <div class="flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-xs font-mono">
+      <div class="flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-xs">
         <label class="flex items-center gap-2 cursor-pointer text-workspace-text hover:text-workspace-accent transition-colors">
           <input type="checkbox" id="${toolId}_chkOcr" class="rounded text-workspace-accent focus:ring-0">
-          <span class="font-semibold">Auto-Detect Scanned Photocopies (WebAssembly OCR)</span>
+          <span class="font-semibold">Read scanned statements (OCR)</span>
         </label>
-        <span class="text-xs text-emerald-400 font-mono">100% In-Browser Privacy</span>
+        <span class="text-xs text-workspace-muted">Runs in your browser</span>
       </div>
 
       <!-- File Details & Parsing Controls -->

@@ -15,11 +15,11 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=a84dedb9" />
-  <script src="components.js?v=43dd86b1"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5e18797c" />
+  <script src="components.js?v=a4d57bd3"></script>
   <script src="utils.js?v=d35d56a3"></script>
-  <script src="registry.js?v=69c211f4"></script>
+  <script src="registry.js?v=89acb5af"></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -142,7 +142,7 @@
     </div>
 
     <!-- Tool Card -->
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[500px] flex flex-col">
+    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[320px] sm:min-h-[500px] flex flex-col">
       <div id="tool-container" class="flex-1 w-full relative"></div>
     </div>
   
@@ -166,7 +166,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">Standard Five-Field Syntax</h3>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">Field 1 (Minute):</span> 0-59 (supports *, */n, n-m, n,m)</li>
             <li><span class="text-workspace-accent font-semibold">Field 2 (Hour):</span> 0-23 (24-hour UTC or local time)</li>
             <li><span class="text-workspace-accent font-semibold">Field 3 (Day of Month):</span> 1-31 (calendar day)</li>
@@ -176,7 +176,7 @@
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-base font-semibold text-white mb-2">Popular Crontab Recipes</h3>
-          <ul class="text-xs space-y-1.5 font-mono text-workspace-muted">
+          <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><code class="text-sky-400">*/15 * * * *</code> — Runs every 15 minutes</li>
             <li><code class="text-sky-400">0 0 * * *</code> — Runs every midnight (daily rollup)</li>
             <li><code class="text-sky-400">0 9 * * 1-5</code> — Runs Mon-Fri at 9:00 AM (workday trigger)</li>
@@ -255,7 +255,7 @@
         <div>
           <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
           <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs font-mono border border-workspace-border rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
                   <th class="p-3">Evaluation Parameter</th>
@@ -316,7 +316,7 @@
 
       <div class="border-t border-workspace-border pt-8">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
-        <div class="flex flex-wrap gap-2 text-xs font-mono">
+        <div class="flex flex-wrap gap-2 text-xs">
           <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
           <a href="/chmod-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">chmod Calculator &rarr;</a>
           <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
