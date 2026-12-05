@@ -135,7 +135,8 @@ if (fs.existsSync('manifest.json')) {
     console.log(`Icons declared: ${manifest.icons ? manifest.icons.length : 0}`);
     if (manifest.icons) {
       manifest.icons.forEach(ic => {
-        const p = ic.src.startsWith('/') ? ic.src.slice(1) : ic.src;
+        const clean = ic.src.split('?')[0];
+        const p = clean.startsWith('/') ? clean.slice(1) : clean;
         console.log(`  Icon ${ic.sizes}: ${ic.src} -> exists on disk: ${fs.existsSync(p)}`);
       });
     }

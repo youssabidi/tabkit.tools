@@ -533,3 +533,10 @@ function copyCitation(toolName) {
 if (!customElements.get('tabkit-footer')) customElements.define('tabkit-footer', TabkitFooter);
 if (!customElements.get('tool-footer')) customElements.define('tool-footer', class ToolFooter extends TabkitFooter {});
 if (!customElements.get('tool-header')) customElements.define('tool-header', ToolHeader);
+
+// Register service worker across all pages (T2)
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
