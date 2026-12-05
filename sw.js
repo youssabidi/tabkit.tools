@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v37';
+const CACHE_NAME = 'tabkit-v38';
 // Only the home page is precached. Pages load styles/scripts with ?v=<hash> URLs and the big libraries
 // (xlsx, pdf-lib, cities) only when a tool needs them; both are cached on first use below.
 // Precaching them made every first visit download ~570 KB the visitor might never use.
@@ -32,6 +32,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) return;
   const reqUrl = new URL(event.request.url);
+  // Only handle hosts this worker may fetch (sw.js CSP connect-src). Any other host (Google Fonts, ads,
+  // analytics) goes straight to the browser: a fetch() here would be blocked and answered with our 504.
+  const SW_HOSTS = [self.location.hostname, 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
+  if (!SW_HOSTS.includes(reqUrl.hostname)) return;
   if (
     reqUrl.pathname === '/ads.txt' ||
     reqUrl.pathname === '/robots.txt' ||
