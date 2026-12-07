@@ -84,7 +84,7 @@ function parseMarkdownToHtml(md) {
         const text = lines[i++].match(listRe)[3];
         const task = text.match(/^\[([ xX])\]\s+(.*)$/);
         items.push(task
-          ? `<li class="list-none -ml-4"><input type="checkbox" disabled ${task[1] !== ' ' ? 'checked' : ''} class="mr-1.5 align-middle">${inline(task[2])}</li>`
+          ? `<li class="list-none -ml-4"><input type="checkbox" disabled ${task[1] !== ' ' ? 'checked' : ''} class="mr-1.5 align-middle" aria-label="Toggle option">${inline(task[2])}</li>`
           : `<li>${inline(text)}</li>`);
       }
       i--;

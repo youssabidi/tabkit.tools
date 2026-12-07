@@ -48,21 +48,21 @@ window.TOOLS_REGISTRY['sha256-hash-generator'] = Object.assign(window.TOOLS_REGI
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">SHA-256</div>
             <div class="relative">
-              <input id="${toolId}_sha256" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" />
+              <input id="${toolId}_sha256" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="sha256" />
               <button onclick="copyHash('${toolId}', 'sha256')" class="absolute right-1 top-1 px-2 py-0.5 bg-workspace-surface border border-workspace-border text-xs text-workspace-text rounded hover:bg-workspace-borderLight">Copy</button>
             </div>
           </div>
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">SHA-384</div>
             <div class="relative">
-              <input id="${toolId}_sha384" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" />
+              <input id="${toolId}_sha384" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="sha384" />
               <button onclick="copyHash('${toolId}', 'sha384')" class="absolute right-1 top-1 px-2 py-0.5 bg-workspace-surface border border-workspace-border text-xs text-workspace-text rounded hover:bg-workspace-borderLight">Copy</button>
             </div>
           </div>
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">SHA-512</div>
             <div class="relative">
-              <input id="${toolId}_sha512" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" />
+              <input id="${toolId}_sha512" readonly class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 pr-10 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="sha512" />
               <button onclick="copyHash('${toolId}', 'sha512')" class="absolute right-1 top-1 px-2 py-0.5 bg-workspace-surface border border-workspace-border text-xs text-workspace-text rounded hover:bg-workspace-borderLight">Copy</button>
             </div>
           </div>

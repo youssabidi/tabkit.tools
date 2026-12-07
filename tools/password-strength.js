@@ -53,7 +53,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
           </span>
         </label>
         <div class="relative flex items-center">
-          <input type="password" id="${toolId}_input" placeholder="Type or paste password..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-3 font-mono text-sm text-workspace-text focus:outline-none focus:border-workspace-accent pr-24" autocomplete="off" spellcheck="false" />
+          <input type="password" id="${toolId}_input" placeholder="Type or paste password..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-3 font-mono text-sm text-workspace-text focus:outline-none focus:border-workspace-accent pr-24" autocomplete="off" spellcheck="false" aria-label="Type or paste password" />
           <div class="absolute right-2.5 flex items-center gap-1">
             <button id="${toolId}_toggleVis" class="p-1.5 rounded hover:bg-workspace-surface text-workspace-muted hover:text-workspace-text" title="Toggle Visibility">
               <svg aria-hidden="true" id="${toolId}_eyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

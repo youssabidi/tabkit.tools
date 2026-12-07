@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" multiple class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" multiple class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
         <span class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF Files to Merge</span>
         <span class="text-xs text-workspace-muted">Multi-File Support • 100% In-Browser</span>

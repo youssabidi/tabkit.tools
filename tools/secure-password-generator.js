@@ -69,12 +69,12 @@ window.TOOLS_REGISTRY['secure-password-generator'] = Object.assign(window.TOOLS_
           <button id="${toolId}_tabPin" onclick="setPwType('${toolId}', 'pin')" class="flex-1 py-1 rounded text-workspace-muted hover:text-workspace-text font-medium">PIN Code</button>
         </div>
         <div class="relative">
-          <input id="${toolId}_output" readonly type="text" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-sm font-mono text-workspace-accent pr-16 select-all focus:outline-none" />
+          <input id="${toolId}_output" readonly type="text" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-sm font-mono text-workspace-accent pr-16 select-all focus:outline-none" aria-label="output" />
           <button onclick="copyGeneratedPw('${toolId}')" class="absolute right-1.5 top-1.5 px-2.5 py-1 bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
         </div>
         <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
           <span>Length: <strong id="${toolId}_lenLabel" class="text-workspace-text">16</strong></span>
-          <input id="${toolId}_lenSlider" type="range" min="6" max="32" value="16" class="w-32 accent-workspace-accent cursor-pointer" />
+          <input id="${toolId}_lenSlider" type="range" min="6" max="32" value="16" class="w-32 accent-workspace-accent cursor-pointer" aria-label="len Slider" />
         </div>
         <button onclick="generateNewPassword('${toolId}')" class="w-full py-2 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent text-xs font-medium rounded-lg transition flex items-center justify-center gap-1.5">
           <span>Generate New</span>

@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".csv,.tsv,.txt" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept=".csv,.tsv,.txt" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
@@ -23,7 +23,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Sheet Name:</label>
-            <input id="${toolId}_sheetNameInput" type="text" value="Sheet1" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" />
+            <input id="${toolId}_sheetNameInput" type="text" value="Sheet1" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" aria-label="sheet Name Input" />
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Input Delimiter:</label>

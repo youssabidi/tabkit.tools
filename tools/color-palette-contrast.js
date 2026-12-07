@@ -16,10 +16,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
             Text / Foreground Color
           </label>
           <div class="flex items-center gap-2.5">
-            <input type="color" id="${toolId}_fgPicker" value="#FFFFFF" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" />
+            <input type="color" id="${toolId}_fgPicker" value="#FFFFFF" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" aria-label="fg Picker" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
+              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="fg Hex" />
             </div>
           </div>
         </div>
@@ -30,10 +30,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
             Background Color
           </label>
           <div class="flex items-center gap-2.5">
-            <input type="color" id="${toolId}_bgPicker" value="#0F172A" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" />
+            <input type="color" id="${toolId}_bgPicker" value="#0F172A" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" aria-label="bg Picker" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" />
+              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="bg Hex" />
             </div>
           </div>
         </div>

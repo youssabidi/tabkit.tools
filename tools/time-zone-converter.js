@@ -9,7 +9,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="relative">
-          <input id="${toolId}_search" type="text" placeholder="Search any city (e.g. Osaka, Doha, Miami) or country..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" autocomplete="off" />
+          <input id="${toolId}_search" type="text" placeholder="Search any city (e.g. Osaka, Doha, Miami) or country..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" autocomplete="off" aria-label="Search any city (e.g. Osaka, Doha, Miami) or country" />
           <div id="${toolId}_statusBadge" class="absolute right-2.5 top-2 text-xs font-mono text-workspace-muted hidden"></div>
           <div id="${toolId}_results" class="absolute left-0 right-0 top-full mt-1 bg-workspace-surface border border-workspace-border rounded-lg max-h-52 overflow-y-auto hidden z-30 shadow-2xl p-1 text-xs"></div>
         </div>
@@ -17,7 +17,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
           <span class="text-workspace-muted">Drag Hour:</span>
           <span id="${toolId}_selectedHour" class="text-workspace-accent font-semibold text-sm">12:00 UTC</span>
         </div>
-        <input id="${toolId}_slider" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer bg-workspace-bg rounded-lg h-2" />
+        <input id="${toolId}_slider" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer bg-workspace-bg rounded-lg h-2" aria-label="slider" />
         <div id="${toolId}_zonesContainer" class="space-y-1.5 max-h-56 overflow-y-auto font-mono text-xs"></div>
       </div>
     `,

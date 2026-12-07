@@ -9,7 +9,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[200px]">Click or Drop PDF Document</span>
         <span id="${toolId}_pageCount" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
@@ -24,7 +24,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
             <button id="${toolId}_btnInvert" disabled class="text-workspace-muted hover:text-workspace-text">Invert</button>
           </div>
         </div>
-        <input id="${toolId}_pageRange" type="text" placeholder="1-3, 5" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none disabled:opacity-50" />
+        <input id="${toolId}_pageRange" type="text" placeholder="1-3, 5" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none disabled:opacity-50" aria-label="1-3, 5" />
         
         <!-- Visual Page Chips Grid -->
         <div id="${toolId}_chipsContainer" class="hidden flex flex-wrap gap-1 max-h-16 overflow-y-auto pt-1"></div>

@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Rotate</span>
         <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
@@ -36,7 +36,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
             <button type="button" data-scope="odd" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Odd Pages</button>
             <button type="button" data-scope="even" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Even Pages</button>
           </div>
-          <input id="${toolId}_customRange" type="text" placeholder="Or custom pages e.g. 1, 3-5 (optional)" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none disabled:opacity-40" />
+          <input id="${toolId}_customRange" type="text" placeholder="Or custom pages e.g. 1, 3-5 (optional)" disabled class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none disabled:opacity-40" aria-label="Or custom pages e.g. 1, 3-5 (optional)" />
         </div>
       </div>
 

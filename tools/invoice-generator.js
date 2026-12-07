@@ -13,14 +13,14 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         <!-- From -->
         <div class="space-y-1.5">
           <label class="text-xs font-mono text-workspace-muted font-semibold">From (Your Business)</label>
-          <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" />
-          <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" />
+          <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" aria-label="Business or Freelancer Name" />
+          <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" aria-label="Email & Address" />
         </div>
         <!-- To -->
         <div class="space-y-1.5">
           <label class="text-xs font-mono text-workspace-muted font-semibold">Billed To (Client)</label>
-          <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" />
-          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@globalclient.com" />
+          <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" aria-label="Client Name or Company" />
+          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@globalclient.com" aria-label="Client Email & Address" />
         </div>
       </div>
 
@@ -28,7 +28,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div>
           <label class="text-xs font-mono text-workspace-muted">Invoice #</label>
-          <input type="text" id="${toolId}_invNumber" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs font-mono" value="INV-2026-001" />
+          <input type="text" id="${toolId}_invNumber" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs font-mono" value="INV-2026-001" aria-label="inv Number" />
         </div>
         <div>
           <label class="text-xs font-mono text-workspace-muted">Currency</label>
@@ -45,11 +45,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         </div>
         <div>
           <label class="text-xs font-mono text-workspace-muted">Issue Date</label>
-          <input type="date" id="${toolId}_issueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" />
+          <input type="date" id="${toolId}_issueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="issue Date" />
         </div>
         <div>
           <label class="text-xs font-mono text-workspace-muted">Due Date</label>
-          <input type="date" id="${toolId}_dueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" />
+          <input type="date" id="${toolId}_dueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="due Date" />
         </div>
       </div>
 
@@ -91,11 +91,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
             <span id="${toolId}_subtotal">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
-            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="10" min="0" max="100" /></span>
+            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="10" min="0" max="100" aria-label="tax Rate" /></span>
             <span id="${toolId}_taxAmount">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
-            <span class="flex items-center gap-1">Discount: <input type="number" id="${toolId}_discount" class="w-16 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" /></span>
+            <span class="flex items-center gap-1">Discount: <input type="number" id="${toolId}_discount" class="w-16 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" aria-label="discount" /></span>
             <span id="${toolId}_discountDisplay">-$0.00</span>
           </div>
           <div class="flex justify-between text-sm font-semibold text-white border-t border-workspace-border pt-1.5">
@@ -176,13 +176,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         const lineTotal = (item.qty * item.rate).toFixed(2);
         tr.innerHTML = `
           <td class="py-1.5 px-2">
-            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" />
+            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" aria-label="Input value" />
           </td>
           <td class="py-1.5 px-1">
-            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-center text-workspace-text text-xs item-qty font-mono tabular-nums" data-index="${index}" value="${Number(item.qty) || 0}" />
+            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-center text-workspace-text text-xs item-qty font-mono tabular-nums" data-index="${index}" value="${Number(item.qty) || 0}" aria-label="Input value" />
           </td>
           <td class="py-1.5 px-1">
-            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" />
+            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" aria-label="Input value" />
           </td>
           <td class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-semibold text-workspace-accent">
             ${escapeHtml(curr)}${Number(lineTotal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

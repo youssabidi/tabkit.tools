@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
         </svg>
@@ -23,7 +23,7 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
             <label class="text-workspace-muted block mb-0.5">Worksheet Name:</label>
-            <input id="${toolId}_sheetNameInput" type="text" value="JSON_Export" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" />
+            <input id="${toolId}_sheetNameInput" type="text" value="JSON_Export" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" aria-label="sheet Name Input" />
           </div>
           <div>
             <label class="text-workspace-muted block mb-0.5">Header Style:</label>

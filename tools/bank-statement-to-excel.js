@@ -64,7 +64,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-2">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-8 h-8 text-workspace-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
@@ -178,22 +178,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     let originalBaseName = 'statement';
     let loadedPdfDoc = null;
     const parseLines = window.TOOLS_REGISTRY['bank-statement-to-excel'].parseLines;
-
-    function ensurePdfJs() {
-      return new Promise((resolve, reject) => {
-        if (window.pdfjsLib) return resolve(window.pdfjsLib);
-        const script = document.createElement('script');
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-        script.integrity = 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'; script.crossOrigin = 'anonymous';
-        script.onload = () => {
-          const workerBlob = new Blob(["importScripts('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');"], { type: 'application/javascript' });
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(workerBlob);
-          resolve(window.pdfjsLib);
-        };
-        script.onerror = () => reject(new Error('Failed to load PDF processing library.'));
-        document.head.appendChild(script);
-      });
-    }
+    const ensurePdfJs = () => window.ensurePdfJs();
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {

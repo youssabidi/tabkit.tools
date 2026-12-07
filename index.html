@@ -69,7 +69,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=5e18797c" />
+  <link rel="stylesheet" href="styles.css?v=ae6b43d1" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -137,7 +137,7 @@
 
       <!-- More Menu Dropdown -->
       <div class="relative" id="navMoreDropdown">
-        <button onclick="toggleNavMoreMenu(event)" type="button" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors" title="Workspace Settings">
+        <button onclick="toggleNavMoreMenu(event)" type="button" aria-label="Workspace Settings" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors" title="Workspace Settings">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="1.5"></circle>
             <circle cx="19" cy="12" r="1.5"></circle>
@@ -258,7 +258,7 @@
         </div>
 
         <!-- Balanced Category Filter Pills -->
-        <div id="catalogCategoryPills" class="flex flex-wrap items-center gap-1.5 pb-3 mb-6"></div>
+        <div id="catalogCategoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
 
         <!-- Balanced Uniform Grid -->
         <div id="emptyStateCatalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1096,7 +1096,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=d35d56a3"></script>
-  <script src="registry.js?v=89acb5af"></script>
+  <script src="registry.js?v=5c23fedf"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>

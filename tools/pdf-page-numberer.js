@@ -10,7 +10,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
       <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" />
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/></svg>
         <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Paginate</span>
         <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
@@ -46,7 +46,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
           </label>
           <div class="flex items-center gap-1">
             <span class="text-workspace-muted">Start At:</span>
-            <input type="number" inputmode="numeric" pattern="[0-9]*" id="${toolId}_startNum" value="1" min="1" max="999" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 py-0.5 text-center text-workspace-text focus:outline-none" />
+            <input type="number" inputmode="numeric" pattern="[0-9]*" id="${toolId}_startNum" value="1" min="1" max="999" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 py-0.5 text-center text-workspace-text focus:outline-none" aria-label="start Num" />
           </div>
         </div>
       </div>

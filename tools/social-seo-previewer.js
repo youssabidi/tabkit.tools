@@ -12,13 +12,13 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
           <span>Title (<span id="${toolId}_titleCount">0</span>/60)</span>
           <span id="${toolId}_titleWarn" class="text-workspace-accent font-semibold">Good</span>
         </div>
-        <input id="${toolId}_inputTitle" type="text" value="TabKit Tools - Fast & Private Local Utilities" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
+        <input id="${toolId}_inputTitle" type="text" value="TabKit Tools - Fast & Private Local Utilities" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" aria-label="input Title" />
 
         <div class="flex justify-between items-center text-xs font-mono text-workspace-muted">
           <span>Description (<span id="${toolId}_descCount">0</span>/160)</span>
           <span id="${toolId}_descWarn" class="text-workspace-accent font-semibold">Good</span>
         </div>
-        <input id="${toolId}_inputDesc" type="text" value="100% in-browser productivity toolkit that never uploads your files. Run QR codes, diff checks, and developer tools completely offline." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" />
+        <input id="${toolId}_inputDesc" type="text" value="100% in-browser productivity toolkit that never uploads your files. Run QR codes, diff checks, and developer tools completely offline." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" aria-label="input Desc" />
       </div>
 
       <!-- Preview Platform Tabs -->

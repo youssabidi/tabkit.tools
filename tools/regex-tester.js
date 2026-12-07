@@ -113,9 +113,9 @@ window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['reg
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1">
         <span class="text-workspace-muted font-mono text-xs">/</span>
-        <input id="${toolId}_pattern" type="text" placeholder="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" class="flex-1 bg-transparent font-mono text-xs text-workspace-text focus:outline-none placeholder-workspace-muted" />
+        <input id="${toolId}_pattern" type="text" placeholder="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" class="flex-1 bg-transparent font-mono text-xs text-workspace-text focus:outline-none placeholder-workspace-muted" aria-label="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" />
         <span class="text-workspace-muted font-mono text-xs">/</span>
-        <input id="${toolId}_flags" type="text" value="g" title="Flags (g, i, m, s)" class="w-8 text-center bg-workspace-surface border border-workspace-border rounded text-xs font-mono text-workspace-accent focus:outline-none" />
+        <input id="${toolId}_flags" type="text" value="g" title="Flags (g, i, m, s)" class="w-8 text-center bg-workspace-surface border border-workspace-border rounded text-xs font-mono text-workspace-accent focus:outline-none" aria-label="Flags (g, i, m, s)" />
       </div>
 
       <div class="relative flex-1 min-h-[140px]">

@@ -9,7 +9,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
     render: (toolId) => `
       <div class="flex flex-col h-[480px] font-sans relative overflow-hidden">
         <div id="${toolId}_view_list" class="flex flex-col h-full space-y-3 transition-transform duration-300">
-          <input id="${toolId}_search" type="text" placeholder="Search 90+ formulas (e.g. VLOOKUP, PMT)..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" />
+          <input id="${toolId}_search" type="text" placeholder="Search 90+ formulas (e.g. VLOOKUP, PMT)..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" aria-label="Search 90+ formulas (e.g. VLOOKUP, PMT)" />
           <div id="${toolId}_categories" class="flex flex-wrap gap-1"></div>
           <div id="${toolId}_list" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
         </div>
@@ -142,7 +142,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
             bldInputs.innerHTML = activeFormula.inputs.map(inp => `
               <div>
                 <label class="block text-xs font-mono text-workspace-muted mb-0.5">${inp.label}</label>
-                <input id="${toolId}_inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl}" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" />
+                <input id="${toolId}_inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl}" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" aria-label="e.g." />
               </div>
             `).join('');
 

@@ -18,7 +18,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
         </select>
         <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border px-2 py-1 rounded-lg">
           <span class="text-workspace-muted font-mono text-xs">Octal:</span>
-          <input id="${toolId}_octal" type="text" maxlength="3" value="755" class="w-10 bg-transparent text-center font-mono font-semibold text-workspace-accent focus:outline-none" />
+          <input id="${toolId}_octal" type="text" maxlength="3" value="755" class="w-10 bg-transparent text-center font-mono font-semibold text-workspace-accent focus:outline-none" aria-label="octal" />
         </div>
       </div>
 
@@ -72,7 +72,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
           <span>Linux Command</span>
         </div>
         <div class="flex items-center gap-2">
-          <input id="${toolId}_cmd" type="text" readonly value="chmod 755 filename.sh" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-accent focus:outline-none" />
+          <input id="${toolId}_cmd" type="text" readonly value="chmod 755 filename.sh" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-accent focus:outline-none" aria-label="cmd" />
           <button id="${toolId}_btnCopy" class="px-3 py-1.5 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded-lg transition-colors">Copy</button>
         </div>
       </div>
