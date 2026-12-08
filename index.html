@@ -180,7 +180,7 @@
           </button>
         </div>
       </div>
-      <input type="file" id="backupFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)" />
+      <input type="file" id="backupFileInput" accept=".json" aria-label="Import workspace backup JSON" class="hidden" onchange="handleImportFile(event)" />
 
       <!-- Add Tool Button -->
       <button id="btnOpenToolCatalog" type="button" aria-label="Add Tool" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-workspace-accent text-black hover:bg-workspace-accentHover text-xs font-semibold transition shadow-sm">
@@ -1096,7 +1096,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=d35d56a3"></script>
-  <script src="registry.js?v=5c23fedf"></script>
+  <script src="registry.js?v=2cbf828d"></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
