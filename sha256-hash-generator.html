@@ -155,7 +155,7 @@
       <!-- Input -->
       <div>
         <label class="block text-xs font-mono text-workspace-muted mb-2 ml-1">Input Text</label>
-        <textarea id="hash_input" oninput="generateHashes()" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-sans text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-y" placeholder="Type your text or secret key here..."></textarea>
+        <textarea aria-label="Text to hash" id="hash_input" oninput="generateHashes()" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-sans text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-y" placeholder="Type your text or secret key here..."></textarea>
       </div>
 
       <!-- Outputs -->
@@ -185,7 +185,7 @@
             <span class="text-xs font-mono text-workspace-muted">SHA-512</span>
           </div>
           <div class="relative">
-            <textarea id="hash_sha512" readonly class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-3 pr-16 text-xs sm:text-xs font-mono text-workspace-accent focus:outline-none resize-none shadow-inner" placeholder="cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"></textarea>
+            <textarea aria-label="SHA-512 hash" id="hash_sha512" readonly class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-3 pr-16 text-xs sm:text-xs font-mono text-workspace-accent focus:outline-none resize-none shadow-inner" placeholder="cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"></textarea>
             <button onclick="copyHash('hash_sha512')" class="absolute right-1.5 top-1.5 h-8 px-3 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
           </div>
         </div>

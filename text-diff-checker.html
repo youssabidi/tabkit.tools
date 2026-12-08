@@ -168,18 +168,18 @@
       </div>
 
       <div id="notesContainer" class="flex flex-col flex-1 h-[400px]">
-        <textarea id="noteTextarea" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Type or paste quick notes here. Everything is auto-saved locally to your browser..."></textarea>
+        <textarea aria-label="Quick notes" id="noteTextarea" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Type or paste quick notes here. Everything is auto-saved locally to your browser..."></textarea>
       </div>
 
       <div id="diffContainer" class="hidden flex-col flex-1 space-y-4 h-auto min-h-[400px]">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 h-64">
           <div class="flex flex-col">
             <label class="text-xs text-workspace-muted mb-2">Original Text</label>
-            <textarea id="diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste original text here..."></textarea>
+            <textarea aria-label="Original text" id="diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste original text here..."></textarea>
           </div>
           <div class="flex flex-col">
             <label class="text-xs text-workspace-muted mb-2">Modified Text</label>
-            <textarea id="diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste modified text here..."></textarea>
+            <textarea aria-label="Modified text" id="diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-xl p-4 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder="Paste modified text here..."></textarea>
           </div>
         </div>
         <button onclick="runTextDiff()" class="w-full py-3 bg-workspace-accent text-black font-semibold text-sm rounded-xl hover:bg-workspace-accentHover transition shadow-[0_0_15px_rgba(16,185,129,0.2)]">

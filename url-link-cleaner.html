@@ -155,7 +155,7 @@
         
         <div>
           <label class="block text-xs font-mono text-workspace-muted mb-2">Input URLs or Messy Text</label>
-          <textarea id="url_input" class="w-full h-32 bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-y" placeholder="e.g. Check out this link: https://example.com/shoes?utm_source=facebook&fbclid=12345 ..."></textarea>
+          <textarea aria-label="URL to clean" id="url_input" class="w-full h-32 bg-workspace-bg border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-y" placeholder="e.g. Check out this link: https://example.com/shoes?utm_source=facebook&fbclid=12345 ..."></textarea>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 py-2 border-y border-workspace-border">
@@ -169,7 +169,7 @@
             <label class="block text-xs font-mono text-workspace-muted">Cleaned Output</label>
             <span id="url_count" class="text-xs font-mono font-semibold text-workspace-accent bg-workspace-bg px-2 py-0.5 rounded border border-workspace-border">0 links extracted</span>
           </div>
-          <textarea id="url_output" readonly class="w-full h-40 bg-workspace-bg/50 border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-accent focus:outline-none resize-y" placeholder="Cleaned URLs will appear here..."></textarea>
+          <textarea aria-label="Cleaned URL" id="url_output" readonly class="w-full h-40 bg-workspace-bg/50 border border-workspace-border rounded-xl p-4 text-sm font-mono text-workspace-accent focus:outline-none resize-y" placeholder="Cleaned URLs will appear here..."></textarea>
         </div>
       </div>
     </div>
