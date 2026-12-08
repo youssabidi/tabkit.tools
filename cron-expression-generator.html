@@ -126,6 +126,14 @@
               "@type": "Answer",
               "text": "Most container base images default system time to UTC. If you configure a cron job for 0 9 * * * expecting 9:00 AM local time, it will trigger at 9:00 AM UTC unless you explicitly pass the TZ environment variable or set the timeZone property in Kubernetes CronJob specs."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What are common cron job expression examples?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common 5-field cron job expressions include 0 * * * * (every hour), */5 * * * * (every 5 minutes), 0 0 * * * (daily at midnight), and 0 9 * * 1-5 (weekdays at 9:00 AM)."
+            }
           }
         ]
       }
@@ -218,6 +226,10 @@
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How do timezones affect cron jobs in Docker and Kubernetes?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Most container base images default system time to UTC. If you configure a cron job for 0 9 * * * expecting 9:00 AM local time, it will trigger at 9:00 AM UTC unless you explicitly pass the TZ environment variable or set the timeZone property in Kubernetes CronJob specs.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What are common cron job expression examples?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">Common 5-field cron job expressions include <code>0 * * * *</code> (every hour), <code>*/5 * * * *</code> (every 5 minutes), <code>0 0 * * *</code> (daily at midnight), and <code>0 9 * * 1-5</code> (weekdays at 9:00 AM).</p>
           </div>
         </div>
       </div>
