@@ -70,6 +70,12 @@ files.forEach(f => {
   const slug = f.replace('.html', '');
   const expectedUrl = `https://tabkit.tools/${slug}`;
 
+  // noindex pages (e.g. the per-bank statement pages) stay out of the sitemap
+  if (/name=["']robots["'][^>]*noindex/i.test(content)) {
+    console.log(`Skipping noindex ${f}`);
+    return;
+  }
+
   // If canonical points elsewhere (e.g. random-password-generator -> secure-password-generator), skip
   if (canonMatch && canonMatch[1] !== expectedUrl) {
     console.log(`Skipping alias ${f} -> canonical: ${canonMatch[1]}`);
