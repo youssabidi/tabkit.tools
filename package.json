@@ -9,7 +9,8 @@
     "watch:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch",
     "sync": "node scripts/sync-all.js",
     "audit": "node scripts/deep-audit.js",
-    "test": "node scripts/verify-seo.js && node scripts/verify-html.js && node scripts/verify-globals.js && node scripts/test-statement-parser.js"
+    "test": "node scripts/verify-seo.js && node scripts/verify-html.js && node scripts/verify-globals.js && node scripts/test-statement-parser.js",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "repository": {
     "type": "git",

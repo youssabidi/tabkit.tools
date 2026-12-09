@@ -10,6 +10,14 @@ Allow: /
 User-agent: Google-Adwords-DisplayAds-WebCrawler
 Allow: /
 
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
 User-agent: *
 Allow: /
 
