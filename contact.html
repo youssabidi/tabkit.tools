@@ -94,8 +94,8 @@
           </div>
           <h2 class="text-sm font-semibold text-white mb-1">Direct Email</h2>
           <p class="text-xs text-workspace-muted mb-3">For general questions, collaborations, or inquiries:</p>
-          <a href="mailto:support@tabkit.tools" class="text-xs font-mono font-semibold text-workspace-accent hover:underline">
-            support@tabkit.tools
+          <a href="mailto:contact@tabkit.tools" class="text-xs font-mono font-semibold text-workspace-accent hover:underline">
+            contact@tabkit.tools
           </a>
         </div>
 
@@ -239,7 +239,7 @@
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
           <h3 class="text-sm font-semibold text-white">Responsible disclosure policy?</h3>
           <p class="text-xs text-workspace-muted leading-relaxed">
-            We take browser security and CSP sandboxing seriously. Please send vulnerability reports with reproduction steps to support@tabkit.tools for prioritized same-day review.
+            We take browser security and CSP sandboxing seriously. Please send vulnerability reports with reproduction steps to contact@tabkit.tools for prioritized same-day review.
           </p>
         </div>
       </div>
@@ -278,7 +278,7 @@
       const subject = document.getElementById('contactSubject').value;
       const message = document.getElementById('contactMessage').value;
       
-      const mailtoLink = `mailto:support@tabkit.tools?subject=${encodeURIComponent('[TabKit] ' + subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
+      const mailtoLink = `mailto:contact@tabkit.tools?subject=${encodeURIComponent('[TabKit] ' + subject)}&body=${encodeURIComponent('From: ' + name + ' (' + email + ')\n\n' + message)}`;
       window.location.href = mailtoLink;
       
       document.getElementById('contactForm').reset();

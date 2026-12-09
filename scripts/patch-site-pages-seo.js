@@ -28,7 +28,7 @@ const contactFaqSchema = `      {
             "name": "How should I report a security vulnerability or CSP issue?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Security disclosures should be emailed to support@tabkit.tools with the subject '[Security Audit]' along with reproducible steps. We coordinate prompt remediation."
+              "text": "Security disclosures should be emailed to contact@tabkit.tools with the subject '[Security Audit]' along with reproducible steps. We coordinate prompt remediation."
             }
           }
         ]
@@ -67,7 +67,7 @@ const contactFaqSection = `
         <div class="p-5 rounded-2xl bg-workspace-surface/60 border border-workspace-border space-y-2">
           <h3 class="text-sm font-bold text-white">Responsible disclosure policy?</h3>
           <p class="text-xs text-workspace-muted leading-relaxed">
-            We take browser security and CSP sandboxing seriously. Please send vulnerability reports with reproduction steps to support@tabkit.tools for prioritized same-day review.
+            We take browser security and CSP sandboxing seriously. Please send vulnerability reports with reproduction steps to contact@tabkit.tools for prioritized same-day review.
           </p>
         </div>
       </div>

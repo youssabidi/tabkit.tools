@@ -153,7 +153,7 @@ window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['reg
 
     if (textInput && !textInput.value) {
       patternInput.value = '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}';
-      textInput.value = 'Contact support@tabkit.tools or dev.team@company.org for assistance.';
+      textInput.value = 'Contact contact@tabkit.tools or dev.team@company.org for assistance.';
       testRegexTool(toolId);
     }
   }
