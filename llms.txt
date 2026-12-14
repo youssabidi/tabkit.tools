@@ -8,6 +8,13 @@
 - **Offline / Air-Gapped Ready**: Operates seamlessly without an active internet connection after initial cache load.
 - **Privacy Compliance**: Complies with corporate zero-data-leakage policies for formatting proprietary payloads, tokens, and logs.
 
+## Core Pages & Documentation
+
+- [TabKit Tools Home](https://tabkit.tools/): Complete 65-tool privacy-first browser workbench.
+- [TabKit Tools Guide](https://tabkit.tools/guide): Technical overview of Web Workers, Web Crypto, and offline execution.
+- [Frequently Asked Questions](https://tabkit.tools/faq): Privacy guarantees, browser compatibility, and offline usage FAQ.
+- [About TabKit Tools](https://tabkit.tools/about): Mission and client-side engineering standards.
+
 ## Developer Utilities Directory
 
 - [Base64 Encoder / Decoder](https://tabkit.tools/base64-encoder-decoder): Encode or decode text to Base64 format locally.
