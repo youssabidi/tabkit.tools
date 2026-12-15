@@ -541,6 +541,8 @@ function formatJsonKeepingBigNumbers(text, minify) {
 // First-party cookieless Pulse telemetry + automatic tool usage counters (zero cookies, zero file/input data).
 (function () {
   'use strict';
+  if (window.__pulseLoaded) return;
+  window.__pulseLoaded = 1;
   try {
     var w = window, d = document, n = navigator, l = location;
     if (n.webdriver) return;
@@ -570,7 +572,8 @@ function formatJsonKeepingBigNumbers(text, minify) {
         if (!d.referrer) return '';
         var u = new URL(d.referrer);
         var h = u.hostname.replace(/^www\./i, '').toLowerCase();
-        if (!h || h === site) return '';
+        var cur = l.hostname.replace(/^www\./i, '').toLowerCase();
+        if (!h || h === site || h === cur) return '';
         return (AI_REFS[h] || h).slice(0, 64);
       } catch (_) { return ''; }
     }
@@ -654,6 +657,10 @@ function formatJsonKeepingBigNumbers(text, minify) {
         else { if (engTimer) { clearTimeout(engTimer); engTimer = null; } flushDur(false); }
       });
       w.addEventListener('pagehide', function () { flushDur(true); });
+
+      w.addEventListener('pageshow', function (ev) {
+        if (ev && ev.persisted && pvSent && d.visibilityState === 'visible') startPageView(false);
+      });
       w.addEventListener('scroll', function () {
         if (!pvSent || engSent) return;
         var docH = Math.max(d.documentElement.scrollHeight || 0, d.body ? d.body.scrollHeight : 0) - (w.innerHeight || 0);
