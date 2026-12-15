@@ -40,6 +40,10 @@ if (typeof window !== 'undefined') {
 // ==========================================
 
 function showToast(message, type = 'info') {
+  if (type === 'error' && window.__pulse) {
+    var errSlug = (location.pathname || '/').replace(/^\//, '').replace(/\.html$/, '') || 'home';
+    window.__pulse('tool_error', errSlug, 1, false);
+  }
   let container = document.getElementById('toastContainer');
   if (!container) {
     container = document.createElement('div');
@@ -288,6 +292,7 @@ function copyOutputTool(toolId) {
   const text = el ? ('value' in el && el.value !== undefined ? el.value : el.textContent) : '';
   if (text && String(text).trim()) {
     navigator.clipboard.writeText(String(text));
+    if (window.__pulse) window.__pulse('tool_export', 'copy:' + toolId, 1, true);
     if (typeof showToast === 'function') showToast('Copied to clipboard!');
   } else if (typeof showToast === 'function') {
     showToast('Nothing to copy.', 'error');
@@ -299,6 +304,7 @@ function copyTextTool(toolId) {
   const val = input && input.value ? input.value : '';
   if (val) {
     navigator.clipboard.writeText(val);
+    if (window.__pulse) window.__pulse('tool_export', 'copy:' + toolId, 1, true);
     if (typeof showToast === 'function') showToast('Text copied to clipboard!');
   } else {
     copyOutputTool(toolId);
@@ -309,6 +315,7 @@ function copyTextTool(toolId) {
 // TOOL CHAINING & DATA HANDOFF ("Send To...")
 // ==========================================
 async function sendToTool(targetToolId, payload) {
+  if (window.__pulse) window.__pulse('tool_chain', targetToolId, 1, false);
   if (typeof payload !== 'string') {
     payload = JSON.stringify(payload, null, 2);
   }
@@ -530,3 +537,181 @@ function formatJsonKeepingBigNumbers(text, minify) {
   const out = minify ? JSON.stringify(obj) : JSON.stringify(obj, null, 2);
   return big.length ? out.replace(/"__tabkit_big_(\d+)__"/g, (_, i) => big[Number(i)]) : out;
 }
+
+// First-party cookieless Pulse telemetry + automatic tool usage counters (zero cookies, zero file/input data).
+(function () {
+  'use strict';
+  try {
+    var w = window, d = document, n = navigator, l = location;
+    if (n.webdriver) return;
+    var ua = n.userAgent || '';
+    if (/bot|crawl|spider|headless|phantom|slurp|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|curl|wget|python/i.test(ua)) return;
+
+    var site = l.hostname.replace(/^www\./i, '').toLowerCase();
+    var endpoint = 'https://traffic.brutosab.workers.dev/p';
+    if (!site || l.hostname === 'localhost' || l.hostname === '127.0.0.1' || /\.pages\.dev$/i.test(l.hostname)) {
+      w.__pulse = function () {};
+      return;
+    }
+
+    var AI_REFS = {
+      'chatgpt.com': 'chatgpt.com', 'chat.openai.com': 'chatgpt.com',
+      'perplexity.ai': 'perplexity.ai', 'www.perplexity.ai': 'perplexity.ai',
+      'claude.ai': 'claude.ai', 'gemini.google.com': 'gemini.google.com',
+      'copilot.microsoft.com': 'copilot.microsoft.com', 'you.com': 'you.com',
+      'phind.com': 'phind.com', 'kagi.com': 'kagi.com',
+      'l.instagram.com': 'instagram.com', 'lm.facebook.com': 'facebook.com',
+      'm.facebook.com': 'facebook.com', 'l.facebook.com': 'facebook.com',
+      't.co': 'x.com', 'out.reddit.com': 'reddit.com'
+    };
+
+    function normRef() {
+      try {
+        if (!d.referrer) return '';
+        var u = new URL(d.referrer);
+        var h = u.hostname.replace(/^www\./i, '').toLowerCase();
+        if (!h || h === site) return '';
+        return (AI_REFS[h] || h).slice(0, 64);
+      } catch (_) { return ''; }
+    }
+    function getUtm() {
+      try {
+        var sp = new URLSearchParams(l.search);
+        return (sp.get('utm_source') || sp.get('ref') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32).toLowerCase();
+      } catch (_) { return ''; }
+    }
+    function getDevice() {
+      var vw = w.innerWidth || (d.documentElement && d.documentElement.clientWidth) || 1024;
+      return vw < 768 ? 'm' : (vw < 1024 ? 't' : 'd');
+    }
+    function cleanPath(p) { return String(p || l.pathname || '/').replace(/\/{2,}/g, '/').slice(0, 120) || '/'; }
+    function cleanProp(v) {
+      if (v == null) return '';
+      return String(v).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted]').trim().slice(0, 64);
+    }
+    function send(payload) {
+      try {
+        payload.s = site;
+        var body = JSON.stringify(payload);
+        if (n.sendBeacon && n.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return;
+        if (w.fetch) w.fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors' }).catch(function () {});
+      } catch (_) {}
+    }
+
+    var activePath = cleanPath();
+    var pvSent = false, engSent = false, visibleSince = 0, accMs = 0, sentMs = 0, engTimer = null, errCount = 0;
+    var lcpVal = 0, clsVal = 0, inpVal = 0, vitalsSent = false;
+
+    function currentActiveMs() { return accMs + (visibleSince ? (Date.now() - visibleSince) : 0); }
+    function fireEng() {
+      if (engSent || !pvSent) return;
+      engSent = true;
+      if (engTimer) { clearTimeout(engTimer); engTimer = null; }
+      send({ e: 'eng', p: activePath });
+    }
+    function scheduleEng() {
+      if (engSent || engTimer || !pvSent) return;
+      var rem = 5000 - currentActiveMs();
+      if (rem <= 0) { fireEng(); return; }
+      engTimer = setTimeout(function () { engTimer = null; if (d.visibilityState === 'visible') fireEng(); }, rem);
+    }
+    function initVitals() {
+      if (typeof PerformanceObserver === 'undefined') return;
+      try { new PerformanceObserver(function (list) { var e = list.getEntries(); if (e.length) lcpVal = Math.min(60000, Math.round(e[e.length - 1].startTime)); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (_) {}
+      try { new PerformanceObserver(function (list) { var e = list.getEntries(); for (var i = 0; i < e.length; i++) if (!e[i].hadRecentInput) clsVal += e[i].value || 0; }).observe({ type: 'layout-shift', buffered: true }); } catch (_) {}
+      try { new PerformanceObserver(function (list) { var e = list.getEntries(); for (var i = 0; i < e.length; i++) if (e[i].duration > inpVal) inpVal = Math.min(10000, Math.round(e[i].duration)); }).observe({ type: 'event', buffered: true, durationThreshold: 40 }); } catch (_) {}
+    }
+    function flushDur(isFinal) {
+      if (!pvSent) return;
+      if (visibleSince) { accMs += Date.now() - visibleSince; visibleSince = d.visibilityState === 'visible' ? Date.now() : 0; }
+      var delta = Math.min(1800000, accMs) - sentMs;
+      var payload = null;
+      if (delta >= 500) { sentMs += delta; payload = { e: 'dur', p: activePath, v: Math.round(delta) }; }
+      if (!vitalsSent && (isFinal || sentMs >= 1000) && (lcpVal > 0 || clsVal > 0 || inpVal > 0)) {
+        vitalsSent = true;
+        payload = payload || { e: 'vitals', p: activePath };
+        if (lcpVal > 0) payload.lcp = lcpVal;
+        payload.cls = Math.round(clsVal * 1000) / 1000;
+        if (inpVal > 0) payload.inp = inpVal;
+      }
+      if (payload) send(payload);
+    }
+    function detectToolSlug(el) {
+      var card = el && el.closest ? el.closest('[id^="card_"]') : null;
+      if (card) return card.id.slice(5);
+      return activePath.replace(/^\//, '').replace(/\.html$/, '') || 'home';
+    }
+    function boot() {
+      initVitals();
+      pvSent = true;
+      visibleSince = d.visibilityState === 'visible' ? Date.now() : 0;
+      var ref = normRef();
+      send({ e: 'pv', p: activePath, r: ref, u: getUtm(), l: 'en', d: getDevice(), ent: (!d.referrer || ref !== '') ? 1 : 0 });
+      scheduleEng();
+
+      d.addEventListener('visibilitychange', function () {
+        if (d.visibilityState === 'visible') { visibleSince = Date.now(); scheduleEng(); }
+        else { if (engTimer) { clearTimeout(engTimer); engTimer = null; } flushDur(false); }
+      });
+      w.addEventListener('pagehide', function () { flushDur(true); });
+      w.addEventListener('scroll', function () {
+        if (!pvSent || engSent) return;
+        var docH = Math.max(d.documentElement.scrollHeight || 0, d.body ? d.body.scrollHeight : 0) - (w.innerHeight || 0);
+        if (docH > 0 && (w.scrollY / docH) >= 0.35 && currentActiveMs() >= 1000) fireEng();
+      }, { passive: true });
+
+      d.addEventListener('click', function (ev) {
+        var el = ev.target && ev.target.closest ? ev.target.closest('button, a[download]') : null;
+        if (!el) return;
+        if (el.tagName === 'A' && el.hasAttribute('download')) {
+          w.__pulse('tool_export', 'dl:' + detectToolSlug(el), 1, true);
+          return;
+        }
+        var id = (el.id || '').toLowerCase();
+        var txt = (el.textContent || '').trim().toLowerCase();
+        if (!id && !txt) return;
+        if (/clear|reset|close|theme|menu|toggle|pin|cancel/i.test(id + ' ' + txt)) return;
+        var slug = detectToolSlug(el);
+        if (/download|export|save/i.test(id + ' ' + txt)) {
+          w.__pulse('tool_export', slug, 1, true);
+        } else if (/btn(merge|split|convert|format|minify|compress|generate|calc|parse|extract|encrypt|decrypt|rotate|watermark|hash|sign|stamp|test|diff|clean|dedup|transpose|opt)/i.test(id) || el.className.indexOf('bg-workspace-accent') !== -1) {
+          w.__pulse('tool_run', slug, 1, true);
+        }
+      }, { passive: true });
+
+      w.addEventListener('error', function (ev) {
+        if (errCount >= 2 || !ev || !ev.message || ev.message === 'Script error.') return;
+        errCount++;
+        send({ e: 'err', p: activePath, pr: cleanProp(ev.message) });
+      });
+      w.addEventListener('unhandledrejection', function (ev) {
+        if (errCount >= 2) return;
+        var msg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled rejection';
+        if (!msg) return;
+        errCount++;
+        send({ e: 'err', p: activePath, pr: cleanProp(msg) });
+      });
+    }
+
+    w.__pulse = function (evName, prop, val, isConv) {
+      try {
+        var name = String(evName || '').replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 32);
+        if (!name) return;
+        var payload = { e: name, p: activePath, pr: cleanProp(prop) };
+        if (typeof val === 'number' && isFinite(val)) payload.v = val;
+        if (isConv) payload.c = 1;
+        send(payload);
+        if (pvSent && !engSent) fireEng();
+      } catch (_) {}
+    };
+
+    if (d.prerendering) {
+      d.addEventListener('prerenderingchange', function () { if (d.visibilityState === 'visible') boot(); }, { once: true });
+    } else if (d.visibilityState === 'hidden') {
+      var onV = function () { if (d.visibilityState === 'visible') { d.removeEventListener('visibilitychange', onV); boot(); } };
+      d.addEventListener('visibilitychange', onV);
+    } else {
+      boot();
+    }
+  } catch (_) {}
+})();
