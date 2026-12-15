@@ -686,17 +686,20 @@ function formatJsonKeepingBigNumbers(text, minify) {
         }
       }, { passive: true });
 
+      // Privacy: send only the error type (never the message, which can quote user input).
+      function errType(o, fallback) {
+        var nm = o && typeof o === 'object' && typeof o.name === 'string' ? o.name : '';
+        return /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(nm) ? nm : fallback;
+      }
       w.addEventListener('error', function (ev) {
         if (errCount >= 2 || !ev || !ev.message || ev.message === 'Script error.') return;
         errCount++;
-        send({ e: 'err', p: activePath, pr: cleanProp(ev.message) });
+        send({ e: 'err', p: activePath, pr: errType(ev.error, 'Error') + (ev.lineno ? ':' + (ev.lineno | 0) : '') });
       });
       w.addEventListener('unhandledrejection', function (ev) {
         if (errCount >= 2) return;
-        var msg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled rejection';
-        if (!msg) return;
         errCount++;
-        send({ e: 'err', p: activePath, pr: cleanProp(msg) });
+        send({ e: 'err', p: activePath, pr: errType(ev && ev.reason, 'Rejection') });
       });
     }
 

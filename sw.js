@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabkit-v38';
+const CACHE_NAME = 'tabkit-v39';
 // Only the home page is precached. Pages load styles/scripts with ?v=<hash> URLs and the big libraries
 // (xlsx, pdf-lib, cities) only when a tool needs them; both are cached on first use below.
 // Precaching them made every first visit download ~570 KB the visitor might never use.
