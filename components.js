@@ -482,39 +482,39 @@ function copyCitation(toolName) {
 
   let modal = document.getElementById('citeModal');
   if (!modal) {
-    modal = document.createElement('div');
+    modal = document.createElement('dialog');
     modal.id = 'citeModal';
-    modal.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4';
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.add('hidden'); };
-    document.body.appendChild(modal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) modal.classList.add('hidden');
+    modal.setAttribute('closedby', 'any');
+    modal.setAttribute('aria-labelledby', 'citeModalTitle');
+    modal.className = 'm-auto w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl p-6 space-y-5 text-left font-sans backdrop:bg-black/70 backdrop:backdrop-blur-sm overscroll-contain';
+    modal.addEventListener('click', (e) => {
+      if (!('closedBy' in modal) && e.target === modal) modal.close();
     });
+    document.body.appendChild(modal);
   }
 
   modal.innerHTML = `
-    <div class="w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl p-6 space-y-5 text-left font-sans">
       <div class="flex items-center justify-between border-b border-workspace-border pb-3">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
-          <h3 class="text-sm font-semibold text-workspace-text">Cite &amp; Embed ${name}</h3>
+          <h3 id="citeModalTitle" class="text-sm font-semibold text-workspace-text">Cite &amp; Embed ${name}</h3>
         </div>
-        <button type="button" onclick="document.getElementById('citeModal').classList.add('hidden')" class="text-workspace-muted hover:text-workspace-text text-sm font-mono">&times; ESC</button>
+        <button type="button" onclick="document.getElementById('citeModal').close()" aria-label="Close citation dialog" class="text-workspace-muted hover:text-workspace-text text-sm font-mono">&times; ESC</button>
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-semibold text-workspace-muted">1. GitHub README Badge</label>
+        <label for="citeBadgeInput" class="block text-xs font-semibold text-workspace-muted">1. GitHub README Badge</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
-          <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" class="h-5 shrink-0" />
-          <input readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
+          <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" width="120" height="20" class="h-5 shrink-0" />
+          <input id="citeBadgeInput" readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
       <div class="space-y-2">
-        <label class="block text-xs font-semibold text-workspace-muted">2. Plain Markdown Citation</label>
+        <label for="citeMdInput" class="block text-xs font-semibold text-workspace-muted">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
-          <input readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
+          <input id="citeMdInput" readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
@@ -523,9 +523,8 @@ function copyCitation(toolName) {
         <span>100% Client-Side &bull; Zero Uploads</span>
         <span class="text-emerald-400">Permissive Open Citation</span>
       </div>
-    </div>
   `;
-  modal.classList.remove('hidden');
+  if (!modal.open) modal.showModal();
 }
 
 

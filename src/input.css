@@ -19,13 +19,16 @@
 }
 
 /* One UI family (Plus Jakarta) plus JetBrains Mono for code and figures */
-@layer base { h1, h2, h3 { font-family: var(--font-display); } }
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display); }
+  h1, h2 { text-wrap: balance; }
+}
 
 /* Base Scrollbars & Background Effects */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-workspace-border); border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-workspace-borderLight); }
+:root {
+  scrollbar-color: var(--color-workspace-border) transparent;
+  scrollbar-width: thin;
+}
 
 .bg-dot-grid {
   background-image: none;

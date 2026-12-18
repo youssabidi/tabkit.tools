@@ -69,7 +69,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
-  <link rel="stylesheet" href="styles.css?v=ae6b43d1" />
+  <link rel="stylesheet" href="styles.css?v=ff1e1b37" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -104,6 +104,7 @@
 </head>
 
 <body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black relative overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <!-- ==================== TOP NAVIGATION ==================== -->
   <header class="h-14 border-b border-workspace-border bg-workspace-surface px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 gap-4">
@@ -137,7 +138,7 @@
       </nav>
 
       <!-- Mobile Search Button -->
-      <button onclick="openCommandPalette()" type="button" title="Search Tools" class="sm:hidden p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
+      <button onclick="openCommandPalette()" type="button" aria-label="Search Tools" title="Search Tools" class="sm:hidden p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
         <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -145,7 +146,7 @@
       </button>
 
       <!-- Theme Switcher -->
-      <button onclick="toggleTheme()" type="button" title="Toggle Light/Dark Theme" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
+      <button onclick="toggleTheme()" type="button" aria-label="Toggle Light/Dark Theme" title="Toggle Light/Dark Theme" class="p-2 rounded-lg hover:bg-workspace-surfaceHover text-workspace-muted hover:text-workspace-text transition-colors">
         <svg aria-hidden="true" class="w-4 h-4 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
@@ -207,7 +208,7 @@
   </header>
 
   <!-- ==================== MAIN WORKBENCH VIEWPORT ==================== -->
-  <main class="flex-1 relative z-10 p-4 md:p-8 overflow-y-auto">
+  <main id="main-content" class="flex-1 relative z-10 p-4 md:p-8 overflow-y-auto">
     <!-- Active Grid -->
     
     <!-- Workspace Tabs & Multi-Decks -->
@@ -1113,7 +1114,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=a2dad914" defer></script>
-  <script src="registry.js?v=c4104135" defer></script>
+  <script src="registry.js?v=d51e1b24" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
