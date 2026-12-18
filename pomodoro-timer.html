@@ -16,11 +16,8 @@
   <meta property="og:url" content="https://tabkit.tools/pomodoro-timer" />
   <meta property="og:type" content="website" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   
-  <link rel="stylesheet" href="styles.css?v=ff1e1b37" />
+  <link rel="stylesheet" href="styles.css?v=5891080e" />
   <script src="utils.js?v=a2dad914" defer></script>
   <script src="components.js?v=344c5376" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
@@ -141,10 +138,11 @@
 </head>
 
 <body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="pomodoro-timer"></tool-header>
 
-  <main class="flex-1 flex flex-col items-center justify-center max-w-2xl w-full mx-auto px-4 py-12">
+  <main id="main-content" class="flex-1 flex flex-col items-center justify-center max-w-2xl w-full mx-auto px-4 py-12">
     
     <div class="text-center w-full mb-8">
       <h1 class="text-3xl font-semibold tracking-tight text-white mb-2">Focus Timer</h1>
