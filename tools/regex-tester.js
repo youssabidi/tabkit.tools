@@ -55,7 +55,7 @@ function testRegexTool(toolId) {
       lastIndex = index + length;
     });
     if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.substring(lastIndex)));
-    highlight.innerHTML = '';
+    highlight.replaceChildren();
     highlight.appendChild(frag);
     const n = ranges.length;
     matchCount.textContent = `${n >= 10000 ? '10,000+' : n} match${n === 1 ? '' : 'es'}`;

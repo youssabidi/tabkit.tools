@@ -169,7 +169,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
     }
 
     function renderItems() {
-      itemsTbody.innerHTML = '';
+      itemsTbody.replaceChildren();
       items.forEach((item, index) => {
         const tr = document.createElement('tr');
         const curr = currency.value;

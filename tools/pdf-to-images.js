@@ -111,7 +111,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
 
     async function renderPages() {
       if (!currentPdf) return;
-      pagesGrid.innerHTML = '';
+      pagesGrid.replaceChildren();
       renderedImages = [];
 
       const scale = parseFloat(scaleSelect.value) || 1.5;

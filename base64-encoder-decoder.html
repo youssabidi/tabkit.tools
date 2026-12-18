@@ -390,10 +390,15 @@
       try {
         if (action === 'encode') {
           // Supports UTF-8 encoding properly
-          output.value = btoa(unescape(encodeURIComponent(input)));
+          const bytes = new TextEncoder().encode(input);
+          let bin = '';
+          for (const b of bytes) bin += String.fromCharCode(b);
+          output.value = btoa(bin);
           showToast('Encoded to Base64');
         } else {
-          output.value = decodeURIComponent(escape(atob(input)));
+          const bin = atob(input);
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          output.value = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
           showToast('Decoded successfully');
         }
       } catch (e) {

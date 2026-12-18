@@ -156,7 +156,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       });
 
       matchCount.textContent = `Showing ${filtered.length} of ${SHORTCUTS.length} shortcuts`;
-      shortcutsList.innerHTML = '';
+      shortcutsList.replaceChildren();
 
       if (filtered.length === 0) {
         shortcutsList.innerHTML = `<div class="col-span-2 py-6 text-center text-workspace-muted font-mono">No matching shortcuts found. Try searching "filter", "date", or "format".</div>`;

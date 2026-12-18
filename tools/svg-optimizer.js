@@ -140,7 +140,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
 
       // Update visual preview safely (using <img> tag to sandbox script execution)
       if (minified.includes('<svg')) {
-        preview.innerHTML = '';
+        preview.replaceChildren();
         const img = document.createElement('img');
         img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(minified);
         img.className = 'w-full h-full object-contain';

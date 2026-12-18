@@ -1177,7 +1177,7 @@
       }
 
       if (!data || !Array.isArray(data.list) || data.list.length === 0) {
-        data = JSON.parse(JSON.stringify(DEFAULT_WORKSPACES));
+        data = structuredClone(DEFAULT_WORKSPACES);
       }
 
       return data;
@@ -1406,7 +1406,7 @@
 
       // If user has zero pinned tools, render the balanced directory catalog
       if (activePinnedTools.length === 0) {
-        grid.innerHTML = '';
+        grid.replaceChildren();
         emptyState.classList.remove('hidden');
         renderCatalogDirectory();
         return;
@@ -1546,7 +1546,7 @@
         backdrop.classList.remove('flex');
       }
       if (bodyEl) {
-        bodyEl.innerHTML = '';
+        bodyEl.replaceChildren();
       }
       currentFocusToolId = null;
     }
@@ -1795,7 +1795,7 @@
             </div>
           </div>
         `;
-        if (exploreContainer) exploreContainer.innerHTML = '';
+        if (exploreContainer) exploreContainer.replaceChildren();
         return;
       }
 

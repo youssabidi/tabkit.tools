@@ -123,7 +123,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
     function renderFileList() {
       countBadge.textContent = loadedFiles.length;
       if (loadedFiles.length === 0) {
-        fileList.innerHTML = '';
+        fileList.replaceChildren();
         fileList.appendChild(emptyHint);
         emptyHint.classList.remove('hidden');
         btnClear.classList.add('hidden');

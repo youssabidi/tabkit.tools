@@ -93,7 +93,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
 
     function updateChipsUI() {
       if (!chipsContainer || totalPages === 0) return;
-      chipsContainer.innerHTML = '';
+      chipsContainer.replaceChildren();
       for (let i = 1; i <= totalPages; i++) {
         const isSelected = selectedPagesSet.has(i);
         const chip = document.createElement('button');

@@ -116,7 +116,7 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
         currentWorkbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
         currentWorkbook.SheetNames.forEach(n => excelDatesToText(currentWorkbook.Sheets[n]));
 
-        sheetSelect.innerHTML = '';
+        sheetSelect.replaceChildren();
         currentWorkbook.SheetNames.forEach((name, idx) => {
           const opt = document.createElement('option');
           opt.value = name;

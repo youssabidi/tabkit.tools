@@ -7,7 +7,9 @@ function b64UrlDecode(str) {
     case 3: output += '='; break;
     default: throw new Error('Illegal base64url string');
   }
-  return decodeURIComponent(escape(atob(output)));
+  const bin = atob(output);
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
 }
 
 function decodeJwtTool(toolId) {

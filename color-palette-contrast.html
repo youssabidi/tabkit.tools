@@ -573,7 +573,7 @@
     function renderPaletteSwatches() {
       const wrap = document.getElementById('paletteSwatches');
       if (!wrap) return;
-      wrap.innerHTML = '';
+      wrap.replaceChildren();
 
       const rgb = hexToRgb(currentBg);
       const steps = [0.3, 0.5, 0.7, 0.9, 1.1, 1.3];

@@ -107,7 +107,7 @@ window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['exc
         const arrayBuffer = await file.arrayBuffer();
         currentWorkbook = XLSX.read(arrayBuffer, { type: 'array' });
 
-        sheetSelect.innerHTML = '';
+        sheetSelect.replaceChildren();
         currentWorkbook.SheetNames.forEach((name, idx) => {
           const opt = document.createElement('option');
           opt.value = name;

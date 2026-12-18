@@ -371,7 +371,7 @@
     }
 
     function renderCode() {
-      container.innerHTML = '';
+      container.replaceChildren();
       const rawVal = input.value;
       const isPhone = isPhoneNumber(rawVal);
       

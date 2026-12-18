@@ -344,7 +344,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       statDebits.textContent = `$${totalDebits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       statCredits.textContent = `$${totalCredits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-      tableBody.innerHTML = '';
+      tableBody.replaceChildren();
       if (rows.length === 0) {
         tableBody.innerHTML = `
           <tr>

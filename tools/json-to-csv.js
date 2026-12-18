@@ -109,7 +109,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
       try {
         parsed = JSON.parse(raw);
       } catch (e) {
-        throw new Error('Invalid JSON format: ' + e.message);
+        throw new Error('Invalid JSON format: ' + e.message, { cause: e });
       }
 
       let arr = findJsonRecords(parsed);

@@ -120,7 +120,7 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
 
     function renderImages() {
       if (loadedImages.length === 0) {
-        imageList.innerHTML = '';
+        imageList.replaceChildren();
         imageList.appendChild(emptyHint);
         emptyHint.classList.remove('hidden');
         btnClear.classList.add('hidden');

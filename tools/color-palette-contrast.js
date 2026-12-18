@@ -235,7 +235,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
     function renderSwatches() {
       if (!swatchesContainer) return;
-      swatchesContainer.innerHTML = '';
+      swatchesContainer.replaceChildren();
       const rgb = hexToRgb(currentBg);
       const steps = [0.35, 0.55, 0.75, 0.95, 1.15, 1.35];
 

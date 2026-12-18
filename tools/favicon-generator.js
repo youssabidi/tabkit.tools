@@ -107,7 +107,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
       if (!loadedImage) return;
 
       generatedAssets = [];
-      previewGrid.innerHTML = '';
+      previewGrid.replaceChildren();
 
       const shape = shapeSelect.value;
       const bg = bgSelect.value;

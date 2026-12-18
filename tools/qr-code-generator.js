@@ -76,7 +76,7 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
 
       function renderCode() {
         if (!container || !input) return;
-        container.innerHTML = '';
+        container.replaceChildren();
         const rawVal = input.value;
         const isPhone = isPhoneNumber(rawVal);
 
