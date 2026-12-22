@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
-const SHARED = ['styles.css', 'utils.js', 'components.js', 'registry.js', 'home.css', 'home.js'];
+const SHARED = ['styles.css', 'utils.js', 'components.js', 'registry.js', 'home.css', 'home.js', 'tool.css'];
 
 const hashOf = (files) => {
   const h = crypto.createHash('sha1');

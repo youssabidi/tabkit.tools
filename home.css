@@ -104,6 +104,9 @@ html.theme-light body.ledger {
   color: var(--ink) !important;
 }
 html.theme-light body.ledger :is(h1, h2, h3, h4) { color: inherit; }
+html.theme-light body.ledger .text-amber-400 { color: #7A4300; }
+html.theme-light body.ledger .text-emerald-400 { color: var(--green-ink); }
+html.theme-light body.ledger .text-red-400 { color: var(--note); }
 body.ledger ::selection { background: var(--green); color: #fff; }
 
 /* Sprocket holes */

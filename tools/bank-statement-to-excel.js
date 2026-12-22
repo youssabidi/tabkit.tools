@@ -63,17 +63,18 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-2">
+      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-2">
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-8 h-8 text-workspace-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
         </svg>
-        <div class="font-medium text-workspace-text text-sm">Drop your bank statement PDF here, or <span class="text-workspace-accent underline">browse</span></div>
-        <p class="text-xs text-workspace-muted">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
+        <div class="tk-drop-title font-medium text-workspace-text text-sm">Drop your bank statement PDF here</div>
+        <p class="tk-drop-hint text-xs text-workspace-muted">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
+        <button type="button" class="px-4 py-2 rounded-lg bg-workspace-accent text-black font-semibold text-sm">Choose a PDF</button>
       </div>
 
       <!-- OCR Toggle Banner -->
-      <div class="flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-xs">
+      <div class="tk-line flex items-center justify-between px-2 py-2 rounded-xl bg-workspace-surface/50 border border-workspace-border text-xs">
         <label class="flex items-center gap-2 cursor-pointer text-workspace-text hover:text-workspace-accent transition-colors">
           <input type="checkbox" id="${toolId}_chkOcr" class="rounded text-workspace-accent focus:ring-0">
           <span class="font-semibold">Read scanned statements (OCR)</span>
@@ -82,7 +83,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       </div>
 
       <!-- File Details & Parsing Controls -->
-      <div id="${toolId}_fileDetails" class="hidden flex items-center justify-between p-3 rounded-xl border border-workspace-border bg-workspace-bg/80">
+      <div id="${toolId}_fileDetails" class="tk-line hidden flex items-center justify-between p-3 rounded-xl border border-workspace-border bg-workspace-bg/80">
         <div class="flex items-center space-x-2 truncate">
           <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -96,36 +97,36 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       </div>
 
       <!-- Parsing Status / Progress -->
-      <div id="${toolId}_status" class="hidden p-3 rounded-xl border border-workspace-accent/30 bg-workspace-accent/10 text-workspace-accent text-center font-mono">
-        <span class="inline-block animate-spin mr-2">⟳</span> Parsing PDF text coordinates and transactions locally...
+      <div id="${toolId}_status" role="status" class="tk-status hidden p-3 rounded-xl border border-workspace-accent/30 bg-workspace-accent/10 text-workspace-accent text-center font-mono">
+        <span class="inline-block animate-spin mr-2">⟳</span> Reading your statement...
       </div>
 
       <!-- Extracted Transactions Summary & Data Grid -->
       <div id="${toolId}_resultsContainer" class="hidden flex-1 flex flex-col space-y-3 min-h-0">
         <!-- Summary Stats -->
-        <div class="grid grid-cols-3 gap-2">
+        <div class="tk-stats grid grid-cols-3 gap-2">
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
             <div class="text-xs text-workspace-muted font-mono">Transactions</div>
             <div id="${toolId}_statCount" class="text-base font-semibold text-white font-mono">0</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-xs text-workspace-muted font-mono">Total Debits</div>
-            <div id="${toolId}_statDebits" class="text-base font-semibold text-amber-400 font-mono">$0.00</div>
+            <div class="text-xs text-workspace-muted font-mono">Total debits</div>
+            <div id="${toolId}_statDebits" class="text-base font-semibold text-amber-400 font-mono">0.00</div>
           </div>
           <div class="p-2.5 rounded-xl border border-workspace-border bg-workspace-bg text-center">
-            <div class="text-xs text-workspace-muted font-mono">Total Credits</div>
-            <div id="${toolId}_statCredits" class="text-base font-semibold text-emerald-400 font-mono">$0.00</div>
+            <div class="text-xs text-workspace-muted font-mono">Total credits</div>
+            <div id="${toolId}_statCredits" class="text-base font-semibold text-emerald-400 font-mono">0.00</div>
           </div>
         </div>
 
         <!-- Scrollable Table Preview -->
-        <div class="flex-1 border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[220px] max-h-[300px]">
+        <div class="tk-preview flex-1 border border-workspace-border rounded-xl bg-workspace-bg overflow-hidden flex flex-col min-h-[220px] max-h-[300px]">
           <div class="p-2 border-b border-workspace-border flex items-center justify-between bg-workspace-surface/50 text-xs">
-            <span class="font-semibold text-workspace-text">Extracted Transactions Preview</span>
-            <span class="text-workspace-muted font-mono text-xs">Showing parsed rows</span>
+            <span class="font-semibold text-workspace-text">Your transactions</span>
+            <span id="${toolId}_shown" class="text-workspace-muted font-mono text-xs"></span>
           </div>
           <div class="flex-1 overflow-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="tk-rows w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs">
                 <tr>
                   <th class="py-2 px-3">Date</th>
@@ -143,7 +144,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         </div>
 
         <!-- Export Buttons -->
-        <div class="flex items-center space-x-2 pt-1">
+        <div id="${toolId}_actions" class="tk-actions flex items-center space-x-2 pt-1">
           <button id="${toolId}_btnDownloadXlsx" class="flex-1 bg-workspace-accent hover:bg-workspace-accent/90 text-black font-semibold py-2.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-xs">
             <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -205,7 +206,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
 
     async function runWebAssemblyOcr(pdf) {
       status.classList.remove('hidden');
-      status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Initializing in-browser WebAssembly OCR engine (Tesseract.js)...`;
+      status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Loading the scan reader...`;
       
       const tesseract = await ensureTesseract();
       const worker = await tesseract.createWorker('eng');
@@ -213,7 +214,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
 
       try {
         for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-          status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Running WebAssembly OCR on Page ${pageNum}/${pdf.numPages}...`;
+          status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Reading scanned page ${pageNum} of ${pdf.numPages}...`;
           const page = await pdf.getPage(pageNum);
           const viewport = page.getViewport({ scale: 2.0 });
           const canvas = document.createElement('canvas');
@@ -277,13 +278,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         const arrayBuffer = await file.arrayBuffer();
         const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
         loadedPdfDoc = pdf;
-        fileInfo.textContent = `${pdf.numPages} Page(s) • ${(file.size / 1024).toFixed(1)} KB`;
+        fileInfo.textContent = `${pdf.numPages} ${pdf.numPages === 1 ? 'page' : 'pages'}, ${(file.size / 1024).toFixed(1)} KB`;
 
         let parsedRows = [];
 
         // Check if user forced OCR or if we should try digital text first
         if (!chkOcr.checked) {
-          status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Parsing digital text coordinates locally...`;
+          status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Reading your statement...`;
           const allLines = [];
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
@@ -341,17 +342,19 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (typeof r.credit === 'number') totalCredits += r.credit;
       });
 
-      statDebits.textContent = `$${totalDebits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      statCredits.textContent = `$${totalCredits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      statDebits.textContent = `${totalDebits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      statCredits.textContent = `${totalCredits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+      document.getElementById(`${toolId}_shown`).textContent = rows.length > 100 ? `First 100 of ${rows.length}. The download has them all.` : '';
+      document.getElementById(`${toolId}_actions`).classList.toggle('hidden', rows.length === 0);
       tableBody.replaceChildren();
       if (rows.length === 0) {
         tableBody.innerHTML = `
           <tr>
             <td colspan="5" class="py-6 text-center text-workspace-muted font-mono space-y-2">
-              <p>No transactions detected via text layer.</p>
-              <button id="${toolId}_btnManualOcr" class="mt-2 bg-workspace-accent/20 hover:bg-workspace-accent text-workspace-accent hover:text-black border border-workspace-accent/50 px-3 py-1.5 rounded-lg font-semibold transition text-xs font-mono">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Run WebAssembly OCR (Scan Page Images)
+              <p>No transactions found, either in the text or by reading the pages as images. Check that the PDF lists dates and amounts.</p>
+              <button id="${toolId}_btnManualOcr" class="inline-flex items-center gap-2 mt-2 bg-workspace-accent/20 hover:bg-workspace-accent text-workspace-accent hover:text-black border border-workspace-accent/50 px-3 py-1.5 rounded-lg font-semibold transition text-xs font-mono">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Read the pages again
               </button>
             </td>
           </tr>
@@ -374,9 +377,9 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         tr.innerHTML = `
           <td class="py-1.5 px-3 whitespace-nowrap text-workspace-muted">${escapeHtml(r.date)}</td>
           <td class="py-1.5 px-3 max-w-[200px] truncate" title="${escapeHtml(r.description)}">${escapeHtml(r.description)}</td>
-          <td class="py-1.5 px-3 text-right text-amber-400 font-mono tabular-nums">${r.debit ? Number(r.debit).toFixed(2) : '-'}</td>
-          <td class="py-1.5 px-3 text-right text-emerald-400 font-mono tabular-nums">${r.credit ? Number(r.credit).toFixed(2) : '-'}</td>
-          <td class="py-1.5 px-3 text-right text-workspace-muted font-mono tabular-nums">${r.balance ? Number(r.balance).toFixed(2) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-amber-400 font-mono tabular-nums">${typeof r.debit === 'number' ? r.debit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-emerald-400 font-mono tabular-nums">${typeof r.credit === 'number' ? r.credit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+          <td class="py-1.5 px-3 text-right text-workspace-muted font-mono tabular-nums">${typeof r.balance === 'number' ? r.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
         `;
         tableBody.appendChild(tr);
       });

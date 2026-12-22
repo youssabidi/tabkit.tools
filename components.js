@@ -345,6 +345,7 @@ class TabkitFooter extends HTMLElement {
         ? otherCatTools.slice(0, 4) 
         : [...otherCatTools, ...fallbackTools.filter(id => id !== currentId && !otherCatTools.includes(id))].slice(0, 4);
 
+      this._relatedIds = [...new Set([...otherCatTools, ...fallbackTools])].filter(id => id !== currentId && !/^convert-.*-statement/.test(id)).slice(0, 4);
       const catSlug = CATEGORY_SLUGS_MAP[currentTool.c] || '';
 
       relatedHtml = `
@@ -375,6 +376,30 @@ class TabkitFooter extends HTMLElement {
           </div>
         </div>
       `;
+    }
+
+    if (document.body.classList.contains('ledger')) {
+      const related = currentTool ? (this._relatedIds || []) : [];
+      this.innerHTML = `
+        ${related.length ? `
+          <div class="stripes"><h2 class="in">More ${currentTool.c} tools</h2></div>
+          <ul class="rows">
+            ${related.map(id => `<li><a class="row in" data-tk-href="/${id}"><span class="name">${TABKIT_TOOLS_MAP[id].n}</span><span class="gives"></span><span class="go">Open</span></a></li>`).join('')}
+          </ul>` : ''}
+        <footer class="foot in" style="margin-top:48px">
+          <span style="margin-right:auto">As an Amazon Associate I earn from qualifying purchases.</span>
+          ${currentTool ? `<button type="button" onclick="copyCitation(this.dataset.name)" data-name="${currentTool.n.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Cite this tool</button>` : ''}
+          <a href="/">Home</a>
+          <a href="/guide">Guides</a>
+          <a href="/about">About</a>
+          <a href="/faq">FAQ</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/report-issue">Report an issue</a>
+        </footer>`;
+      hydrateDeferredLinks(this);
+      return;
     }
 
     this.innerHTML = `
@@ -421,6 +446,30 @@ class ToolHeader extends HTMLElement {
     const toolName = (toolMeta && toolMeta.n) || this.getAttribute('tool-name') || 'Tool';
     const categoryName = toolMeta ? toolMeta.c : 'Tools';
     const categorySlug = CATEGORY_SLUGS_MAP[categoryName] || '';
+
+    if (document.body.classList.contains('ledger')) {
+      this.innerHTML = `
+        <div class="stripes">
+          <header class="top in">
+            <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
+            <nav aria-label="Main">
+              <a data-tk-href="/#allTools">All 60 tools</a>
+              ${categorySlug ? `<a data-tk-href="/#${categorySlug}">${categoryName}</a>` : ''}
+              <a data-tk-href="/guide">Guides</a>
+            </nav>
+            ${toolMeta ? `<button type="button" class="tool-btn deck-btn" onclick="pinCurrentToolToWorkbench('${currentId}')" aria-label="Keep in my deck" title="Keep in my deck">
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="long">Keep in my deck</span>
+            </button>` : ''}
+            <button type="button" class="tool-btn bare" onclick="toggleTheme()" aria-label="Switch between light and dark" title="Switch between light and dark">
+              <svg aria-hidden="true" class="w-5 h-5 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25"></svg>
+            </button>
+          </header>
+        </div>`;
+      hydrateDeferredLinks(this);
+      if (typeof updateThemeUI === 'function') updateThemeUI();
+      return;
+    }
 
     this.innerHTML = `
       <header class="h-14 border-b border-workspace-border bg-workspace-surface/85 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 gap-3">
@@ -532,6 +581,31 @@ function copyCitation(toolName) {
 if (!customElements.get('tabkit-footer')) customElements.define('tabkit-footer', TabkitFooter);
 if (!customElements.get('tool-footer')) customElements.define('tool-footer', class ToolFooter extends TabkitFooter {});
 if (!customElements.get('tool-header')) customElements.define('tool-header', ToolHeader);
+
+// Ledger tool pages: a file dropped anywhere goes to the page's tool, instead of the browser opening it and leaving the page.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('tool-page')) return;
+  const input = () => document.querySelector('#tool-container input[type="file"]');
+  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files');
+  let timer;
+  document.addEventListener('dragover', (e) => {
+    if (!hasFiles(e) || !input()) return;
+    e.preventDefault();
+    document.body.classList.add('is-dragging');
+    clearTimeout(timer);
+    timer = setTimeout(() => document.body.classList.remove('is-dragging'), 200);
+  });
+  document.addEventListener('drop', (e) => {
+    document.body.classList.remove('is-dragging');
+    if (!hasFiles(e) || e.defaultPrevented || !input()) return;
+    e.preventDefault();
+    const target = input();
+    const files = new DataTransfer();
+    Array.from(e.dataTransfer.files).slice(0, target.multiple ? undefined : 1).forEach((f) => files.items.add(f));
+    target.files = files.files;
+    target.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+});
 
 // Register service worker across all pages (T2)
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {

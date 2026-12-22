@@ -1,0 +1,139 @@
+/* Tool pages in the ledger look: <body class="ledger tool-page">. Loads after home.css, which holds the paper, colours and rows. */
+.tool-page tool-header { display: block; min-height: calc(var(--r) * 2); }
+.tool-page .top .deck-btn svg { width: 18px; height: 18px; }
+
+/* Title */
+.ledger.tool-page h1 { font-size: 52px; line-height: 96px; letter-spacing: -.03em; }
+.tool-page .sub { font-size: 19px; }
+
+/* The tool */
+.tool-page .workspace { background: var(--paper); padding-bottom: 48px; }
+.tool-page #tool-container { min-height: calc(var(--r) * 4); }
+.tool-page #tool-container > div { display: block; font-size: 16px; }
+.tool-page #tool-container > div > * { margin: 0; }
+.ledger.tool-page .tk-drop { min-height: calc(var(--r) * 3); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 28px; padding: 0 36px; text-align: left; background: var(--green) !important; color: var(--on-green); border: 0; border-radius: 0; }
+.ledger.tool-page .tk-drop.hidden { display: none; }
+.ledger.tool-page .tk-drop > svg { display: none; }
+.ledger.tool-page .tk-drop .tk-drop-title { align-self: end; margin: 0; font-size: 32px; line-height: 40px; font-weight: 750; letter-spacing: -.015em; color: inherit; }
+.ledger.tool-page .tk-drop .tk-drop-hint { grid-column: 1; align-self: start; margin: 0; font-size: 16px; line-height: 24px; color: inherit; }
+.ledger.tool-page .tk-drop button { grid-column: 2; grid-row: 1 / span 2; margin: 0; height: 60px; padding: 0 30px; border-radius: 4px; background: #fff !important; color: #06281B !important; font-weight: 700; font-size: 19px; }
+.ledger.tool-page .tk-drop button:hover { background: #D8F1E1 !important; }
+.ledger.tool-page .tk-drop button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ledger.tool-page.is-dragging .tk-drop, .ledger.tool-page .tk-drop.border-workspace-accent { outline: 3px dashed #fff; outline-offset: -12px; }
+
+.ledger.tool-page .tk-line { min-height: var(--r); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 8px 0; border: 0; border-radius: 0; background: none !important; font-size: 17px; }
+.ledger.tool-page .tk-line.hidden { display: none; }
+.ledger.tool-page .tk-line p, .ledger.tool-page .tk-line span:not(.font-semibold) { font-size: 15px; }
+.ledger.tool-page .tk-line label { min-height: 40px; }
+.ledger.tool-page .tk-line button { font-family: var(--font-sans); font-size: 15px; font-weight: 700; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
+.ledger.tool-page .tk-status { padding: 14px 16px; border: 2px solid var(--green); border-radius: 0; background: var(--paper); color: var(--ink); text-align: left; font-family: var(--font-sans); font-size: 17px; }
+
+/* Totals sit on one line above the rows they add up */
+.ledger.tool-page .tk-stats { display: flex; flex-wrap: wrap; gap: 0 48px; padding: 8px 0; }
+.ledger.tool-page .tk-stats > div { display: flex; align-items: baseline; gap: 12px; min-height: 40px; padding: 0; border: 0; background: none !important; text-align: left; }
+.ledger.tool-page .tk-stats > div > div { font-size: 17px; line-height: 40px; font-family: var(--font-sans); color: var(--ink) !important; }
+.ledger.tool-page .tk-stats > div > div + div { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.ledger.tool-page .tk-preview { max-height: calc(var(--r) * 11); margin-inline: 0 !important; border: 0; border-radius: 0; background: none; }
+.ledger.tool-page .tk-preview > div:first-child { padding: 0 12px; min-height: var(--r); background: var(--green) !important; color: var(--on-green); border: 0; }
+.ledger.tool-page .tk-preview > div:first-child span { font-size: 16px; color: inherit; font-family: var(--font-sans); }
+.tool-page table.tk-rows { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tool-page table.tk-rows :is(th, td) { height: 40px; padding: 6px 12px; border: 0; }
+.tool-page table.tk-rows th:not(.text-right) { text-align: left; }
+.tool-page table.tk-rows th { background: var(--paper); font: 700 15px var(--font-sans); color: var(--ink); box-shadow: inset 0 -2px 0 var(--perf); }
+.tool-page table.tk-rows td { font-family: var(--ledger-mono); font-stretch: 80%; font-size: 14px; color: var(--ink); }
+.tool-page table.tk-rows td:nth-child(2) { max-width: 0; width: 45%; font-family: var(--font-sans); font-size: 16px; }
+.tool-page table.tk-rows td:is(.text-amber-400, .text-emerald-400) { color: var(--ink) !important; }
+.tool-page table.tk-rows tbody { border: 0; }
+.tool-page table.tk-rows tbody tr { border: 0; background: var(--paper); }
+.tool-page table.tk-rows tbody tr:nth-child(odd) { background: var(--bar); }
+.tool-page table.tk-rows td[colspan] { max-width: none; width: auto; height: auto; padding: 28px 12px; font: 400 17px/26px var(--font-sans); }
+
+.ledger.tool-page .tk-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; }
+.ledger.tool-page .tk-actions.hidden { display: none; }
+.ledger.tool-page .tk-actions button { flex: none; margin: 0; min-height: 56px; padding: 0 28px; border-radius: 4px; font-family: var(--font-sans); font-size: 18px; font-weight: 700; box-shadow: none; }
+.ledger.tool-page .tk-actions button:first-child { background: var(--green); color: var(--on-green) !important; }
+.ledger.tool-page .tk-actions button:first-child:hover { background: var(--ink); color: var(--paper) !important; }
+.ledger.tool-page .tk-actions button + button { border: 1.5px solid var(--ink) !important; background: var(--paper) !important; }
+.ledger.tool-page .tk-actions button + button:hover { background: var(--ink) !important; color: var(--paper); }
+
+.ledger.tool-page table.tk-rows td button { min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 16px var(--font-sans); }
+.ledger.tool-page table.tk-rows td button:hover { background: var(--ink); color: var(--paper); }
+
+/* Totals and downloads first, so both are on screen before a long list */
+.tool-page [id$="_resultsContainer"]:not(.hidden) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; padding-top: 12px; }
+.tool-page [id$="_resultsContainer"] > * { margin: 0; }
+.tool-page [id$="_resultsContainer"] > .tk-preview { grid-column: 1 / -1; order: 3; }
+.tool-page [id$="_resultsContainer"] > .tk-actions { order: 2; padding: 0; }
+/* The scan option only applies while choosing a file */
+.tool-page #tool-container:has([id$="_fileDetails"]:not(.hidden)) .tk-line:has([id$="_chkOcr"]) { display: none; }
+
+/* What comes out, shown until a file is loaded */
+.tool-page main:has([id$="_fileDetails"]:not(.hidden)) #toolExample { display: none; }
+.tool-page #toolExample { padding-top: 24px; }
+.tool-page #toolExample caption { text-align: left; min-height: var(--r); line-height: 24px; padding: 12px; font-size: 16px; }
+
+.tool-page .partner { background: var(--paper); border-block: 2px dashed var(--perf); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) auto; align-items: center; gap: 12px 24px; padding-block: 20px; font-size: 16px; line-height: 24px; }
+.tool-page .partner strong { font-size: 18px; }
+.tool-page .partner small { display: block; font-size: 14px; color: var(--soft); }
+
+/* Guide below the tool: headings in the first column, text in the second */
+.ledger.tool-page article { background: var(--paper); font-size: 17px; line-height: 27px; color: var(--ink); padding-block: 24px 48px; }
+.ledger.tool-page article :is(p, li, td, th, a) { font-size: inherit; line-height: inherit; color: inherit; }
+.ledger.tool-page article > div:not([data-enriched]), .ledger.tool-page article [data-enriched] > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); column-gap: 24px; margin: 0; padding: 36px 0; border-top: 1.5px solid var(--perf); }
+.ledger.tool-page article > div:first-child { border-top: 0; }
+.ledger.tool-page article [data-enriched] { margin: 0; padding: 0; border: 0; }
+.ledger.tool-page article > div:not([data-enriched]) > *, .ledger.tool-page article [data-enriched] > div > * { grid-column: 2; margin-block: 0 16px; max-width: 70ch; }
+.ledger.tool-page article > div:not([data-enriched]) > :last-child, .ledger.tool-page article [data-enriched] > div > :last-child { margin-bottom: 0; }
+.ledger.tool-page article > div:not([data-enriched]) > :is(h2, h3), .ledger.tool-page article [data-enriched] > div > :is(h2, h3) { grid-column: 1; grid-row: 1 / span 12; margin: 0; padding-right: 24px; font-size: 26px; line-height: 32px; font-weight: 800; font-stretch: 108%; letter-spacing: -.02em; color: var(--ink); }
+.ledger.tool-page article strong { color: inherit; }
+.ledger.tool-page article :is(ol, ul, div, p).text-sm, .ledger.tool-page article :is(ul, div, p).text-xs { font-size: inherit; line-height: inherit; color: inherit; }
+.ledger.tool-page article code { background: none !important; color: inherit !important; font-family: var(--ledger-mono); font-stretch: 80%; font-size: .85em; }
+/* The old theme's navy headings and grey rules */
+.ledger.tool-page article :is(h2, h3, h4, strong, .text-white) { color: var(--ink) !important; }
+.ledger.tool-page article > div, .ledger.tool-page article [data-enriched] > div { border-color: var(--perf) !important; }
+.ledger.tool-page article > div > .rounded-xl { padding-top: 0; }
+/* Boxes become ruled entries */
+.ledger.tool-page article .rounded-xl:not(table) { padding: 16px 0; border: 0; border-radius: 0; background: none !important; color: inherit; }
+.ledger.tool-page article :is(.grid, .space-y-3) > .rounded-xl { border-top: 1.5px solid var(--perf) !important; margin: 0; }
+.ledger.tool-page article :is(.grid, .space-y-3) > .rounded-xl:first-child { border-top: 0 !important; padding-top: 0; }
+.ledger.tool-page article .grid { display: block; }
+.ledger.tool-page article :is(h3, h4).text-sm { font-size: 18px; line-height: 26px; font-weight: 700; margin-bottom: 4px; color: inherit; }
+.ledger.tool-page article ol, .ledger.tool-page article ul { padding-left: 22px; }
+.ledger.tool-page article li + li { margin-top: 10px; }
+.ledger.tool-page article li::marker { font-weight: 700; color: var(--green-ink); }
+.ledger.tool-page article .overflow-x-auto { max-width: none; margin: 0; }
+.ledger.tool-page article table { font-size: 15px; line-height: 22px; border: 0; border-radius: 0; }
+.ledger.tool-page article thead tr { background: var(--green); }
+.ledger.tool-page article thead { background: var(--green) !important; }
+.ledger.tool-page article thead th { color: var(--on-green); font-weight: 700; }
+.ledger.tool-page article tbody tr { border: 0; }
+.ledger.tool-page article tbody tr:nth-child(even) { background: var(--bar); }
+.ledger.tool-page article :is(td, th) { padding: 12px; vertical-align: top; }
+.ledger.tool-page article .flex-wrap { gap: 0 24px; }
+.ledger.tool-page article .flex-wrap a { padding: 8px 0; border: 0; background: none !important; text-decoration: underline; text-underline-offset: 4px; }
+.ledger.tool-page article .flex-wrap a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 1240px) {
+  .ledger.tool-page h1 { font-size: 40px; line-height: 48px; }
+  .tool-page .sub { line-height: 24px; padding-block: 12px; }
+}
+@media (max-width: 760px) {
+  .ledger.tool-page h1 { font-size: clamp(27px, 8.6vw, 40px); }
+  .tool-page .sub { font-size: 17px; min-height: 0; padding-block: 12px 24px; }
+  .tool-page .top .deck-btn { border-color: transparent; background: none; padding: 0; }
+  .ledger.tool-page .tk-drop { grid-template-columns: 1fr; align-content: center; text-align: center; min-height: calc(var(--r) * 4); padding: 16px; }
+  .ledger.tool-page .tk-drop .tk-drop-title { font-size: 23px; line-height: 30px; }
+  .ledger.tool-page .tk-drop button { grid-column: 1; grid-row: auto; margin-top: 14px; }
+  .tool-page #toolExample caption div { max-width: calc(100vw - 2 * var(--gutter) - 40px); }
+  .ledger.tool-page .tk-stats { display: block; }
+  .ledger.tool-page .tk-stats > div { justify-content: space-between; }
+  .tool-page table.tk-rows { min-width: 560px; }
+  .ledger.tool-page .tk-actions button { width: 100%; }
+  .tool-page .partner { grid-template-columns: 1fr; }
+  .tool-page [id$="_resultsContainer"]:not(.hidden) { grid-template-columns: minmax(0, 1fr); }
+  .ledger.tool-page article > div:not([data-enriched]), .ledger.tool-page article [data-enriched] > div { display: block; padding: 28px 0; }
+  .ledger.tool-page article > div:not([data-enriched]) > *, .ledger.tool-page article [data-enriched] > div > * { margin-bottom: 14px; }
+  .ledger.tool-page article > div:not([data-enriched]) > :is(h2, h3), .ledger.tool-page article [data-enriched] > div > :is(h2, h3) { padding: 0; margin-bottom: 12px; font-size: 24px; line-height: 30px; }
+  .ledger.tool-page article table { min-width: 560px; }
+}
