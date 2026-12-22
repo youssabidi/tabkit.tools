@@ -4,6 +4,7 @@
 
 /* Title */
 .ledger.tool-page h1 { font-size: 52px; line-height: 96px; letter-spacing: -.03em; }
+@media (min-width: 1241px) { .ledger.tool-page h1.long { font-size: 48px; } }
 .tool-page .sub { font-size: 19px; }
 
 /* The tool */
@@ -135,5 +136,5 @@
   .ledger.tool-page article > div:not([data-enriched]), .ledger.tool-page article [data-enriched] > div { display: block; padding: 28px 0; }
   .ledger.tool-page article > div:not([data-enriched]) > *, .ledger.tool-page article [data-enriched] > div > * { margin-bottom: 14px; }
   .ledger.tool-page article > div:not([data-enriched]) > :is(h2, h3), .ledger.tool-page article [data-enriched] > div > :is(h2, h3) { padding: 0; margin-bottom: 12px; font-size: 24px; line-height: 30px; }
-  .ledger.tool-page article table { min-width: 560px; }
+  .ledger.tool-page article table:has(th:nth-child(3)) { min-width: 560px; }
 }

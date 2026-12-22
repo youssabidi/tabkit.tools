@@ -9,7 +9,18 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
   // Turns statement text lines into rows. Shared by the digital-text and OCR paths; tested in scripts/test-statement-parser.js.
   parseLines: (lines) => {
     // Dot dates need a year, so an amount like "12.50" is never read as a date.
-    const dateRegex = /\b(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?|\d{1,2}\.\d{1,2}\.\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})\b/i;
+    // Full month names only, so "12 Marks & Spencer" is not a date. A year must not be the start of an amount ("2 Mar 2000.00").
+    const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\b\\.?';
+    const day = '(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?';
+    const year = "(?:,?\\s+(?:19|20)\\d{2}(?![.,']?\\d))?";
+    const dateRegex = new RegExp('\\b(?:' + [
+      '\\d{4}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{1,2}',
+      '\\d{1,2}[\\/\\-]\\d{1,2}(?:[\\/\\-]\\d{2,4})?',
+      '\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}',
+      day + '[\\-\\/]' + month + '(?:[\\-\\/](?:\\d{4}|\\d{2}))?',
+      day + '\\s+' + month + year,
+      month + '\\s+' + day + '\\b' + year
+    ].join('|') + ')(?!\\w)', 'i');
     // 1,234.56 / 1.234,56 / 1'234.56 / 12,50, with optional currency, minus or (parentheses).
     const amountRegex = /\(?-?[$€£]?\s?-?(?:\d{1,3}(?:[,.']\d{3})+|\d+)[.,]\d{2}\)?-?(?!\d)/g;
     const toNumber = (tok) => {
@@ -20,7 +31,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     };
     const near = (a, b) => Math.abs(a - b) < 0.005;
     const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
-    const balanceWords = /\b(opening|closing|previous|starting|beginning|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
+    const balanceWords = /\b(opening|closing|previous|start|starting|beginning|end|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
     const rows = [];
     let prevBalance = null;
     lines.forEach(raw => {
@@ -33,7 +44,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       const amounts = tokens.map(toNumber);
       let description = rest;
       tokens.forEach(t => { description = description.replace(t, ' '); });
-      description = description.replace(/\s+/g, ' ').trim();
+      description = description.replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
 
       let debit = '', credit = '', balance = '';
       if (amounts.length === 1 && balanceWords.test(description)) {

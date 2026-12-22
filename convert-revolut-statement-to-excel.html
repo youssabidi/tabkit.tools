@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Convert Revolut Statement to Excel | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Export Revolut PDF bank statements into structured Excel (.xlsx) and CSV workbooks locally. Private, client-side, zero server tracking." />
+  <meta name="description" content="Convert Revolut PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://tabkit.tools/convert-revolut-statement-to-excel" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Convert Revolut Statement to Excel | TabKit Tools" />
-  <meta property="og:description" content="Export Revolut PDF bank statements into structured Excel (.xlsx) and CSV workbooks locally. Private, client-side, zero server tracking." />
+  <meta property="og:description" content="Convert Revolut PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta property="og:url" content="https://tabkit.tools/convert-revolut-statement-to-excel" />
   <meta property="og:type" content="website" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=4d155b52" />
   <script src="components.js?v=266cc531" defer></script>
   <script src="utils.js?v=a19aa371" defer></script>
-  <script src="registry.js?v=47ad3ebc" defer></script>
+  <script src="registry.js?v=5cd94ee5" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -29,7 +39,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convert Revolut Statement to Excel | TabKit Tools" />
-  <meta name="twitter:description" content="Export Revolut PDF bank statements into structured Excel (.xlsx) and CSV workbooks locally. Private, client-side, zero server tracking." />
+  <meta name="twitter:description" content="Convert Revolut PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 
   <!-- Schema.org Rich Snippet Structured Data -->
@@ -50,7 +60,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Export Revolut PDF bank statements into structured Excel (.xlsx) and CSV workbooks locally. Private, client-side, zero server tracking."
+        "description": "Convert Revolut PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -91,13 +101,13 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Review Multi-Currency Amounts",
-            "text": "Verify Money Out, Money In, Balance, and FX conversion descriptions extracted from each page."
+            "text": "Check the Debit, Credit and Balance columns against the statement, especially on currency exchange lines."
           },
           {
             "@type": "HowToStep",
             "position": 3,
             "name": "Download Clean Ledger Data",
-            "text": "Save the parsed table as CSV or Excel to reconcile EUR, GBP, USD, and card spend categories."
+            "text": "Save the table as CSV or Excel. If the statement covers more than one currency, add a currency column yourself."
           }
         ]
       },
@@ -110,7 +120,7 @@
             "name": "Does the parser handle currency conversions and FX fees?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool captures the completed date, base amount, and descriptions including currency exchange notes, keeping your records accurate across foreign currencies."
+              "text": "Only partly. The date, description, amount and balance are read, but currency symbols are dropped and fees do not get their own column. A line with three or more amounts can put them in the wrong columns, so check exchange lines by hand."
             }
           },
           {
@@ -118,7 +128,7 @@
             "name": "Does it support Revolut Pro and Freelancer statements?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Revolut Pro statements generated by independent contractors and freelancers parse into clean date, client payment, and fee columns."
+              "text": "Yes, if each transaction has its date and amount on one line. You get Date, Description, Debit, Credit and Balance columns, with no separate fee column. We have not tested every Revolut layout."
             }
           },
           {
@@ -126,7 +136,7 @@
             "name": "Can I import the resulting CSV into budgeting apps?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The CSV output can be loaded directly into personal finance tools like YNAB, Monarch, Copilot, or standard spreadsheet apps like Google Sheets and Apple Numbers."
+              "text": "Yes, if the app accepts CSV files. You may need to match the columns or change the date format first. The CSV also opens in Google Sheets and Apple Numbers."
             }
           }
         ]
@@ -135,35 +145,46 @@
   }
   </script>
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <tool-header tool-name="bank-statement-to-excel"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Convert Revolut Bank Statement to Excel</h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">
-        Extract multi-currency transactions from Revolut personal and business PDF statements into structured Microsoft Excel (<code class="text-workspace-accent font-mono">.xlsx</code>) and CSV workbooks locally.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Convert Revolut Bank Statement to Excel</h1>
+        <p class="sub">Get the transactions out of Revolut personal and business PDFs and into Excel (.xlsx) or CSV.</p>
+      </div>
     </div>
 
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[320px] sm:min-h-[460px] flex flex-col">
-      <div id="tool-container" class="flex-1 w-full relative"></div>
+    <div class="workspace in">
+      <div id="tool-container"></div>
+      <div id="toolExample" class="overflow-x-auto">
+        <table class="tk-rows">
+          <caption><div><span class="note">Example</span> of what you get. Load a statement to see your own rows.</div></caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Credit</th><th scope="col" class="text-right">Balance</th></tr></thead>
+          <tbody>
+            <tr><td>02/03/2026</td><td>Office supplies</td><td class="text-right">64.20</td><td class="text-right">-</td><td class="text-right">4,935.80</td></tr>
+            <tr><td>05/03/2026</td><td>Client payment</td><td class="text-right">-</td><td class="text-right">1,250.00</td><td class="text-right">6,185.80</td></tr>
+            <tr><td>09/03/2026</td><td>Phone bill</td><td class="text-right">45.00</td><td class="text-right">-</td><td class="text-right">6,140.80</td></tr>
+            <tr><td>12/03/2026</td><td>Train tickets</td><td class="text-right">38.50</td><td class="text-right">-</td><td class="text-right">6,102.30</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- SEO Educational Content -->
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <article class="in">
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Convert Revolut PDF Statements into Clean Spreadsheets</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do I convert a Revolut statement to Excel without compromising data privacy?</strong>
-          You can convert your Revolut multi-currency statements using TabKit Tools directly in your web browser. The converter detects completed dates, transaction notes, currency symbols, fees, and balances, compiling them into a clean <code class="text-workspace-accent font-mono">.xlsx</code> spreadsheet with zero external network transmission.
+          You can convert your Revolut statements in your web browser using TabKit Tools. The converter finds the lines with a date and an amount and puts the date, description, money out, money in and balance into an <code class="text-workspace-accent font-mono">.xlsx</code> spreadsheet, without uploading the statement.
         </div>
         <p>
           Revolut generates sleek PDF account statements that summarize multi-currency balances, FX conversions, card spend, and ATM withdrawals. While these PDFs look great on mobile screens, importing them into accounting software or budgeting spreadsheets often requires manual data entry.
         </p>
         <p class="mt-3">
-          TabKit Tools automates the entire tabular extraction process. The coordinates of dates, exchange notes, paid-out amounts, and received amounts are grouped into separate columns, ready for pivot tables, tax filings, and company expense reporting.
+          TabKit Tools does most of that typing for you. Dates, descriptions, money out and money in go into separate columns, which you can use for pivot tables, tax records, and expense reports.
         </p>
       </div>
 
@@ -172,8 +193,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Convert Revolut PDF Statements to Excel</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your Revolut Statement PDF:</strong> Open a Personal or Revolut Business multi-currency PDF statement locally in the converter.</li>
-          <li><strong class="text-workspace-text">Review Multi-Currency Amounts:</strong> Verify Money Out, Money In, Balance, and FX conversion descriptions extracted from each page.</li>
-          <li><strong class="text-workspace-text">Download Clean Ledger Data:</strong> Save the parsed table as CSV or Excel to reconcile EUR, GBP, USD, and card spend categories.</li>
+          <li><strong class="text-workspace-text">Review Multi-Currency Amounts:</strong> Check the Debit, Credit and Balance columns against the statement, especially on currency exchange lines.</li>
+          <li><strong class="text-workspace-text">Download Clean Ledger Data:</strong> Save the table as CSV or Excel. If the statement covers more than one currency, add a currency column yourself.</li>
         </ol>
       </div>
 
@@ -182,8 +203,8 @@
         <p>Revolut statements frequently mix base-currency balances, card FX rates, and Pocket/Vault internal transfers inside a single chronological ledger.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Internal Vault Transfers:</strong> Filter out "To Pocket" or "From Vault" entries if calculating true external revenue or deductible business expenses.</li>
-          <li><strong class="text-workspace-text">Embedded FX Rate Lines:</strong> Card purchases abroad often include original currency and exchange rate sub-lines beneath the merchant title.</li>
-          <li><strong class="text-workspace-text">EU vs. US Number Formats:</strong> Confirm decimal separators match your Excel regional settings when opening EUR statements.</li>
+          <li><strong class="text-workspace-text">Embedded FX Rate Lines:</strong> Card purchases abroad can show the original currency and exchange rate on lines below the merchant name. Those extra lines are left out.</li>
+          <li><strong class="text-workspace-text">EU vs. US Number Formats:</strong> The converter reads both 1,234.56 and 1.234,56. The CSV always uses a decimal point, so check it opens correctly if your Excel expects a comma.</li>
         </ul>
       </div>
 
@@ -192,85 +213,87 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the parser handle currency conversions and FX fees?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The tool captures the completed date, base amount, and descriptions including currency exchange notes, keeping your records accurate across foreign currencies.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Only partly. The date, description, amount and balance are read, but currency symbols are dropped and fees do not get their own column. A line with three or more amounts can put them in the wrong columns, so check exchange lines by hand.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does it support Revolut Pro and Freelancer statements?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Revolut Pro statements generated by independent contractors and freelancers parse into clean date, client payment, and fee columns.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, if each transaction has its date and amount on one line. You get Date, Description, Debit, Credit and Balance columns, with no separate fee column. We have not tested every Revolut layout.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I import the resulting CSV into budgeting apps?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The CSV output can be loaded directly into personal finance tools like YNAB, Monarch, Copilot, or standard spreadsheet apps like Google Sheets and Apple Numbers.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, if the app accepts CSV files. You may need to match the columns or change the date format first. The CSV also opens in Google Sheets and Apple Numbers.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- What the Converter Does, in Detail -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
+            How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds both a date and an amount, and skips lines that do not.
           </p>
         </div>
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Common Uses</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Revolut Multi-Currency Balance & FX Reconciliation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">International businesses and freelancers convert Revolut Business and Personal statements into Excel, extracting transactions across EUR, GBP, USD, and other currencies with exchange rate data.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Business & Personal Account Records</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">Businesses and freelancers convert Revolut Business and Personal statements into Excel to compare the transactions with their own records. One statement per currency is easiest to check.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Crypto, Stock & Investment Portfolio Auditing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Investors convert Revolut crypto and stock trading statement PDFs into spreadsheets for capital gains tax calculations and portfolio tracking.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-2">Travel & Card Spending</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">Travelers list their card payments in a spreadsheet to sort them by merchant, share costs, or fill in an expense claim. Crypto and stock statements have different columns, and this converter is not made for them.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Border Contractor & Freelancer Invoicing Audits</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Remote contractors verify international client payments, FX conversion fees, and transfer times directly in Excel.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Contractors compare the client payments on their statement with the invoices they sent, using filters in Excel.</p>
             </div>
           </div>
         </div>
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What to Expect from Each Statement</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
+                  <th class="p-3">Part</th>
+                  <th class="p-3">What you get</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-workspace-border text-workspace-muted">
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Multi-Currency Handling</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves distinct currency symbols and FX exchange rates</td>
-                  <td class="p-3">Conflates multiple currencies into a single column</td>
+                  <td class="p-3 font-semibold text-workspace-text">Currencies</td>
+                  <td class="p-3">Reads the amounts; the $, € and £ symbols are not kept, so note the currency yourself</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Revolut Fee Breakdown</td>
-                  <td class="p-3 text-workspace-accent font-medium">Separates raw transaction amounts from Revolut transfer fees</td>
-                  <td class="p-3">Merges fees into gross amount causing discrepancy</td>
+                  <td class="p-3 font-semibold text-workspace-text">Fees</td>
+                  <td class="p-3">No separate fee column</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">International financial records remain strictly local in browser</td>
-                  <td class="p-3">Uploaded to third-party conversion servers</td>
+                  <td class="p-3 font-semibold text-workspace-text">Dates</td>
+                  <td class="p-3">Kept as printed, including dates such as 2 Mar 2026; there is no separate time column</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Date & Time Precision</td>
-                  <td class="p-3 text-workspace-accent font-medium">Extracts exact timestamps down to hours and minutes</td>
-                  <td class="p-3">Truncates timestamps to dates only</td>
+                  <td class="p-3 font-semibold text-workspace-text">Money in and out</td>
+                  <td class="p-3">Withdrawals go in the Debit column and deposits in the Credit column, both as positive numbers</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Modern Layout Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Optimized for modern Revolut digital PDF statement designs</td>
-                  <td class="p-3">Fails on Revolut's multi-column app export layout</td>
+                  <td class="p-3 font-semibold text-workspace-text">Scanned pages</td>
+                  <td class="p-3">Pages without readable text are read as images (OCR) in your browser; check those rows closely</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">Privacy</td>
+                  <td class="p-3">Your statement is read in your browser and is not uploaded</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">Downloads</td>
+                  <td class="p-3">Excel (.xlsx) or CSV with Date, Description, Debit, Credit and Balance columns; amounts are plain numbers without a currency symbol</td>
                 </tr>
               </tbody>
             </table>
@@ -279,19 +302,19 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Problems and What to Check</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Multi-Currency Pocket Column Collisions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Revolut statements often list transactions from different currency pockets (EUR, GBP, USD) in a single document. Naively summing amounts without grouping by currency produces meaningless financial totals. TabKit preserves currency codes alongside amounts.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Several Currencies in One Statement</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a PDF covers more than one currency, all the amounts go into the same columns without their symbols. Adding them up would mix currencies. Convert one currency statement at a time, or add a currency column before you total anything.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Embedded Currency Exchange (FX) Row Structure</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Revolut records currency exchanges as dual-line transactions showing both the sold amount and bought amount. Parsers must link these paired legs to prevent artificial doubling of transaction volumes.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Currency Exchange Lines</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">An exchange can show both the amount sold and the amount bought. The converter does not link the two sides, and a line with several amounts can be read wrongly. Check each exchange against the PDF.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Pending vs Completed Transaction Distinctions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Revolut statements sometimes list pending card pre-authorizations alongside completed transactions. Always verify transaction status flags to avoid recording unsettled authorizations.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Pending Payments</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">If the statement lists pending payments with a date and an amount, they become rows like any other, and nothing marks them as pending. Remove them if you only want completed transactions.</p>
             </div>
           </div>
         </div>
@@ -300,11 +323,11 @@
       <div class="border-t border-workspace-border pt-8">
         <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other Bank Statement Presets & Financial Utilities</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser &rarr;</a>
-          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank &rarr;</a>
-          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank &rarr;</a>
-          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice Generator &rarr;</a>
-          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Shortcuts &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser</a>
+          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank</a>
+          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank</a>
+          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice Generator</a>
+          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Shortcuts</a>
         </div>
       </div>
     </article>

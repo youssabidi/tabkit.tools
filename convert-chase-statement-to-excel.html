@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Convert Chase Statement to Excel | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. 100% private, zero uploads, instant formatting." />
+  <meta name="description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://tabkit.tools/convert-chase-statement-to-excel" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Convert Chase Statement to Excel | TabKit Tools" />
-  <meta property="og:description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. 100% private, zero uploads, instant formatting." />
+  <meta property="og:description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta property="og:url" content="https://tabkit.tools/convert-chase-statement-to-excel" />
   <meta property="og:type" content="website" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=4d155b52" />
   <script src="components.js?v=266cc531" defer></script>
   <script src="utils.js?v=a19aa371" defer></script>
-  <script src="registry.js?v=47ad3ebc" defer></script>
+  <script src="registry.js?v=5cd94ee5" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -29,7 +39,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convert Chase Statement to Excel | TabKit Tools" />
-  <meta name="twitter:description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. 100% private, zero uploads, instant formatting." />
+  <meta name="twitter:description" content="Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 
   <!-- Schema.org Rich Snippet Structured Data -->
@@ -50,7 +60,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. 100% private, zero uploads, instant formatting."
+        "description": "Convert Chase checking and credit card PDF statements to Excel (.xlsx) and CSV in your browser. Free, and your statement is not uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -110,7 +120,7 @@
             "name": "Which Chase accounts are compatible with this converter?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool supports Chase Total Checking, Chase Premier Plus, Chase Secure Banking, Chase Business Complete Banking, and credit cards including Chase Sapphire Preferred, Reserve, Freedom Flex, Freedom Unlimited, and Ink Business."
+              "text": "The converter does not depend on the account type. It reads any Chase checking, savings or credit card PDF where each transaction has its date and amount on one line. We have not tested every Chase layout, so compare the totals with your statement."
             }
           },
           {
@@ -118,7 +128,7 @@
             "name": "Are multiple-page Chase statements supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Multi-page Chase PDF statements are processed seamlessly. The parser scans every page, concatenates all continuous transaction tables, and calculates total debit and credit amounts in the exported spreadsheet."
+              "text": "Yes. The converter reads every page and puts all the transactions in one table, in the order they are printed. Total debits and credits are shown on the page; the downloaded file holds the transactions only."
             }
           },
           {
@@ -126,7 +136,7 @@
             "name": "Can I export the parsed data directly to CSV?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. In addition to native Microsoft Excel (.xlsx) workbooks, you can export your Chase transactions as comma-separated values (CSV) for direct import into budgeting tools like YNAB, Mint, or bookkeeping software."
+              "text": "Yes. In addition to native Microsoft Excel (.xlsx) workbooks, you can export your Chase transactions as comma-separated values (CSV) for budgeting or bookkeeping software that accepts CSV files. You may need to match the columns when you import."
             }
           }
         ]
@@ -135,35 +145,46 @@
   }
   </script>
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <tool-header tool-name="bank-statement-to-excel"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Convert Chase Bank Statement to Excel</h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">
-        Extract transaction tables from JPMorgan Chase checking, savings, and credit card PDF statements into clean Microsoft Excel (<code class="text-workspace-accent font-mono">.xlsx</code>) and CSV spreadsheets in seconds.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Convert Chase Bank Statement to Excel</h1>
+        <p class="sub">Get the transactions out of JPMorgan Chase checking, savings and credit card PDFs and into Excel (.xlsx) or CSV.</p>
+      </div>
     </div>
 
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[320px] sm:min-h-[460px] flex flex-col">
-      <div id="tool-container" class="flex-1 w-full relative"></div>
+    <div class="workspace in">
+      <div id="tool-container"></div>
+      <div id="toolExample" class="overflow-x-auto">
+        <table class="tk-rows">
+          <caption><div><span class="note">Example</span> of what you get. Load a statement to see your own rows.</div></caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Credit</th><th scope="col" class="text-right">Balance</th></tr></thead>
+          <tbody>
+            <tr><td>03/02/2026</td><td>Office supplies</td><td class="text-right">64.20</td><td class="text-right">-</td><td class="text-right">4,935.80</td></tr>
+            <tr><td>03/05/2026</td><td>Client payment</td><td class="text-right">-</td><td class="text-right">1,250.00</td><td class="text-right">6,185.80</td></tr>
+            <tr><td>03/09/2026</td><td>Phone bill</td><td class="text-right">45.00</td><td class="text-right">-</td><td class="text-right">6,140.80</td></tr>
+            <tr><td>03/12/2026</td><td>Train tickets</td><td class="text-right">38.50</td><td class="text-right">-</td><td class="text-right">6,102.30</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- SEO Educational Content -->
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <article class="in">
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">How to Extract Chase Bank Statements into Spreadsheets</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do I convert a Chase PDF statement to Excel without third-party subscriptions?</strong>
-          You can convert Chase bank and credit card statements directly in your web browser using TabKit Tools. The parser reads PDF coordinates locally, segregates deposits from withdrawals, detects calendar dates, and compiles structured transaction rows into an editable <code class="text-workspace-accent font-mono">.xlsx</code> workbook without uploading financial files to any cloud server.
+          You can convert Chase bank and credit card statements directly in your web browser using TabKit Tools. The converter reads the text on each page, finds the lines with a date and an amount, separates deposits from withdrawals, and puts the transactions into an editable <code class="text-workspace-accent font-mono">.xlsx</code> workbook without uploading financial files to any cloud server.
         </div>
         <p>
           JPMorgan Chase issues monthly statements with detailed account summaries, ATM withdrawals, electronic deposits, and card purchases. While these PDF documents protect record integrity, accounting workflows require structured tables for tax filing, QuickBooks import, Xero reconciliation, or custom budget tracking.
         </p>
         <p class="mt-3">
-          Traditional converters charge monthly fees or upload your financial history to unknown cloud backends. TabKit executes 100% client-side via JavaScript and WebAssembly, keeping your account numbers and transaction amounts strictly on your device.
+          Many online converters need you to upload the statement to their servers. TabKit reads it in your browser instead, so your account numbers and transaction amounts are not uploaded.
         </p>
       </div>
 
@@ -182,8 +203,8 @@
         <p>Chase PDFs often separate Deposits and Additions, ATM & Debit Card Withdrawals, and Electronic Withdrawals into distinct sub-tables within a single statement.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Section Headers & Subtotals:</strong> Skip summary balance-forward lines if you only want raw ledger entries imported into a pivot table or cash-flow sheet.</li>
-          <li><strong class="text-workspace-text">MM/DD Date Rollovers:</strong> December-to-January billing cycles use month/day markers per line; confirm the statement year column when sorting multi-month archives.</li>
-          <li><strong class="text-workspace-text">Account Number Exclusion:</strong> Page footers and account masks are excluded from transaction row exports so shared workbooks stay concise.</li>
+          <li><strong class="text-workspace-text">MM/DD Date Rollovers:</strong> December-to-January billing cycles use month/day markers per line; the converter keeps dates as printed and does not add the year, so add it yourself before sorting several months together.</li>
+          <li><strong class="text-workspace-text">Account Number Exclusion:</strong> Page footers and account number lines have no date and amount together, so they are normally left out. Look through the rows before you share the workbook.</li>
         </ul>
       </div>
 
@@ -192,85 +213,83 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Which Chase accounts are compatible with this converter?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">The tool supports Chase Total Checking, Chase Premier Plus, Chase Secure Banking, Chase Business Complete Banking, and credit cards including Chase Sapphire Preferred, Reserve, Freedom Flex, Freedom Unlimited, and Ink Business.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">The converter does not depend on the account type. It reads any Chase checking, savings or credit card PDF where each transaction has its date and amount on one line. We have not tested every Chase layout, so compare the totals with your statement.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are multiple-page Chase statements supported?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Multi-page Chase PDF statements are processed seamlessly. The parser scans every page, concatenates all continuous transaction tables, and calculates total debit and credit amounts in the exported spreadsheet.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The converter reads every page and puts all the transactions in one table, in the order they are printed. Total debits and credits are shown on the page; the downloaded file holds the transactions only.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I export the parsed data directly to CSV?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. In addition to native Microsoft Excel (.xlsx) workbooks, you can export your Chase transactions as comma-separated values (CSV) for direct import into budgeting tools like YNAB, Mint, or bookkeeping software.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. In addition to native Microsoft Excel (.xlsx) workbooks, you can export your Chase transactions as comma-separated values (CSV) for budgeting or bookkeeping software that accepts CSV files. You may need to match the columns when you import.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- What the Converter Does, in Detail -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
+            How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds both a date and an amount, and skips lines that do not.
           </p>
         </div>
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Common Uses</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Chase Business & Personal Account Reconciliation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Cardholders and business managers convert Chase checking, savings, and Chase Ink / Sapphire credit card statements into Excel workbooks, accurately mapping Chase's transaction tables into clean rows.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Cardholders and business managers convert Chase checking, savings, and Chase Ink / Sapphire credit card statements into Excel workbooks, with one row for each transaction, to compare against their own records.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Categorized Expense Audits & Schedule C Tax Filing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Self-employed contractors and business owners extract itemized Chase expenses to classify deductible business expenses for IRS Schedule C tax filings.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Self-employed contractors and business owners list their Chase expenses in a spreadsheet, then mark the deductible ones for Schedule C.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Loan Application Documentation for Chase Customers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Applicants preparing financial dossiers convert multi-month Chase PDF statements into clean spreadsheets for loan officers.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Applicants put several months of Chase statements into spreadsheets to total their income and spending. Lenders usually still want the original PDFs.</p>
             </div>
           </div>
         </div>
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What to Expect from Each Statement</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
+                  <th class="p-3">Part</th>
+                  <th class="p-3">What you get</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-workspace-border text-workspace-muted">
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Chase Table Mapping</td>
-                  <td class="p-3 text-workspace-accent font-medium">Parsed sections: Deposits, Withdrawals, Checks Paid, and Fees</td>
-                  <td class="p-3">Generic parser splitting Chase summary boxes</td>
+                  <td class="p-3 font-semibold text-workspace-text">Chase sections</td>
+                  <td class="p-3">Reads transactions from every section into one table; the section names are not kept</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Date Formatting</td>
-                  <td class="p-3 text-workspace-accent font-medium">Normalizes Chase MM/DD format with automatic statement year binding</td>
-                  <td class="p-3">Leaves dates as ambiguous text strings</td>
+                  <td class="p-3 font-semibold text-workspace-text">Dates</td>
+                  <td class="p-3">Kept as printed, so MM/DD dates have no year</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Account numbers and transaction history remain strictly local in browser</td>
-                  <td class="p-3">Transmitted to third-party conversion servers</td>
+                  <td class="p-3 font-semibold text-workspace-text">Money in and out</td>
+                  <td class="p-3">Withdrawals go in the Debit column and deposits in the Credit column, both as positive numbers</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Standards</td>
-                  <td class="p-3 text-workspace-accent font-medium">Native .xlsx with formatted dates and currency columns</td>
-                  <td class="p-3">Unformatted text output</td>
+                  <td class="p-3 font-semibold text-workspace-text">Scanned pages</td>
+                  <td class="p-3">Pages without readable text are read as images (OCR) in your browser; check those rows closely</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 2 seconds local execution for multi-month Chase statements</td>
-                  <td class="p-3">Cloud queue and upload delay</td>
+                  <td class="p-3 font-semibold text-workspace-text">Privacy</td>
+                  <td class="p-3">Your statement is read in your browser and is not uploaded</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">Downloads</td>
+                  <td class="p-3">Excel (.xlsx) or CSV with Date, Description, Debit, Credit and Balance columns; amounts are plain numbers without a currency symbol</td>
                 </tr>
               </tbody>
             </table>
@@ -279,19 +298,19 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Problems and What to Check</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Chase Year-Boundary Transaction Date Binding</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Chase statements print transaction dates in MM/DD format without the year on individual rows, showing the statement year only on the header cover. Statements spanning December into January require smart year binding to prevent January transactions from being assigned to the previous calendar year.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Dates Without a Year</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">Chase prints transaction dates as MM/DD, without the year. The converter keeps them that way. On a statement that runs from December into January, add the right year to each group before you sort or merge months.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Handling Chase Separate Deposits and Withdrawals Grids</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Chase statements frequently partition deposits and withdrawals into distinct tabular sections on separate pages. Robust extraction requires parsing each section and combining them into a unified chronological register.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Deposits and Withdrawals in Separate Sections</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a line shows a running balance, the converter compares it with the balance on the line before to tell money in from money out. Without a balance it goes by a minus sign, then by words such as deposit, credit, refund or payroll. Anything else is treated as money out, so check those rows.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Checks Paid Table Layout Variations</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Chase checks paid sections often format check numbers, dates, and amounts in a compressed 3-column side-by-side grid. Parsing these requires grid-aware extraction to avoid interleaving check records.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Checks Printed Side by Side</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a statement prints several checks across one line, the converter treats that line as a single transaction, so some checks can be missing or land in the wrong column. Compare the checks paid section with your spreadsheet and fix those rows by hand.</p>
             </div>
           </div>
         </div>
@@ -300,11 +319,11 @@
       <div class="border-t border-workspace-border pt-8">
         <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other Bank Statement Presets & Financial Utilities</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser &rarr;</a>
-          <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America &rarr;</a>
-          <a href="/convert-wells-fargo-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Wells Fargo &rarr;</a>
-          <a href="/convert-revolut-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Revolut &rarr;</a>
-          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice Generator &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser</a>
+          <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America</a>
+          <a href="/convert-wells-fargo-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Wells Fargo</a>
+          <a href="/convert-revolut-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Revolut</a>
+          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice Generator</a>
         </div>
       </div>
     </article>

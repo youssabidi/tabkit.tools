@@ -34,4 +34,27 @@ assert.deepEqual(rows([
   '04/11/2026 Balance brought forward 1,954.80'
 ]).map(r => [r.debit, r.credit, r.balance]), [['', '', 2000], [45.2, '', 1954.8], ['', '', 1954.8]]);
 
-console.log('statement parser: 5 cases OK');
+// Month names, day first or month first, with or without a year. The date is kept as printed.
+assert.deepEqual(rows([
+  '2 Mar Start balance 500.00',
+  '2 Mar TESCO STORES 45.20 454.80',
+  '02 Mar 2026 J SMITH 100.00 554.80',
+  '3rd March 2026 Rent 54.80 500.00',
+  '04-Mar-26 Coffee 5.00 495.00',
+  'Mar 5, 2026 Uber 10.00 485.00',
+  'Sept 6 Lunch 5.00 480.00'
+]).map(r => [r.date, r.description, r.debit, r.credit, r.balance]), [
+  ['2 Mar', 'Start balance', '', '', 500],
+  ['2 Mar', 'TESCO STORES', 45.2, '', 454.8],
+  ['02 Mar 2026', 'J SMITH', '', 100, 554.8],
+  ['3rd March 2026', 'Rent', 54.8, '', 500],
+  ['04-Mar-26', 'Coffee', 5, '', 495],
+  ['Mar 5, 2026', 'Uber', 10, '', 485],
+  ['Sept 6', 'Lunch', 5, '', 480]
+]);
+
+// Look-alikes: a shop name is not a month, and an amount is not a year.
+assert.equal(parse(['12 Marks & Spencer 45.00', 'Unit 40 Mayfair 12.00']).length, 0);
+assert.deepEqual(rows(['2 Mar 2000.00', '02/03/2026 12 MARKET ST 9.99']).map(r => [r.date, r.description, r.debit]), [['2 Mar', '', 2000], ['02/03/2026', '12 MARKET ST', 9.99]]);
+
+console.log('statement parser: 7 cases OK');

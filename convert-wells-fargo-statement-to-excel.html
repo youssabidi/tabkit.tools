@@ -3,21 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Convert Wells Fargo Statement to Excel | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files directly in your browser. Zero server uploads, private client-side parsing." />
+  <meta name="description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files in your browser. Free, and your statement is not uploaded." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://tabkit.tools/convert-wells-fargo-statement-to-excel" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Convert Wells Fargo Statement to Excel | TabKit Tools" />
-  <meta property="og:description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files directly in your browser. Zero server uploads, private client-side parsing." />
+  <meta property="og:description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files in your browser. Free, and your statement is not uploaded." />
   <meta property="og:url" content="https://tabkit.tools/convert-wells-fargo-statement-to-excel" />
   <meta property="og:type" content="website" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=4d155b52" />
   <script src="components.js?v=266cc531" defer></script>
   <script src="utils.js?v=a19aa371" defer></script>
-  <script src="registry.js?v=47ad3ebc" defer></script>
+  <script src="registry.js?v=5cd94ee5" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -29,7 +39,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convert Wells Fargo Statement to Excel | TabKit Tools" />
-  <meta name="twitter:description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files directly in your browser. Zero server uploads, private client-side parsing." />
+  <meta name="twitter:description" content="Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files in your browser. Free, and your statement is not uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 
   <!-- Schema.org Rich Snippet Structured Data -->
@@ -50,7 +60,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files directly in your browser. Zero server uploads, private client-side parsing."
+        "description": "Convert Wells Fargo PDF statements to Excel (.xlsx) and CSV files in your browser. Free, and your statement is not uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -84,7 +94,7 @@
           {
             "@type": "HowToStep",
             "position": 1,
-            "name": "Upload Your Wells Fargo Statement",
+            "name": "Choose Your Wells Fargo Statement",
             "text": "Choose an Everyday Checking, Commercial Checking, or Active Cash PDF statement from your computer."
           },
           {
@@ -110,7 +120,7 @@
             "name": "Does the tool capture check numbers from Wells Fargo statements?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The engine extracts the description string which includes check numbers and merchant details, allowing you to easily sort and filter checks in Excel."
+              "text": "Yes. A check number printed on the same line as the date and amount is kept in the Description column. It does not get a column of its own."
             }
           },
           {
@@ -118,7 +128,7 @@
             "name": "Is there a limit on file size or number of pages?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No arbitrary file limits are imposed. Because processing happens locally using your computer's RAM, multi-page monthly or quarterly statements parse quickly."
+              "text": "The PDF can be up to 50 MB. There is no set page limit, but long statements take longer, especially scanned ones, because each page is read as an image."
             }
           },
           {
@@ -126,7 +136,7 @@
             "name": "Does this support business checking accounts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The parser supports Wells Fargo Initiate, Navigate, and Optimize business checking statements with high transaction counts."
+              "text": "Yes, if each transaction has its date and amount on one line. We have not tested every Wells Fargo business layout, so compare the totals with your statement."
             }
           }
         ]
@@ -135,35 +145,46 @@
   }
   </script>
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <tool-header tool-name="bank-statement-to-excel"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Convert Wells Fargo Statement to Excel</h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">
-        Extract transaction tables from Wells Fargo checking, savings, and credit card PDF statements into clean Microsoft Excel (<code class="text-workspace-accent font-mono">.xlsx</code>) and CSV spreadsheets in seconds.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Convert Wells Fargo Statement to Excel</h1>
+        <p class="sub">Get the transactions out of Wells Fargo checking, savings and credit card PDFs and into Excel (.xlsx) or CSV.</p>
+      </div>
     </div>
 
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[320px] sm:min-h-[460px] flex flex-col">
-      <div id="tool-container" class="flex-1 w-full relative"></div>
+    <div class="workspace in">
+      <div id="tool-container"></div>
+      <div id="toolExample" class="overflow-x-auto">
+        <table class="tk-rows">
+          <caption><div><span class="note">Example</span> of what you get. Load a statement to see your own rows.</div></caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="text-right">Debit</th><th scope="col" class="text-right">Credit</th><th scope="col" class="text-right">Balance</th></tr></thead>
+          <tbody>
+            <tr><td>03/02/2026</td><td>Office supplies</td><td class="text-right">64.20</td><td class="text-right">-</td><td class="text-right">4,935.80</td></tr>
+            <tr><td>03/05/2026</td><td>Client payment</td><td class="text-right">-</td><td class="text-right">1,250.00</td><td class="text-right">6,185.80</td></tr>
+            <tr><td>03/09/2026</td><td>Phone bill</td><td class="text-right">45.00</td><td class="text-right">-</td><td class="text-right">6,140.80</td></tr>
+            <tr><td>03/12/2026</td><td>Train tickets</td><td class="text-right">38.50</td><td class="text-right">-</td><td class="text-right">6,102.30</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- SEO Educational Content -->
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <article class="in">
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Extracting Wells Fargo Transactions Locally</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do I export Wells Fargo PDF statements to Excel safely?</strong>
-          You can convert your Wells Fargo PDF statements directly inside your web browser using TabKit Tools. The system parses PDF text streams, groups deposits and withdrawals into individual columns, and produces a native Excel <code class="text-workspace-accent font-mono">.xlsx</code> workbook with zero data sent across the web.
+          You can convert your Wells Fargo PDF statements directly inside your web browser using TabKit Tools. The converter reads the text of the PDF, puts deposits and withdrawals in separate columns, and creates an Excel <code class="text-workspace-accent font-mono">.xlsx</code> workbook without uploading the statement.
         </div>
         <p>
           Wells Fargo statements contain separate transaction tables for electronic deposits, checks paid, debit card purchases, and recurring monthly fees. Reconciling these activities manually in a spreadsheet is time-consuming and error-prone, especially for businesses with high transaction volumes.
         </p>
         <p class="mt-3">
-          TabKit Tools reads the spatial text layout of your Wells Fargo PDF, identifies dates and descriptions, and places debits and credits into structured columns. Because the parsing engine runs entirely in JavaScript on your computer, your banking credentials and financial history remain 100% confidential.
+          TabKit Tools reads your Wells Fargo PDF line by line, finds the dates, descriptions and amounts, and puts debits and credits in their own columns. This happens in your browser, so the statement is not uploaded, and the converter never asks for your bank login.
         </p>
       </div>
 
@@ -171,7 +192,7 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Convert Wells Fargo Statements to Spreadsheets</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Upload Your Wells Fargo Statement:</strong> Choose an Everyday Checking, Commercial Checking, or Active Cash PDF statement from your computer.</li>
+          <li><strong class="text-workspace-text">Choose Your Wells Fargo Statement:</strong> Choose an Everyday Checking, Commercial Checking, or Active Cash PDF statement from your computer.</li>
           <li><strong class="text-workspace-text">Audit Running Balance & Totals:</strong> Confirm transaction dates, check numbers, and addition/subtraction amounts match your statement period summary.</li>
           <li><strong class="text-workspace-text">Export to CSV or Workbook:</strong> Download ready-to-filter spreadsheet rows for bookkeeping, tax prep, or reimbursement reports.</li>
         </ol>
@@ -181,8 +202,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">Wells Fargo Transaction Table Quirks</h2>
         <p>Wells Fargo combines posting date, check number, description, additions, subtractions, and ending daily balance into dense multi-column layouts.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Separate Additions & Subtractions:</strong> Because inflows and outflows sit in adjacent columns, check column sign alignment before summing net cash movement.</li>
-          <li><strong class="text-workspace-text">Check Reference Numbers:</strong> Cleared check numbers often appear right after the posting date—keep them in a dedicated column when auditing vendor payments.</li>
+          <li><strong class="text-workspace-text">Separate Additions & Subtractions:</strong> Additions go in the Credit column and subtractions in the Debit column. Check a few rows against the statement before you add them up.</li>
+          <li><strong class="text-workspace-text">Check Reference Numbers:</strong> A check number printed after the date stays at the start of the description. Move it to its own column in Excel if you need to sort by it.</li>
           <li><strong class="text-workspace-text">Fee Rebate Lines:</strong> Monthly service fee waivers appear as offsetting credits; group by description to verify net bank charges.</li>
         </ul>
       </div>
@@ -192,85 +213,87 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the tool capture check numbers from Wells Fargo statements?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The engine extracts the description string which includes check numbers and merchant details, allowing you to easily sort and filter checks in Excel.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. A check number printed on the same line as the date and amount is kept in the Description column. It does not get a column of its own.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is there a limit on file size or number of pages?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No arbitrary file limits are imposed. Because processing happens locally using your computer's RAM, multi-page monthly or quarterly statements parse quickly.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">The PDF can be up to 50 MB. There is no set page limit, but long statements take longer, especially scanned ones, because each page is read as an image.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this support business checking accounts?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The parser supports Wells Fargo Initiate, Navigate, and Optimize business checking statements with high transaction counts.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, if each transaction has its date and amount on one line. We have not tested every Wells Fargo business layout, so compare the totals with your statement.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- What the Converter Does, in Detail -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
+            How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds both a date and an amount, and skips lines that do not.
           </p>
         </div>
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Common Uses</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Wells Fargo Commercial & Consumer Statement Reconciliation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Accounting professionals convert Wells Fargo statement PDFs into Excel workbooks, accurately capturing transaction dates, check numbers, withdrawal amounts, and daily ending balances.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Accounting professionals convert Wells Fargo statement PDFs into Excel workbooks to compare dates, descriptions, amounts and printed balances with their own records.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Mortgage & SBA Loan Application Processing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Underwriters convert applicant Wells Fargo PDF statements into structured financial datasets for debt-to-income and cash reserve verification.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Applicants and advisers put Wells Fargo statements into a spreadsheet to total income and spending. Lenders usually still want the original PDFs.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Small Business Bookkeeping & Expense Reconciliation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Entrepreneurs convert Wells Fargo debit and credit card statements for easy import into QuickBooks and spreadsheet templates.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Entrepreneurs convert Wells Fargo debit and credit card statements into rows they can sort, categorize, and bring into QuickBooks or a spreadsheet template.</p>
             </div>
           </div>
         </div>
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What to Expect from Each Statement</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
+                  <th class="p-3">Part</th>
+                  <th class="p-3">What you get</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-workspace-border text-workspace-muted">
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Wells Fargo Parsing</td>
-                  <td class="p-3 text-workspace-accent font-medium">Extracts transaction history, check images tables, and balances</td>
-                  <td class="p-3">Fails on Wells Fargo compressed statement headers</td>
+                  <td class="p-3 font-semibold text-workspace-text">Wells Fargo tables</td>
+                  <td class="p-3">Reads every line with a date and an amount into one table</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Check Number Binding</td>
-                  <td class="p-3 text-workspace-accent font-medium">Links check numbers and cleared amounts into clean columns</td>
-                  <td class="p-3">Splits check numbers into separate broken rows</td>
+                  <td class="p-3 font-semibold text-workspace-text">Check numbers</td>
+                  <td class="p-3">Kept in the description, not in a separate column</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Account numbers and sensitive transaction details stay local</td>
-                  <td class="p-3">Transmitted to remote servers with privacy risks</td>
+                  <td class="p-3 font-semibold text-workspace-text">Dates</td>
+                  <td class="p-3">Kept exactly as printed on the statement</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Spreadsheet Output</td>
-                  <td class="p-3 text-workspace-accent font-medium">Outputs formatted Excel (.xlsx) with auto-fitted columns</td>
-                  <td class="p-3">Raw text output requiring manual cleanup</td>
+                  <td class="p-3 font-semibold text-workspace-text">Money in and out</td>
+                  <td class="p-3">Withdrawals go in the Debit column and deposits in the Credit column, both as positive numbers</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Processes multi-page statements in seconds directly in browser</td>
-                  <td class="p-3">15 - 45 second server round-trip latency</td>
+                  <td class="p-3 font-semibold text-workspace-text">Scanned pages</td>
+                  <td class="p-3">Pages without readable text are read as images (OCR) in your browser; check those rows closely</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">Privacy</td>
+                  <td class="p-3">Your statement is read in your browser and is not uploaded</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">Downloads</td>
+                  <td class="p-3">Excel (.xlsx) or CSV with Date, Description, Debit, Credit and Balance columns; amounts are plain numbers without a currency symbol</td>
                 </tr>
               </tbody>
             </table>
@@ -279,19 +302,19 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common Problems and What to Check</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Wells Fargo Check Image Section Interleaving</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Wells Fargo statements frequently append thumbnail images of cleared checks at the end of statements. These image sections contain dates and amounts that can confuse generic text parsers, duplicating transactions. TabKit filters out non-tabular image sections.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Check Images at the End of a Statement</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">Some statements include pictures of cleared checks. If the text beside them shows a date and an amount, those lines can appear as extra rows. The converter does not filter them out, so delete any duplicates before you add up the column.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Daily Ledger Balance vs Transaction Sequence</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Wells Fargo statements feature a "Daily Ledger Balance Summary" grid that lists dates and ending balances separately from transaction rows. Failing to distinguish this table can inject balance rows into transaction registers.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Daily Balance Tables</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">A daily balance summary also lists dates and amounts, so its lines can be read as transactions. Look for rows with little or no description near the end of the table and delete them.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Negative Amount Indicators in Wire Transfers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Wells Fargo formats wire transfer fees and international payments with specific debit abbreviations. Accurate parsing requires identifying transaction type markers to ensure correct sign assignment.</p>
+              <h4 class="text-sm font-semibold text-workspace-text mb-1">Money In or Money Out</h4>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a line shows a running balance, the converter compares it with the balance on the line before to tell money in from money out. Without a balance it goes by a minus sign, then by words such as deposit, credit, refund or payroll. Anything else is treated as money out, so check those rows.</p>
             </div>
           </div>
         </div>
@@ -300,11 +323,11 @@
       <div class="border-t border-workspace-border pt-8">
         <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other Bank Statement Presets & Financial Utilities</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser &rarr;</a>
-          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank &rarr;</a>
-          <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America &rarr;</a>
-          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank &rarr;</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser</a>
+          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank</a>
+          <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America</a>
+          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator</a>
         </div>
       </div>
     </article>
