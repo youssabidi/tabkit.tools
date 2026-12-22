@@ -163,3 +163,41 @@
   .ledger.tool-page .tk-split-editors { grid-template-columns: 1fr; }
   .ledger.tool-page .tk-actions-bar button { width: 100%; }
 }
+
+/* Unified ledger paper/ink skin for standalone & JS-rendered tools that don't yet use tk-* classes */
+.ledger.tool-page .workspace > div.rounded-2xl { max-width: none; margin: 0; padding: 24px 0 0; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
+.ledger.tool-page .workspace :is(.bg-workspace-bg, .bg-workspace-bg\/60, .bg-workspace-bg\/50, .bg-workspace-bg\/40) { background-color: var(--paper) !important; }
+.ledger.tool-page .workspace :is(.bg-workspace-surface, .bg-workspace-surface\/50, .bg-workspace-surface\/60, .bg-workspace-surface\/80) { background-color: var(--bar) !important; }
+.ledger.tool-page .workspace :is(.text-workspace-text, .text-white) { color: var(--ink) !important; }
+.ledger.tool-page .workspace .text-workspace-muted { color: var(--soft) !important; }
+.ledger.tool-page .workspace :is(.border-workspace-border, .border-workspace-borderLight) { border-color: var(--perf) !important; }
+.ledger.tool-page .workspace :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--perf) !important;
+}
+.ledger.tool-page .workspace :is(input, select, textarea):focus {
+  outline: 2px solid var(--green) !important;
+  outline-offset: -1px;
+  border-color: var(--green) !important;
+}
+.ledger.tool-page .workspace .bg-workspace-accent {
+  background-color: var(--green) !important;
+  color: var(--on-green) !important;
+  border-color: var(--green) !important;
+  box-shadow: none !important;
+}
+.ledger.tool-page .workspace .bg-workspace-accent:hover:not(:disabled) {
+  background-color: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: var(--ink) !important;
+}
+.ledger.tool-page .workspace .text-workspace-accent { color: var(--green-ink) !important; }
+.ledger.tool-page .workspace :is(button, a[role="button"]) { min-height: 40px; }
+.ledger.tool-page .workspace [id$="_dropzone"] {
+  border: 2px dashed var(--green) !important;
+  background: var(--bar) !important;
+  border-radius: 4px !important;
+  padding: 20px !important;
+}
+.ledger.tool-page .workspace [id$="_dropzone"]:hover { border-color: var(--ink) !important; }

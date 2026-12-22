@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>JSON to CSV &amp; TSV Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side, zero cloud uploads." />
@@ -15,7 +15,17 @@
   <meta property="og:url" content="https://tabkit.tools/json-to-csv" />
   <meta property="og:type" content="website" />
 
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=e969f457" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -129,23 +139,29 @@
   <meta name="twitter:description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <tool-header tool-name="json-to-csv"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">JSON to CSV &amp; TSV Converter</h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">Flatten complex nested JSON objects and arrays into clean, RFC 4180-compliant CSV spreadsheets or TSV tables with Excel-friendly UTF-8 BOM encoding.</p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1 class="long">JSON to CSV &amp; TSV Converter</h1>
+        <p class="sub">Flatten complex nested JSON objects and arrays into clean, RFC 4180-compliant CSV spreadsheets or TSV tables with Excel-friendly UTF-8 BOM encoding.</p>
+      </div>
     </div>
+
+    <div class="workspace in">
 
     <!-- The Tool Card -->
     <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-3xl mx-auto min-h-[320px] sm:min-h-[460px] flex flex-col">
       <div id="tool-container" class="flex-1 w-full relative"></div>
     </div>
 
+    </div>
+
     <!-- Educational Content -->
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Why Converting JSON to Flat CSV is Essential for Data Teams</h2>
         <p>

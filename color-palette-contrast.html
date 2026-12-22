@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>WCAG Color Contrast Checker & Palette Generator | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
   
@@ -16,7 +16,17 @@
   <meta property="og:url" content="https://tabkit.tools/color-palette-contrast" />
   <meta property="og:type" content="website" />
 
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=e969f457" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -135,21 +145,20 @@
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="color-palette-contrast"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <!-- Header -->
-    <div class="mb-8 text-center sm:text-left">
-      <h1 class="text-3xl sm:text-4xl font-semibold text-workspace-text tracking-tight mb-2">
-        Color Contrast Checker & Palette Studio
-      </h1>
-      <p class="text-workspace-muted text-sm sm:text-base max-w-2xl">
-        Calculate WCAG 2.1 compliance ratios for foreground and background colors in real time. Features live typography previews, AA/AAA rating badges, and color harmony generators.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1 class="long">Color Contrast Checker & Palette Studio</h1>
+        <p class="sub">Calculate WCAG 2.1 compliance ratios for foreground and background colors in real time. Features live typography previews, AA/AAA rating badges, and color harmony generators.</p>
+      </div>
     </div>
+
+    <div class="workspace in">
 
     <!-- Main Card -->
     <div class="bg-workspace-surface border border-workspace-border rounded-2xl p-6 sm:p-8 shadow-sm space-y-8">
@@ -284,8 +293,9 @@
 
     </div>
 
-    <!-- SEO / Documentation Section -->
-    <article class="mt-12 bg-workspace-surface border border-workspace-border rounded-xl p-6 md:p-8 space-y-6 text-sm text-workspace-muted leading-relaxed">
+    </div>
+
+    <article class="in space-y-6 text-sm text-workspace-muted leading-relaxed">
       <h2 class="text-lg font-semibold text-workspace-text">
         Understanding WCAG 2.1 Color Contrast Standards
       </h2>
