@@ -9,46 +9,44 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
+      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
         </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to JSON</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • 100% Client-Side Privacy</span>
+        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop Excel / CSV file</span>
+        <span class="tk-drop-hint text-xs text-workspace-muted">Read on this device · zero uploads</span>
       </div>
 
       <!-- Settings -->
-      <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-3 gap-2 text-xs font-mono">
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Select Sheet:</label>
-            <select id="${toolId}_sheetSelect" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none disabled:opacity-50">
-              <option value="">No sheet loaded</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Output Format:</label>
-            <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-              <option value="objects" selected>Array of Objects [{...}]</option>
-              <option value="2d">2D Array [[...]]</option>
-              <option value="keyed">Keyed by 1st Column</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Indentation:</label>
-            <select id="${toolId}_indentSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-              <option value="2" selected>2 Spaces</option>
-              <option value="4">4 Spaces</option>
-              <option value="0">Minified (1-line)</option>
-            </select>
-          </div>
+      <div class="tk-controls space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
+        <div class="tk-field">
+          <label for="${toolId}_sheetSelect" class="text-workspace-muted block mb-0.5">Select Sheet:</label>
+          <select id="${toolId}_sheetSelect" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none disabled:opacity-50">
+            <option value="">No sheet loaded</option>
+          </select>
+        </div>
+        <div class="tk-field">
+          <label for="${toolId}_formatSelect" class="text-workspace-muted block mb-0.5">Output Format:</label>
+          <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
+            <option value="objects" selected>Array of Objects [{...}]</option>
+            <option value="2d">2D Array [[...]]</option>
+            <option value="keyed">Keyed by 1st Column</option>
+          </select>
+        </div>
+        <div class="tk-field">
+          <label for="${toolId}_indentSelect" class="text-workspace-muted block mb-0.5">Indentation:</label>
+          <select id="${toolId}_indentSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
+            <option value="2" selected>2 Spaces</option>
+            <option value="4">4 Spaces</option>
+            <option value="0">Minified (1-line)</option>
+          </select>
         </div>
       </div>
 
       <!-- Preview Box -->
-      <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+      <div class="tk-editor flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
+        <div class="tk-editor-head flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">JSON Output Preview</span>
           <button id="${toolId}_btnCopy" disabled class="text-workspace-accent hover:underline disabled:opacity-40">Copy JSON</button>
         </div>
@@ -56,7 +54,7 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select an Excel or CSV file</span>
         <button id="${toolId}_btnDownload" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download .json</button>
       </div>

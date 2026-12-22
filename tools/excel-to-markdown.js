@@ -9,39 +9,37 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
+      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV File</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant Markdown Table Formatting</span>
+        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop Excel / CSV file</span>
+        <span class="tk-drop-hint text-xs text-workspace-muted">Read on this device · instant Markdown table</span>
       </div>
 
       <!-- Settings -->
-      <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Column Alignment:</label>
-            <select id="${toolId}_alignSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-              <option value="left" selected>Left (:---)</option>
-              <option value="center">Center (:---:)</option>
-              <option value="right">Right (---:)</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Formatting Style:</label>
-            <select id="${toolId}_styleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-              <option value="padded" selected>Pretty Padded Columns</option>
-              <option value="compact">Compact (No padding)</option>
-            </select>
-          </div>
+      <div class="tk-controls space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
+        <div class="tk-field">
+          <label for="${toolId}_alignSelect" class="text-workspace-muted block mb-0.5">Column Alignment:</label>
+          <select id="${toolId}_alignSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
+            <option value="left" selected>Left (:---)</option>
+            <option value="center">Center (:---:)</option>
+            <option value="right">Right (---:)</option>
+          </select>
+        </div>
+        <div class="tk-field">
+          <label for="${toolId}_styleSelect" class="text-workspace-muted block mb-0.5">Formatting Style:</label>
+          <select id="${toolId}_styleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
+            <option value="padded" selected>Pretty Padded Columns</option>
+            <option value="compact">Compact (No padding)</option>
+          </select>
         </div>
       </div>
 
       <!-- Markdown Output -->
-      <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+      <div class="tk-editor flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
+        <div class="tk-editor-head flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">Markdown Table Output</span>
           <button id="${toolId}_btnCopy" disabled class="text-workspace-accent hover:underline disabled:opacity-40">Copy Markdown</button>
         </div>
@@ -49,7 +47,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Select an Excel or CSV file</span>
         <button id="${toolId}_btnDownload" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition">Download .md</button>
       </div>

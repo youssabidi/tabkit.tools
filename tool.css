@@ -154,7 +154,12 @@
 .ledger.tool-page .tk-actions-bar button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--green); color: var(--on-green) !important; font: 700 17px var(--font-sans); cursor: pointer; }
 .ledger.tool-page .tk-actions-bar button:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar button:disabled { opacity: .5; cursor: not-allowed; }
+.ledger.tool-page .tk-actions-bar button.tk-btn-secondary { border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink) !important; }
+.ledger.tool-page .tk-actions-bar button.tk-btn-secondary:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar span { font: 500 15px var(--font-sans); color: var(--soft); }
+.ledger.tool-page .tk-split-editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ledger.tool-page .tk-split-editors .tk-editor { margin-top: 0; }
 @media (max-width: 760px) {
+  .ledger.tool-page .tk-split-editors { grid-template-columns: 1fr; }
   .ledger.tool-page .tk-actions-bar button { width: 100%; }
 }
