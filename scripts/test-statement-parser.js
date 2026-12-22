@@ -57,4 +57,44 @@ assert.deepEqual(rows([
 assert.equal(parse(['12 Marks & Spencer 45.00', 'Unit 40 Mayfair 12.00']).length, 0);
 assert.deepEqual(rows(['2 Mar 2000.00', '02/03/2026 12 MARKET ST 9.99']).map(r => [r.date, r.description, r.debit]), [['2 Mar', '', 2000], ['02/03/2026', '12 MARKET ST', 9.99]]);
 
-console.log('statement parser: 7 cases OK');
+// Date printed once a day: undated lines are added when the next balance proves them, with in/out worked out from it.
+const pick = (r) => [r.date, r.description, r.debit, r.credit, r.balance];
+assert.deepEqual(rows([
+  '2 Mar Start balance 500.00',
+  '2 Mar Card TESCO 45.20',
+  'Ref: 8841 On 1 card',
+  'J SMITH 100.00',
+  'Direct debit EE 20.00 534.80',
+  '3 Mar Coffee 4.80 530.00',
+  'Lunch 10.00 520.00',
+  'Balance carried forward 520.00'
+]).map(pick), [
+  ['2 Mar', 'Start balance', '', '', 500],
+  ['2 Mar', 'Card TESCO', 45.2, '', ''],
+  ['2 Mar', 'J SMITH', '', 100, ''],
+  ['2 Mar', 'Direct debit EE', 20, '', 534.8],
+  ['3 Mar', 'Coffee', 4.8, '', 530],
+  ['3 Mar', 'Lunch', 10, '', 520]
+]);
+
+// The same across a page break: totals and repeated balances between pages are not payments.
+assert.deepEqual(rows([
+  '2 Mar Opening balance 100.00', '2 Mar Shop 10.00', 'Balance carried forward 90.00', 'Total payments 10.00',
+  'Balance brought forward 90.00', 'Bakery 5.00 85.00'
+]).map(pick), [['2 Mar', 'Opening balance', '', '', 100], ['2 Mar', 'Shop', 10, '', ''], ['2 Mar', 'Bakery', 5, '', 85]]);
+
+// Undated amounts the balance does not confirm are details, not payments: fees, exchange lines, summaries.
+assert.deepEqual(rows([
+  '2 Mar Opening balance 100.00', '2 Mar Hotel Paris 50.00 50.00', 'Fee: 1.25', 'Rate 1.17 58.50', '3 Mar Taxi 10.00 40.00', 'Overdraft limit 250.00'
+]).map(r => [r.description, r.debit, r.balance]), [['Opening balance', '', 100], ['Hotel Paris', 50, 50], ['Taxi', 10, 40]]);
+
+// No balance at all, or two ways to reach it: nothing is added.
+assert.equal(parse(['2 Mar Shop 10.00', 'Bakery 5.00']).length, 1);
+assert.equal(parse(['2 Mar Opening balance 100.00', '2 Mar Alpha 10.00', 'Beta 10.00', 'Gamma 30.00 130.00']).length, 2);
+
+// A page header's dates are not carried down to the payments; a date on a line of its own is.
+assert.deepEqual(rows([
+  '2 Mar Opening balance 100.00', '2 Mar Shop 10.00 90.00', '31 March 2026', '1 Mar - 31 Mar statement', 'Bakery 5.00 85.00', '4 Mar', 'Taxi 8.00 77.00'
+]).map(r => [r.date, r.description]), [['2 Mar', 'Opening balance'], ['2 Mar', 'Shop'], ['2 Mar', 'Bakery'], ['4 Mar', 'Taxi']]);
+
+console.log('statement parser: 12 cases OK');

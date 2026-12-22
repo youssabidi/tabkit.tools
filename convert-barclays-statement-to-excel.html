@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="tool.css?v=4d155b52" />
   <script src="components.js?v=266cc531" defer></script>
   <script src="utils.js?v=a19aa371" defer></script>
-  <script src="registry.js?v=5cd94ee5" defer></script>
+  <script src="registry.js?v=91455596" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -128,7 +128,7 @@
             "name": "Does it support Barclays Business current accounts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, if each transaction has its date and amount on one line. We have not tested every Barclays business layout, so compare the totals with your statement."
+              "text": "Yes. It works best when each transaction has its date and amount on one line, or a running balance is printed. We have not tested every Barclays business layout, so compare the totals with your statement."
             }
           },
           {
@@ -217,7 +217,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does it support Barclays Business current accounts?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes, if each transaction has its date and amount on one line. We have not tested every Barclays business layout, so compare the totals with your statement.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. It works best when each transaction has its date and amount on one line, or a running balance is printed. We have not tested every Barclays business layout, so compare the totals with your statement.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I import the CSV output into FreeAgent or Xero?</h3>
@@ -232,7 +232,7 @@
         <div>
           <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
-            How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds both a date and an amount, and skips lines that do not.
+            How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds a date and an amount. A payment line without its own date is added only when the running balance confirms it.
           </p>
         </div>
 
@@ -302,7 +302,7 @@
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Several Transactions Under One Date</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">If a statement prints the date once and lists several transactions below it, only the line that shows the date is read. The others have no date of their own and are skipped. Compare the number of transactions and the totals with your PDF, and add any that are missing.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a statement prints the date once and lists several transactions below it, the converter gives them that same date, but only when the next printed balance adds up. If it does not add up, or no balance is printed, those lines are left out. Compare the totals with your PDF and add any that are missing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Day and Month Order</h4>

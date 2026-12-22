@@ -29,47 +29,102 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       const value = Number(digits.slice(0, -3).replace(/[.,']/g, '') + '.' + digits.slice(-2));
       return neg ? -value : value;
     };
-    const near = (a, b) => Math.abs(a - b) < 0.005;
     const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
     const balanceWords = /\b(opening|closing|previous|start|starting|beginning|end|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
     const rows = [];
     let prevBalance = null;
+    let lastDate = '';
+    // "2 Mar" and "31 March 2026" are different styles, so a page header does not change the date for the lines below it.
+    const style = (d) => d.replace(/\d{4}/, 'Y').replace(/\d+/g, '9').replace(/[a-z]+\.?/gi, 'a');
+    // Rows since the last printed balance. A line without its own date (statements that print the date once a day)
+    // is kept only when the next balance proves it belongs; otherwise it is dropped.
+    let pending = [];
+    // Balance on an undated line that did not add up: a second starting point, so one odd line does not spoil the rest.
+    let spare = null;
+    const file = (row, isDebit) => { row.debit = isDebit ? row.amount : ''; row.credit = isDebit ? '' : row.amount; };
+    const cents = (n) => Math.round(n * 100);
+    const settle = (balance) => settleFrom(prevBalance, pending, balance) || (!!spare && settleFrom(spare.balance, pending.slice(spare.from), balance));
+    const settleFrom = (start, group, balance) => {
+      if (start === null || !group.length) return false;
+      const target = cents(balance) - cents(start);
+      const dated = group.filter(r => !r.undated);
+      const sets = dated.length && dated.length < group.length ? [dated, group] : [group];
+      const accept = (set, isDebit) => { set.forEach((r, i) => { file(r, isDebit(r, i)); r.undated = false; }); return true; };
+      for (const set of sets) {
+        if (set.reduce((sum, r) => sum + (r.guess ? -1 : 1) * cents(r.amount), 0) === target) return accept(set, r => r.guess);
+      }
+      // One undated line may be a detail such as a fee note: leave it out if that alone makes the sum right.
+      const without = group.filter(r => r.undated).map(r => group.filter(x => x !== r))
+        .filter(set => set.length && set.reduce((sum, r) => sum + (r.guess ? -1 : 1) * cents(r.amount), 0) === target);
+      if (without.length === 1) return accept(without[0], r => r.guess);
+      for (const set of sets) {
+        if (set.length > 10) continue;
+        // Try every in/out combination; use it only when exactly one gives the printed balance.
+        const hits = [];
+        for (let mask = 0; mask < (1 << set.length) && hits.length < 2; mask++) {
+          if (set.some((r, i) => r.signed && !(mask & (1 << i)))) continue;
+          if (set.reduce((sum, r, i) => sum + (mask & (1 << i) ? -1 : 1) * cents(r.amount), 0) === target) hits.push(mask);
+        }
+        if (hits.length === 1) return accept(set, (r, i) => !!(hits[0] & (1 << i)));
+      }
+      return false;
+    };
     lines.forEach(raw => {
       const line = String(raw || '').trim();
       const dateMatch = line.match(dateRegex);
-      if (!dateMatch) return;
-      const rest = line.replace(dateMatch[0], ' ');
+      if (!dateMatch && !lastDate && !balanceWords.test(line)) return;
+      const rest = dateMatch ? line.replace(dateMatch[0], ' ') : line;
       const tokens = rest.match(amountRegex);
+      if (dateMatch && (tokens || (dateMatch.index === 0 && !dateRegex.test(rest) && (!rows.length || style(dateMatch[0]) === style(rows[0].date))))) lastDate = dateMatch[0];
       if (!tokens) return;
       const amounts = tokens.map(toNumber);
       let description = rest;
       tokens.forEach(t => { description = description.replace(t, ' '); });
       description = description.replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
+      const row = { date: lastDate, description, debit: '', credit: '', balance: '', undated: !dateMatch };
 
-      let debit = '', credit = '', balance = '';
       if (amounts.length === 1 && balanceWords.test(description)) {
         // "Opening balance 2,000.00" is a balance, not a payment; it also seeds the running-balance check.
-        balance = amounts[0];
-      } else if (amounts.length >= 3) {
-        debit = Math.abs(amounts[0]) || '';
-        credit = Math.abs(amounts[1]) || '';
-        balance = amounts[amounts.length - 1];
-      } else {
-        const amount = amounts[0];
-        if (amounts.length === 2) balance = amounts[1];
-        let isDebit;
-        if (amount < 0) isDebit = true;
-        // Statements print withdrawals unsigned, so the running balance decides when we have one.
-        else if (balance !== '' && prevBalance !== null && near(prevBalance - amount, balance)) isDebit = true;
-        else if (balance !== '' && prevBalance !== null && near(prevBalance + amount, balance)) isDebit = false;
-        // shortcut: no balance to check against, so guess from the wording; upgrade to column x-positions if users report misfiled rows.
-        else isDebit = !creditWords.test(description);
-        if (isDebit) debit = Math.abs(amount); else credit = amount;
+        const settled = settle(amounts[0]);
+        if (dateMatch) { row.balance = amounts[0]; rows.push(row); }
+        if (dateMatch || settled || (prevBalance === null && /\b(opening|start|starting|beginning|previous|brought)\b/i.test(description))) {
+          prevBalance = amounts[0];
+          pending = [];
+          spare = null;
+        }
+        return;
       }
-      if (balance !== '') prevBalance = balance;
-      rows.push({ date: dateMatch[0], description, debit, credit, balance });
+      if (amounts.length >= 3) {
+        if (!dateMatch) return;
+        row.debit = Math.abs(amounts[0]) || '';
+        row.credit = Math.abs(amounts[1]) || '';
+        row.balance = prevBalance = amounts[amounts.length - 1];
+        pending = [];
+        spare = null;
+        rows.push(row);
+        return;
+      }
+      if (!dateMatch && (/^(sub)?-?total/i.test(description) || !description)) return;
+      row.amount = Math.abs(amounts[0]);
+      row.signed = amounts[0] < 0;
+      // shortcut: with no balance to check against, guess from the wording; upgrade to column x-positions if users report misfiled rows.
+      row.guess = row.signed || !creditWords.test(description);
+      file(row, row.guess);
+      rows.push(row);
+      pending.push(row);
+      if (amounts.length === 2) {
+        row.balance = amounts[1];
+        const settled = settle(row.balance);
+        if (!settled && dateMatch && prevBalance !== null) {
+          // The rows before it do not add up, but this one may still follow directly from the last balance.
+          const step = cents(row.balance) - cents(prevBalance);
+          if (!row.signed && Math.abs(step) === cents(row.amount)) file(row, step < 0);
+        }
+        if (settled || dateMatch) { prevBalance = row.balance; pending = []; spare = null; }
+        else { pending.pop(); spare = { balance: row.balance, from: pending.length }; }
+      }
     });
-    return rows;
+    return rows.filter(r => !r.undated).map(({ date, description, debit, credit, balance }) => ({ date, description, debit, credit, balance }));
   },
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
