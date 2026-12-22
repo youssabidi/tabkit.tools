@@ -725,3 +725,15 @@ function formatJsonKeepingBigNumbers(text, minify) {
     }
   } catch (_) {}
 })();
+
+// Shared self-hosted pdf.js 4.x loader (T1)
+window.ensurePdfJs = window.ensurePdfJs || async function ensurePdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  const mod = await import('/vendor/pdfjs/pdf.min.mjs');
+  const lib = mod.default || mod;
+  if (lib.GlobalWorkerOptions) {
+    lib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+  }
+  window.pdfjsLib = lib;
+  return lib;
+};
