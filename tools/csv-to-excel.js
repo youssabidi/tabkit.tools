@@ -9,38 +9,36 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
+      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
         <input type="file" id="${toolId}_fileInput" accept=".csv,.tsv,.txt" class="hidden" aria-label="file Input" />
         <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
         </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop CSV / TSV File</span>
-        <span class="text-xs text-workspace-muted">Or paste raw CSV text into the editor below</span>
+        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop CSV / TSV file</span>
+        <span class="tk-drop-hint text-xs text-workspace-muted">Or paste raw CSV text into the editor below</span>
       </div>
 
       <!-- Settings -->
-      <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Sheet Name:</label>
-            <input id="${toolId}_sheetNameInput" type="text" value="Sheet1" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" aria-label="sheet Name Input" />
-          </div>
-          <div>
-            <label class="text-workspace-muted block mb-0.5">Input Delimiter:</label>
-            <select id="${toolId}_delimiterSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-              <option value="auto" selected>Auto-Detect (, or \t or ;)</option>
-              <option value=",">Comma (,)</option>
-              <option value="&#9;">Tab (\t)</option>
-              <option value=";">Semicolon (;)</option>
-              <option value="|">Pipe (|)</option>
-            </select>
-          </div>
+      <div class="tk-controls space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
+        <div class="tk-field">
+          <label for="${toolId}_sheetNameInput" class="text-workspace-muted block mb-0.5">Sheet Name:</label>
+          <input id="${toolId}_sheetNameInput" type="text" value="Sheet1" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" aria-label="sheet Name Input" />
+        </div>
+        <div class="tk-field">
+          <label for="${toolId}_delimiterSelect" class="text-workspace-muted block mb-0.5">Input Delimiter:</label>
+          <select id="${toolId}_delimiterSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
+            <option value="auto" selected>Auto-Detect (, or \t or ;)</option>
+            <option value=",">Comma (,)</option>
+            <option value="&#9;">Tab (\t)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="|">Pipe (|)</option>
+          </select>
         </div>
       </div>
 
       <!-- Input Area -->
-      <div class="flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
-        <div class="flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
+      <div class="tk-editor flex-1 flex flex-col min-h-[140px] bg-workspace-bg border border-workspace-border rounded-xl p-2 font-mono">
+        <div class="tk-editor-head flex items-center justify-between text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           <span id="${toolId}_stats">CSV Data Input</span>
           <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-red-400 transition-colors">Clear</button>
         </div>
@@ -48,7 +46,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Enter CSV data</span>
         <button id="${toolId}_btnDownload" class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 transition shadow-sm">Convert & Download .xlsx</button>
       </div>

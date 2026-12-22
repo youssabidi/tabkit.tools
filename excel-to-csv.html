@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Excel to CSV Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="description" content="Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser. Select sheets, customize delimiters, and export without server uploads." />
@@ -13,10 +13,20 @@
   <meta property="og:description" content="Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser. Select sheets, customize delimiters, and export without server uploads." />
   <meta property="og:url" content="https://tabkit.tools/excel-to-csv" />
   <meta property="og:type" content="website" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <link rel="stylesheet" href="home.css?v=1058bba6" />
+  <link rel="stylesheet" href="tool.css?v=b76c3a5a" />
   <script src="components.js?v=266cc531" defer></script>
   <script src="utils.js?v=a19aa371" defer></script>
-  <script src="registry.js?v=91455596" defer></script>
+  <script src="registry.js?v=69d1d94b" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -132,23 +142,23 @@
   }
   </script>
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <tool-header tool-name="excel-to-csv"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-12">
-    <div class="mb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">Excel to CSV Converter</h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">
-        Convert Microsoft Excel (.xlsx, .xls) workbooks to standardized CSV format in milliseconds. Choose any sheet, customize delimiters (comma, semicolon, tab), and copy or download with total data privacy.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Excel to CSV Converter</h1>
+        <p class="sub">Convert Microsoft Excel (.xlsx, .xls) workbooks to UTF-8 CSV locally in your browser. Pick any sheet and delimiter with zero uploads.</p>
+      </div>
     </div>
 
-    <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 mb-16 max-w-2xl mx-auto min-h-[320px] sm:min-h-[460px] flex flex-col">
-      <div id="tool-container" class="flex-1 w-full relative"></div>
+    <div class="workspace in">
+      <div id="tool-container"></div>
     </div>
 
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Convert Excel (.xlsx) Spreadsheets to Clean CSV</h2>
         <p>
