@@ -46,10 +46,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
         </button>
         <div class="flex items-center gap-1.5 text-xs font-mono">
           <span class="text-workspace-muted">Presets:</span>
-          <button type="button" class="preset-btn px-2 py-0.5 rounded bg-slate-900 text-white border border-slate-700" data-fg="#FFFFFF" data-bg="#0F172A">Dark</button>
-          <button type="button" class="preset-btn px-2 py-0.5 rounded bg-white text-slate-900 border border-slate-300" data-fg="#0F172A" data-bg="#F8FAFC">Light</button>
-          <button type="button" class="preset-btn px-2 py-0.5 rounded bg-indigo-600 text-white" data-fg="#FFFFFF" data-bg="#4F46E5">Indigo</button>
-          <button type="button" class="preset-btn px-2 py-0.5 rounded bg-emerald-900 text-emerald-300 border border-emerald-700" data-fg="#34D399" data-bg="#064E3B">Emerald</button>
+          <button type="button" class="preset-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-workspace-bg text-workspace-text border border-workspace-border" data-fg="#FFFFFF" data-bg="#0F172A"><span aria-hidden="true" class="w-3 h-3 rounded-full border border-workspace-border" style="background:linear-gradient(90deg,#FFFFFF 50%,#0F172A 50%)"></span>Dark</button>
+          <button type="button" class="preset-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-workspace-bg text-workspace-text border border-workspace-border" data-fg="#0F172A" data-bg="#F8FAFC"><span aria-hidden="true" class="w-3 h-3 rounded-full border border-workspace-border" style="background:linear-gradient(90deg,#0F172A 50%,#F8FAFC 50%)"></span>Light</button>
+          <button type="button" class="preset-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-workspace-bg text-workspace-text border border-workspace-border" data-fg="#FFFFFF" data-bg="#4F46E5"><span aria-hidden="true" class="w-3 h-3 rounded-full border border-workspace-border" style="background:linear-gradient(90deg,#FFFFFF 50%,#4F46E5 50%)"></span>Indigo</button>
+          <button type="button" class="preset-btn inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-workspace-bg text-workspace-text border border-workspace-border" data-fg="#34D399" data-bg="#064E3B"><span aria-hidden="true" class="w-3 h-3 rounded-full border border-workspace-border" style="background:linear-gradient(90deg,#34D399 50%,#064E3B 50%)"></span>Emerald</button>
         </div>
       </div>
 
@@ -96,14 +96,14 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
       <!-- Live Interactive Typography & Preview Box -->
       <div id="${toolId}_previewBox" class="p-4 rounded-xl transition-colors duration-150 border space-y-2 shadow-inner" style="background-color: #0F172A; color: #FFFFFF; border-color: rgba(255,255,255,0.15);">
-        <div class="flex items-center justify-between border-b pb-1.5" style="border-color: currentColor; opacity: 0.25;">
+        <div class="flex items-center justify-between border-b pb-1.5" style="border-color: color-mix(in srgb, currentColor 25%, transparent);">
           <span class="text-xs font-semibold">Preview</span>
-          <span class="text-xs opacity-75">16px Bold Headline</span>
+          <span class="text-xs">16px Bold Headline</span>
         </div>
         <h4 class="text-base font-semibold tracking-tight leading-snug">
           The quick brown fox jumps over the lazy dog.
         </h4>
-        <p class="text-xs leading-relaxed opacity-90">
+        <p class="text-xs leading-relaxed">
           Readable copy ensures that text and controls can be perceived by people with visual impairments.
         </p>
         <div class="pt-1 flex items-center gap-2">

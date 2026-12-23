@@ -5,24 +5,24 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
   name: 'Spreadsheet Row Deduplicator',
   category: 'Text & Data',
   standaloneUrl: '/excel-deduplicator',
-  description: 'Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows locally.',
+  description: 'Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Deduplicate</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant In-Browser Cleaning</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your spreadsheet here</div>
+          <p class="tk-drop-hint">Excel or CSV. Read on this device, never uploaded.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Controls & Filter Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
-            <label class="text-workspace-muted block mb-0.5">Deduplicate Based On:</label>
+            <label for="${toolId}_columnSelect" class="text-workspace-muted block mb-0.5">Deduplicate Based On:</label>
             <select id="${toolId}_columnSelect" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none disabled:opacity-50">
               <option value="__ALL__">All Columns (Exact Duplicate Rows)</option>
             </select>
@@ -43,15 +43,15 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       <!-- Stats Summary Banner -->
       <div id="${toolId}_statsBanner" class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
-          <span class="text-xs text-workspace-muted block">TOTAL ROWS</span>
+          <span class="text-xs text-workspace-muted block">Total rows</span>
           <span id="${toolId}_statOriginal" class="font-semibold text-sm text-workspace-text">0</span>
         </div>
         <div>
-          <span class="text-xs text-red-400 block">DUPLICATES REMOVED</span>
+          <span class="text-xs text-red-400 block">Duplicates removed</span>
           <span id="${toolId}_statRemoved" class="font-semibold text-sm text-red-400">0</span>
         </div>
         <div>
-          <span class="text-xs text-emerald-400 block">CLEAN ROWS</span>
+          <span class="text-xs text-emerald-400 block">Clean rows</span>
           <span id="${toolId}_statClean" class="font-semibold text-sm text-emerald-400">0</span>
         </div>
       </div>

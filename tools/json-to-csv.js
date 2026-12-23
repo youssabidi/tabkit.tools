@@ -5,24 +5,24 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
   name: 'JSON to CSV & TSV Converter',
   category: 'Text & Data',
   standaloneUrl: '/json-to-csv',
-  description: 'Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables locally.',
+  description: 'Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop .json File</span>
-        <span class="text-xs text-workspace-muted">Or paste JSON array [{...}] directly into the editor</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your JSON file here</div>
+          <p class="tk-drop-hint">Or paste a JSON array into the box below.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
           <div>
-            <label class="text-workspace-muted block mb-0.5">Delimiter:</label>
+            <label for="${toolId}_delimSelect" class="text-workspace-muted block mb-0.5">Delimiter:</label>
             <select id="${toolId}_delimSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="," selected>Comma (Standard CSV)</option>
               <option value=";">Semicolon (European CSV)</option>
@@ -30,7 +30,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Nested Key Separator:</label>
+            <label for="${toolId}_sepSelect" class="text-workspace-muted block mb-0.5">Nested Key Separator:</label>
             <select id="${toolId}_sepSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="." selected>Dot (e.g. user.profile.name)</option>
               <option value="_">Underscore (e.g. user_profile_name)</option>
@@ -38,7 +38,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Encoding / BOM:</label>
+            <label for="${toolId}_bomSelect" class="text-workspace-muted block mb-0.5">Encoding / BOM:</label>
             <select id="${toolId}_bomSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="bom" selected>UTF-8 with BOM (Excel-Friendly)</option>
               <option value="nobom">Pure UTF-8 (Dev-Friendly)</option>
@@ -53,7 +53,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
           <span id="${toolId}_stats">JSON Input (Array of Objects)</span>
           <button id="${toolId}_btnLoadSample" class="text-workspace-accent hover:underline">Load Sample</button>
         </div>
-        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alex Rivera&quot;, &quot;role&quot;: &quot;Engineer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;Doha&quot; } },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Sarah Chen&quot;, &quot;role&quot;: &quot;Designer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;London&quot; } }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_input" aria-label="JSON input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alex Rivera&quot;, &quot;role&quot;: &quot;Engineer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;Doha&quot; } },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Sarah Chen&quot;, &quot;role&quot;: &quot;Designer&quot;, &quot;contact&quot;: { &quot;city&quot;: &quot;London&quot; } }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->

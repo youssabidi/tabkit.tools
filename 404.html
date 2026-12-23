@@ -3,28 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>404 — Page Not Found | TabKit Tools</title>
   <meta name="robots" content="noindex, follow" />
   <meta name="description" content="The page you requested does not exist. Browse the TabKit workbench of free, private, in-browser tools." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-  <link rel="stylesheet" href="/styles.css?v=33618ad4" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="/home.css?v=8e00d53f" />
 </head>
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col items-center justify-center p-6 text-center">
+<body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
-  <main id="main-content" class="max-w-lg w-full bg-workspace-surface border border-workspace-border rounded-2xl p-8 space-y-5 shadow-xl">
-    <h1 class="text-2xl sm:text-3xl font-semibold text-white">Utility or Page Not Found</h1>
-    <p class="text-sm text-workspace-muted leading-relaxed">
-      The requested route does not exist on TabKit Tools. Return to the local-first workbench to browse all available utilities.
-    </p>
-    <div class="flex items-center justify-center gap-3 pt-2">
-      <a href="/" class="px-5 py-2.5 rounded-xl bg-workspace-accent text-black text-sm font-semibold hover:opacity-90 transition">
-        Open Workbench
-      </a>
-      <a href="/guide" class="px-5 py-2.5 rounded-xl border border-workspace-border text-workspace-text text-sm font-semibold hover:border-workspace-accent transition">
-        User Guide
-      </a>
+  <div class="stripes">
+    <header class="top in">
+      <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
+    </header>
+  </div>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>This page does not exist</h1>
+        <p class="sub">The address may be mistyped, or the page may have moved.</p>
+      </div>
+    </div>
+    <div class="info in">
+      <div class="info-form info-one">
+        <a href="/#allTools" class="btn">See all 60 tools</a>
+        <a href="/faq" class="btn plain">Questions</a>
+        <a href="/contact" class="btn plain">Contact</a>
+      </div>
     </div>
   </main>
 </body>

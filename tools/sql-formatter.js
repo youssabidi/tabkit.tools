@@ -68,7 +68,7 @@ window.TOOLS_REGISTRY['sql-formatter'] = Object.assign(window.TOOLS_REGISTRY['sq
   description: 'Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
-      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="SELECT u.id, u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.total > 100 AND u.status = 'active' ORDER BY o.total DESC LIMIT 10;"></textarea>
+      <textarea id="${toolId}_input" aria-label="SQL query" class="flex-1 w-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="SELECT u.id, u.name, o.total FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.total > 100 AND u.status = 'active' ORDER BY o.total DESC LIMIT 10;"></textarea>
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5">

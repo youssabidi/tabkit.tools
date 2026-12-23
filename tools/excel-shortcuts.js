@@ -44,7 +44,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
           <span class="font-semibold text-workspace-text">Keyboard Shortcut Cheatsheet</span>
           <span id="${toolId}_matchCount" class="text-workspace-muted font-mono text-xs">Showing 25 shortcuts</span>
         </div>
-        <div class="flex-1 overflow-auto p-2">
+        <div class="flex-1 overflow-auto p-2" tabindex="0" role="region" aria-label="Shortcuts">
           <div id="${toolId}_shortcutsList" class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <!-- Dynamically populated -->
           </div>
@@ -57,7 +57,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
           <h3 class="font-semibold text-white text-xs flex items-center gap-1.5">
             Live Modern Formula Sandbox
           </h3>
-          <select id="${toolId}_formulaSelector" class="bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono">
+          <select id="${toolId}_formulaSelector" aria-label="Formula to try" class="bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono">
             <option value="xlookup">XLOOKUP (Modern VLOOKUP replacement)</option>
             <option value="indexmatch">INDEX / MATCH (Two-way matrix lookup)</option>
             <option value="textsplit">TEXTSPLIT (Split text by delimiter)</option>

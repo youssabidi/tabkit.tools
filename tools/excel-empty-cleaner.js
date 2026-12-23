@@ -9,13 +9,13 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop Excel / CSV to Sanitize</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • Instant Phantom Data Purge</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your spreadsheet here</div>
+          <p class="tk-drop-hint">Excel or CSV. Read on this device, never uploaded.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Cleaner Options -->
@@ -37,15 +37,15 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
       <!-- Stats Summary -->
       <div id="${toolId}_statsBanner" class="grid grid-cols-3 gap-2 p-2 rounded-xl bg-workspace-surface border border-workspace-border text-center font-mono">
         <div>
-          <span class="text-xs text-workspace-muted block">EMPTY ROWS REMOVED</span>
+          <span class="text-xs text-workspace-muted block">Empty rows removed</span>
           <span id="${toolId}_statRows" class="font-semibold text-xs text-red-400">0</span>
         </div>
         <div>
-          <span class="text-xs text-workspace-muted block">EMPTY COLS REMOVED</span>
+          <span class="text-xs text-workspace-muted block">Empty columns removed</span>
           <span id="${toolId}_statCols" class="font-semibold text-xs text-red-400">0</span>
         </div>
         <div>
-          <span class="text-xs text-workspace-accent block">CLEAN ROWS KEPT</span>
+          <span class="text-xs text-workspace-accent block">Clean rows kept</span>
           <span id="${toolId}_statKept" class="font-semibold text-xs text-emerald-400">0</span>
         </div>
       </div>

@@ -5,48 +5,50 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
   name: 'PDF Metadata Inspector & Stripper',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-metadata-editor',
-  description: 'View, edit, or completely wipe author, producer, and title metadata from PDF files locally for total privacy.',
+  description: 'View, edit, or completely wipe author, producer, and title metadata from PDF files.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF Document</span>
-        <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your PDF here</div>
+          <p id="${toolId}_pageMeta" class="tk-drop-hint">Read on this device, never uploaded</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- Metadata Fields Grid -->
-      <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border flex-1 flex flex-col min-h-[140px] overflow-y-auto max-h-[160px] pr-1">
+      <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border flex-1 flex flex-col min-h-[140px]">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">Title:</label>
+            <label for="${toolId}_metaTitle" class="text-xs font-mono text-workspace-muted block">Title:</label>
             <input id="${toolId}_metaTitle" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">Author:</label>
+            <label for="${toolId}_metaAuthor" class="text-xs font-mono text-workspace-muted block">Author:</label>
             <input id="${toolId}_metaAuthor" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">Subject:</label>
+            <label for="${toolId}_metaSubject" class="text-xs font-mono text-workspace-muted block">Subject:</label>
             <input id="${toolId}_metaSubject" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">Keywords:</label>
+            <label for="${toolId}_metaKeywords" class="text-xs font-mono text-workspace-muted block">Keywords:</label>
             <input id="${toolId}_metaKeywords" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">Creator Application:</label>
+            <label for="${toolId}_metaCreator" class="text-xs font-mono text-workspace-muted block">Creator Application:</label>
             <input id="${toolId}_metaCreator" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
           <div>
-            <label class="text-xs font-mono text-workspace-muted block">PDF Producer:</label>
+            <label for="${toolId}_metaProducer" class="text-xs font-mono text-workspace-muted block">PDF Producer:</label>
             <input id="${toolId}_metaProducer" type="text" placeholder="Not set" disabled class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs font-mono text-workspace-text focus:outline-none focus:border-workspace-accent disabled:opacity-40" aria-label="Not set" />
           </div>
         </div>

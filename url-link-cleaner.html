@@ -24,11 +24,11 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
-  <link rel="stylesheet" href="home.css?v=1058bba6" />
-  <link rel="stylesheet" href="tool.css?v=e969f457" />
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
+  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -123,7 +123,7 @@
             "name": "Are my links logged or monitored?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Everything executes in client-side JavaScript memory using the browser native URL API. Zero outbound network requests are made."
+              "text": "No. Everything executes in client-side JavaScript memory using the browser native URL API. Your links are never sent anywhere."
             }
           }
         ]
@@ -232,7 +232,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my links logged or monitored?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Everything executes in client-side JavaScript memory using the browser native URL API. Zero outbound network requests are made.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. Everything executes in client-side JavaScript memory using the browser native URL API. Your links are never sent anywhere.</p>
           </div>
         </div>
       </div>
@@ -285,7 +285,7 @@
                 </tr>
                 <tr>
                   <td class="p-3 font-semibold text-workspace-text">Network Requests</td>
-                  <td class="p-3 text-workspace-accent font-medium">Zero outbound HTTP requests (100% offline)</td>
+                  <td class="p-3 text-workspace-accent font-medium">Your links are never sent anywhere</td>
                   <td class="p-3">Sends request to remote redirect service</td>
                 </tr>
                 <tr>
@@ -345,20 +345,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
-      const color = type === 'error' ? 'text-workspace-danger' : 'text-workspace-accent';
-      toast.innerHTML = `<span class="${color}">●</span><span>${message}</span>`;
-      container.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 2400);
-    }
-
     function cleanUrls() {
       const val = document.getElementById('url_input').value;
       if (!val.trim()) {

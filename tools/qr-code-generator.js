@@ -40,7 +40,7 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
     description: 'Generate high-contrast QR codes for links, phone dialer numbers, or plain text.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans">
-        <textarea id="${toolId}_input" rows="2" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none font-mono resize-none" placeholder="Type or paste links, phrases, or a phone number..."></textarea>
+        <textarea id="${toolId}_input" aria-label="Text or link for the QR code" rows="2" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none font-mono resize-none" placeholder="Type or paste links, phrases, or a phone number..."></textarea>
         <div id="${toolId}_telBar" class="hidden flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-workspace-bg border border-workspace-border text-xs font-mono">
           <div class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-workspace-accent"></span>

@@ -13,7 +13,7 @@ let content = `# TabKit Tools — Full Technical Specification for LLMs & AI Age
 
 - **Client-Side Execution (Local V8/SpiderMonkey/JavaScriptCore Engine)**: All file processing, cryptographic hashing, format conversion, and data manipulation execute within client browser memory.
 - **Zero Uploads**: No backend APIs receive file payloads, passwords, tokens, or queries. All operations are verifiable via browser Network DevTools.
-- **Offline Progressive Web App (PWA)**: Standard Service Worker caching enables 100% air-gapped utility execution.
+- **Offline Progressive Web App (PWA)**: A service worker caches each tool once it has been opened, so it keeps working without a connection.
 - **Enterprise Data Sovereignty**: Safe for confidential spreadsheets, personal bank statements, proprietary code, and HIPAA/GDPR sensitive materials.
 
 ---

@@ -43,7 +43,7 @@ window.TOOLS_REGISTRY['sha256-hash-generator'] = Object.assign(window.TOOLS_REGI
     description: 'Generate SHA-256, SHA-384, and SHA-512 hashes instantly.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans">
-        <textarea id="${toolId}_input" oninput="generateHashes('${toolId}')" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Type text to hash..."></textarea>
+        <textarea id="${toolId}_input" aria-label="Text to hash" oninput="generateHashes('${toolId}')" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Type text to hash..."></textarea>
         <div class="space-y-2 flex-1">
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">SHA-256</div>

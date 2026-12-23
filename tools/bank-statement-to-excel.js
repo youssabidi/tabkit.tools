@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
   name: 'PDF Bank Statement to Excel Converter',
   category: 'Documents & PDF',
   standaloneUrl: '/bank-statement-to-excel',
-  description: 'Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.',
+  description: 'Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.',
   // Turns statement text lines into rows. Shared by the digital-text and OCR paths; tested in scripts/test-statement-parser.js.
   parseLines: (lines) => {
     // Dot dates need a year, so an amount like "12.50" is never read as a date.
@@ -127,16 +127,15 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     return rows.filter(r => !r.undated).map(({ date, description, debit, credit, balance }) => ({ date, description, debit, credit, balance }));
   },
   render: (toolId) => `
-    <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
+    <div class="tk-flush flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-5 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-2">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-8 h-8 text-workspace-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-        </svg>
-        <div class="tk-drop-title font-medium text-workspace-text text-sm">Drop your bank statement PDF here</div>
-        <p class="tk-drop-hint text-xs text-workspace-muted">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
-        <button type="button" class="px-4 py-2 rounded-lg bg-workspace-accent text-black font-semibold text-sm">Choose a PDF</button>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div class="tk-drop-title">Drop your bank statement PDF here</div>
+          <p class="tk-drop-hint">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- OCR Toggle Banner -->
@@ -328,7 +327,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
       if (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf')) {
-        alert('Please upload a valid PDF bank statement.');
+        showToast('That is not a PDF. Choose a bank statement in PDF format.', 'error');
         return;
       }
       originalBaseName = file.name.replace(/\.[^/.]+$/, '');
@@ -470,7 +469,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         XLSX.utils.book_append_sheet(wb, ws, 'Transactions');
         XLSX.writeFile(wb, `${originalBaseName}_converted.xlsx`);
       } catch (err) {
-        alert('Failed to generate Excel file: ' + err.message);
+        showToast('The Excel file could not be made: ' + err.message, 'error');
       }
     });
 

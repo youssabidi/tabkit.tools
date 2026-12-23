@@ -8,10 +8,10 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="flex gap-2 items-center">
-        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste <svg aria-hidden="true"> markup here..."></textarea>
+        <textarea id="${toolId}_input" rows="3" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" aria-label="SVG code to optimize" placeholder="Paste SVG code here, starting with &lt;svg"></textarea>
         <!-- Live preview box -->
         <div id="${toolId}_preview" class="w-16 h-16 rounded-xl border border-workspace-border bg-white flex items-center justify-center p-1 overflow-hidden shrink-0 shadow-inner">
-          <span class="text-xs font-mono text-gray-400">Preview</span>
+          <span class="text-xs font-mono text-slate-600">Preview</span>
         </div>
       </div>
 
@@ -25,7 +25,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
       </div>
 
       <div class="flex-1 relative min-h-[90px]">
-        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+        <textarea id="${toolId}_output" aria-label="Optimized SVG" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
       </div>
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
@@ -131,7 +131,7 @@ window.TOOLS_REGISTRY['svg-optimizer'] = Object.assign(window.TOOLS_REGISTRY['sv
       const raw = input.value.trim();
       if (!raw) {
         output.value = '';
-        preview.innerHTML = '<span class="text-xs font-mono text-gray-400">Preview</span>';
+        preview.innerHTML = '<span class="text-xs font-mono text-slate-600">Preview</span>';
         stats.textContent = '0 bytes';
         return;
       }

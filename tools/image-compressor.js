@@ -2,17 +2,19 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY['image-compressor'] || {}, {
   id: 'image-compressor',
-  name: 'Client-Side Image Compressor & WebP',
+  name: 'Image Compressor & WebP',
   category: 'Media & Design',
   standaloneUrl: '/image-compressor',
-  description: 'Batch compress PNG, JPEG, and WebP images locally with dimension scaling and zero server uploads.',
+  description: 'Batch compress PNG, JPEG, and WebP images with dimension scaling.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="image/*" multiple class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Drop Images (Single or Batch)</span>
-        <span class="text-xs text-workspace-muted">PNG, JPG, WebP • 100% Offline Processing</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="image/*" multiple class="hidden" aria-label="Choose images" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your images here</div>
+          <p class="tk-drop-hint">PNG, JPG or WebP. One image or several.</p>
+        </div>
+        <button type="button">Choose images</button>
       </div>
 
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
@@ -20,13 +22,13 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
           <span class="text-workspace-muted">Quality: <strong id="${toolId}_qualityLabel" class="text-workspace-accent">80%</strong></span>
           <div class="flex items-center gap-1.5">
             <span class="text-workspace-muted">Scale:</span>
-            <select id="${toolId}_scale" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-text font-mono focus:outline-none">
+            <select id="${toolId}_scale" aria-label="Scale" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-text font-mono focus:outline-none">
               <option value="1">100% (Original)</option>
               <option value="0.75">75% Size</option>
               <option value="0.5">50% Size</option>
               <option value="0.25">25% Size</option>
             </select>
-            <select id="${toolId}_format" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-accent font-mono focus:outline-none">
+            <select id="${toolId}_format" aria-label="Output format" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-accent font-mono focus:outline-none">
               <option value="image/webp">WebP</option>
               <option value="image/jpeg">JPEG</option>
               <option value="image/png">PNG</option>

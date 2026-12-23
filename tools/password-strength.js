@@ -38,7 +38,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Password Strength & Entropy Meter',
   category: 'Privacy & Security',
   standaloneUrl: '/password-strength',
-  description: 'Evaluate cryptographic password strength, entropy bits, and brute force crack duration locally.',
+  description: 'Evaluate cryptographic password strength, entropy bits, and brute force crack duration.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-4 font-sans text-xs">
       <!-- Input Section -->
@@ -53,7 +53,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
           </span>
         </label>
         <div class="relative flex items-center">
-          <input type="password" id="${toolId}_input" placeholder="Type or paste password..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-3 font-mono text-sm text-workspace-text focus:outline-none focus:border-workspace-accent pr-24" autocomplete="off" spellcheck="false" aria-label="Type or paste password" />
+          <input type="password" id="${toolId}_input" placeholder="Your password" class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-3 font-mono text-sm text-workspace-text focus:outline-none focus:border-workspace-accent pr-36 sm:pr-28" autocomplete="off" spellcheck="false" aria-label="Type or paste password" />
           <div class="absolute right-2.5 flex items-center gap-1">
             <button id="${toolId}_toggleVis" class="p-1.5 rounded hover:bg-workspace-surface text-workspace-muted hover:text-workspace-text" title="Toggle Visibility">
               <svg aria-hidden="true" id="${toolId}_eyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -115,7 +115,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
           <div id="${toolId}_checkLen" class="flex items-center gap-1.5 text-workspace-muted">
             <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>
-            <span>Length $\ge$ 12 characters</span>
+            <span>At least 12 characters</span>
           </div>
           <div id="${toolId}_checkVariety" class="flex items-center gap-1.5 text-workspace-muted">
             <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>

@@ -4,12 +4,12 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
   id: 'cron-expression-generator',
   name: 'Cron Expression Generator & Explainer',
   category: 'Developer & Code',
-  description: 'Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview. 100% offline.',
+  description: 'Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Quick Presets -->
       <div class="flex items-center gap-2">
-        <select id="${toolId}_preset" class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl p-2 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
+        <select id="${toolId}_preset" aria-label="Common schedules" class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl p-2 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
           <option value="">Quick Presets...</option>
           <option value="* * * * *">Every minute (* * * * *)</option>
           <option value="*/5 * * * *">Every 5 minutes (*/5 * * * *)</option>
@@ -27,27 +27,27 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       <!-- 5-Field Cron Inputs -->
       <div class="grid grid-cols-5 gap-1.5 bg-workspace-bg/60 p-2.5 rounded-2xl border border-workspace-border text-center">
         <div>
-          <label class="block text-xs font-mono text-workspace-muted mb-1">Minute</label>
+          <label for="${toolId}_min" class="block text-xs font-mono text-workspace-muted mb-1">Minute</label>
           <input id="${toolId}_min" type="text" value="*/5" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" aria-label="min" />
           <span class="text-xs text-workspace-muted font-mono">0-59</span>
         </div>
         <div>
-          <label class="block text-xs font-mono text-workspace-muted mb-1">Hour</label>
+          <label for="${toolId}_hour" class="block text-xs font-mono text-workspace-muted mb-1">Hour</label>
           <input id="${toolId}_hour" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" aria-label="hour" />
           <span class="text-xs text-workspace-muted font-mono">0-23</span>
         </div>
         <div>
-          <label class="block text-xs font-mono text-workspace-muted mb-1">Day/Mo</label>
+          <label for="${toolId}_dom" class="block text-xs font-mono text-workspace-muted mb-1">Day/Mo</label>
           <input id="${toolId}_dom" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" aria-label="dom" />
           <span class="text-xs text-workspace-muted font-mono">1-31</span>
         </div>
         <div>
-          <label class="block text-xs font-mono text-workspace-muted mb-1">Month</label>
+          <label for="${toolId}_month" class="block text-xs font-mono text-workspace-muted mb-1">Month</label>
           <input id="${toolId}_month" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" aria-label="month" />
           <span class="text-xs text-workspace-muted font-mono">1-12</span>
         </div>
         <div>
-          <label class="block text-xs font-mono text-workspace-muted mb-1">Day/Wk</label>
+          <label for="${toolId}_dow" class="block text-xs font-mono text-workspace-muted mb-1">Day/Wk</label>
           <input id="${toolId}_dow" type="text" value="*" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-center font-mono font-semibold text-workspace-accent text-xs focus:border-workspace-accent focus:outline-none" aria-label="dow" />
           <span class="text-xs text-workspace-muted font-mono">0-6 (Sun-Sat)</span>
         </div>

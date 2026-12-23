@@ -73,7 +73,7 @@ window.TOOLS_REGISTRY['url-link-cleaner'] = Object.assign(window.TOOLS_REGISTRY[
     description: 'Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-2.5 font-sans">
-        <textarea id="${toolId}_input" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Paste messy text with URLs or links with ?utm_ params..."></textarea>
+        <textarea id="${toolId}_input" aria-label="Text with links to clean" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Paste messy text with URLs or links with ?utm_ params..."></textarea>
         <div class="flex items-center gap-2">
           <button onclick="cleanUrls('${toolId}')" class="flex-1 py-1.5 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent rounded-lg text-xs font-medium transition">Sanitize URLs</button>
           <button onclick="openAllCleanUrls('${toolId}')" class="px-3 py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition">Open All</button>
@@ -84,7 +84,7 @@ window.TOOLS_REGISTRY['url-link-cleaner'] = Object.assign(window.TOOLS_REGISTRY[
             <span>Sanitized Output:</span>
             <span id="${toolId}_count">0 links</span>
           </div>
-          <textarea id="${toolId}_output" readonly class="w-full h-24 bg-workspace-bg/50 border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text/80 focus:outline-none resize-none" placeholder="Clean links appear here..."></textarea>
+          <textarea id="${toolId}_output" aria-label="Clean links" readonly class="w-full h-24 bg-workspace-bg/50 border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text focus:outline-none resize-none" placeholder="Clean links appear here..."></textarea>
         </div>
       </div>
     `,

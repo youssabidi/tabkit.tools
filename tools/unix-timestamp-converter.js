@@ -44,7 +44,7 @@ window.TOOLS_REGISTRY['unix-timestamp-converter'] = Object.assign(window.TOOLS_R
 
       <!-- Date to Epoch Input -->
       <div class="space-y-1">
-        <label class="block text-xs font-mono text-workspace-muted">Date & Time to Timestamp</label>
+        <label for="${toolId}_dateInput" class="block text-xs font-mono text-workspace-muted">Date & Time to Timestamp</label>
         <input id="${toolId}_dateInput" type="datetime-local" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" aria-label="date Input" />
       </div>
     </div>

@@ -2,20 +2,20 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGISTRY['pdf-password-protect'] || {}, {
   id: 'pdf-password-protect',
-  name: 'Client-Side PDF Password Protect',
+  name: 'PDF Password Protect',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-password-protect',
-  description: 'Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads.',
+  description: 'Encrypt and lock sensitive PDF documents with custom passwords.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Password Protect</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • Client-Side Encryption</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your PDF here</div>
+          <p class="tk-drop-hint">Read on this device, never uploaded</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- Password Settings -->
@@ -24,12 +24,12 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
           <label class="text-workspace-muted text-xs font-mono block mb-1">Set Document Password (Required to Open):</label>
           <div class="relative">
             <input id="${toolId}_passwordInput" type="password" placeholder="Enter secure password..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none pr-16" aria-label="Enter secure password" />
-            <button id="${toolId}_btnTogglePass" type="button" class="absolute right-2 top-1.5 text-xs font-mono text-workspace-muted hover:text-workspace-text">Show</button>
+            <button id="${toolId}_btnTogglePass" type="button" class="absolute right-0 inset-y-0 px-3 text-xs font-mono text-workspace-muted hover:text-workspace-text">Show</button>
           </div>
         </div>
 
         <div>
-          <label class="text-workspace-muted text-xs font-mono block mb-1">Confirm Password:</label>
+          <label for="${toolId}_confirmPasswordInput" class="text-workspace-muted text-xs font-mono block mb-1">Confirm Password:</label>
           <input id="${toolId}_confirmPasswordInput" type="password" placeholder="Re-enter password..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none" aria-label="Re-enter password" />
         </div>
 
@@ -41,7 +41,7 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
 
       <!-- Action Bar -->
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-xs">Select a PDF document</span>
+        <span id="${toolId}_status" role="status" class="text-workspace-muted text-xs">Select a PDF document</span>
         <button id="${toolId}_btnLock" disabled class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 disabled:opacity-40 transition shadow-sm">Lock & Download PDF</button>
       </div>
     </div>
@@ -118,6 +118,7 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
       const conf = confirmPasswordInput.value;
       const isValid = currentFile && pass && pass === conf;
       btnLock.disabled = !isValid;
+      if (currentFile && conf) status.textContent = pass === conf ? 'Ready to lock' : 'The two passwords do not match';
     }
 
     passwordInput.addEventListener('input', validateForm);
@@ -127,11 +128,11 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
       const pass = passwordInput.value;
       const conf = confirmPasswordInput.value;
       if (!pass) {
-        alert('Please enter a password.');
+        status.textContent = 'Enter a password first';
         return;
       }
       if (pass !== conf) {
-        alert('Passwords do not match.');
+        status.textContent = 'The two passwords do not match';
         return;
       }
 

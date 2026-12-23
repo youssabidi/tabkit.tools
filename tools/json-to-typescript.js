@@ -13,7 +13,7 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
             <span>Input JSON</span>
             <button id="${toolId}_btnSample" class="text-workspace-accent hover:underline">Sample</button>
           </div>
-          <textarea id="${toolId}_jsonInput" class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder='{\n  "id": 1,\n  "username": "alex",\n  "isActive": true\n}'></textarea>
+          <textarea id="${toolId}_jsonInput" aria-label="JSON input" class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder='{\n  "id": 1,\n  "username": "alex",\n  "isActive": true\n}'></textarea>
         </div>
 
         <div class="flex flex-col space-y-1">
@@ -24,7 +24,7 @@ window.TOOLS_REGISTRY['json-to-typescript'] = Object.assign(window.TOOLS_REGISTR
               <button id="${toolId}_modeZod" class="px-1.5 py-0.5 rounded text-xs font-mono text-workspace-muted hover:text-workspace-text">Zod</button>
             </div>
           </div>
-          <textarea id="${toolId}_tsOutput" readonly class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+          <textarea id="${toolId}_tsOutput" aria-label="TypeScript output" readonly class="flex-1 w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
         </div>
       </div>
 

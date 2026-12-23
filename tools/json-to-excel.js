@@ -5,17 +5,17 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
   name: 'JSON to Excel (.xlsx) Converter',
   category: 'Text & Data',
   standaloneUrl: '/json-to-excel',
-  description: 'Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks locally.',
+  description: 'Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop .json file</span>
-        <span class="tk-drop-hint text-xs text-workspace-muted">Or paste a JSON array [{...}] below</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".json,.txt" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your JSON file here</div>
+          <p class="tk-drop-hint">Or paste a JSON array into the box below.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Settings -->
@@ -39,12 +39,12 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
           <span id="${toolId}_stats">JSON Input (Array of Objects)</span>
           <button id="${toolId}_btnLoadSample" class="text-workspace-accent hover:underline">Load Sample</button>
         </div>
-        <textarea id="${toolId}_input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;city&quot;: &quot;Doha&quot; },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;city&quot;: &quot;London&quot; }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_input" aria-label="JSON input" placeholder="Paste JSON here...&#10;[&#10;  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Alice&quot;, &quot;city&quot;: &quot;Doha&quot; },&#10;  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Bob&quot;, &quot;city&quot;: &quot;London&quot; }&#10;]" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->
       <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-xs">Enter JSON data</span>
+        <span id="${toolId}_status" role="status" class="text-workspace-muted text-xs">Enter JSON data</span>
         <button id="${toolId}_btnDownload" class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 transition shadow-sm">Convert & Download .xlsx</button>
       </div>
     </div>
@@ -137,7 +137,8 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
     btnDownload.addEventListener('click', async () => {
       const raw = input.value.trim();
       if (!raw) {
-        alert('Please paste or upload JSON first.');
+        status.textContent = 'Paste JSON or choose a JSON file first';
+        showToast('Paste JSON or choose a JSON file first.', 'error');
         return;
       }
 
@@ -145,7 +146,8 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
       try {
         parsed = JSON.parse(raw);
       } catch (err) {
-        alert('Invalid JSON syntax: ' + err.message);
+        status.textContent = 'This is not valid JSON: ' + err.message;
+        showToast('This is not valid JSON: ' + err.message, 'error');
         return;
       }
 

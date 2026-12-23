@@ -7,11 +7,13 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
   description: 'Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="image/*" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[200px]">Click or Drop Photo to Clean</span>
-        <span class="text-xs text-workspace-muted">Strips GPS, Camera Model, Timestamp</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="image/*" class="hidden" aria-label="Choose a photo" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your photo here</div>
+          <p class="tk-drop-hint">Removes the location, camera model and time taken.</p>
+        </div>
+        <button type="button">Choose a photo</button>
       </div>
 
       <!-- Checklist of metadata stripped -->

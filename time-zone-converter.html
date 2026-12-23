@@ -24,9 +24,9 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
-  <link rel="stylesheet" href="home.css?v=1058bba6" />
-  <link rel="stylesheet" href="tool.css?v=e969f457" />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
+  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -128,8 +128,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -164,7 +164,7 @@
     <div class="rounded-2xl border border-workspace-border bg-workspace-surface shadow-2xl p-6 sm:p-8 mb-16 max-w-3xl mx-auto">
       
       <div class="relative z-20 mb-8">
-        <input id="tz_search" type="text" placeholder="Search a city (e.g. Tokyo, Miami, London) or country..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-4 py-3 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none shadow-inner" autocomplete="off" />
+        <input id="tz_search" aria-label="Search a city or country" type="text" placeholder="Search a city (e.g. Tokyo, Miami, London) or country..." class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-4 py-3 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none shadow-inner" autocomplete="off" />
         <div id="tz_statusBadge" class="absolute right-4 top-3.5 text-xs font-mono text-workspace-muted hidden">Loading...</div>
         <div id="tz_results" class="absolute left-0 right-0 top-full mt-2 bg-workspace-surface border border-workspace-border rounded-xl max-h-64 overflow-y-auto hidden z-30 shadow-2xl p-1.5 text-sm"></div>
       </div>
@@ -174,7 +174,7 @@
           <span class="text-workspace-muted text-sm">Drag UTC Timeline</span>
           <span id="tz_selectedHour" class="text-workspace-accent font-semibold text-xl bg-workspace-surface px-3 py-1 rounded-lg border border-workspace-borderLight">12:00 UTC</span>
         </div>
-        <input id="tz_slider" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer h-2 bg-workspace-surface rounded-lg appearance-none" />
+        <input id="tz_slider" aria-label="UTC hour" type="range" min="0" max="23" value="12" step="1" class="w-full accent-workspace-accent cursor-pointer h-2 bg-workspace-surface rounded-lg appearance-none" />
         <div class="flex justify-between text-xs font-mono text-workspace-muted px-1">
           <span>00:00</span>
           <span>06:00</span>
@@ -352,19 +352,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
-      toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
-      container.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 2400);
-    }
-
     // citiesDataset and isFetchingCities are declared in utils.js; declaring them again here was a
     // SyntaxError that stopped this whole script (city search and pinned zones never ran).
 

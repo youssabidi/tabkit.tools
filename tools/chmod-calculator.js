@@ -8,7 +8,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <div class="flex items-center justify-between gap-2">
-        <select id="${toolId}_presets" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
+        <select id="${toolId}_presets" aria-label="Common permission presets" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
           <option value="">Quick Presets...</option>
           <option value="755">755 - Standard Script / Executable</option>
           <option value="644">644 - Standard Read/Write File</option>

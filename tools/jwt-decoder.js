@@ -64,10 +64,10 @@ window.TOOLS_REGISTRY['jwt-decoder'] = Object.assign(window.TOOLS_REGISTRY['jwt-
   name: 'JSON Web Token (JWT) Decoder',
   category: 'Developer & Code',
   standaloneUrl: '/jwt-decoder',
-  description: 'Decode and inspect JWT header and payload claims securely in your browser with expiration validation.',
+  description: 'Decode and inspect JWT header and payload claims with expiration validation.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
-      <textarea id="${toolId}_input" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste your jwt token (eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...)"></textarea>
+      <textarea id="${toolId}_input" aria-label="JWT to decode" class="w-full h-16 bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="Paste your jwt token (eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...)"></textarea>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[140px]">
         <div class="flex flex-col">

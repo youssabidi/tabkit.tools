@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Terms of Service &amp; Usage Agreement | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
@@ -18,7 +18,16 @@
   <meta property="og:type" content="website" />
   
   <!-- Fonts & Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
   
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,8 +68,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -76,40 +85,31 @@
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="Terms of Service"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-14">
-    <!-- Header Hero -->
-    <div class="mb-12 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-4">
-        Terms of Service
-      </h1>
-      <p class="text-sm md:text-base text-workspace-muted leading-relaxed">
-        Last updated: October 15, 2026. Please read these terms carefully before using TabKit Tools.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Terms of Service</h1>
+        <p class="sub">Last updated: October 15, 2026. Please read these terms carefully before using TabKit Tools.</p>
+      </div>
     </div>
 
-    <!-- Terms Content -->
-    <div class="space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <div class="info in">
+    <div>
       
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">01.</span>
-          Acceptance of Terms
-        </h2>
+      <section>
+        <h2>1. Acceptance of Terms</h2>
         <p>
-          By accessing or using TabKit Tools (<a href="/" class="text-workspace-accent hover:underline">tabkit.tools</a>), you agree to be bound by these Terms of Service and our <a href="/privacy" class="text-workspace-accent hover:underline">Privacy Policy</a>. If you do not agree, you may discontinue use of the platform at any time.
+          By accessing or using TabKit Tools (<a href="/">tabkit.tools</a>), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>. If you do not agree, you may discontinue use of the platform at any time.
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">02.</span>
-          Permitted Use &amp; License
-        </h2>
+      <section>
+        <h2>2. Permitted Use &amp; License</h2>
         <p>
           TabKit Tools is provided free of charge for personal, commercial, academic, and non-commercial workflows. You are free to use any of our tools (calculators, formatters, image converters, PDF utilities) to process your personal or organizational data.
         </p>
@@ -118,46 +118,34 @@
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">03.</span>
-          Disclaimer of Warranties
-        </h2>
+      <section>
+        <h2>3. Disclaimer of Warranties</h2>
         <p>
-          TabKit Tools is provided on an <strong class="text-workspace-text">"AS IS" and "AS AVAILABLE"</strong> basis without warranties of any kind, either express or implied, including but not limited to warranties of accuracy, completeness, fitness for a particular purpose, or non-infringement.
+          TabKit Tools is provided on an <strong>"AS IS" and "AS AVAILABLE"</strong> basis without warranties of any kind, either express or implied, including but not limited to warranties of accuracy, completeness, fitness for a particular purpose, or non-infringement.
         </p>
         <p>
           While we strive for maximum mathematical precision and reliability across all calculations and conversions, we recommend validating mission-critical legal, financial, or engineering outputs independently.
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">04.</span>
-          Limitation of Liability
-        </h2>
+      <section>
+        <h2>4. Limitation of Liability</h2>
         <p>
           Under no circumstances shall TabKit Tools or its contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages resulting from your access to, use of, or inability to use the tools or data outputs generated by the platform.
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">05.</span>
-          Governing Terms &amp; Inquiries
-        </h2>
+      <section>
+        <h2>5. Governing Terms &amp; Inquiries</h2>
         <p>
-          We reserve the right to modify these terms periodically. Continued use of TabKit Tools following any updates constitutes acceptance of the modified terms. For inquiries regarding our terms, please visit our <a href="/contact" class="text-workspace-accent hover:underline">contact page</a>.
+          We reserve the right to modify these terms periodically. Continued use of TabKit Tools following any updates constitutes acceptance of the modified terms. For inquiries regarding our terms, please visit our <a href="/contact">contact page</a>.
         </p>
       </section>
 
     </div>
   
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">06.</span>
-          Commercial Use &amp; Enterprise Compliance
-        </h2>
+      <section>
+        <h2>6. Commercial Use &amp; Enterprise Compliance</h2>
         <p>
           Enterprises, accounting firms, software engineering teams, and academic institutions are granted unrestricted rights to integrate TabKit into their operational workflows. 
         </p>
@@ -166,41 +154,36 @@
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">07.</span>
-          Open Web Standards &amp; Attribution
-        </h2>
+      <section>
+        <h2>7. Open Web Standards &amp; Attribution</h2>
         <p>
           TabKit Tools is built upon open web specifications including HTML5 Web Workers, Web Cryptography API, WebAssembly, and standard ECMAScript modules. You are encouraged to inspect our unminified client-side source code to audit security protocols and calculation algorithms.
         </p>
       </section>
-
-      <!-- Terms & Usage FAQ -->
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-6">
-        <div class="border-b border-workspace-border pb-4">
-          <h2 class="text-xl font-semibold text-white mb-1">Terms of Service &amp; Licensing FAQ</h2>
-          <p class="text-xs text-workspace-muted leading-relaxed">Common legal, commercial, and operational questions regarding TabKit Tools usage.</p>
+      <section>
+        <div>
+          <h2>Terms of Service &amp; Licensing FAQ</h2>
+          <p>Common legal, commercial, and operational questions regarding TabKit Tools usage.</p>
         </div>
 
-        <div class="space-y-4 text-xs">
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-1.5">
-            <h3 class="font-semibold text-white text-sm">Is TabKit free for commercial and organizational use?</h3>
-            <p class="text-workspace-muted leading-relaxed">Yes. You may freely use all 60 tools for commercial work, internal business processes, tax reconciliation, and client deliverables with zero subscription costs.</p>
+        <div>
+          <div>
+            <h3>Is TabKit free for commercial and organizational use?</h3>
+            <p>Yes. You may freely use all 60 tools for commercial work, internal business processes, tax reconciliation, and client deliverables with zero subscription costs.</p>
           </div>
 
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-1.5">
-            <h3 class="font-semibold text-white text-sm">Can we process confidential customer or financial data?</h3>
-            <p class="text-workspace-muted leading-relaxed">Yes. Because all operations execute locally in your browser memory, data never leaves your computer. No cloud servers, databases, or third-party APIs receive your files.</p>
+          <div>
+            <h3>Can we process confidential customer or financial data?</h3>
+            <p>Yes. Because all operations execute locally in your browser memory, data never leaves your computer. No cloud servers, databases, or third-party APIs receive your files.</p>
           </div>
 
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-1.5">
-            <h3 class="font-semibold text-white text-sm">Are there file size or daily conversion limits?</h3>
-            <p class="text-workspace-muted leading-relaxed">There are no server rate limits or paywalls. Conversion limits depend entirely on your computer's RAM and browser capabilities.</p>
+          <div>
+            <h3>Are there file size or daily conversion limits?</h3>
+            <p>There are no daily limits or paywalls. Each file can be up to 50 MB, and speed depends on your computer and browser.</p>
           </div>
         </div>
       </section>
-
+    </div>
   </main>
 
   <tabkit-footer></tabkit-footer>

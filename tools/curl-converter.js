@@ -12,7 +12,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
           <span>Paste cURL command</span>
           <button id="${toolId}_btnSample" class="text-workspace-accent hover:underline">Sample</button>
         </div>
-        <textarea id="${toolId}_input" rows="3" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="curl -X POST https://api.example.com/v1/users -H 'Content-Type: application/json' -d '{\"name\":\"Alex\"}'"></textarea>
+        <textarea id="${toolId}_input" aria-label="cURL command" rows="3" class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-text focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="curl -X POST https://api.example.com/v1/users -H 'Content-Type: application/json' -d '{\"name\":\"Alex\"}'"></textarea>
       </div>
 
       <div class="flex items-center justify-between border-b border-workspace-border pb-1">
@@ -26,7 +26,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       </div>
 
       <div class="flex-1 relative min-h-[90px]">
-        <textarea id="${toolId}_output" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
+        <textarea id="${toolId}_output" aria-label="Converted code" readonly class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed"></textarea>
       </div>
     </div>
   `,

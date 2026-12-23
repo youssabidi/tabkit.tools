@@ -20,7 +20,7 @@
 
   <!-- Twitter -->
     <meta name="twitter:title" content="Text Diff Checker &amp; Offline Notepad | TabKit Tools" />
-  <meta name="twitter:description" content="Compare code or text files line-by-line. Private, local, and zero server tracking." />
+  <meta name="twitter:description" content="Compare code or text files line-by-line. Your text never leaves your browser." />
 
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
@@ -116,7 +116,7 @@
             "name": "Can I use the text diff tool offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. TabKit is a progressive web app (PWA) with full offline caching. You can compare sensitive code, passwords, or configuration files with zero internet connection."
+              "text": "Yes. Once you have opened this page in your browser, it should keep working without a connection. Your text is compared on your own device either way."
             }
           }
         ]
@@ -134,11 +134,11 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
-  <link rel="stylesheet" href="home.css?v=1058bba6" />
-  <link rel="stylesheet" href="tool.css?v=e969f457" />
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
+  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -161,7 +161,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Text Diff Checker &amp; Notepad</h1>
-        <p class="sub">Jot down secure notes or find exact line-by-line differences between two text strings without server tracking.</p>
+        <p class="sub">Jot down secure notes or find exact line-by-line differences between two texts. Your text never leaves your browser.</p>
       </div>
     </div>
 
@@ -271,7 +271,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I use the text diff tool offline?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. TabKit is a progressive web app (PWA) with full offline caching. You can compare sensitive code, passwords, or configuration files with zero internet connection.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Once you have opened this page in your browser, it should keep working without a connection. Your text is compared on your own device either way.</p>
           </div>
         </div>
       </div>
@@ -386,19 +386,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
-      toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
-      container.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 2400);
-    }
-
     // --- Notepad Logic ---
     const textarea = document.getElementById('noteTextarea');
     const status = document.getElementById('saveStatus');

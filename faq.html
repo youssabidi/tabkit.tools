@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Frequently Asked Questions (FAQ) | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
@@ -17,7 +17,16 @@
   <meta property="og:type" content="article" />
   
   <!-- Fonts & Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
 
   <!-- Schema.org JSON-LD (no FAQPage: Google only shows FAQ results for government and health sites) -->
   <script type="application/ld+json">
@@ -45,8 +54,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -62,126 +71,96 @@
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="FAQ"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-12 md:py-16">
-    <div class="mb-12 border-b border-workspace-border pb-8 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-4">
-        Frequently Asked Questions
-      </h1>
-      <p class="text-sm md:text-base text-workspace-muted leading-relaxed">
-        Everything you need to know about our local-first architecture, privacy guarantees, and everyday browser utilities.
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Frequently Asked Questions</h1>
+        <p class="sub">Everything you need to know about our local-first architecture, privacy guarantees, and everyday browser utilities.</p>
+      </div>
     </div>
 
-    <!-- FAQ Accordion / Cards List -->
-    <div class="space-y-4 mb-16">
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Are my files, PDFs, or passwords ever uploaded to your servers?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          <strong>Never.</strong> TabKit Tools runs 100% on your device. Every operation—including PDF splitting and merging, password generation, hash creation, JSON formatting, and image compression—takes place directly in your browser's local memory using native Web APIs. Not a single byte of your data is ever transmitted across the internet.
+    <div class="info in">
+    <div>
+      <section>
+        <h2>Are my files, PDFs, or passwords ever uploaded to your servers?</h2>
+        <p>
+          <strong>Never.</strong> TabKit Tools runs 100% on your device. Every operation—including PDF splitting and merging, password generation, hash creation, JSON formatting, and image compression—takes place directly in your browser's local memory using native Web APIs. Your files and inputs are never sent over the internet.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Can I use TabKit Tools offline without an internet connection?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          <strong>Yes.</strong> TabKit Tools is engineered as an offline-first Progressive Web App (PWA). Once loaded in your browser, every single utility operates smoothly even if you disconnect from Wi-Fi or work on an airplane.
+      <section>
+        <h2>Can I use TabKit Tools offline without an internet connection?</h2>
+        <p>
+          <strong>Mostly.</strong> A tool you have already used in this browser should open again without a connection, for example on a plane. A tool you have never opened needs the internet once, to load.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Is TabKit Tools free? Are there any hidden fees or subscriptions?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          TabKit Tools is completely free for everyone. There are no paid tiers, no artificial file size limits, no mandatory sign-ups, and no paywalls.
+      <section>
+        <h2>Is TabKit Tools free? Are there any hidden fees or subscriptions?</h2>
+        <p>
+          TabKit Tools is completely free for everyone. There are no paid tiers, no daily limits, no mandatory sign-ups, and no paywalls.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          How is this different from traditional online utility websites?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
+      <section>
+        <h2>How is this different from traditional online utility websites?</h2>
+        <p>
           Most online converters and utility sites force you to upload sensitive files to their remote cloud servers, exposing your confidential spreadsheets, documents, or passwords to potential logging, data breaches, and ad tracking. TabKit brings the processing power into your browser sandbox, eliminating server uploads completely.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Do you track me with advertising cookies or third-party analytics?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          <strong>Only partly.</strong> We use no Google Analytics and no Meta tracking pixels, and we do not build a browser profile or sell data to brokers. Ads are served by Google AdSense, which may set its own advertising cookies; you can opt out in Google Ads Settings (see section 03 of the privacy policy). We also use Cloudflare Web Analytics and our own cookieless counter, which keeps only a short-lived one-way hash for daily unique counts. Nothing you type or upload into a tool is sent to either.
+      <section>
+        <h2>Do you track me with advertising cookies or third-party analytics?</h2>
+        <p>
+          <strong>Only partly.</strong> We use no Google Analytics and no Meta tracking pixels, and we do not build a browser profile or sell data to brokers. Ads are served by Google AdSense, which may set its own advertising cookies; you can opt out in Google Ads Settings (see section 3 of the privacy policy). We also use Cloudflare Web Analytics and our own cookieless counter, which keeps only a short-lived one-way hash for daily unique counts. Nothing you type or upload into a tool is sent to either.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Are there file size limits or usage caps on TabKit?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          Because TabKit processes all files locally using your computer's RAM and CPU cycles, there are zero artificial file size limits or usage caps. You can convert multi-gigabyte CSV spreadsheets, split hundred-page PDF manuals, or compress batches of high-resolution RAW photos without hitting paywalls or timeout limits.
+      <section>
+        <h2>Are there file size limits or usage caps on TabKit?</h2>
+        <p>
+          Each file can be up to 50 MB. TabKit works in your computer's own memory, so larger files could freeze the tab. There is no daily limit on how many files you convert, and no paywall.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          What client-side technologies power TabKit under the hood?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          TabKit is built strictly with modern browser-native standards including HTML5 File API, WebAssembly (WASM), Web Workers for multi-threaded computation, Canvas API, and the W3C Web Cryptography API (window.crypto.subtle). We avoid invasive external tracking scripts to maintain instantaneous rendering and 100% offline reliability.
+      <section>
+        <h2>What client-side technologies power TabKit under the hood?</h2>
+        <p>
+          TabKit is built strictly with modern browser-native standards including HTML5 File API, WebAssembly (WASM), Web Workers for multi-threaded computation, Canvas API, and the W3C Web Cryptography API (window.crypto.subtle). The tools themselves do not depend on any processing server.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          Can I use TabKit for commercial and enterprise client work?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          Yes. TabKit Tools is safe and certified for corporate, legal, accounting, and enterprise use. Since sensitive client bank statements, medical documents, NDA contracts, and API keys are processed strictly in local browser memory with zero network uploads, TabKit inherently complies with HIPAA, GDPR, and enterprise confidentiality policies.
+      <section>
+        <h2>Can I use TabKit for commercial and enterprise client work?</h2>
+        <p>
+          Yes. You can use TabKit Tools for corporate, legal, accounting and client work at no cost. Bank statements, contracts and API keys are processed in your browser and are never uploaded, which makes it easier to follow confidentiality rules. TabKit holds no formal HIPAA, GDPR or security certification, so check with your compliance team if your work requires one.
         </p>
-      </div>
+      </section>
 
-      <div class="p-6 rounded-2xl bg-workspace-surface border border-workspace-border">
-        <h2 class="text-base font-semibold text-white mb-2 flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-sm font-semibold">Q:</span>
-          How can I suggest a new tool or report an issue?
-        </h2>
-        <p class="text-xs md:text-sm text-workspace-muted leading-relaxed ps-6">
-          We welcome community input! You can submit a feature suggestion or report a bug directly through our <a href="/report-issue" class="text-workspace-accent hover:underline font-semibold">Report Issue &amp; Feedback page</a> or via our <a href="/contact" class="text-workspace-accent hover:underline font-semibold">Contact page</a>.
+      <section>
+        <h2>How can I suggest a new tool or report an issue?</h2>
+        <p>
+          We welcome community input! You can submit a feature suggestion or report a bug directly through our <a href="/report-issue">Report Issue &amp; Feedback page</a> or via our <a href="/contact">Contact page</a>.
         </p>
-      </div>
+      </section>
     </div>
-
-    <!-- Call to action -->
-    <div class="p-8 rounded-2xl border border-workspace-border bg-workspace-surface text-center">
-      <h2 class="text-lg font-semibold text-white mb-2">Have a question not listed here?</h2>
-      <p class="text-xs text-workspace-muted mb-6">Our team is always happy to assist and improve the workbench.</p>
-      <div class="flex items-center justify-center gap-3">
-        <a href="/contact" class="px-5 py-2.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black text-xs font-semibold transition shadow-md">
+    <section>
+      <h2>Have a question not listed here?</h2>
+      <p>Our team is always happy to assist and improve the workbench.</p>
+      <div>
+        <a href="/contact" class="btn">
           Contact Support
         </a>
-        <a href="/about" class="px-5 py-2.5 rounded-lg bg-workspace-surface hover:bg-workspace-surfaceHover text-white text-xs font-semibold border border-workspace-border transition">
-          Read Manifesto
+        <a href="/about" class="btn plain">
+          About TabKit
         </a>
       </div>
+    </section>
     </div>
   </main>
 

@@ -5,17 +5,17 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
   name: 'CSV to Excel (.xlsx) Converter',
   category: 'Text & Data',
   standaloneUrl: '/csv-to-excel',
-  description: 'Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks locally.',
+  description: 'Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".csv,.tsv,.txt" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop CSV / TSV file</span>
-        <span class="tk-drop-hint text-xs text-workspace-muted">Or paste raw CSV text into the editor below</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".csv,.tsv,.txt" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your CSV file here</div>
+          <p class="tk-drop-hint">CSV, TSV or TXT. Or paste the text into the box below.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Settings -->
@@ -42,12 +42,12 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
           <span id="${toolId}_stats">CSV Data Input</span>
           <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-red-400 transition-colors">Clear</button>
         </div>
-        <textarea id="${toolId}_input" placeholder="Paste CSV text here, or drop a file above...&#10;Name,Role,Email&#10;Alice,Developer,alice@example.com&#10;Bob,Designer,bob@example.com" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_input" aria-label="CSV text" placeholder="Paste CSV text here, or drop a file above...&#10;Name,Role,Email&#10;Alice,Developer,alice@example.com&#10;Bob,Designer,bob@example.com" class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->
       <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
-        <span id="${toolId}_status" class="text-workspace-muted text-xs">Enter CSV data</span>
+        <span id="${toolId}_status" role="status" class="text-workspace-muted text-xs">Enter CSV data</span>
         <button id="${toolId}_btnDownload" class="px-3 py-1.5 rounded-lg bg-workspace-accent text-workspace-bg font-semibold hover:brightness-110 transition shadow-sm">Convert & Download .xlsx</button>
       </div>
     </div>
@@ -134,7 +134,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
 
     btnClear.addEventListener('click', () => {
       input.value = '';
-      fileName.textContent = 'Click or Drop CSV / TSV File';
+      fileName.textContent = 'Drop your CSV file here';
       originalBaseName = 'converted_spreadsheet';
       updateStats();
     });
@@ -142,7 +142,8 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     btnDownload.addEventListener('click', async () => {
       const rawText = input.value.trim();
       if (!rawText) {
-        alert('Please paste CSV text or upload a CSV file first.');
+        status.textContent = 'Paste CSV text or choose a CSV file first';
+        showToast('Paste CSV text or choose a CSV file first.', 'error');
         return;
       }
 

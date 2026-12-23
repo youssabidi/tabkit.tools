@@ -118,20 +118,20 @@ window.TOOLS_REGISTRY['csv-json-converter'] = Object.assign(window.TOOLS_REGISTR
   name: 'CSV ↔ JSON Converter',
   category: 'Text & Data',
   standaloneUrl: '/csv-json-converter',
-  description: 'Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally.',
+  description: 'Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="tk-split-editors grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[170px]">
         <div class="tk-editor">
           <div class="tk-editor-head"><span>Input (CSV or JSON)</span></div>
-          <textarea id="${toolId}_input" class="w-full h-full min-h-[150px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="id,name,role&#10;1,Alex,Developer&#10;2,Sarah,Designer"></textarea>
+          <textarea id="${toolId}_input" aria-label="CSV or JSON input" class="w-full h-full min-h-[150px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="id,name,role&#10;1,Alex,Developer&#10;2,Sarah,Designer"></textarea>
         </div>
         <div class="tk-editor">
           <div class="tk-editor-head">
             <span>Output</span>
             <button type="button" onclick="copyOutputTool('${toolId}')">Copy Result</button>
           </div>
-          <textarea id="${toolId}_output" readonly class="w-full h-full min-h-[150px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:outline-none resize-none leading-relaxed select-text" placeholder="Resulting JSON or CSV output will appear here..."></textarea>
+          <textarea id="${toolId}_output" aria-label="Converted output" readonly class="w-full h-full min-h-[150px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:outline-none resize-none leading-relaxed select-text" placeholder="Resulting JSON or CSV output will appear here..."></textarea>
         </div>
       </div>
 

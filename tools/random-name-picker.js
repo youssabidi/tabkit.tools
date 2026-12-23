@@ -40,7 +40,7 @@ window.TOOLS_REGISTRY['random-name-picker'] = Object.assign(window.TOOLS_REGISTR
         </div>
         
         <div class="flex-1 flex flex-col space-y-2">
-          <textarea id="${toolId}_list" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-workspace-text focus:outline-none resize-none" placeholder="Paste a list of names or items (one per line)..."></textarea>
+          <textarea id="${toolId}_list" aria-label="Names, one per line" class="w-full h-24 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-workspace-text focus:outline-none resize-none" placeholder="Paste a list of names or items (one per line)..."></textarea>
           <button onclick="pickRandom('${toolId}')" class="w-full py-2 bg-workspace-accent/10 border border-workspace-accent/30 hover:bg-workspace-accent/20 text-workspace-accent font-medium rounded-lg transition">Pick Random Item</button>
           <div id="${toolId}_listRes" class="text-center font-semibold text-workspace-accent py-1 truncate text-sm">--</div>
         </div>

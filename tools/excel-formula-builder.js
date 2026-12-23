@@ -28,7 +28,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
           <div class="mt-3 pt-3 border-t border-workspace-border">
             <div class="text-xs font-mono text-workspace-muted mb-1">Generated Formula</div>
             <div class="relative">
-              <textarea id="${toolId}_bld_output" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 pr-12 text-sm font-mono text-workspace-text focus:outline-none resize-none h-16 leading-tight"></textarea>
+              <textarea id="${toolId}_bld_output" aria-label="Finished formula" readonly class="w-full bg-workspace-bg border border-workspace-border rounded-lg p-2.5 pr-12 text-sm font-mono text-workspace-text focus:outline-none resize-none h-16 leading-tight"></textarea>
               <button id="${toolId}_btn_copy" class="absolute right-1.5 top-1.5 px-2 py-1 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded transition">Copy</button>
             </div>
           </div>
@@ -141,7 +141,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
           } else {
             bldInputs.innerHTML = activeFormula.inputs.map(inp => `
               <div>
-                <label class="block text-xs font-mono text-workspace-muted mb-0.5">${inp.label}</label>
+                <label for="${toolId}_inp_${inp.id}" class="block text-xs font-mono text-workspace-muted mb-0.5">${inp.label}</label>
                 <input id="${toolId}_inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl}" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" aria-label="e.g." />
               </div>
             `).join('');

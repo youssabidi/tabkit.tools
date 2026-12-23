@@ -24,7 +24,7 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="flex items-center justify-between gap-2">
-          <select id="${toolId}_category" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-base sm:text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
+          <select id="${toolId}_category" aria-label="Type of measurement" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-base sm:text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none">
             <option value="length">Length &amp; Distance (cm, m, in, ft...)</option>
             <option value="digital">Digital Storage (binary: 1 KB = 1,024 B)</option>
             <option value="weight">Weight &amp; Mass (kg, lbs, oz, g...)</option>
@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
             <option value="volume">Volume (L, ml, gal, fl oz...)</option>
             <option value="time">Time Duration (ms, s, min, h, d...)</option>
           </select>
-          <select id="${toolId}_precision" title="Decimal precision" class="bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-base sm:text-xs font-mono text-workspace-muted hover:text-workspace-text focus:outline-none">
+          <select id="${toolId}_precision" aria-label="Decimal places" title="Decimal precision" class="bg-workspace-bg border border-workspace-border rounded-lg p-1.5 text-base sm:text-xs font-mono text-workspace-muted hover:text-workspace-text focus:outline-none">
             <option value="2">2 dec</option>
             <option value="4" selected>4 dec</option>
             <option value="6">6 dec</option>
@@ -42,14 +42,14 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
         </div>
         <div class="grid grid-cols-[1fr,auto,1fr] gap-2 items-center font-mono">
           <div class="space-y-1.5">
-            <select id="${toolId}_unitA" class="w-full bg-workspace-bg border border-workspace-border rounded p-1 text-base sm:text-xs text-workspace-text focus:outline-none"></select>
+            <select id="${toolId}_unitA" aria-label="Convert from" class="w-full bg-workspace-bg border border-workspace-border rounded p-1 text-base sm:text-xs text-workspace-text focus:outline-none"></select>
             <input id="${toolId}_inputA" type="number" inputmode="decimal" step="any" value="1" class="w-full bg-workspace-bg border border-workspace-border rounded p-2 text-base sm:text-xs text-workspace-text focus:border-workspace-accent focus:outline-none" aria-label="input A" />
           </div>
           <button id="${toolId}_btnSwap" type="button" title="Swap Units" class="p-1.5 mt-5 rounded bg-workspace-bg hover:bg-workspace-surfaceHover border border-workspace-border text-workspace-muted hover:text-workspace-accent transition-colors">
             ⇄
           </button>
           <div class="space-y-1.5">
-            <select id="${toolId}_unitB" class="w-full bg-workspace-bg border border-workspace-border rounded p-1 text-base sm:text-xs text-workspace-text focus:outline-none"></select>
+            <select id="${toolId}_unitB" aria-label="Convert to" class="w-full bg-workspace-bg border border-workspace-border rounded p-1 text-base sm:text-xs text-workspace-text focus:outline-none"></select>
             <input id="${toolId}_inputB" type="number" inputmode="decimal" step="any" class="w-full bg-workspace-bg border border-workspace-border rounded p-2 text-base sm:text-xs text-workspace-accent font-semibold focus:border-workspace-accent focus:outline-none" aria-label="input B" />
           </div>
         </div>

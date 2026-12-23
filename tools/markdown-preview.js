@@ -135,7 +135,7 @@ window.TOOLS_REGISTRY['markdown-preview'] = Object.assign(window.TOOLS_REGISTRY[
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[180px]">
-        <textarea id="${toolId}_input" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="# Project Title&#10;&#10;Write **bold text**, \`inline code\`, or lists:&#10;- Feature 1&#10;- Feature 2&#10;&#10;> Blockquote note"></textarea>
+        <textarea id="${toolId}_input" aria-label="Markdown text" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed" placeholder="# Project Title&#10;&#10;Write **bold text**, \`inline code\`, or lists:&#10;- Feature 1&#10;- Feature 2&#10;&#10;> Blockquote note"></textarea>
         <div id="${toolId}_preview" class="w-full h-full min-h-[160px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 overflow-y-auto leading-relaxed select-text">
           <span class="text-workspace-muted italic text-xs">Formatted preview will appear here...</span>
         </div>

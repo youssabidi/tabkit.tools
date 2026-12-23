@@ -2,34 +2,34 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pdf-to-images'] || {}, {
   id: 'pdf-to-images',
-  name: 'Client-Side PDF to Images (PNG/JPG)',
+  name: 'PDF to Images (PNG/JPG)',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-to-images',
-  description: 'Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser.',
+  description: 'Convert every page of a PDF document into high-resolution PNG or JPG images.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[240px]">Click or Drop PDF to Extract Images</span>
-        <span class="text-xs text-workspace-muted">0% Cloud Upload • Canvas-Rendered In-Browser</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your PDF here</div>
+          <p class="tk-drop-hint">Read on this device, never uploaded</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- Controls -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
-            <label class="text-workspace-muted block mb-0.5">Image Format:</label>
+            <label for="${toolId}_formatSelect" class="text-workspace-muted block mb-0.5">Image Format:</label>
             <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="image/png" selected>PNG (Lossless, Best Quality)</option>
               <option value="image/jpeg">JPG (Smaller File Size)</option>
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Render Resolution:</label>
+            <label for="${toolId}_scaleSelect" class="text-workspace-muted block mb-0.5">Render Resolution:</label>
             <select id="${toolId}_scaleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="1.5" selected>1.5x (Crisp Standard)</option>
               <option value="2.0">2.0x (High-Res, 144 DPI)</option>

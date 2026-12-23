@@ -2,25 +2,27 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY['pdf-page-numberer'] || {}, {
   id: 'pdf-page-numberer',
-  name: 'Client-Side PDF Page Numberer',
+  name: 'PDF Page Numberer',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-page-numberer',
-  description: 'Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads.',
+  description: 'Add page numbers, pagination headers, or footers to PDF documents.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/></svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Paginate</span>
-        <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your PDF here</div>
+          <p id="${toolId}_pageMeta" class="tk-drop-hint">Read on this device, never uploaded</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- Settings Grid -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border text-xs font-mono">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="text-workspace-muted block mb-0.5">Format:</label>
+            <label for="${toolId}_formatSelect" class="text-workspace-muted block mb-0.5">Format:</label>
             <select id="${toolId}_formatSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none focus:border-workspace-accent">
               <option value="page_n_of_total" selected>Page {n} of {total}</option>
               <option value="n_slash_total">{n} / {total}</option>
@@ -29,7 +31,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Position:</label>
+            <label for="${toolId}_posSelect" class="text-workspace-muted block mb-0.5">Position:</label>
             <select id="${toolId}_posSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none focus:border-workspace-accent">
               <option value="bottom-center" selected>Bottom Center</option>
               <option value="bottom-right">Bottom Right</option>

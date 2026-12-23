@@ -31,13 +31,13 @@ window.TOOLS_REGISTRY['uuid-generator'] = Object.assign(window.TOOLS_REGISTRY['u
   name: 'Bulk UUID / GUID v4 Generator',
   category: 'Productivity & Math',
   standaloneUrl: '/uuid-generator',
-  description: 'Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles.',
+  description: 'Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2 bg-workspace-bg p-2 rounded-lg border border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5">
           <span class="text-workspace-muted">Count:</span>
-          <select id="${toolId}_count" onchange="generateUuidsTool('${toolId}')" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-workspace-accent font-semibold focus:outline-none">
+          <select id="${toolId}_count" aria-label="How many" onchange="generateUuidsTool('${toolId}')" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-workspace-accent font-semibold focus:outline-none">
             <option value="1">1</option>
             <option value="5" selected>5</option>
             <option value="10">10</option>
@@ -58,7 +58,7 @@ window.TOOLS_REGISTRY['uuid-generator'] = Object.assign(window.TOOLS_REGISTRY['u
         </div>
       </div>
 
-      <textarea id="${toolId}_output" readonly class="flex-1 w-full min-h-[140px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed select-text"></textarea>
+      <textarea id="${toolId}_output" aria-label="Generated UUIDs" readonly class="flex-1 w-full min-h-[140px] bg-workspace-surface/50 border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-accent focus:outline-none resize-none leading-relaxed select-text"></textarea>
 
       <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <button onclick="generateUuidsTool('${toolId}')" class="px-3 py-1 bg-workspace-accent text-black font-semibold rounded-lg hover:bg-workspace-accentHover transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Regenerate</button>

@@ -5,33 +5,33 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Free Invoice Generator & Excel Exporter',
   category: 'Productivity & Math',
   standaloneUrl: '/invoice-generator',
-  description: 'Generate professional freelance and business invoices locally with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.',
+  description: 'Generate professional freelance and business invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-4 font-sans text-xs">
       <!-- Top Meta Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <!-- From -->
         <div class="space-y-1.5">
-          <label class="text-xs font-mono text-workspace-muted font-semibold">From (Your Business)</label>
+          <label for="${toolId}_fromName" class="text-xs font-mono text-workspace-muted font-semibold">From (Your Business)</label>
           <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" aria-label="Business or Freelancer Name" />
           <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" aria-label="Email & Address" />
         </div>
         <!-- To -->
         <div class="space-y-1.5">
-          <label class="text-xs font-mono text-workspace-muted font-semibold">Billed To (Client)</label>
+          <label for="${toolId}_toName" class="text-xs font-mono text-workspace-muted font-semibold">Billed To (Client)</label>
           <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" aria-label="Client Name or Company" />
-          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@globalclient.com" aria-label="Client Email & Address" />
+          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@client.example.com" aria-label="Client Email & Address" />
         </div>
       </div>
 
       <!-- Invoice Details Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div>
-          <label class="text-xs font-mono text-workspace-muted">Invoice #</label>
-          <input type="text" id="${toolId}_invNumber" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs font-mono" value="INV-2026-001" aria-label="inv Number" />
+          <label for="${toolId}_invNumber" class="text-xs font-mono text-workspace-muted">Invoice #</label>
+          <input type="text" id="${toolId}_invNumber" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs font-mono" value="INV-2026-001" aria-label="Invoice number" />
         </div>
         <div>
-          <label class="text-xs font-mono text-workspace-muted">Currency</label>
+          <label for="${toolId}_currency" class="text-xs font-mono text-workspace-muted">Currency</label>
           <select id="${toolId}_currency" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1.5 text-workspace-text text-xs font-mono">
             <option value="$" selected>USD ($)</option>
             <option value="€">EUR (€)</option>
@@ -44,12 +44,12 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           </select>
         </div>
         <div>
-          <label class="text-xs font-mono text-workspace-muted">Issue Date</label>
-          <input type="date" id="${toolId}_issueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="issue Date" />
+          <label for="${toolId}_issueDate" class="text-xs font-mono text-workspace-muted">Issue Date</label>
+          <input type="date" id="${toolId}_issueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="Issue date" />
         </div>
         <div>
-          <label class="text-xs font-mono text-workspace-muted">Due Date</label>
-          <input type="date" id="${toolId}_dueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="due Date" />
+          <label for="${toolId}_dueDate" class="text-xs font-mono text-workspace-muted">Due Date</label>
+          <input type="date" id="${toolId}_dueDate" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono" aria-label="Due date" />
         </div>
       </div>
 
@@ -62,7 +62,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
           </button>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="tk-items w-full text-left border-collapse text-xs">
             <thead class="bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs">
               <tr>
                 <th class="py-2 px-3">Description</th>
@@ -82,7 +82,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <!-- Summary & Totals -->
       <div class="flex flex-col sm:flex-row justify-between items-start gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <div class="w-full sm:w-1/2 space-y-1">
-          <label class="text-xs font-mono text-workspace-muted">Notes / Payment Terms</label>
+          <label for="${toolId}_notes" class="text-xs font-mono text-workspace-muted">Notes / Payment Terms</label>
           <textarea id="${toolId}_notes" rows="2" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" placeholder="Payment due within 14 days via Wire Transfer or Stripe. Thank you for your business!">Payment due within 14 days via Bank Transfer. Thank you for your business!</textarea>
         </div>
         <div class="w-full sm:w-1/2 space-y-1.5 font-mono text-xs">
@@ -91,11 +91,11 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
             <span id="${toolId}_subtotal">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
-            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="10" min="0" max="100" aria-label="tax Rate" /></span>
+            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="10" min="0" max="100" aria-label="Tax or VAT, percent" /></span>
             <span id="${toolId}_taxAmount">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
-            <span class="flex items-center gap-1">Discount: <input type="number" id="${toolId}_discount" class="w-16 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" aria-label="discount" /></span>
+            <span class="flex items-center gap-1">Discount: <input type="number" id="${toolId}_discount" class="w-16 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" aria-label="Discount" /></span>
             <span id="${toolId}_discountDisplay">-$0.00</span>
           </div>
           <div class="flex justify-between text-sm font-semibold text-white border-t border-workspace-border pt-1.5">
@@ -152,9 +152,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
     dueDate.value = localIso(due);
 
     let items = [
-      { desc: 'Frontend Development & UI Polish', qty: 40, rate: 75 },
-      { desc: 'API Integration & Performance Audit', qty: 15, rate: 90 },
-      { desc: 'Technical SEO & Metadata Hardening', qty: 1, rate: 500 }
+      { desc: 'Service or product', qty: 1, rate: 100 },
+      { desc: 'Delivery', qty: 1, rate: 20 }
     ];
 
     function ensureXlsx() {
@@ -175,20 +174,20 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         const curr = currency.value;
         const lineTotal = (item.qty * item.rate).toFixed(2);
         tr.innerHTML = `
-          <td class="py-1.5 px-2">
-            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" aria-label="Input value" />
+          <td class="py-1.5 px-2" data-label="Description">
+            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" aria-label="Item ${index + 1} description" />
           </td>
-          <td class="py-1.5 px-1">
-            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-center text-workspace-text text-xs item-qty font-mono tabular-nums" data-index="${index}" value="${Number(item.qty) || 0}" aria-label="Input value" />
+          <td class="py-1.5 px-1" data-label="Qty">
+            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-center text-workspace-text text-xs item-qty font-mono tabular-nums" data-index="${index}" value="${Number(item.qty) || 0}" aria-label="Item ${index + 1} quantity" />
           </td>
-          <td class="py-1.5 px-1">
-            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" aria-label="Input value" />
+          <td class="py-1.5 px-1" data-label="Unit rate">
+            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" aria-label="Item ${index + 1} unit rate" />
           </td>
-          <td class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-semibold text-workspace-accent">
+          <td data-label="Total" class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-semibold text-workspace-accent">
             ${escapeHtml(curr)}${Number(lineTotal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </td>
           <td class="py-1.5 px-1 text-center">
-            <button class="text-red-400 hover:text-red-300 font-semibold p-1 btn-del" data-index="${index}" title="Remove item">×</button>
+            <button class="text-red-400 hover:text-red-300 font-semibold p-1 btn-del" data-index="${index}" title="Remove item" aria-label="Remove item ${index + 1}">×</button>
           </td>
         `;
         itemsTbody.appendChild(tr);
@@ -241,7 +240,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
     });
 
     btnAddItem.addEventListener('click', () => {
-      items.push({ desc: 'New Service Item', qty: 1, rate: 100 });
+      items.push({ desc: 'New item', qty: 1, rate: 100 });
       renderItems();
     });
 
@@ -291,7 +290,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         XLSX.utils.book_append_sheet(wb, ws, 'Invoice');
         XLSX.writeFile(wb, `${invNumber.value || 'invoice'}.xlsx`);
       } catch (err) {
-        alert('Failed to generate Excel invoice: ' + err.message);
+        showToast('The Excel file could not be made: ' + err.message, 'error');
       }
     });
 

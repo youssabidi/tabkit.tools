@@ -79,7 +79,7 @@ window.TOOLS_REGISTRY['json-formatter'] = Object.assign(window.TOOLS_REGISTRY['j
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans">
       <div class="relative flex-1 min-h-[160px]">
-        <textarea id="${toolId}_input" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder='Paste JSON here... e.g. {"name": "TabKit", "active": true, "version": 2}'></textarea>
+        <textarea id="${toolId}_input" aria-label="JSON to format" class="w-full h-full min-h-[160px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none" placeholder='Paste JSON here... e.g. {"name": "TabKit", "active": true, "version": 2}'></textarea>
         <pre id="${toolId}_preview" class="hidden w-full h-full min-h-[160px] overflow-auto bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-xs font-mono leading-relaxed select-text"></pre>
       </div>
       
@@ -91,7 +91,7 @@ window.TOOLS_REGISTRY['json-formatter'] = Object.assign(window.TOOLS_REGISTRY['j
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button onclick="sendJsonToTs('${toolId}')" title="Send JSON to TypeScript generator" class="px-2 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-400 hover:bg-sky-500/20 rounded-lg text-xs font-mono transition flex items-center gap-1">
+          <button onclick="sendJsonToTs('${toolId}')" title="Send JSON to TypeScript generator" class="px-2 py-1 bg-workspace-bg border border-workspace-border text-workspace-text hover:border-workspace-accent rounded-lg text-xs font-mono transition flex items-center gap-1">
             <span>&rarr; TS</span>
           </button>
           <button onclick="copyTextTool('${toolId}')" class="px-2.5 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight text-workspace-text rounded-lg text-xs font-mono transition">Copy</button>

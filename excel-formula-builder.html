@@ -26,9 +26,9 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
-  <link rel="stylesheet" href="home.css?v=1058bba6" />
-  <link rel="stylesheet" href="tool.css?v=e969f457" />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
+  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
   <!-- Google Structured Data (JSON-LD) for SEO Rich Snippets -->
   <script type="application/ld+json">
   {
@@ -115,7 +115,7 @@
             "name": "Are my spreadsheet formulas uploaded to any servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Everything executes locally in your browser session. Zero data is tracked, saved, or uploaded."
+              "text": "No. Everything executes locally in your browser session. What you type is never uploaded."
             }
           }
         ]
@@ -123,8 +123,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -258,7 +258,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
             <h3 class="font-semibold text-white text-xs mb-1">Are my spreadsheet formulas uploaded to any servers?</h3>
-            <p class="text-xs text-workspace-muted">No. Everything executes locally in your browser session. Zero data is tracked, saved, or uploaded.</p>
+            <p class="text-xs text-workspace-muted">No. Everything executes locally in your browser session. What you type is never uploaded.</p>
           </div>
         </div>
       </div>
@@ -365,19 +365,6 @@
 
   <!-- Component Logic -->
   <script>
-    function showToast(message) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto px-4 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
-      toast.innerHTML = `<span class="text-workspace-accent">●</span><span>${message}</span>`;
-      container.appendChild(toast);
-      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 300);
-      }, 2400);
-    }
-
     const EXCEL_FORMULAS = [
       { id: 'xlookup', name: 'XLOOKUP', cat: 'Lookups', desc: 'Modern search. Find a value and return a match from another array.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr1', label: 'Lookup Array (Where to search)', pl: 'Sheet2!A:A' }, { id: 'arr2', label: 'Return Array (Column with answer)', pl: 'Sheet2!C:C' }, { id: 'err', label: 'If not found (opt)', pl: '"Not Found"' }], gen: (v) => `=XLOOKUP(${v.val||'A2'}, ${v.arr1||'Sheet2!A:A'}, ${v.arr2||'Sheet2!C:C'}, ${v.err||'""'})` },
       { id: 'vlookup', name: 'VLOOKUP', cat: 'Lookups', desc: 'Classic vertical lookup.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr', label: 'Table Array', pl: 'Sheet2!A:D' }, { id: 'col', label: 'Column Index Number', pl: '2' }, { id: 'exact', label: 'Exact Match? (FALSE/0=Exact)', pl: 'FALSE' }], gen: (v) => `=VLOOKUP(${v.val||'A2'}, ${v.arr||'Sheet2!A:D'}, ${v.col||'2'}, ${v.exact||'FALSE'})` },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Privacy Policy &amp; Data Security Commitment | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
@@ -13,12 +13,21 @@
 
   <!-- OpenGraph & Twitter SEO -->
   <meta property="og:title" content="Privacy Policy &amp; Data Security | TabKit Tools" />
-  <meta property="og:description" content="100% In-Browser Execution. Your files, texts, passwords, and data never leave your device. Zero server logs or tracking." />
+  <meta property="og:description" content="100% In-Browser Execution. Your files, texts, passwords, and data never leave your device. Ads and page-view analytics are explained here." />
   <meta property="og:url" content="https://tabkit.tools/privacy" />
   <meta property="og:type" content="website" />
   
   <!-- Fonts & Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
   
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -30,7 +39,7 @@
         "@id": "https://tabkit.tools/privacy#webpage",
         "url": "https://tabkit.tools/privacy",
         "name": "Privacy Policy & Data Security Commitment | TabKit Tools",
-        "description": "Comprehensive privacy policy detailing TabKit's local-first architecture, zero server tracking, and transparent advertising disclosures.",
+        "description": "Comprehensive privacy policy detailing TabKit's local-first architecture, page-view analytics, and transparent advertising disclosures.",
         "inLanguage": "en-US",
         "publisher": {
           "@type": "Organization",
@@ -61,8 +70,8 @@
   </script>
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
   <!-- Social & OpenGraph Meta -->
@@ -71,98 +80,75 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Privacy Policy &amp; Data Security | TabKit Tools" />
-  <meta name="twitter:description" content="100% In-Browser Execution. Your files, texts, passwords, and data never leave your device. Zero server logs or tracking." />
+  <meta name="twitter:description" content="100% In-Browser Execution. Your files, texts, passwords, and data never leave your device. Ads and page-view analytics are explained here." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="Privacy Policy"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 md:py-14">
-    <!-- Header Hero -->
-    <div class="mb-12 text-center max-w-2xl mx-auto">
-      <h1 class="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-4">
-        Privacy &amp; Security Policy
-      </h1>
-      <p class="text-sm md:text-base text-workspace-muted leading-relaxed">
-        Last updated: December 15, 2026. TabKit Tools is engineered from the ground up to protect your privacy through mathematical isolation: your files, data, and passwords never leave your browser.
-      </p>
-    </div>
-
-    <!-- Core Guarantees Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-      <div class="p-5 rounded-2xl bg-workspace-surface border border-workspace-border flex flex-col justify-between">
-        <div class="w-10 h-10 rounded-xl bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent flex items-center justify-center mb-3">
-          <svg aria-hidden="true" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-        </div>
-        <h2 class="text-sm font-semibold text-workspace-text mb-1">Zero Server Processing</h2>
-        <p class="text-xs text-workspace-muted leading-relaxed">All computation runs in your local JavaScript runtime using HTML5 Web APIs. We operate no processing servers.</p>
-      </div>
-
-      <div class="p-5 rounded-2xl bg-workspace-surface border border-workspace-border flex flex-col justify-between">
-        <div class="w-10 h-10 rounded-xl bg-sky-400/10 border border-sky-400/25 text-sky-400 flex items-center justify-center mb-3">
-          <svg aria-hidden="true" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        </div>
-        <h2 class="text-sm font-semibold text-workspace-text mb-1">Zero Data Mining</h2>
-        <p class="text-xs text-workspace-muted leading-relaxed">No tracking of your file contents or input payloads. Your calculations and documents stay strictly confidential.</p>
-      </div>
-
-      <div class="p-5 rounded-2xl bg-workspace-surface border border-workspace-border flex flex-col justify-between">
-        <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/25 text-emerald-400 flex items-center justify-center mb-3">
-          <svg aria-hidden="true" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7zM9 12h6M9 16h4M9 8h2"/></svg>
-        </div>
-        <h2 class="text-sm font-semibold text-workspace-text mb-1">Local Sandbox Storage</h2>
-        <p class="text-xs text-workspace-muted leading-relaxed">Workspace layouts are stored locally in your browser's localStorage. You can export or clear data with a single click.</p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Privacy &amp; Security Policy</h1>
+        <p class="sub">Last updated: December 23, 2026. TabKit Tools is engineered from the ground up to protect your privacy by doing the work on your own device: your files, data, and passwords never leave your browser.</p>
       </div>
     </div>
 
-    <!-- Detailed Legal & Technical Sections -->
-    <div class="space-y-8 text-sm text-workspace-muted leading-relaxed">
+    <div class="info in">
+    <div class="info-three">
+      <div>
+        <h2>Zero Server Processing</h2>
+        <p>All computation runs in your local JavaScript runtime using HTML5 Web APIs. We operate no processing servers.</p>
+      </div>
+
+      <div>
+        <h2>Zero Data Mining</h2>
+        <p>No tracking of your file contents or input payloads. Your calculations and documents stay strictly confidential.</p>
+      </div>
+
+      <div>
+        <h2>Local Sandbox Storage</h2>
+        <p>Workspace layouts are stored locally in your browser's localStorage. You can export or clear data with a single click.</p>
+      </div>
+    </div>
+    <div>
       
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">01.</span>
-          The Local-First Architecture
-        </h2>
+      <section>
+        <h2>1. The Local-First Architecture</h2>
         <p>
-          Unlike conventional online utility websites that transmit your confidential files, spreadsheets, text documents, or passwords to remote cloud servers for conversion or parsing, <strong class="text-workspace-text">TabKit Tools executes 100% of its computation client-side</strong>. 
+          Unlike conventional online utility websites that transmit your confidential files, spreadsheets, text documents, or passwords to remote cloud servers for conversion or parsing, <strong>TabKit Tools executes 100% of its computation client-side</strong>. 
         </p>
         <p>
           When you upload an image for compression, a PDF for merging, a JSON payload for formatting, or generate a cryptographically strong password, that data stays in your computer or phone's volatile RAM memory. It is never transmitted across the network.
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">02.</span>
-          Information We Do Not Collect
-        </h2>
+      <section>
+        <h2>2. Information We Do Not Collect</h2>
         <p>
-          To ensure absolute transparency and compliance with global privacy standards (including GDPR, CCPA, and CPRA), we explicitly state what is <strong class="text-workspace-text">NEVER</strong> collected:
+          To ensure absolute transparency and compliance with global privacy standards (including GDPR, CCPA, and CPRA), we explicitly state what is <strong>NEVER</strong> collected:
         </p>
-        <ul class="list-disc pl-5 space-y-2">
+        <ul>
           <li><strong>No Personal Identifiable Information (PII):</strong> We do not require account registration, names, email addresses, phone numbers, or credit card numbers.</li>
           <li><strong>No File or Text Content:</strong> Any file dropped onto TabKit (PDF, Excel, CSV, image, SQL, markdown) is parsed solely in browser memory via WebAssembly and HTML5 File APIs.</li>
-          <li><strong>No Password or Crypto Storage:</strong> Passwords and hashes generated with the Web Cryptography API (<code class="text-workspace-accent">window.crypto</code>) exist solely on your screen and are never logged or stored.</li>
-          <li><strong>No IP or Location Tracking:</strong> We do not log IP addresses or request geolocation data.</li>
+          <li><strong>No Password or Crypto Storage:</strong> Passwords and hashes generated with the Web Cryptography API (<code>window.crypto</code>) exist solely on your screen and are never logged or stored.</li>
+          <li><strong>No Stored IP Address or Location:</strong> We do not store your IP address and we do not request geolocation. Daily visitor counts use a one-way hash, described in section 4.</li>
         </ul>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">03.</span>
-          Third-Party Advertising &amp; Google AdSense
-        </h2>
+      <section>
+        <h2>3. Third-Party Advertising &amp; Google AdSense</h2>
         <p>
-          To keep TabKit Tools 100% free and continuously maintained without requiring subscriptions or paywalls, we display digital advertisements served by <strong class="text-workspace-text">Google AdSense</strong> and Google-certified ad networks.
+          To keep TabKit Tools 100% free and continuously maintained without requiring subscriptions or paywalls, we display digital advertisements served by <strong>Google AdSense</strong> and Google-certified ad networks.
         </p>
-        <div class="space-y-3">
+        <div>
           <p>
             In accordance with Google publisher policies, we provide the following mandatory disclosures regarding advertising cookies:
           </p>
-          <ul class="list-disc pl-5 space-y-2">
+          <ul>
             <li>
               <strong>Third-Party Vendor Cookies:</strong> Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user's prior visits to TabKit Tools or other websites on the Internet.
             </li>
@@ -170,7 +156,7 @@
               <strong>Personalized Advertising:</strong> Google's use of advertising cookies enables it and its partners to serve ads to our visitors based on their visit to our site and/or other sites on the web.
             </li>
             <li>
-              <strong>User Choice &amp; Opt-Out Options:</strong> Users may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">Google Ads Settings</a>. You may also opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">AboutAds.info Choices</a> or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-white">European Interactive Digital Advertising Alliance (EDAA)</a>.
+              <strong>User Choice &amp; Opt-Out Options:</strong> Users may opt out of personalized advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You may also opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">AboutAds.info Choices</a> or the <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">European Interactive Digital Advertising Alliance (EDAA)</a>.
             </li>
             <li>
               <strong>Isolation from Tool Data:</strong> TabKit never passes the data, text, tokens, passwords, or files you process to advertising or analytics scripts, and nothing you process is uploaded.
@@ -179,59 +165,51 @@
         </div>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">04.</span>
-          Browser Storage &amp; Cookies
-        </h2>
+      <section>
+        <h2>4. Browser Storage &amp; Cookies</h2>
         <p>
-          We utilize standard browser Web Storage (<code class="text-workspace-accent font-mono text-xs">localStorage</code>) strictly for functional user preferences:
+          We utilize standard browser Web Storage (<code>localStorage</code>) strictly for functional user preferences:
         </p>
-        <ul class="list-disc pl-5 space-y-2">
+        <ul>
           <li><strong>Workspace Decks:</strong> Storing which tools you have pinned to your active deck and custom deck names.</li>
           <li><strong>Theme &amp; Layout:</strong> Remembering your card width toggles (1 column vs 2 columns) and visual preferences.</li>
         </ul>
         <p>
-          <strong>Page-view &amp; tool-count analytics:</strong> We use Cloudflare Web Analytics and a cookieless first-party pulse counter to measure aggregate page views, anonymous tool usage counts, and page load speed. It sets no cookies and does not read what you type or upload into a tool. It counts running a tool, copying or exporting a result, chaining tools, and tool errors (by tool name). The page path is sent without the query string. To count daily unique visitors we store a one-way hash of your IP address and browser details mixed with a server-side value, cleared out within a few days; the IP address itself is not stored. When a script error happens, only its type (for example TypeError) and line number are sent with the page name, never the error message. Error records are deleted 14 days after they last occurred; daily counts are kept as anonymous aggregates. Advertising cookies set by Google AdSense are described in section 03.
+          <strong>Page-view &amp; tool-count analytics:</strong> We use Cloudflare Web Analytics and a cookieless first-party pulse counter to measure aggregate page views, anonymous tool usage counts, and page load speed. It sets no cookies and does not read what you type or upload into a tool. It counts running a tool, copying or exporting a result, chaining tools, and tool errors (by tool name). The page path is sent without the query string. To count daily unique visitors we store a one-way hash of your IP address and browser details mixed with a server-side value, cleared out within a few days; the IP address itself is not stored. When a script error happens, only its type (for example TypeError) and line number are sent with the page name, never the error message. Error records are deleted 14 days after they last occurred; daily counts are kept as anonymous aggregates. Advertising cookies set by Google AdSense are described in section 3.
         </p>
         <p>
           You have full control over this data. You can inspect it directly in your browser's Developer Tools, export a complete JSON backup at any time, or click <em>Reset Workspace</em> to wipe it completely.
         </p>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">05.</span>
-          Content Security Policy &amp; External Assets
-        </h2>
+      <section>
+        <h2>5. Content Security Policy &amp; External Assets</h2>
         <p>
-          Our web servers are configured with an industry-grade <strong class="text-workspace-text">Content Security Policy (CSP)</strong>, strict HSTS, and origin isolation headers:
+          Our web servers are configured with an industry-grade <strong>Content Security Policy (CSP)</strong>, strict HSTS, and origin isolation headers:
         </p>
-        <ul class="list-disc pl-5 space-y-2">
-          <li><strong>Strict CSP Directives:</strong> Disallows object execution (<code class="text-workspace-accent font-mono text-xs">object-src 'none'</code>), prevents clickjacking (<code class="text-workspace-accent font-mono text-xs">frame-ancestors 'none'</code>), and restricts script origins.</li>
+        <ul>
+          <li><strong>Strict CSP Directives:</strong> Disallows object execution (<code>object-src 'none'</code>), prevents clickjacking (<code>frame-ancestors 'none'</code>), and restricts script origins.</li>
           <li><strong>Open Source Client Libraries:</strong> Client-side libraries (such as PDF-lib, SheetJS, and Tailwind CSS) are delivered over secure HTTPS and run locally without calling remote APIs.</li>
-          <li><strong>Offline Service Worker:</strong> Our Service Worker caches application assets locally so that you can disconnect your Internet connection and use TabKit in complete offline isolation.</li>
+          <li><strong>Offline Service Worker:</strong> Our Service Worker caches the tools you have opened, so they should keep working if you disconnect from the internet.</li>
         </ul>
       </section>
 
-      <section class="p-6 md:p-8 rounded-2xl bg-workspace-surface/50 border border-workspace-border space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text font-mono flex items-center gap-2">
-          <span class="text-workspace-accent font-mono text-base">06.</span>
-          Contact &amp; Open Audits
-        </h2>
+      <section>
+        <h2>6. Contact &amp; Open Audits</h2>
         <p>
           Because TabKit Tools is designed for maximum security and transparency, our client-side code is unminified and open for inspection. If you have questions regarding our privacy architecture, please contact us:
         </p>
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="/contact" class="px-4 py-2 rounded-xl bg-workspace-accent/10 border border-workspace-accent/25 text-workspace-accent hover:bg-workspace-accent hover:text-black font-semibold text-xs transition">
+        <div>
+          <a href="/contact" class="btn">
             Contact Support
           </a>
-          <a href="/report-issue" class="px-4 py-2 rounded-xl bg-workspace-surface border border-workspace-border hover:border-workspace-borderLight text-workspace-text hover:text-white text-xs font-mono transition">
+          <a href="/report-issue" class="btn plain">
             Report a Security Finding
           </a>
         </div>
       </section>
 
+    </div>
     </div>
   </main>
 

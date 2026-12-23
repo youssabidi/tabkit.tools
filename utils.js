@@ -39,29 +39,48 @@ if (typeof window !== 'undefined') {
 // SHARED UTILITY HELPERS
 // ==========================================
 
+// Screen readers only announce text added to a region that is already on the page, so both regions
+// (polite for messages, assertive for errors) are created on load.
+function toastRegion(type) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'fixed bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none';
+    document.body.appendChild(container);
+  }
+  if (!container.querySelector('[role]')) {
+    ['status', 'alert'].forEach((role) => {
+      const region = document.createElement('div');
+      region.setAttribute('role', role);
+      region.className = 'flex flex-col items-end gap-2';
+      container.appendChild(region);
+    });
+  }
+  return container.querySelector(type === 'error' ? '[role="alert"]' : '[role="status"]');
+}
+
 function showToast(message, type = 'info') {
   if (type === 'error' && window.__pulse) {
     var errSlug = (location.pathname || '/').replace(/^\//, '').replace(/\.html$/, '') || 'home';
     window.__pulse('tool_error', errSlug, 1, false);
   }
-  let container = document.getElementById('toastContainer');
-  if (!container) {
-    container = document.createElement('div');
-    container.id = 'toastContainer';
-    container.className = 'fixed bottom-12 right-4 z-50 flex flex-col gap-2 pointer-events-none';
-    document.body.appendChild(container);
-  }
+  const container = toastRegion(type);
+  // The same message again replaces the one on screen instead of stacking under it.
+  Array.from(container.children).filter((t) => t.dataset.message === String(message)).forEach((t) => t.remove());
   const toast = document.createElement('div');
-  toast.className = 'pointer-events-auto px-3.5 py-2 rounded-lg bg-workspace-surface border border-workspace-border shadow-xl text-xs font-mono flex items-center gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
+  toast.dataset.message = String(message);
+  toast.className = 'pointer-events-auto max-w-[min(26rem,calc(100vw-2rem))] px-4 py-3 rounded-lg bg-workspace-surface border border-workspace-text shadow-xl text-base font-sans flex items-start gap-2 text-workspace-text transition duration-300 opacity-0 translate-y-2';
   const indicator = type === 'error' ? 'text-workspace-danger' : 'text-workspace-accent';
-  toast.innerHTML = `<span class="${indicator}">●</span><span>${escapeHtml(message)}</span>`;
+  toast.innerHTML = `<span class="${indicator}" aria-hidden="true">●</span><span>${escapeHtml(message)}</span>`;
   container.appendChild(toast);
   requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
   setTimeout(() => {
     toast.classList.add('opacity-0', 'translate-y-2');
     setTimeout(() => toast.remove(), 300);
-  }, 2600);
+  }, type === 'error' ? 9000 : 3500);
 }
+document.addEventListener('DOMContentLoaded', () => toastRegion('info'));
 
 function escapeHtml(str) {
   if (!str) return '';

@@ -2,25 +2,27 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['pdf-watermarker'] || {}, {
   id: 'pdf-watermarker',
-  name: 'Client-Side PDF Watermark & Stamp',
+  name: 'PDF Watermark & Stamp',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-watermarker',
-  description: 'Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads.',
+  description: 'Stamp custom text or diagonal watermark overlays onto every page of a PDF document.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF to Watermark</span>
-        <span id="${toolId}_pageMeta" class="text-xs text-workspace-muted">0% Cloud Upload • 100% In-Browser</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your PDF here</div>
+          <p id="${toolId}_pageMeta" class="tk-drop-hint">Read on this device, never uploaded</p>
+        </div>
+        <button type="button">Choose a PDF</button>
       </div>
 
       <!-- Watermark Settings -->
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
         <!-- Text Input & Presets -->
         <div>
-          <label class="text-xs font-mono text-workspace-muted block mb-1">Watermark Text:</label>
+          <label for="${toolId}_textInput" class="text-xs font-mono text-workspace-muted block mb-1">Watermark Text:</label>
           <input id="${toolId}_textInput" type="text" value="CONFIDENTIAL" placeholder="e.g. DRAFT, CONFIDENTIAL, COPY" class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1 text-xs font-mono text-workspace-text focus:border-workspace-accent focus:outline-none mb-1.5" aria-label="e.g. DRAFT, CONFIDENTIAL, COPY" />
           <div class="flex flex-wrap gap-1" id="${toolId}_presetChips">
             <button type="button" class="preset-chip text-xs font-mono px-1.5 py-0.5 rounded bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-muted hover:text-workspace-accent">CONFIDENTIAL</button>
@@ -37,7 +39,7 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
             <input id="${toolId}_opacityRange" type="range" min="10" max="75" value="25" class="w-full accent-workspace-accent cursor-pointer" aria-label="opacity Range" />
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Color:</label>
+            <label for="${toolId}_colorSelect" class="text-workspace-muted block mb-0.5">Color:</label>
             <select id="${toolId}_colorSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="red" selected>Red</option>
               <option value="gray">Gray</option>
@@ -46,7 +48,7 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Style:</label>
+            <label for="${toolId}_styleSelect" class="text-workspace-muted block mb-0.5">Style:</label>
             <select id="${toolId}_styleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="diagonal" selected>Diagonal (45°)</option>
               <option value="horizontal">Horizontal</option>

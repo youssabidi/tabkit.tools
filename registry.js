@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY = {
     "name": "PDF Bank Statement to Excel Converter",
     "category": "Documents & PDF",
     "standaloneUrl": "/bank-statement-to-excel",
-    "description": "Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads."
+    "description": "Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets."
   },
   "convert-chase-statement-to-excel": {
     "id": "convert-chase-statement-to-excel",
@@ -19,7 +19,7 @@ window.TOOLS_REGISTRY = {
     "name": "Convert Bank of America Statement to Excel",
     "category": "Documents & PDF",
     "standaloneUrl": "/convert-bank-of-america-statement-to-excel",
-    "description": "Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks locally."
+    "description": "Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks."
   },
   "convert-wells-fargo-statement-to-excel": {
     "id": "convert-wells-fargo-statement-to-excel",
@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY = {
     "name": "Convert Revolut Statement to Excel",
     "category": "Documents & PDF",
     "standaloneUrl": "/convert-revolut-statement-to-excel",
-    "description": "Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks locally."
+    "description": "Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks."
   },
   "convert-barclays-statement-to-excel": {
     "id": "convert-barclays-statement-to-excel",
@@ -47,7 +47,7 @@ window.TOOLS_REGISTRY = {
     "name": "Free Invoice Generator & Excel Exporter",
     "category": "Productivity & Math",
     "standaloneUrl": "/invoice-generator",
-    "description": "Generate professional invoices locally with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export."
+    "description": "Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export."
   },
   "excel-shortcuts": {
     "id": "excel-shortcuts",
@@ -62,14 +62,14 @@ window.TOOLS_REGISTRY = {
     "name": "Base64 Encoder / Decoder",
     "category": "Privacy & Security",
     "standaloneUrl": "/base64-encoder-decoder",
-    "description": "Encode or decode text to Base64 format locally."
+    "description": "Encode or decode text to Base64 format."
   },
   "case-converter": {
     "id": "case-converter",
     "name": "Case Converter & Word Counter",
     "category": "Text & Data",
     "standaloneUrl": "/case-converter",
-    "description": "Deduplicate lines, toggle cases, and count words and characters without uploads."
+    "description": "Deduplicate lines, toggle cases, and count words and characters."
   },
   "chmod-calculator": {
     "id": "chmod-calculator",
@@ -118,7 +118,7 @@ window.TOOLS_REGISTRY = {
     "name": "Favicon & PWA App Icon Generator",
     "category": "Media & Design",
     "standaloneUrl": "/favicon-generator",
-    "description": "Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image in-browser."
+    "description": "Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image."
   },
     "color-palette-contrast": {
     "id": "color-palette-contrast",
@@ -136,10 +136,10 @@ window.TOOLS_REGISTRY = {
   },
   "image-compressor": {
     "id": "image-compressor",
-    "name": "Client-Side Image Compressor & WebP",
+    "name": "Image Compressor & WebP",
     "category": "Media & Design",
     "standaloneUrl": "/image-compressor",
-    "description": "Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads."
+    "description": "Compress PNG, JPEG, and WebP images."
   },
   "json-formatter": {
     "id": "json-formatter",
@@ -157,10 +157,10 @@ window.TOOLS_REGISTRY = {
   },
   "pdf-splitter": {
     "id": "pdf-splitter",
-    "name": "Client-Side PDF Splitter & Page Remover",
+    "name": "PDF Splitter & Page Remover",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-splitter",
-    "description": "Extract specific pages or split multi-page PDF documents locally in your browser with zero server uploads."
+    "description": "Extract specific pages or split multi-page PDF documents."
   },
   "percentage-calculator": {
     "id": "percentage-calculator",
@@ -265,7 +265,7 @@ window.TOOLS_REGISTRY = {
     "name": "CSV ↔ JSON Converter",
     "category": "Text & Data",
     "standaloneUrl": "/csv-json-converter",
-    "description": "Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally."
+    "description": "Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables."
   },
   "regex-tester": {
     "id": "regex-tester",
@@ -279,7 +279,7 @@ window.TOOLS_REGISTRY = {
     "name": "JSON Web Token (JWT) Decoder",
     "category": "Developer & Code",
     "standaloneUrl": "/jwt-decoder",
-    "description": "Decode and inspect JWT header and payload claims securely in your browser with expiration validation."
+    "description": "Decode and inspect JWT header and payload claims with expiration validation."
   },
   "image-to-base64": {
     "id": "image-to-base64",
@@ -293,7 +293,7 @@ window.TOOLS_REGISTRY = {
     "name": "Bulk UUID / GUID v4 Generator",
     "category": "Productivity & Math",
     "standaloneUrl": "/uuid-generator",
-    "description": "Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles."
+    "description": "Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles."
   },
   "sql-formatter": {
     "id": "sql-formatter",
@@ -304,108 +304,108 @@ window.TOOLS_REGISTRY = {
   },
   "pdf-merger": {
     "id": "pdf-merger",
-    "name": "Client-Side PDF Merger & Combiner",
+    "name": "PDF Merger & Combiner",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-merger",
-    "description": "Combine multiple PDF documents into a single file locally in your browser with zero server uploads."
+    "description": "Combine multiple PDF documents into a single file."
   },
   "pdf-rotator": {
     "id": "pdf-rotator",
-    "name": "Client-Side PDF Page Rotator",
+    "name": "PDF Page Rotator",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-rotator",
-    "description": "Rotate upside-down or sideways PDF pages by 90°, 180°, or 270° locally in your browser."
+    "description": "Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°."
   },
   "images-to-pdf": {
     "id": "images-to-pdf",
-    "name": "Client-Side Images to PDF Converter",
+    "name": "Images to PDF Converter",
     "category": "Documents & PDF",
     "standaloneUrl": "/images-to-pdf",
-    "description": "Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document with zero uploads."
+    "description": "Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document."
   },
   "pdf-watermarker": {
     "id": "pdf-watermarker",
-    "name": "Client-Side PDF Watermark & Stamp",
+    "name": "PDF Watermark & Stamp",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-watermarker",
-    "description": "Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads."
+    "description": "Stamp custom text or diagonal watermark overlays onto every page of a PDF document."
   },
   "pdf-metadata-editor": {
     "id": "pdf-metadata-editor",
     "name": "PDF Metadata Inspector & Stripper",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-metadata-editor",
-    "description": "View, edit, or completely wipe author, producer, and title metadata from PDF files locally for total privacy."
+    "description": "View, edit, or completely wipe author, producer, and title metadata from PDF files."
   },
   "pdf-page-numberer": {
     "id": "pdf-page-numberer",
-    "name": "Client-Side PDF Page Numberer",
+    "name": "PDF Page Numberer",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-page-numberer",
-    "description": "Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads."
+    "description": "Add page numbers, pagination headers, or footers to PDF documents."
   },
   "excel-to-csv": {
     "id": "excel-to-csv",
     "name": "Excel to CSV Converter",
     "category": "Text & Data",
     "standaloneUrl": "/excel-to-csv",
-    "description": "Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser with zero uploads."
+    "description": "Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV."
   },
   "excel-to-json": {
     "id": "excel-to-json",
     "name": "Excel to JSON Converter",
     "category": "Text & Data",
     "standaloneUrl": "/excel-to-json",
-    "description": "Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally with zero uploads."
+    "description": "Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays."
   },
   "excel-deduplicator": {
     "id": "excel-deduplicator",
     "name": "Spreadsheet Row Deduplicator",
     "category": "Text & Data",
     "standaloneUrl": "/excel-deduplicator",
-    "description": "Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows locally."
+    "description": "Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows."
   },
   "pdf-text-extractor": {
     "id": "pdf-text-extractor",
     "name": "PDF Text & Markdown Extractor",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-text-extractor",
-    "description": "Extract raw text, paragraphs, and formatted markdown from PDF files locally with zero server uploads."
+    "description": "Extract raw text, paragraphs, and formatted markdown from PDF files."
   },
   "csv-to-excel": {
     "id": "csv-to-excel",
     "name": "CSV to Excel (.xlsx) Converter",
     "category": "Text & Data",
     "standaloneUrl": "/csv-to-excel",
-    "description": "Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks locally."
+    "description": "Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks."
   },
   "json-to-csv": {
     "id": "json-to-csv",
     "name": "JSON to CSV & TSV Converter",
     "category": "Text & Data",
     "standaloneUrl": "/json-to-csv",
-    "description": "Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables locally."
+    "description": "Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables."
   },
   "json-to-excel": {
     "id": "json-to-excel",
     "name": "JSON to Excel (.xlsx) Converter",
     "category": "Text & Data",
     "standaloneUrl": "/json-to-excel",
-    "description": "Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks locally."
+    "description": "Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks."
   },
   "excel-to-markdown": {
     "id": "excel-to-markdown",
     "name": "Excel to Markdown Table Generator",
     "category": "Text & Data",
     "standaloneUrl": "/excel-to-markdown",
-    "description": "Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables locally."
+    "description": "Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables."
   },
   "excel-transpose": {
     "id": "excel-transpose",
     "name": "Spreadsheet Row & Column Transposer",
     "category": "Text & Data",
     "standaloneUrl": "/excel-transpose",
-    "description": "Flip spreadsheet rows to columns and columns to rows in Excel and CSV files instantly in your browser."
+    "description": "Flip spreadsheet rows to columns and columns to rows in Excel and CSV files."
   },
   "excel-empty-cleaner": {
     "id": "excel-empty-cleaner",
@@ -416,45 +416,45 @@ window.TOOLS_REGISTRY = {
   },
   "pdf-to-images": {
     "id": "pdf-to-images",
-    "name": "Client-Side PDF to Images (PNG/JPG)",
+    "name": "PDF to Images (PNG/JPG)",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-to-images",
-    "description": "Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser."
+    "description": "Convert every page of a PDF document into high-resolution PNG or JPG images."
   },
   "pdf-password-protect": {
     "id": "pdf-password-protect",
-    "name": "Client-Side PDF Password Protect",
+    "name": "PDF Password Protect",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-password-protect",
-    "description": "Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads."
+    "description": "Encrypt and lock sensitive PDF documents with custom passwords."
   },
   "pdf-sign-stamp": {
     "id": "pdf-sign-stamp",
-    "name": "Client-Side PDF Signature & Stamp",
+    "name": "PDF Signature & Stamp",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-sign-stamp",
-    "description": "Draw or type your digital signature and stamp it onto any page of a PDF locally in your browser."
+    "description": "Draw or type your digital signature and stamp it onto any page of a PDF."
   },
   "svg-to-png": {
     "id": "svg-to-png",
     "name": "SVG to PNG & WebP Converter",
     "category": "Media & Design",
     "standaloneUrl": "/svg-to-png",
-    "description": "Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images locally."
+    "description": "Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images."
   },
   "password-strength": {
     "id": "password-strength",
     "name": "Password Strength & Entropy Meter",
     "category": "Privacy & Security",
     "standaloneUrl": "/password-strength",
-    "description": "Evaluate cryptographic password strength, entropy bits, and brute force crack duration locally."
+    "description": "Evaluate cryptographic password strength, entropy bits, and brute force crack duration."
   },
   "cron-expression-generator": {
     "id": "cron-expression-generator",
     "name": "Cron Expression Generator & Explainer",
     "category": "Developer & Code",
     "standaloneUrl": "/cron-expression-generator",
-    "description": "Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview. 100% offline."
+    "description": "Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview."
   }
 };
 

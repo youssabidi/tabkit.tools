@@ -1,68 +1,68 @@
 # TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of 65 free, in-browser developer utilities engineered with strict 100% client-side privacy. Zero server uploads, and full offline functionality via Web Workers and Web Crypto API.
+> TabKit Tools is an open catalog of 60 free, in-browser developer utilities engineered with strict 100% client-side privacy. User files and inputs are never uploaded, and tools already opened keep working offline.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 
 - **100% Client-Side Execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. No input payloads, credentials, or code snippets ever leave the client.
-- **Offline / Air-Gapped Ready**: Operates seamlessly without an active internet connection after initial cache load.
+- **Offline / Air-Gapped Ready**: A tool that has been opened once is cached and keeps working without a connection.
 - **Privacy Compliance**: Complies with corporate zero-data-leakage policies for formatting proprietary payloads, tokens, and logs.
 
 ## Core Pages & Documentation
 
-- [TabKit Tools Home](https://tabkit.tools/): Complete 65-tool privacy-first browser workbench.
+- [TabKit Tools Home](https://tabkit.tools/): The 60 tools in one directory, with a deck for the ones you use most.
 - [TabKit Tools Guide](https://tabkit.tools/guide): Technical overview of Web Workers, Web Crypto, and offline execution.
-- [Frequently Asked Questions](https://tabkit.tools/faq): Privacy guarantees, browser compatibility, and offline usage FAQ.
-- [About TabKit Tools](https://tabkit.tools/about): Mission and client-side engineering standards.
+- [Frequently Asked Questions](https://tabkit.tools/faq): Privacy, browser compatibility, file limits and offline use.
+- [About TabKit Tools](https://tabkit.tools/about): What the tools are for and how they work.
 
 ## Developer Utilities Directory
 
-- [Base64 Encoder / Decoder](https://tabkit.tools/base64-encoder-decoder): Encode or decode text to Base64 format locally.
-- [Bulk UUID / GUID v4 Generator](https://tabkit.tools/uuid-generator): Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles.
-- [Case Converter & Word Counter](https://tabkit.tools/case-converter): Deduplicate lines, toggle cases, and count words and characters without uploads.
-- [Client-Side Image Compressor & WebP](https://tabkit.tools/image-compressor): Compress PNG, JPEG, and WebP images locally inside your browser with zero server uploads.
-- [Client-Side Images to PDF Converter](https://tabkit.tools/images-to-pdf): Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document with zero uploads.
-- [Client-Side PDF Merger & Combiner](https://tabkit.tools/pdf-merger): Combine multiple PDF documents into a single file locally in your browser with zero server uploads.
-- [Client-Side PDF Page Numberer](https://tabkit.tools/pdf-page-numberer): Add page numbers, pagination headers, or footers to PDF documents locally in your browser with zero server uploads.
-- [Client-Side PDF Page Rotator](https://tabkit.tools/pdf-rotator): Rotate upside-down or sideways PDF pages by 90°, 180°, or 270° locally in your browser.
-- [Client-Side PDF Password Protect](https://tabkit.tools/pdf-password-protect): Encrypt and lock sensitive PDF documents with custom passwords locally in your browser with zero uploads.
-- [Client-Side PDF Signature & Stamp](https://tabkit.tools/pdf-sign-stamp): Draw or type your digital signature and stamp it onto any page of a PDF locally in your browser.
-- [Client-Side PDF Splitter & Page Remover](https://tabkit.tools/pdf-splitter): Extract specific pages or split multi-page PDF documents locally in your browser with zero server uploads.
-- [Client-Side PDF to Images (PNG/JPG)](https://tabkit.tools/pdf-to-images): Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser.
-- [Client-Side PDF Watermark & Stamp](https://tabkit.tools/pdf-watermarker): Stamp custom text or diagonal watermark overlays onto every page of a PDF document with zero uploads.
-- [Convert Bank of America Statement to Excel](https://tabkit.tools/convert-bank-of-america-statement-to-excel): Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks locally.
+- [Base64 Encoder / Decoder](https://tabkit.tools/base64-encoder-decoder): Encode or decode text to Base64 format.
+- [Bulk UUID / GUID v4 Generator](https://tabkit.tools/uuid-generator): Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.
+- [Case Converter & Word Counter](https://tabkit.tools/case-converter): Deduplicate lines, toggle cases, and count words and characters.
+- [Convert Bank of America Statement to Excel](https://tabkit.tools/convert-bank-of-america-statement-to-excel): Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks.
 - [Convert Barclays Statement to Excel](https://tabkit.tools/convert-barclays-statement-to-excel): Convert Barclays UK current and business account PDF statements to Excel (.xlsx) and CSV files.
 - [Convert Chase Statement to Excel](https://tabkit.tools/convert-chase-statement-to-excel): Extract transaction tables from Chase checking and credit card PDF statements into Excel (.xlsx) and CSV.
-- [Convert Revolut Statement to Excel](https://tabkit.tools/convert-revolut-statement-to-excel): Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks locally.
+- [Convert Revolut Statement to Excel](https://tabkit.tools/convert-revolut-statement-to-excel): Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks.
 - [Convert Wells Fargo Statement to Excel](https://tabkit.tools/convert-wells-fargo-statement-to-excel): Convert Wells Fargo checking, savings, and credit card PDF statements into Excel (.xlsx) and CSV.
-- [Cron Expression Generator & Explainer](https://tabkit.tools/cron-expression-generator): Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview. 100% offline.
+- [Cron Expression Generator & Explainer](https://tabkit.tools/cron-expression-generator): Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.
 - [CSS & HTML Minifier & Beautifier](https://tabkit.tools/css-html-minifier): Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.
-- [CSV ↔ JSON Converter](https://tabkit.tools/csv-json-converter): Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables locally.
-- [CSV to Excel (.xlsx) Converter](https://tabkit.tools/csv-to-excel): Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks locally.
+- [CSV ↔ JSON Converter](https://tabkit.tools/csv-json-converter): Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.
+- [CSV to Excel (.xlsx) Converter](https://tabkit.tools/csv-to-excel): Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.
 - [cURL to Fetch / Axios / Python Converter](https://tabkit.tools/curl-converter): Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.
 - [Days Between Dates Calculator](https://tabkit.tools/date-calculator): Calculate days between dates or add/subtract days from a date.
 - [Empty Rows & Whitespace Stripper](https://tabkit.tools/excel-empty-cleaner): Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
 - [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.
 - [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.
-- [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV locally in your browser with zero uploads.
-- [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays locally with zero uploads.
-- [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables locally.
-- [Favicon & PWA App Icon Generator](https://tabkit.tools/favicon-generator): Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image in-browser.
-- [Free Invoice Generator & Excel Exporter](https://tabkit.tools/invoice-generator): Generate professional invoices locally with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.
+- [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
+- [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
+- [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.
+- [Favicon & PWA App Icon Generator](https://tabkit.tools/favicon-generator): Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.
+- [Free Invoice Generator & Excel Exporter](https://tabkit.tools/invoice-generator): Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.
 - [Free QR Code Generator](https://tabkit.tools/qr-code-generator): Generate high-contrast QR codes for links, phone dialer numbers, or plain text.
 - [HEX to RGB Color Converter](https://tabkit.tools/hex-color-converter): Convert colors between HEX, RGB, and HSL formats.
+- [Image Compressor & WebP](https://tabkit.tools/image-compressor): Compress PNG, JPEG, and WebP images.
 - [Image to Base64 (Data URI) Generator](https://tabkit.tools/image-to-base64): Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.
+- [Images to PDF Converter](https://tabkit.tools/images-to-pdf): Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.
 - [JSON Formatter & Validator](https://tabkit.tools/json-formatter): Format, validate, and minify JSON strings instantly.
-- [JSON to CSV & TSV Converter](https://tabkit.tools/json-to-csv): Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables locally.
-- [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks locally.
+- [JSON to CSV & TSV Converter](https://tabkit.tools/json-to-csv): Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.
+- [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.
 - [JSON to TypeScript & Zod Schema](https://tabkit.tools/json-to-typescript): Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.
-- [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims securely in your browser with expiration validation.
+- [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims with expiration validation.
 - [Markdown Live Editor & HTML Preview](https://tabkit.tools/markdown-preview): Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.
 - [Online Percentage Calculator](https://tabkit.tools/percentage-calculator): Everyday percentage calculator for discounts, tips, and fractions.
-- [Password Strength & Entropy Meter](https://tabkit.tools/password-strength): Evaluate cryptographic password strength, entropy bits, and brute force crack duration locally.
-- [PDF Bank Statement to Excel Converter](https://tabkit.tools/bank-statement-to-excel): Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets locally with zero server uploads.
-- [PDF Metadata Inspector & Stripper](https://tabkit.tools/pdf-metadata-editor): View, edit, or completely wipe author, producer, and title metadata from PDF files locally for total privacy.
-- [PDF Text & Markdown Extractor](https://tabkit.tools/pdf-text-extractor): Extract raw text, paragraphs, and formatted markdown from PDF files locally with zero server uploads.
+- [Password Strength & Entropy Meter](https://tabkit.tools/password-strength): Evaluate cryptographic password strength, entropy bits, and brute force crack duration.
+- [PDF Bank Statement to Excel Converter](https://tabkit.tools/bank-statement-to-excel): Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.
+- [PDF Merger & Combiner](https://tabkit.tools/pdf-merger): Combine multiple PDF documents into a single file.
+- [PDF Metadata Inspector & Stripper](https://tabkit.tools/pdf-metadata-editor): View, edit, or completely wipe author, producer, and title metadata from PDF files.
+- [PDF Page Numberer](https://tabkit.tools/pdf-page-numberer): Add page numbers, pagination headers, or footers to PDF documents.
+- [PDF Page Rotator](https://tabkit.tools/pdf-rotator): Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.
+- [PDF Password Protect](https://tabkit.tools/pdf-password-protect): Encrypt and lock sensitive PDF documents with custom passwords.
+- [PDF Signature & Stamp](https://tabkit.tools/pdf-sign-stamp): Draw or type your digital signature and stamp it onto any page of a PDF.
+- [PDF Splitter & Page Remover](https://tabkit.tools/pdf-splitter): Extract specific pages or split multi-page PDF documents.
+- [PDF Text & Markdown Extractor](https://tabkit.tools/pdf-text-extractor): Extract raw text, paragraphs, and formatted markdown from PDF files.
+- [PDF to Images (PNG/JPG)](https://tabkit.tools/pdf-to-images): Convert every page of a PDF document into high-resolution PNG or JPG images.
+- [PDF Watermark & Stamp](https://tabkit.tools/pdf-watermarker): Stamp custom text or diagonal watermark overlays onto every page of a PDF document.
 - [Photo EXIF & GPS Metadata Stripper](https://tabkit.tools/exif-metadata-stripper): Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.
 - [Pomodoro Timer Online](https://tabkit.tools/pomodoro-timer): A simple Pomodoro countdown timer for focused work sessions.
 - [Random Name Picker & Wheel](https://tabkit.tools/random-name-picker): Pick a random name from a list or generate a random number.
@@ -70,11 +70,11 @@
 - [Secure Password Generator](https://tabkit.tools/secure-password-generator): Generate cryptographically secure passwords or numeric PIN codes.
 - [SHA-256 Hash Generator](https://tabkit.tools/sha256-hash-generator): Generate SHA-256, SHA-384, and SHA-512 hashes instantly.
 - [Social Media & Google SERP Previewer](https://tabkit.tools/social-seo-previewer): Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).
-- [Spreadsheet Row & Column Transposer](https://tabkit.tools/excel-transpose): Flip spreadsheet rows to columns and columns to rows in Excel and CSV files instantly in your browser.
-- [Spreadsheet Row Deduplicator](https://tabkit.tools/excel-deduplicator): Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows locally.
+- [Spreadsheet Row & Column Transposer](https://tabkit.tools/excel-transpose): Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.
+- [Spreadsheet Row Deduplicator](https://tabkit.tools/excel-deduplicator): Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.
 - [SQL Query Beautifier & Formatter](https://tabkit.tools/sql-formatter): Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.
 - [SVG Optimizer & React / CSS Exporter](https://tabkit.tools/svg-optimizer): Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.
-- [SVG to PNG & WebP Converter](https://tabkit.tools/svg-to-png): Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images locally.
+- [SVG to PNG & WebP Converter](https://tabkit.tools/svg-to-png): Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.
 - [Text Diff Checker & Notepad](https://tabkit.tools/text-diff-checker): Auto-saving local notes and true line-by-line diff comparison.
 - [Universal Unit Converter](https://tabkit.tools/unit-converter): Multi-category converter for data, length, mass, temperature, speed, volume, and time.
 - [Unix Timestamp & Epoch Converter](https://tabkit.tools/unix-timestamp-converter): Convert between Unix timestamps (seconds & milliseconds), UTC dates, local timezones, and relative time.

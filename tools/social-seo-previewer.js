@@ -30,13 +30,13 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
       <!-- Preview Containers -->
       <div class="flex-1 bg-workspace-bg rounded-xl border border-workspace-border p-3 overflow-hidden flex flex-col justify-center">
         <!-- Google SERP -->
-        <div id="${toolId}_viewGoogle" class="space-y-1">
-          <div class="flex items-center gap-1.5 text-xs text-[#202124] dark:text-[#bdc1c6] truncate">
-            <span class="w-4 h-4 rounded-full bg-workspace-accent/20 flex items-center justify-center text-xs text-workspace-accent font-semibold">T</span>
-            <span class="text-xs text-gray-400">tabkit.tools</span>
+        <div id="${toolId}_viewGoogle" class="space-y-1 bg-white rounded-lg p-4">
+          <div class="flex items-center gap-1.5 text-xs text-[#202124] truncate">
+            <span class="w-4 h-4 rounded-full bg-[#e8eaed] flex items-center justify-center text-xs text-[#202124] font-semibold">T</span>
+            <span class="text-sm text-[#4d5156]">tabkit.tools</span>
           </div>
-          <div id="${toolId}_pvGoogleTitle" class="text-[#8ab4f8] text-sm font-medium hover:underline truncate cursor-pointer leading-tight"></div>
-          <div id="${toolId}_pvGoogleDesc" class="text-gray-400 text-xs line-clamp-2 leading-snug"></div>
+          <div id="${toolId}_pvGoogleTitle" class="text-[#1a0dab] text-xl hover:underline truncate cursor-pointer leading-tight"></div>
+          <div id="${toolId}_pvGoogleDesc" class="text-[#4d5156] text-sm line-clamp-2 leading-snug"></div>
         </div>
 
         <!-- Twitter Card -->

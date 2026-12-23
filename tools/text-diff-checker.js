@@ -81,12 +81,12 @@ window.TOOLS_REGISTRY['text-diff-checker'] = Object.assign(window.TOOLS_REGISTRY
           <span id="${toolId}_saveStatus" class="text-xs text-workspace-muted font-mono">Synced</span>
         </div>
         <div id="${toolId}_notesContainer" class="flex-1 flex flex-col space-y-2">
-          <textarea id="${toolId}_textarea" class="w-full h-44 bg-workspace-bg border border-workspace-border rounded-lg p-3 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-borderLight focus:outline-none resize-none" placeholder="Type or paste quick notes here (auto-saved locally)..."></textarea>
+          <textarea id="${toolId}_textarea" aria-label="Notes" class="w-full h-44 bg-workspace-bg border border-workspace-border rounded-lg p-3 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-borderLight focus:outline-none resize-none" placeholder="Type or paste quick notes here (auto-saved locally)..."></textarea>
         </div>
         <div id="${toolId}_diffContainer" class="hidden flex-1 flex flex-col space-y-2">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 h-36">
-            <textarea id="${toolId}_diffA" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Original text..."></textarea>
-            <textarea id="${toolId}_diffB" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Modified text..."></textarea>
+            <textarea id="${toolId}_diffA" aria-label="Original text" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Original text..."></textarea>
+            <textarea id="${toolId}_diffB" aria-label="Changed text" class="w-full h-full bg-workspace-bg border border-workspace-border rounded-lg p-2 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Modified text..."></textarea>
           </div>
           <button onclick="runTextDiff('${toolId}')" class="w-full py-1.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent text-xs rounded text-workspace-text font-mono transition">Compute Accurate Diff</button>
           <div id="${toolId}_diffOutput" class="max-h-28 overflow-y-auto p-2 bg-workspace-bg border border-workspace-border rounded text-xs font-mono space-y-0.5"></div>

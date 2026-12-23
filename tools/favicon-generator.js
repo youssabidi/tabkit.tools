@@ -5,24 +5,24 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Favicon & PWA App Icon Generator',
   category: 'Media & Design',
   standaloneUrl: '/favicon-generator',
-  description: 'Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image in-browser.',
+  description: 'Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Upload Zone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-4 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-7 h-7 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-        <span id="${toolId}_fileName" class="text-xs font-mono text-workspace-text truncate max-w-[260px]">Click or Drop PNG / SVG / JPG</span>
-        <span class="text-xs text-workspace-muted">Square 512x512+ recommended • 100% Client-Side Canvas</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" aria-label="Choose an image" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your logo or image here</div>
+          <p class="tk-drop-hint">PNG, JPG, WebP or SVG. Square, 512 px or larger works best.</p>
+        </div>
+        <button type="button">Choose an image</button>
       </div>
 
       <!-- Settings Bar -->
       <div class="bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border space-y-2">
         <div class="grid grid-cols-2 gap-2 text-xs font-mono">
           <div>
-            <label class="text-workspace-muted block mb-0.5">Icon Shape / Padding:</label>
+            <label for="${toolId}_shapeSelect" class="text-workspace-muted block mb-0.5">Icon Shape / Padding:</label>
             <select id="${toolId}_shapeSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="square" selected>Full Square (Original)</option>
               <option value="rounded">Rounded Squircle (18% Radius)</option>
@@ -30,7 +30,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
             </select>
           </div>
           <div>
-            <label class="text-workspace-muted block mb-0.5">Background Fill:</label>
+            <label for="${toolId}_bgSelect" class="text-workspace-muted block mb-0.5">Background Fill:</label>
             <select id="${toolId}_bgSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
               <option value="transparent" selected>Transparent (PNG default)</option>
               <option value="#ffffff">Solid White (#FFFFFF)</option>

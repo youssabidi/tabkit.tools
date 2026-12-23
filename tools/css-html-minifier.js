@@ -182,7 +182,7 @@ window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-2">
-          <label class="text-workspace-muted">Language:</label>
+          <label for="${toolId}_mode" class="text-workspace-muted">Language:</label>
           <select id="${toolId}_mode" class="bg-workspace-bg border border-workspace-border rounded px-2 py-0.5 text-workspace-text focus:outline-none focus:border-workspace-accent">
             <option value="auto">Auto-Detect</option>
             <option value="css">CSS</option>
@@ -194,7 +194,7 @@ window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY
         </div>
       </div>
 
-      <textarea id="${toolId}_input" class="flex-1 w-full min-h-[180px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="/* Paste CSS or HTML markup here */&#10;.header { display: flex; align-items: center; padding: 16px 24px; color: #ffffff; }"></textarea>
+      <textarea id="${toolId}_input" aria-label="CSS or HTML code" class="flex-1 w-full min-h-[180px] bg-workspace-bg border border-workspace-border rounded-lg p-2.5 font-mono text-xs text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="/* Paste CSS or HTML markup here */&#10;.header { display: flex; align-items: center; padding: 16px 24px; color: #ffffff; }"></textarea>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-workspace-border text-xs font-mono">
         <div class="flex items-center gap-1.5 flex-wrap">

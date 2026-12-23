@@ -5,17 +5,17 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Excel to Markdown Table Generator',
   category: 'Text & Data',
   standaloneUrl: '/excel-to-markdown',
-  description: 'Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables locally.',
+  description: 'Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="tk-drop border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-        <span id="${toolId}_fileName" class="tk-drop-title text-xs font-mono text-workspace-text truncate max-w-[240px]">Drop Excel / CSV file</span>
-        <span class="tk-drop-hint text-xs text-workspace-muted">Read on this device · instant Markdown table</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept=".xlsx,.xls,.csv" class="hidden" aria-label="Choose a file" />
+        <div class="tk-drop-text">
+          <div id="${toolId}_fileName" class="tk-drop-title">Drop your spreadsheet here</div>
+          <p class="tk-drop-hint">Excel or CSV. Read on this device, never uploaded.</p>
+        </div>
+        <button type="button">Choose a file</button>
       </div>
 
       <!-- Settings -->
@@ -43,7 +43,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
           <span id="${toolId}_stats">Markdown Table Output</span>
           <button id="${toolId}_btnCopy" disabled class="text-workspace-accent hover:underline disabled:opacity-40">Copy Markdown</button>
         </div>
-        <textarea id="${toolId}_output" readonly placeholder="Generated Markdown table will appear here..." class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
+        <textarea id="${toolId}_output" aria-label="Markdown table" readonly placeholder="Generated Markdown table will appear here..." class="w-full flex-1 bg-transparent text-workspace-text text-xs focus:outline-none resize-none font-mono"></textarea>
       </div>
 
       <!-- Action Bar -->

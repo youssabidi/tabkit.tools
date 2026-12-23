@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F1117" />
+  <meta name="theme-color" content="#0A6B45" />
   <title>Report an Issue &amp; Request a Tool | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
@@ -17,7 +17,16 @@
   <meta property="og:type" content="article" />
   
   <!-- Fonts & Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=33618ad4" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
+  <link rel="stylesheet" href="home.css?v=8e00d53f" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -70,10 +79,10 @@
           },
           {
             "@type": "Question",
-            "name": "How is my feedback submitted without tracking?",
+            "name": "How is my feedback sent?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The feedback form formats your submission cleanly into a standardized markdown template that you can copy or send directly via email, ensuring no third-party tracking scripts monitor your actions."
+              "text": "The form turns your report into a message that you can copy or open in your own email app. Nothing reaches us until you send that email."
             }
           }
         ]
@@ -81,8 +90,8 @@
     ]
   }
   </script>
-  <script src="utils.js?v=a19aa371" defer></script>
-  <script src="components.js?v=266cc531" defer></script>
+  <script src="utils.js?v=02765261" defer></script>
+  <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -98,31 +107,28 @@
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
-<body class="bg-workspace-bg text-workspace-text font-sans antialiased min-h-screen flex flex-col selection:bg-workspace-accent selection:text-black">
+<body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
   <tool-header tool-name="Report Issue"></tool-header>
 
-  <main id="main-content" class="flex-1 max-w-3xl w-full mx-auto px-4 py-12 md:py-16">
-    <div class="mb-10 text-center max-w-xl mx-auto">
-      
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-3">
-        Report an Issue or Request a Tool
-      </h1>
-      <p class="text-sm text-workspace-muted leading-relaxed">
-        TabKit is constantly evolving. If something didn't work as expected or you wish a specific tool existed in your browser, let us know!
-      </p>
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1>Report an Issue or Request a Tool</h1>
+        <p class="sub">TabKit is constantly evolving. If something didn't work as expected or you wish a specific tool existed in your browser, let us know!</p>
+      </div>
     </div>
 
-    <!-- Feedback Form Card -->
-    <div class="p-6 md:p-8 rounded-3xl bg-workspace-surface border border-workspace-border mb-12">
-      <form id="issueForm" onsubmit="handleIssueSubmit(event)" class="space-y-4">
+    <div class="info in">
+    <div class="info-form info-one">
+      <form id="issueForm" onsubmit="handleIssueSubmit(event)">
         <div>
-          <label for="issueType" class="block text-xs font-semibold text-workspace-text mb-1">What would you like to submit? *</label>
+          <label for="issueType">What would you like to submit? *</label>
           <select 
             id="issueType" 
             required
-            class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-xs text-workspace-text outline-none focus:border-workspace-accent transition"
+           
           >
             <option value="Bug Report">Bug / Tool Not Working Correctly</option>
             <option value="Tool Request">Request a New Tool</option>
@@ -133,136 +139,130 @@
         </div>
 
         <div>
-          <label for="issueTool" class="block text-xs font-semibold text-workspace-text mb-1">Affected Tool or Requested Feature *</label>
+          <label for="issueTool">Affected Tool or Requested Feature *</label>
           <input 
             type="text" 
             id="issueTool" 
             required 
             placeholder="e.g. PDF Splitter, QR Generator, or New CSV Tool..." 
-            class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-xs text-workspace-text outline-none focus:border-workspace-accent transition"
+           
           >
         </div>
 
         <div>
-          <label for="issueDescription" class="block text-xs font-semibold text-workspace-text mb-1">Description &amp; Steps to Reproduce *</label>
+          <label for="issueDescription">Description &amp; Steps to Reproduce *</label>
           <textarea 
             id="issueDescription" 
             rows="5" 
             required 
             placeholder="Please describe the issue or explain the tool you would love to see. If reporting a bug, what browser and device are you using?" 
-            class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-xs text-workspace-text outline-none focus:border-workspace-accent transition resize-none leading-relaxed"
+           
           ></textarea>
         </div>
 
         <div>
-          <label for="issueContact" class="block text-xs font-semibold text-workspace-text mb-1">Your Email (Optional, if you'd like an update)</label>
+          <label for="issueContact">Your Email (Optional, if you'd like an update)</label>
           <input 
             type="email" 
             id="issueContact" 
             placeholder="you@example.com" 
-            class="w-full bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-xs text-workspace-text outline-none focus:border-workspace-accent transition"
+           
           >
         </div>
 
         <button 
           type="submit" 
           id="issueSubmitBtn"
-          class="w-full bg-rose-600 hover:bg-rose-500 text-white font-semibold py-3 rounded-xl transition text-xs shadow-md active:scale-[0.99] cursor-pointer"
+          class="btn"
         >
-          Submit Feedback
+          Create report
         </button>
       </form>
 
-      <div id="issueSuccess" class="hidden mt-6 p-6 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs space-y-4">
-        <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-semibold text-base shrink-0">✓</div>
+      <div id="issueSuccess" class="info-done hidden">
+        <div>
           <div>
-            <div class="font-semibold text-sm text-white">Thank you! Your feedback has been recorded.</div>
-            <div class="text-xs text-emerald-300/80">Submission reference: <span id="issueRefId" class="font-mono font-semibold text-emerald-200"></span></div>
+            <div>Your report is ready. Now send it to us by email.</div>
+            <div>Reference: <span id="issueRefId"></span></div>
           </div>
         </div>
-        <div id="issueSummaryBox" class="p-3 bg-black/30 rounded-xl border border-emerald-500/20 text-xs text-emerald-100 font-mono space-y-1"></div>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" onclick="copyIssueReport()" id="btnCopyReport" class="px-3.5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/30 font-semibold text-xs transition cursor-pointer flex items-center gap-1.5">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Report
+        <div id="issueSummaryBox"></div>
+        <div>
+          <button type="button" onclick="copyIssueReport()" id="btnCopyReport" class="btn plain">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy report
           </button>
-          <a id="issueEmailClientLink" href="mailto:contact@tabkit.tools" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/10 font-semibold text-xs transition flex items-center gap-1.5 no-underline">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="shrink-0"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Open in Email App
+          <a id="issueEmailClientLink" href="mailto:contact@tabkit.tools" target="_blank" rel="noopener noreferrer" class="btn plain">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> Send by email
           </a>
-          <button type="button" onclick="resetIssueForm()" class="px-3.5 py-2 rounded-lg bg-workspace-bg hover:bg-workspace-border text-workspace-text font-semibold text-xs transition cursor-pointer ml-auto">
-            Submit Another
+          <button type="button" onclick="resetIssueForm()" class="btn plain">
+            Write another
           </button>
         </div>
       </div>
     </div>
-  
-    
-      <!-- Bug Diagnostic Checklist & Environment Table -->
-      <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-2">Bug Diagnostic &amp; Reproduction Checklist</h2>
-        <p class="text-xs text-workspace-muted leading-relaxed">
+      <div class="info-sec">
+        <h2>Bug Diagnostic &amp; Reproduction Checklist</h2>
+        <p>
           Because TabKit Tools executes entirely inside your client browser, environmental factors such as browser extensions, strict Content Security Policies, or device memory limits can occasionally affect performance. When filing an issue, including the items below accelerates resolution:
         </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40 space-y-1.5">
-            <h3 class="font-semibold text-white">Browser &amp; OS Information</h3>
-            <p class="text-workspace-muted leading-relaxed">Specify Chrome, Firefox, Safari, Edge, or Brave, along with whether you are running on desktop (Windows, macOS, Linux) or mobile (iOS, Android).</p>
+        <div>
+          <div>
+            <h3>Browser &amp; OS Information</h3>
+            <p>Specify Chrome, Firefox, Safari, Edge, or Brave, along with whether you are running on desktop (Windows, macOS, Linux) or mobile (iOS, Android).</p>
           </div>
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40 space-y-1.5">
-            <h3 class="font-semibold text-white">Console Logs &amp; Error Messages</h3>
-            <p class="text-workspace-muted leading-relaxed">Open DevTools (F12 or Ctrl+Shift+I), check the Console tab for red error messages, and paste non-sensitive stack traces into the description.</p>
+          <div>
+            <h3>Console Logs &amp; Error Messages</h3>
+            <p>Open DevTools (F12 or Ctrl+Shift+I), check the Console tab for red error messages, and paste non-sensitive stack traces into the description.</p>
           </div>
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40 space-y-1.5">
-            <h3 class="font-semibold text-white">Input File Size &amp; Format</h3>
-            <p class="text-workspace-muted leading-relaxed">For PDF or spreadsheet converters, mention the approximate file size (e.g. 5 MB) and whether the file contains complex vector graphics or scanned raster images.</p>
+          <div>
+            <h3>Input File Size &amp; Format</h3>
+            <p>For PDF or spreadsheet converters, mention the approximate file size (e.g. 5 MB) and whether the file contains complex vector graphics or scanned raster images.</p>
           </div>
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40 space-y-1.5">
-            <h3 class="font-semibold text-white">Reproduction Steps</h3>
-            <p class="text-workspace-muted leading-relaxed">List sequential steps: e.g., 1. Drop file -> 2. Select page 1-3 -> 3. Click Convert -> 4. Unexpected blank output observed.</p>
+          <div>
+            <h3>Reproduction Steps</h3>
+            <p>List sequential steps: e.g., 1. Drop file -> 2. Select page 1-3 -> 3. Click Convert -> 4. Unexpected blank output observed.</p>
           </div>
         </div>
       </div>
-
-    <!-- SEO Educational Content -->
-    <article class="prose prose-invert max-w-none border-t border-workspace-border pt-12 space-y-8 text-sm text-workspace-muted leading-relaxed">
-      <div>
-        <h2 class="text-xl font-semibold text-white mb-3">TabKit Open Development & Community Feedback</h2>
+    
+      <div class="info-sec">
+        <h2>TabKit Open Development & Community Feedback</h2>
         <p>
           TabKit Tools is built for power users, developers, analysts, and privacy advocates who believe in fast, upload-free, client-side software. Our roadmap is driven directly by community feedback, bug reports, and workflow suggestions from real-world usage.
         </p>
-        <p class="mt-3">
+        <p>
           If you encounter unexpected behavior, edge-case parsing errors, or rendering issues on a particular browser or operating system, submitting a report helps us patch issues quickly. We also actively welcome requests for new browser-based utilities that can be implemented with local-first, client-side web technologies.
         </p>
       </div>
 
-      <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
-        <div class="space-y-3">
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">What details should I include in a bug report?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Providing your browser name and version, operating system (Windows, macOS, Linux, iOS, Android), the tool name, and the specific steps or sample text that triggered the error helps us reproduce and resolve the issue immediately.</p>
+      <div class="info-sec">
+        <h2>Frequently Asked Questions</h2>
+        <div>
+          <div>
+            <h3>What details should I include in a bug report?</h3>
+            <p>Providing your browser name and version, operating system (Windows, macOS, Linux, iOS, Android), the tool name, and the specific steps or sample text that triggered the error helps us reproduce and resolve the issue immediately.</p>
           </div>
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I request a brand new offline productivity tool?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes! If there is a calculation, conversion, or formatting workflow you find yourself performing frequently that could run privately in a browser, submit a Tool Request through this form.</p>
+          <div>
+            <h3>Can I request a brand new offline productivity tool?</h3>
+            <p>Yes! If there is a calculation, conversion, or formatting workflow you find yourself performing frequently that could run privately in a browser, submit a Tool Request through this form.</p>
           </div>
-          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">How is my feedback submitted without tracking?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">The feedback form formats your submission cleanly into a standardized markdown template that you can copy or send directly via email, ensuring no third-party tracking scripts monitor your actions.</p>
+          <div>
+            <h3>How is my feedback sent?</h3>
+            <p>The form turns your report into a message that you can copy or open in your own email app. Nothing reaches us until you send that email.</p>
           </div>
         </div>
       </div>
 
-      <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Explore TabKit Tools</h3>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/about" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">About & Manifesto &rarr;</a>
-          <a href="/privacy" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Privacy Policy &rarr;</a>
-          <a href="/faq" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Frequently Asked Questions &rarr;</a>
-          <a href="/contact" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Contact Us &rarr;</a>
+      <div class="info-sec">
+        <h2>Explore TabKit Tools</h2>
+        <div>
+          <a href="/about" class="btn plain">About & Manifesto</a>
+          <a href="/privacy" class="btn plain">Privacy Policy</a>
+          <a href="/faq" class="btn plain">Frequently Asked Questions</a>
+          <a href="/contact" class="btn plain">Contact Us</a>
         </div>
       </div>
-    </article>
+    </div>
   </main>
 
   <script>
@@ -301,14 +301,6 @@
       const mailtoLink = `mailto:contact@tabkit.tools?subject=${encodeURIComponent('[' + refId + '] ' + type + ': ' + tool)}&body=${encodeURIComponent('Reference: ' + refId + '\nCategory: ' + type + '\nTool: ' + tool + '\nContact: ' + (contact || 'Anonymous') + '\n\nDescription:\n' + desc)}`;
       document.getElementById('issueEmailClientLink').href = mailtoLink;
 
-      // Also trigger mailto in background
-      try {
-        const tempLink = document.createElement('a');
-        tempLink.href = mailtoLink;
-        tempLink.target = '_blank';
-        tempLink.rel = 'noopener noreferrer';
-      } catch(e) {}
-
       document.getElementById('issueForm').classList.add('hidden');
       document.getElementById('issueSuccess').classList.remove('hidden');
     }
@@ -319,7 +311,7 @@
           const btn = document.getElementById('btnCopyReport');
           if (btn) {
             const original = btn.textContent;
-            btn.textContent = '✓ Copied!';
+            btn.textContent = 'Copied';
             setTimeout(() => { btn.textContent = original; }, 2000);
           }
         });

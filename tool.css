@@ -9,18 +9,13 @@
 
 /* The tool */
 .tool-page .workspace { background: var(--paper); padding-bottom: 48px; }
-.tool-page #tool-container { min-height: calc(var(--r) * 4); }
-.tool-page #tool-container > div { display: block; font-size: 16px; }
+/* --tool-h: the height each tool takes once drawn (phone, then wider), reserved so the guide below does not jump */
+.tool-page #tool-container { min-height: var(--tool-h-phone, 192px); display: flex; flex-direction: column; }
+@media (min-width: 640px) { .tool-page #tool-container { min-height: var(--tool-h, 192px); } }
+.tool-page #tool-container > div { flex: 1 0 auto; display: flex; flex-direction: column; gap: 20px; font-size: 16px; }
 .tool-page #tool-container > div > * { margin: 0; }
-.ledger.tool-page .tk-drop { min-height: calc(var(--r) * 3); display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 28px; padding: 0 36px; text-align: left; background: var(--green) !important; color: var(--on-green); border: 0; border-radius: 0; }
-.ledger.tool-page .tk-drop.hidden { display: none; }
-.ledger.tool-page .tk-drop > svg { display: none; }
-.ledger.tool-page .tk-drop .tk-drop-title { align-self: end; margin: 0; font-size: 32px; line-height: 40px; font-weight: 750; letter-spacing: -.015em; color: inherit; }
-.ledger.tool-page .tk-drop .tk-drop-hint { grid-column: 1; align-self: start; margin: 0; font-size: 16px; line-height: 24px; color: inherit; }
-.ledger.tool-page .tk-drop button { grid-column: 2; grid-row: 1 / span 2; margin: 0; height: 60px; padding: 0 30px; border-radius: 4px; background: #fff !important; color: #06281B !important; font-weight: 700; font-size: 19px; }
-.ledger.tool-page .tk-drop button:hover { background: #D8F1E1 !important; }
-.ledger.tool-page .tk-drop button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.ledger.tool-page.is-dragging .tk-drop, .ledger.tool-page .tk-drop.border-workspace-accent { outline: 3px dashed #fff; outline-offset: -12px; }
+/* The bank statement tool rules its own rows, so its parts sit flush */
+.tool-page #tool-container > div.tk-flush { gap: 0; }
 
 .ledger.tool-page .tk-line { min-height: var(--r); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 8px 0; border: 0; border-radius: 0; background: none !important; font-size: 17px; }
 .ledger.tool-page .tk-line.hidden { display: none; }
@@ -75,6 +70,7 @@
 .tool-page #toolExample caption { text-align: left; min-height: var(--r); line-height: 24px; padding: 12px; font-size: 16px; }
 
 .tool-page .partner { background: var(--paper); border-block: 2px dashed var(--perf); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) auto; align-items: center; gap: 12px 24px; padding-block: 20px; font-size: 16px; line-height: 24px; }
+.tool-page .partner { margin-top: 24px; }
 .tool-page .partner strong { font-size: 18px; }
 .tool-page .partner small { display: block; font-size: 14px; color: var(--soft); }
 
@@ -112,7 +108,7 @@
 .ledger.tool-page article tbody tr:nth-child(even) { background: var(--bar); }
 .ledger.tool-page article :is(td, th) { padding: 12px; vertical-align: top; }
 .ledger.tool-page article .flex-wrap { gap: 0 24px; }
-.ledger.tool-page article .flex-wrap a { padding: 8px 0; border: 0; background: none !important; text-decoration: underline; text-underline-offset: 4px; }
+.ledger.tool-page article .flex-wrap a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; border: 0; background: none !important; text-decoration: underline; text-underline-offset: 4px; }
 .ledger.tool-page article .flex-wrap a:hover { text-decoration-thickness: 2px; }
 
 @media (max-width: 1240px) {
@@ -123,9 +119,6 @@
   .ledger.tool-page h1 { font-size: clamp(27px, 8.6vw, 40px); }
   .tool-page .sub { font-size: 17px; min-height: 0; padding-block: 12px 24px; }
   .tool-page .top .deck-btn { border-color: transparent; background: none; padding: 0; }
-  .ledger.tool-page .tk-drop { grid-template-columns: 1fr; align-content: center; text-align: center; min-height: calc(var(--r) * 4); padding: 16px; }
-  .ledger.tool-page .tk-drop .tk-drop-title { font-size: 23px; line-height: 30px; }
-  .ledger.tool-page .tk-drop button { grid-column: 1; grid-row: auto; margin-top: 14px; }
   .tool-page #toolExample caption div { max-width: calc(100vw - 2 * var(--gutter) - 40px); }
   .ledger.tool-page .tk-stats { display: block; }
   .ledger.tool-page .tk-stats > div { justify-content: space-between; }
@@ -140,15 +133,15 @@
 }
 
 /* Shared ledger controls & monospace editor for file/text converters */
-.ledger.tool-page .tk-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 20px 0; border-bottom: 1.5px solid var(--perf); background: none !important; }
+.ledger.tool-page .tk-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 0 0 20px; border: 0; border-bottom: 1.5px solid var(--perf); border-radius: 0; background: none !important; }
 .ledger.tool-page .tk-field label { display: block; margin-bottom: 6px; font: 700 14px/20px var(--font-sans); color: var(--ink); }
 .ledger.tool-page .tk-field :is(select, input) { width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); font: 500 15px var(--font-sans); }
 .ledger.tool-page .tk-field :is(select, input):disabled { opacity: .5; cursor: not-allowed; }
-.ledger.tool-page .tk-editor { margin-top: 20px; border: 1.5px solid var(--perf); border-radius: 0; background: var(--paper); }
-.ledger.tool-page .tk-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--r); padding: 0 14px; background: var(--green); color: var(--on-green); font: 700 15px var(--font-sans); }
+.ledger.tool-page .tk-editor { display: flex; flex-direction: column; padding: 0; border: 1.5px solid var(--soft) !important; border-radius: 0; background: var(--paper); }
+.ledger.tool-page .tk-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--r); margin: 0; padding: 0 14px; border: 0; background: var(--green); color: var(--on-green); font: 700 15px var(--font-sans); }
 .ledger.tool-page .tk-editor-head button { min-height: 40px; padding: 0 10px; border: 0; background: none; color: inherit; font: 700 14px var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .ledger.tool-page .tk-editor-head button:disabled { opacity: .55; cursor: not-allowed; }
-.ledger.tool-page .tk-editor textarea { width: 100%; min-height: 220px; padding: 14px; border: 0; background: var(--paper); color: var(--ink); font: 400 14px/22px var(--ledger-mono); resize: vertical; }
+.ledger.tool-page .tk-editor textarea { flex: 1 0 auto; width: 100%; height: auto; min-height: 220px; padding: 14px; border: 0; background: var(--paper); color: var(--ink); font: 400 14px/22px var(--ledger-mono); resize: vertical; }
 .ledger.tool-page .tk-editor textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
 .ledger.tool-page .tk-actions-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; }
 .ledger.tool-page .tk-actions-bar button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--green); color: var(--on-green) !important; font: 700 17px var(--font-sans); cursor: pointer; }
@@ -158,7 +151,6 @@
 .ledger.tool-page .tk-actions-bar button.tk-btn-secondary:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar span { font: 500 15px var(--font-sans); color: var(--soft); }
 .ledger.tool-page .tk-split-editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ledger.tool-page .tk-split-editors .tk-editor { margin-top: 0; }
 @media (max-width: 760px) {
   .ledger.tool-page .tk-split-editors { grid-template-columns: 1fr; }
   .ledger.tool-page .tk-actions-bar button { width: 100%; }
@@ -171,11 +163,11 @@
 .ledger.tool-page .workspace :is(.text-workspace-text, .text-white) { color: var(--ink) !important; }
 .ledger.tool-page .workspace .text-workspace-muted { color: var(--soft) !important; }
 .ledger.tool-page .workspace :is(.border-workspace-border, .border-workspace-borderLight) { border-color: var(--perf) !important; }
-.ledger.tool-page .workspace :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+.ledger.tool-page .workspace :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.text-transparent) {
   background-color: var(--paper) !important;
   color: var(--ink) !important;
-  border-color: var(--perf) !important;
 }
+.ledger.tool-page .workspace .border-workspace-border:has(> textarea:not([class*="border"])) { border-color: var(--soft) !important; }
 .ledger.tool-page .workspace :is(input, select, textarea):focus {
   outline: 2px solid var(--green) !important;
   outline-offset: -1px;
@@ -193,11 +185,10 @@
   border-color: var(--ink) !important;
 }
 .ledger.tool-page .workspace .text-workspace-accent { color: var(--green-ink) !important; }
-.ledger.tool-page .workspace :is(button, a[role="button"]) { min-height: 40px; }
-.ledger.tool-page .workspace [id$="_dropzone"] {
-  border: 2px dashed var(--green) !important;
-  background: var(--bar) !important;
-  border-radius: 4px !important;
-  padding: 20px !important;
-}
-.ledger.tool-page .workspace [id$="_dropzone"]:hover { border-color: var(--ink) !important; }
+.ledger.tool-page .workspace :is(button, a[role="button"], select, input):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]) { min-height: 44px; }
+.ledger.tool-page .workspace label:has(> :is([type="checkbox"], [type="radio"])) { min-height: 44px; }
+@media (max-width: 767px), (pointer: coarse) { .ledger.tool-page .workspace button { min-width: 44px; } }
+
+/* Text printed on a green bar */
+.ledger.tool-page .workspace :is(.tk-editor-head, .tk-preview > div:first-child),
+.ledger.tool-page .workspace :is(.tk-editor-head, .tk-preview > div:first-child) :is(span, button, a, p) { color: var(--on-green) !important; }

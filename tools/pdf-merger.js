@@ -2,18 +2,20 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-merger'] || {}, {
   id: 'pdf-merger',
-  name: 'Client-Side PDF Merger & Combiner',
+  name: 'PDF Merger & Combiner',
   category: 'Documents & PDF',
   standaloneUrl: '/pdf-merger',
-  description: 'Combine multiple PDF documents into a single file locally in your browser with zero server uploads.',
+  description: 'Combine multiple PDF documents into a single file.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->
-      <div id="${toolId}_dropzone" class="border-2 border-dashed border-workspace-border hover:border-workspace-accent/60 rounded-xl p-3 text-center cursor-pointer bg-workspace-bg transition-colors flex flex-col items-center justify-center space-y-1">
-        <input type="file" id="${toolId}_fileInput" accept="application/pdf" multiple class="hidden" aria-label="file Input" />
-        <svg aria-hidden="true" class="w-6 h-6 text-workspace-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        <span class="text-xs font-mono text-workspace-text truncate max-w-[220px]">Click or Drop PDF Files to Merge</span>
-        <span class="text-xs text-workspace-muted">Multi-File Support • 100% In-Browser</span>
+      <div id="${toolId}_dropzone" class="tk-drop">
+        <input type="file" id="${toolId}_fileInput" accept="application/pdf" multiple class="hidden" aria-label="Choose PDFs" />
+        <div class="tk-drop-text">
+          <div class="tk-drop-title">Drop your PDF files here</div>
+          <p class="tk-drop-hint">They are joined in the order listed below.</p>
+        </div>
+        <button type="button">Choose PDFs</button>
       </div>
 
       <!-- File List -->
@@ -23,7 +25,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
           <button id="${toolId}_btnClear" class="text-workspace-muted hover:text-workspace-danger text-xs hidden transition-colors">Clear All</button>
         </div>
         
-        <div id="${toolId}_fileList" class="flex-1 overflow-y-auto space-y-1 max-h-[150px] pr-1">
+        <div id="${toolId}_fileList" class="flex-1 overflow-y-auto space-y-1 max-h-[330px] pr-1">
           <div id="${toolId}_emptyHint" class="text-center py-6 text-workspace-muted text-xs">No PDFs added yet</div>
         </div>
       </div>
@@ -140,16 +142,16 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
         : 'Add at least 1 more PDF to merge';
 
       fileList.innerHTML = loadedFiles.map((f, idx) => `
-        <div class="flex items-center justify-between p-2 rounded-lg bg-workspace-surface border border-workspace-border text-xs group">
-          <div class="flex items-center gap-2 overflow-hidden mr-2">
+        <div class="flex flex-wrap items-center justify-end gap-x-2 p-2 rounded-lg bg-workspace-surface border border-workspace-border text-xs group">
+          <div class="flex items-center gap-2 flex-[1_1_220px] min-w-0">
             <span class="text-xs font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
-            <span class="font-mono text-workspace-text truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+            <span class="font-mono text-workspace-text min-w-0 [overflow-wrap:anywhere]" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
             <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-accent font-mono shrink-0">${f.pages} pgs</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="window._pdfMergerMove('${toolId}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 px-1" title="Move Up">&uarr;</button>
-            <button onclick="window._pdfMergerMove('${toolId}', ${idx}, 1)" ${idx === loadedFiles.length - 1 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 px-1" title="Move Down">&darr;</button>
-            <button onclick="window._pdfMergerRemove('${toolId}', ${idx})" class="text-workspace-muted hover:text-workspace-danger px-1" title="Remove">&times;</button>
+            <button onclick="window._pdfMergerMove('${toolId}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 w-11 h-11 text-lg" title="Move up" aria-label="Move ${escapeHtml(f.name)} up">&uarr;</button>
+            <button onclick="window._pdfMergerMove('${toolId}', ${idx}, 1)" ${idx === loadedFiles.length - 1 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 w-11 h-11 text-lg" title="Move down" aria-label="Move ${escapeHtml(f.name)} down">&darr;</button>
+            <button onclick="window._pdfMergerRemove('${toolId}', ${idx})" class="text-workspace-muted hover:text-workspace-danger w-11 h-11 text-lg" title="Remove" aria-label="Remove ${escapeHtml(f.name)}">&times;</button>
           </div>
         </div>
       `).join('');
