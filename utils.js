@@ -756,3 +756,17 @@ window.ensurePdfJs = window.ensurePdfJs || async function ensurePdfJs() {
   window.pdfjsLib = lib;
   return lib;
 };
+
+// Offline use after one visit
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  // The first visit loads before the worker takes control, so the worker never sees those requests.
+  // Send it the list, so this tool opens offline after one visit. The second pass picks up late files.
+  const cacheThisPage = () => {
+    const files = performance.getEntriesByType('resource').filter((e) => e.initiatorType !== 'beacon').map((e) => e.name);
+    navigator.serviceWorker.controller?.postMessage({ type: 'cache-page', urls: [location.origin + location.pathname, ...files] });
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    cacheThisPage();
+    setTimeout(cacheThisPage, 5000);
+  });
+}

@@ -10,12 +10,12 @@ const total = tools.filter(t => !/^convert-.*-statement-to-excel$/.test(t.id)).l
 
 let content = `# TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of ${total} free, in-browser developer utilities engineered with strict 100% client-side privacy. User files and inputs are never uploaded, and tools already opened keep working offline.
+> TabKit Tools is an open catalog of ${total} free, in-browser developer utilities engineered with strict 100% client-side privacy. User files and inputs are never uploaded, and tools already used keep working offline.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 
 - **100% Client-Side Execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. No input payloads, credentials, or code snippets ever leave the client.
-- **Offline / Air-Gapped Ready**: A tool that has been opened once is cached and keeps working without a connection.
+- **Offline / Air-Gapped Ready**: A tool that has been used once is cached and keeps working without a connection.
 - **Privacy Compliance**: Complies with corporate zero-data-leakage policies for formatting proprietary payloads, tokens, and logs.
 
 ## Core Pages & Documentation
