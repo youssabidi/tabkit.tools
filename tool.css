@@ -120,6 +120,7 @@
   .ledger.tool-page h1 { font-size: clamp(27px, 8.6vw, 40px); }
   .tool-page .sub { font-size: 17px; min-height: 0; padding-block: 12px 24px; }
   .tool-page .top .deck-btn { border-color: transparent; background: none; padding: 0; }
+  .tool-page .top .deck-btn:hover { color: var(--ink); }
   .tool-page #toolExample caption div { max-width: calc(100vw - 2 * var(--gutter) - 40px); }
   .ledger.tool-page .tk-stats { display: block; }
   .ledger.tool-page .tk-stats > div { justify-content: space-between; }

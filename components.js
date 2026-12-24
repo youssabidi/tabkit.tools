@@ -310,7 +310,7 @@ function pinCurrentToolToWorkbench(toolId) {
     const wsRaw = localStorage.getItem('tabkit_workspaces');
     let wsData = wsRaw ? JSON.parse(wsRaw) : null;
     if (!wsData || !Array.isArray(wsData.list) || wsData.list.length === 0) {
-      wsData = { activeId: 'main', list: [{ id: 'main', name: 'Main Deck', tools: [toolId] }] };
+      wsData = { activeId: 'main', list: [{ id: 'main', name: 'My tools', tools: [toolId] }] };
       added = true;
     } else {
       const target = wsData.list.find(w => w.id === wsData.activeId) || wsData.list[0];
@@ -322,7 +322,7 @@ function pinCurrentToolToWorkbench(toolId) {
     localStorage.setItem('tabkit_workspaces', JSON.stringify(wsData));
 
     if (typeof showToast === 'function') {
-      showToast(added ? 'Pinned to your TabKit Workbench!' : '✓ Already pinned in Workbench');
+      showToast(added ? 'Saved to my tools on the homepage' : 'Already in my tools');
     }
   } catch(e) {}
 }
@@ -386,9 +386,9 @@ class ToolHeader extends HTMLElement {
             ${categorySlug ? `<a data-tk-href="/#${categorySlug}">${categoryName}</a>` : ''}
             <a data-tk-href="/guide">Guides</a>
           </nav>
-          ${toolMeta ? `<button type="button" class="tool-btn deck-btn" onclick="pinCurrentToolToWorkbench('${currentId}')" aria-label="Keep in my deck" title="Keep in my deck">
+          ${toolMeta ? `<button type="button" class="tool-btn deck-btn" onclick="pinCurrentToolToWorkbench('${currentId}')" aria-label="Save to my tools" title="Save to my tools">
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-            <span class="long">Keep in my deck</span>
+            <span class="long">Save to my tools</span>
           </button>` : ''}
           <button type="button" class="tool-btn bare" onclick="toggleTheme()" aria-label="Switch between light and dark" title="Switch between light and dark">
             <svg aria-hidden="true" class="w-5 h-5 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25"></svg>

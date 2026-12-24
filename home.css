@@ -136,6 +136,11 @@ body.ledger::after { right: 0; border-left: 2px dashed var(--perf); }
 
 .ledger main { padding: 0; }
 .ledger .stripes { background: repeating-linear-gradient(var(--paper) 0 var(--r), var(--bar) var(--r) calc(var(--r) * 2)); }
+/* Logo row, one-line section headings and wide-screen titles sit in the middle of a bar, not across its edge */
+.ledger .stripes:has(> .top) { background-position: 0 calc(var(--r) / -2); }
+@media (min-width: 761px) { .ledger .stripes:has(> h2) { background-position: 0 calc(var(--r) / -2); } }
+@media (min-width: 1181px) { .ledger.info-page h1 { position: relative; top: calc(var(--r) / 2); } }
+@media (min-width: 1241px) { .ledger.tool-page h1 { position: relative; top: calc(var(--r) / 2); } }
 .ledger .in { padding-inline: max(12px, calc((100% - 1240px) / 2)); }
 
 /* Header */
@@ -259,7 +264,7 @@ body.ledger textarea.text-transparent { background: transparent !important; colo
 html body.ledger .finder input#catalogSearchInput { height: 48px; width: min(100%, 420px); font-size: 17px; padding: 0 14px; border: 1.5px solid var(--ink) !important; border-radius: 4px; background: var(--color-workspace-surface); color: var(--ink); }
 .ledger .finder input::placeholder { color: var(--soft) !important; }
 .ledger h3.cat { min-height: var(--r); display: flex; align-items: center; justify-content: space-between; background: var(--green); color: var(--on-green) !important; font-size: 18px; font-weight: 750; scroll-margin-top: 0; }
-.ledger .dir .row { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) 132px; }
+.ledger .dir .row { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) 140px; }
 .ledger .dir .row a { font-weight: 700; line-height: 24px; padding: 10px 0; }
 .ledger .dir .row a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .ledger .dir .row p { font-size: 15px; line-height: 20px; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -334,7 +339,7 @@ body.ledger .info-form :is(input, select, textarea):focus { outline: 2px solid v
 @media (max-width: 760px) {
   .ledger .top .brand, .ledger .tool-btn { min-height: 44px; min-width: 44px; }
   .ledger .foot :is(a, button) { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
-  .ledger .dir .row button { min-height: 44px; }
+  .ledger .dir .row button { min-height: 44px; min-width: 44px; text-align: right; }
   .ledger :is(.popular, .banks) a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
   body.ledger { --gutter: 34px; --hole-r: 5px; }
   body.ledger::before, body.ledger::after { width: 24px; }

@@ -72,7 +72,7 @@
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=d456f091" />
-  <link rel="stylesheet" href="home.css?v=51386e82" />
+  <link rel="stylesheet" href="home.css?v=f66da9f9" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -156,7 +156,7 @@
           </button>
           <button onclick="resetWorkbenchPrompt()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-danger text-workspace-muted transition-colors flex items-center gap-2">
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-            <span>Reset Decks</span>
+            <span>Clear my tools</span>
           </button>
           <button id="btnInstallApp" onclick="installPwaApp()" class="hidden w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-accent/15 text-workspace-accent font-semibold transition-colors flex items-center gap-2">
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
@@ -193,16 +193,16 @@
       <a class="row in" href="/pdf-sign-stamp"><span class="name">Sign or stamp it</span><span class="gives">signed .pdf</span><span class="go">Open</span></a>
     </div>
 
-    <section id="deck" class="deck in" aria-label="Your deck" hidden>
+    <section id="deck" class="deck in" aria-label="My tools" hidden>
       <div id="workspaceTabsBar" class="flex items-center justify-between gap-3 mb-6 pb-2 border-b border-workspace-border">
         <div id="workspaceTabsList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
         <div class="flex items-center gap-2 shrink-0">
-          <button onclick="createNewWorkspacePrompt()" type="button" class="tool-btn">New deck</button>
+          <button onclick="createNewWorkspacePrompt()" type="button" class="tool-btn">New set</button>
           <button id="btnOpenToolCatalog" type="button" class="tool-btn">Add a tool</button>
         </div>
       </div>
       <div id="workbenchGrid" class="grid grid-cols-1 md:grid-cols-2 items-start gap-6"></div>
-      <p id="emptyWorkspaceState" class="hidden">This deck is empty. Add a tool to start it.</p>
+      <p id="emptyWorkspaceState" class="hidden">This set is empty. Add a tool to start it.</p>
     </section>
 
     <section id="startFrom">
@@ -255,7 +255,7 @@
           </ul>
         </details></li>
       </ul>
-      <div class="kits in"><span>Or open a ready-made deck</span>
+      <div class="kits in"><span>Or open a ready-made set</span>
         <button id="btnLoadFinanceDeck" type="button" class="tool-btn">Spreadsheets and finance</button>
         <button id="btnLoadPdfDeck" type="button" class="tool-btn">PDF</button>
         <button id="btnLoadEverydayDeck" type="button" class="tool-btn">Everyday</button>
@@ -271,41 +271,41 @@
         <h3 class="cat in"><span>Documents &amp; PDF</span><span class="mono">12</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/bank-statement-to-excel">PDF Bank Statement to Excel Converter</a><p>Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.</p><button type="button" data-pin="bank-statement-to-excel" aria-label="Add PDF Bank Statement to Excel Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/bank-statement-to-excel">PDF Bank Statement to Excel Converter</a><p>Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.</p><button type="button" data-pin="bank-statement-to-excel" aria-label="Save to my tools: PDF Bank Statement to Excel Converter">Save<span class="on-desk"> to my tools</span></button></div>
             <p class="banks in">By bank: <a href="/convert-chase-statement-to-excel">Chase</a> <a href="/convert-bank-of-america-statement-to-excel">Bank of America</a> <a href="/convert-wells-fargo-statement-to-excel">Wells Fargo</a> <a href="/convert-revolut-statement-to-excel">Revolut</a> <a href="/convert-barclays-statement-to-excel">Barclays</a></p>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-splitter">PDF Splitter &amp; Page Remover</a><p>Extract specific pages or split multi-page PDF documents.</p><button type="button" data-pin="pdf-splitter" aria-label="Add PDF Splitter &amp; Page Remover to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-splitter">PDF Splitter &amp; Page Remover</a><p>Extract specific pages or split multi-page PDF documents.</p><button type="button" data-pin="pdf-splitter" aria-label="Save to my tools: PDF Splitter &amp; Page Remover">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-merger">PDF Merger &amp; Combiner</a><p>Combine multiple PDF documents into a single file.</p><button type="button" data-pin="pdf-merger" aria-label="Add PDF Merger &amp; Combiner to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-merger">PDF Merger &amp; Combiner</a><p>Combine multiple PDF documents into a single file.</p><button type="button" data-pin="pdf-merger" aria-label="Save to my tools: PDF Merger &amp; Combiner">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-rotator">PDF Page Rotator</a><p>Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.</p><button type="button" data-pin="pdf-rotator" aria-label="Add PDF Page Rotator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-rotator">PDF Page Rotator</a><p>Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.</p><button type="button" data-pin="pdf-rotator" aria-label="Save to my tools: PDF Page Rotator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/images-to-pdf">Images to PDF Converter</a><p>Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.</p><button type="button" data-pin="images-to-pdf" aria-label="Add Images to PDF Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/images-to-pdf">Images to PDF Converter</a><p>Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.</p><button type="button" data-pin="images-to-pdf" aria-label="Save to my tools: Images to PDF Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-watermarker">PDF Watermark &amp; Stamp</a><p>Stamp custom text or diagonal watermark overlays onto every page of a PDF document.</p><button type="button" data-pin="pdf-watermarker" aria-label="Add PDF Watermark &amp; Stamp to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-watermarker">PDF Watermark &amp; Stamp</a><p>Stamp custom text or diagonal watermark overlays onto every page of a PDF document.</p><button type="button" data-pin="pdf-watermarker" aria-label="Save to my tools: PDF Watermark &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-metadata-editor">PDF Metadata Inspector &amp; Stripper</a><p>View, edit, or completely wipe author, producer, and title metadata from PDF files.</p><button type="button" data-pin="pdf-metadata-editor" aria-label="Add PDF Metadata Inspector &amp; Stripper to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-metadata-editor">PDF Metadata Inspector &amp; Stripper</a><p>View, edit, or completely wipe author, producer, and title metadata from PDF files.</p><button type="button" data-pin="pdf-metadata-editor" aria-label="Save to my tools: PDF Metadata Inspector &amp; Stripper">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-page-numberer">PDF Page Numberer</a><p>Add page numbers, pagination headers, or footers to PDF documents.</p><button type="button" data-pin="pdf-page-numberer" aria-label="Add PDF Page Numberer to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-page-numberer">PDF Page Numberer</a><p>Add page numbers, pagination headers, or footers to PDF documents.</p><button type="button" data-pin="pdf-page-numberer" aria-label="Save to my tools: PDF Page Numberer">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-text-extractor">PDF Text &amp; Markdown Extractor</a><p>Extract raw text, paragraphs, and formatted markdown from PDF files.</p><button type="button" data-pin="pdf-text-extractor" aria-label="Add PDF Text &amp; Markdown Extractor to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-text-extractor">PDF Text &amp; Markdown Extractor</a><p>Extract raw text, paragraphs, and formatted markdown from PDF files.</p><button type="button" data-pin="pdf-text-extractor" aria-label="Save to my tools: PDF Text &amp; Markdown Extractor">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-to-images">PDF to Images (PNG/JPG)</a><p>Convert every page of a PDF document into high-resolution PNG or JPG images.</p><button type="button" data-pin="pdf-to-images" aria-label="Add PDF to Images (PNG/JPG) to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-to-images">PDF to Images (PNG/JPG)</a><p>Convert every page of a PDF document into high-resolution PNG or JPG images.</p><button type="button" data-pin="pdf-to-images" aria-label="Save to my tools: PDF to Images (PNG/JPG)">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-password-protect">PDF Password Protect</a><p>Encrypt and lock sensitive PDF documents with custom passwords.</p><button type="button" data-pin="pdf-password-protect" aria-label="Add PDF Password Protect to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-password-protect">PDF Password Protect</a><p>Encrypt and lock sensitive PDF documents with custom passwords.</p><button type="button" data-pin="pdf-password-protect" aria-label="Save to my tools: PDF Password Protect">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-sign-stamp">PDF Signature &amp; Stamp</a><p>Draw or type your digital signature and stamp it onto any page of a PDF.</p><button type="button" data-pin="pdf-sign-stamp" aria-label="Add PDF Signature &amp; Stamp to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pdf-sign-stamp">PDF Signature &amp; Stamp</a><p>Draw or type your digital signature and stamp it onto any page of a PDF.</p><button type="button" data-pin="pdf-sign-stamp" aria-label="Save to my tools: PDF Signature &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -313,49 +313,49 @@
         <h3 class="cat in"><span>Text &amp; Data</span><span class="mono">15</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/case-converter">Case Converter &amp; Word Counter</a><p>Deduplicate lines, toggle cases, and count words and characters.</p><button type="button" data-pin="case-converter" aria-label="Add Case Converter &amp; Word Counter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/case-converter">Case Converter &amp; Word Counter</a><p>Deduplicate lines, toggle cases, and count words and characters.</p><button type="button" data-pin="case-converter" aria-label="Save to my tools: Case Converter &amp; Word Counter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-formula-builder">Excel Formula Builder Cheat Sheet</a><p>Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.</p><button type="button" data-pin="excel-formula-builder" aria-label="Add Excel Formula Builder Cheat Sheet to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-formula-builder">Excel Formula Builder Cheat Sheet</a><p>Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.</p><button type="button" data-pin="excel-formula-builder" aria-label="Save to my tools: Excel Formula Builder Cheat Sheet">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/json-formatter">JSON Formatter &amp; Validator</a><p>Format, validate, and minify JSON strings instantly.</p><button type="button" data-pin="json-formatter" aria-label="Add JSON Formatter &amp; Validator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/json-formatter">JSON Formatter &amp; Validator</a><p>Format, validate, and minify JSON strings instantly.</p><button type="button" data-pin="json-formatter" aria-label="Save to my tools: JSON Formatter &amp; Validator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/text-diff-checker">Text Diff Checker &amp; Notepad</a><p>Auto-saving local notes and true line-by-line diff comparison.</p><button type="button" data-pin="text-diff-checker" aria-label="Add Text Diff Checker &amp; Notepad to deck">Add to deck</button></div>
+            <div class="row in"><a href="/text-diff-checker">Text Diff Checker &amp; Notepad</a><p>Auto-saving local notes and true line-by-line diff comparison.</p><button type="button" data-pin="text-diff-checker" aria-label="Save to my tools: Text Diff Checker &amp; Notepad">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/markdown-preview">Markdown Live Editor &amp; HTML Preview</a><p>Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Add Markdown Live Editor &amp; HTML Preview to deck">Add to deck</button></div>
+            <div class="row in"><a href="/markdown-preview">Markdown Live Editor &amp; HTML Preview</a><p>Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Save to my tools: Markdown Live Editor &amp; HTML Preview">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/csv-json-converter">CSV ↔ JSON Converter</a><p>Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.</p><button type="button" data-pin="csv-json-converter" aria-label="Add CSV ↔ JSON Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/csv-json-converter">CSV ↔ JSON Converter</a><p>Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.</p><button type="button" data-pin="csv-json-converter" aria-label="Save to my tools: CSV ↔ JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-to-csv">Excel to CSV Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.</p><button type="button" data-pin="excel-to-csv" aria-label="Add Excel to CSV Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-to-csv">Excel to CSV Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.</p><button type="button" data-pin="excel-to-csv" aria-label="Save to my tools: Excel to CSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-to-json">Excel to JSON Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.</p><button type="button" data-pin="excel-to-json" aria-label="Add Excel to JSON Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-to-json">Excel to JSON Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.</p><button type="button" data-pin="excel-to-json" aria-label="Save to my tools: Excel to JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-deduplicator">Spreadsheet Row Deduplicator</a><p>Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.</p><button type="button" data-pin="excel-deduplicator" aria-label="Add Spreadsheet Row Deduplicator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-deduplicator">Spreadsheet Row Deduplicator</a><p>Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.</p><button type="button" data-pin="excel-deduplicator" aria-label="Save to my tools: Spreadsheet Row Deduplicator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/csv-to-excel">CSV to Excel (.xlsx) Converter</a><p>Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="csv-to-excel" aria-label="Add CSV to Excel (.xlsx) Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/csv-to-excel">CSV to Excel (.xlsx) Converter</a><p>Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="csv-to-excel" aria-label="Save to my tools: CSV to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/json-to-csv">JSON to CSV &amp; TSV Converter</a><p>Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.</p><button type="button" data-pin="json-to-csv" aria-label="Add JSON to CSV &amp; TSV Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/json-to-csv">JSON to CSV &amp; TSV Converter</a><p>Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.</p><button type="button" data-pin="json-to-csv" aria-label="Save to my tools: JSON to CSV &amp; TSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/json-to-excel">JSON to Excel (.xlsx) Converter</a><p>Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="json-to-excel" aria-label="Add JSON to Excel (.xlsx) Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/json-to-excel">JSON to Excel (.xlsx) Converter</a><p>Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="json-to-excel" aria-label="Save to my tools: JSON to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-to-markdown">Excel to Markdown Table Generator</a><p>Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Add Excel to Markdown Table Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-to-markdown">Excel to Markdown Table Generator</a><p>Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Save to my tools: Excel to Markdown Table Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-transpose">Spreadsheet Row &amp; Column Transposer</a><p>Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.</p><button type="button" data-pin="excel-transpose" aria-label="Add Spreadsheet Row &amp; Column Transposer to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-transpose">Spreadsheet Row &amp; Column Transposer</a><p>Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.</p><button type="button" data-pin="excel-transpose" aria-label="Save to my tools: Spreadsheet Row &amp; Column Transposer">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-empty-cleaner">Empty Rows &amp; Whitespace Stripper</a><p>Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p><button type="button" data-pin="excel-empty-cleaner" aria-label="Add Empty Rows &amp; Whitespace Stripper to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-empty-cleaner">Empty Rows &amp; Whitespace Stripper</a><p>Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p><button type="button" data-pin="excel-empty-cleaner" aria-label="Save to my tools: Empty Rows &amp; Whitespace Stripper">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -363,31 +363,31 @@
         <h3 class="cat in"><span>Media &amp; Design</span><span class="mono">9</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/favicon-generator">Favicon &amp; PWA App Icon Generator</a><p>Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.</p><button type="button" data-pin="favicon-generator" aria-label="Add Favicon &amp; PWA App Icon Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/favicon-generator">Favicon &amp; PWA App Icon Generator</a><p>Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.</p><button type="button" data-pin="favicon-generator" aria-label="Save to my tools: Favicon &amp; PWA App Icon Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/color-palette-contrast">WCAG Color Contrast &amp; Palette Studio</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Add WCAG Color Contrast &amp; Palette Studio to deck">Add to deck</button></div>
+            <div class="row in"><a href="/color-palette-contrast">WCAG Color Contrast &amp; Palette Studio</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Save to my tools: WCAG Color Contrast &amp; Palette Studio">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/hex-color-converter">HEX to RGB Color Converter</a><p>Convert colors between HEX, RGB, and HSL formats.</p><button type="button" data-pin="hex-color-converter" aria-label="Add HEX to RGB Color Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/hex-color-converter">HEX to RGB Color Converter</a><p>Convert colors between HEX, RGB, and HSL formats.</p><button type="button" data-pin="hex-color-converter" aria-label="Save to my tools: HEX to RGB Color Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/image-compressor">Image Compressor &amp; WebP</a><p>Compress PNG, JPEG, and WebP images.</p><button type="button" data-pin="image-compressor" aria-label="Add Image Compressor &amp; WebP to deck">Add to deck</button></div>
+            <div class="row in"><a href="/image-compressor">Image Compressor &amp; WebP</a><p>Compress PNG, JPEG, and WebP images.</p><button type="button" data-pin="image-compressor" aria-label="Save to my tools: Image Compressor &amp; WebP">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/qr-code-generator">Free QR Code Generator</a><p>Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p><button type="button" data-pin="qr-code-generator" aria-label="Add Free QR Code Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/qr-code-generator">Free QR Code Generator</a><p>Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p><button type="button" data-pin="qr-code-generator" aria-label="Save to my tools: Free QR Code Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/social-seo-previewer">Social Media &amp; Google SERP Previewer</a><p>Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p><button type="button" data-pin="social-seo-previewer" aria-label="Add Social Media &amp; Google SERP Previewer to deck">Add to deck</button></div>
+            <div class="row in"><a href="/social-seo-previewer">Social Media &amp; Google SERP Previewer</a><p>Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p><button type="button" data-pin="social-seo-previewer" aria-label="Save to my tools: Social Media &amp; Google SERP Previewer">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/svg-optimizer">SVG Optimizer &amp; React / CSS Exporter</a><p>Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p><button type="button" data-pin="svg-optimizer" aria-label="Add SVG Optimizer &amp; React / CSS Exporter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/svg-optimizer">SVG Optimizer &amp; React / CSS Exporter</a><p>Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p><button type="button" data-pin="svg-optimizer" aria-label="Save to my tools: SVG Optimizer &amp; React / CSS Exporter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/image-to-base64">Image to Base64 (Data URI) Generator</a><p>Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p><button type="button" data-pin="image-to-base64" aria-label="Add Image to Base64 (Data URI) Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/image-to-base64">Image to Base64 (Data URI) Generator</a><p>Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p><button type="button" data-pin="image-to-base64" aria-label="Save to my tools: Image to Base64 (Data URI) Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/svg-to-png">SVG to PNG &amp; WebP Converter</a><p>Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.</p><button type="button" data-pin="svg-to-png" aria-label="Add SVG to PNG &amp; WebP Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/svg-to-png">SVG to PNG &amp; WebP Converter</a><p>Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.</p><button type="button" data-pin="svg-to-png" aria-label="Save to my tools: SVG to PNG &amp; WebP Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -395,31 +395,31 @@
         <h3 class="cat in"><span>Productivity &amp; Math</span><span class="mono">9</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/invoice-generator">Free Invoice Generator &amp; Excel Exporter</a><p>Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.</p><button type="button" data-pin="invoice-generator" aria-label="Add Free Invoice Generator &amp; Excel Exporter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/invoice-generator">Free Invoice Generator &amp; Excel Exporter</a><p>Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.</p><button type="button" data-pin="invoice-generator" aria-label="Save to my tools: Free Invoice Generator &amp; Excel Exporter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-shortcuts">Excel &amp; Google Sheets Shortcuts Studio</a><p>Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.</p><button type="button" data-pin="excel-shortcuts" aria-label="Add Excel &amp; Google Sheets Shortcuts Studio to deck">Add to deck</button></div>
+            <div class="row in"><a href="/excel-shortcuts">Excel &amp; Google Sheets Shortcuts Studio</a><p>Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.</p><button type="button" data-pin="excel-shortcuts" aria-label="Save to my tools: Excel &amp; Google Sheets Shortcuts Studio">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/date-calculator">Days Between Dates Calculator</a><p>Calculate days between dates or add/subtract days from a date.</p><button type="button" data-pin="date-calculator" aria-label="Add Days Between Dates Calculator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/date-calculator">Days Between Dates Calculator</a><p>Calculate days between dates or add/subtract days from a date.</p><button type="button" data-pin="date-calculator" aria-label="Save to my tools: Days Between Dates Calculator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/percentage-calculator">Online Percentage Calculator</a><p>Everyday percentage calculator for discounts, tips, and fractions.</p><button type="button" data-pin="percentage-calculator" aria-label="Add Online Percentage Calculator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/percentage-calculator">Online Percentage Calculator</a><p>Everyday percentage calculator for discounts, tips, and fractions.</p><button type="button" data-pin="percentage-calculator" aria-label="Save to my tools: Online Percentage Calculator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pomodoro-timer">Pomodoro Timer Online</a><p>A simple Pomodoro countdown timer for focused work sessions.</p><button type="button" data-pin="pomodoro-timer" aria-label="Add Pomodoro Timer Online to deck">Add to deck</button></div>
+            <div class="row in"><a href="/pomodoro-timer">Pomodoro Timer Online</a><p>A simple Pomodoro countdown timer for focused work sessions.</p><button type="button" data-pin="pomodoro-timer" aria-label="Save to my tools: Pomodoro Timer Online">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/random-name-picker">Random Name Picker &amp; Wheel</a><p>Pick a random name from a list or generate a random number.</p><button type="button" data-pin="random-name-picker" aria-label="Add Random Name Picker &amp; Wheel to deck">Add to deck</button></div>
+            <div class="row in"><a href="/random-name-picker">Random Name Picker &amp; Wheel</a><p>Pick a random name from a list or generate a random number.</p><button type="button" data-pin="random-name-picker" aria-label="Save to my tools: Random Name Picker &amp; Wheel">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/time-zone-converter">World Time Zone Converter</a><p>Interactive world clock with 25,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Add World Time Zone Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/time-zone-converter">World Time Zone Converter</a><p>Interactive world clock with 25,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Save to my tools: World Time Zone Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/unit-converter">Universal Unit Converter</a><p>Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p><button type="button" data-pin="unit-converter" aria-label="Add Universal Unit Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/unit-converter">Universal Unit Converter</a><p>Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p><button type="button" data-pin="unit-converter" aria-label="Save to my tools: Universal Unit Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/uuid-generator">Bulk UUID / GUID v4 Generator</a><p>Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.</p><button type="button" data-pin="uuid-generator" aria-label="Add Bulk UUID / GUID v4 Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/uuid-generator">Bulk UUID / GUID v4 Generator</a><p>Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.</p><button type="button" data-pin="uuid-generator" aria-label="Save to my tools: Bulk UUID / GUID v4 Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -427,22 +427,22 @@
         <h3 class="cat in"><span>Privacy &amp; Security</span><span class="mono">6</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a><p>Encode or decode text to Base64 format.</p><button type="button" data-pin="base64-encoder-decoder" aria-label="Add Base64 Encoder / Decoder to deck">Add to deck</button></div>
+            <div class="row in"><a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a><p>Encode or decode text to Base64 format.</p><button type="button" data-pin="base64-encoder-decoder" aria-label="Save to my tools: Base64 Encoder / Decoder">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/exif-metadata-stripper">Photo EXIF &amp; GPS Metadata Stripper</a><p>Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p><button type="button" data-pin="exif-metadata-stripper" aria-label="Add Photo EXIF &amp; GPS Metadata Stripper to deck">Add to deck</button></div>
+            <div class="row in"><a href="/exif-metadata-stripper">Photo EXIF &amp; GPS Metadata Stripper</a><p>Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p><button type="button" data-pin="exif-metadata-stripper" aria-label="Save to my tools: Photo EXIF &amp; GPS Metadata Stripper">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/secure-password-generator">Secure Password Generator</a><p>Generate cryptographically secure passwords or numeric PIN codes.</p><button type="button" data-pin="secure-password-generator" aria-label="Add Secure Password Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/secure-password-generator">Secure Password Generator</a><p>Generate cryptographically secure passwords or numeric PIN codes.</p><button type="button" data-pin="secure-password-generator" aria-label="Save to my tools: Secure Password Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/sha256-hash-generator">SHA-256 Hash Generator</a><p>Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p><button type="button" data-pin="sha256-hash-generator" aria-label="Add SHA-256 Hash Generator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/sha256-hash-generator">SHA-256 Hash Generator</a><p>Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p><button type="button" data-pin="sha256-hash-generator" aria-label="Save to my tools: SHA-256 Hash Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/url-link-cleaner">URL Tracking Link Cleaner</a><p>Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p><button type="button" data-pin="url-link-cleaner" aria-label="Add URL Tracking Link Cleaner to deck">Add to deck</button></div>
+            <div class="row in"><a href="/url-link-cleaner">URL Tracking Link Cleaner</a><p>Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p><button type="button" data-pin="url-link-cleaner" aria-label="Save to my tools: URL Tracking Link Cleaner">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/password-strength">Password Strength &amp; Entropy Meter</a><p>Evaluate cryptographic password strength, entropy bits, and brute force crack duration.</p><button type="button" data-pin="password-strength" aria-label="Add Password Strength &amp; Entropy Meter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/password-strength">Password Strength &amp; Entropy Meter</a><p>Evaluate cryptographic password strength, entropy bits, and brute force crack duration.</p><button type="button" data-pin="password-strength" aria-label="Save to my tools: Password Strength &amp; Entropy Meter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -450,31 +450,31 @@
         <h3 class="cat in"><span>Developer &amp; Code</span><span class="mono">9</span></h3>
         <ul class="rows">
           <li>
-            <div class="row in"><a href="/chmod-calculator">Visual chmod Permissions Calculator</a><p>Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p><button type="button" data-pin="chmod-calculator" aria-label="Add Visual chmod Permissions Calculator to deck">Add to deck</button></div>
+            <div class="row in"><a href="/chmod-calculator">Visual chmod Permissions Calculator</a><p>Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p><button type="button" data-pin="chmod-calculator" aria-label="Save to my tools: Visual chmod Permissions Calculator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/curl-converter">cURL to Fetch / Axios / Python Converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p><button type="button" data-pin="curl-converter" aria-label="Add cURL to Fetch / Axios / Python Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/curl-converter">cURL to Fetch / Axios / Python Converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p><button type="button" data-pin="curl-converter" aria-label="Save to my tools: cURL to Fetch / Axios / Python Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/css-html-minifier">CSS &amp; HTML Minifier &amp; Beautifier</a><p>Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p><button type="button" data-pin="css-html-minifier" aria-label="Add CSS &amp; HTML Minifier &amp; Beautifier to deck">Add to deck</button></div>
+            <div class="row in"><a href="/css-html-minifier">CSS &amp; HTML Minifier &amp; Beautifier</a><p>Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p><button type="button" data-pin="css-html-minifier" aria-label="Save to my tools: CSS &amp; HTML Minifier &amp; Beautifier">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/json-to-typescript">JSON to TypeScript &amp; Zod Schema</a><p>Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p><button type="button" data-pin="json-to-typescript" aria-label="Add JSON to TypeScript &amp; Zod Schema to deck">Add to deck</button></div>
+            <div class="row in"><a href="/json-to-typescript">JSON to TypeScript &amp; Zod Schema</a><p>Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p><button type="button" data-pin="json-to-typescript" aria-label="Save to my tools: JSON to TypeScript &amp; Zod Schema">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/unix-timestamp-converter">Unix Timestamp &amp; Epoch Converter</a><p>Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p><button type="button" data-pin="unix-timestamp-converter" aria-label="Add Unix Timestamp &amp; Epoch Converter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/unix-timestamp-converter">Unix Timestamp &amp; Epoch Converter</a><p>Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p><button type="button" data-pin="unix-timestamp-converter" aria-label="Save to my tools: Unix Timestamp &amp; Epoch Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/regex-tester">Regular Expression (Regex) Live Tester</a><p>Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.</p><button type="button" data-pin="regex-tester" aria-label="Add Regular Expression (Regex) Live Tester to deck">Add to deck</button></div>
+            <div class="row in"><a href="/regex-tester">Regular Expression (Regex) Live Tester</a><p>Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.</p><button type="button" data-pin="regex-tester" aria-label="Save to my tools: Regular Expression (Regex) Live Tester">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/jwt-decoder">JSON Web Token (JWT) Decoder</a><p>Decode and inspect JWT header and payload claims with expiration validation.</p><button type="button" data-pin="jwt-decoder" aria-label="Add JSON Web Token (JWT) Decoder to deck">Add to deck</button></div>
+            <div class="row in"><a href="/jwt-decoder">JSON Web Token (JWT) Decoder</a><p>Decode and inspect JWT header and payload claims with expiration validation.</p><button type="button" data-pin="jwt-decoder" aria-label="Save to my tools: JSON Web Token (JWT) Decoder">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/sql-formatter">SQL Query Beautifier &amp; Formatter</a><p>Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p><button type="button" data-pin="sql-formatter" aria-label="Add SQL Query Beautifier &amp; Formatter to deck">Add to deck</button></div>
+            <div class="row in"><a href="/sql-formatter">SQL Query Beautifier &amp; Formatter</a><p>Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p><button type="button" data-pin="sql-formatter" aria-label="Save to my tools: SQL Query Beautifier &amp; Formatter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/cron-expression-generator">Cron Expression Generator &amp; Explainer</a><p>Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p><button type="button" data-pin="cron-expression-generator" aria-label="Add Cron Expression Generator &amp; Explainer to deck">Add to deck</button></div>
+            <div class="row in"><a href="/cron-expression-generator">Cron Expression Generator &amp; Explainer</a><p>Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p><button type="button" data-pin="cron-expression-generator" aria-label="Save to my tools: Cron Expression Generator &amp; Explainer">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
         </ul>
       </div>
@@ -578,7 +578,7 @@
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="registry.js?v=3498b848" defer></script>
-  <script src="home.js?v=a134ae97" defer></script>
+  <script src="home.js?v=fd630bed" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -588,7 +588,7 @@
     const DEFAULT_WORKSPACES = {
       activeId: 'main',
       list: [
-        { id: 'main', name: 'Main Deck', tools: [] }
+        { id: 'main', name: 'My tools', tools: [] }
       ]
     };
 
@@ -606,6 +606,7 @@
           // Remove auto-generated decks from earlier tests
           data.list = data.list.filter(d => !['pdf', 'dev', 'media', 'daily'].includes(d.id));
           const mainDeck = data.list.find(d => d.id === 'main');
+          if (mainDeck && mainDeck.name === 'Main Deck') mainDeck.name = 'My tools'; // name until 2026-12-24
           if (mainDeck && Array.isArray(mainDeck.tools)) {
             const joined = mainDeck.tools.join(',');
             if (
@@ -617,7 +618,7 @@
             }
           }
           if (data.list.length === 0) {
-            data.list = [{ id: 'main', name: 'Main Deck', tools: [] }];
+            data.list = [{ id: 'main', name: 'My tools', tools: [] }];
             data.activeId = 'main';
           }
           try {
@@ -634,7 +635,7 @@
             if (Array.isArray(parsed) && parsed.length > 0) {
               data = {
                 activeId: 'main',
-                list: [{ id: 'main', name: 'Main Deck', tools: parsed }]
+                list: [{ id: 'main', name: 'My tools', tools: parsed }]
               };
             }
           } catch (e) {}
@@ -674,7 +675,7 @@
     }
 
     function createNewWorkspacePrompt() {
-      const name = prompt('Enter a name for your new deck:', 'Custom Deck');
+      const name = prompt('Name of the new set of tools:', 'New set');
       if (!name || !name.trim()) return;
       const newId = 'deck_' + Date.now();
       workspacesData.list.push({ id: newId, name: name.trim(), tools: [] });
@@ -684,12 +685,12 @@
     function deleteWorkspace(workspaceId, e) {
       if (e) e.stopPropagation();
       if (workspacesData.list.length <= 1) {
-        if (typeof showToast !== 'undefined') showToast('Cannot delete the only deck', 'error');
+        if (typeof showToast !== 'undefined') showToast('You need at least one set', 'error');
         return;
       }
       const toDelete = workspacesData.list.find(w => w.id === workspaceId);
       if (!toDelete) return;
-      if (!confirm(`Delete deck "${toDelete.name}"?`)) return;
+      if (!confirm(`Delete the set "${toDelete.name}"?`)) return;
       workspacesData.list = workspacesData.list.filter(w => w.id !== workspaceId);
       if (workspacesData.activeId === workspaceId) {
         workspacesData.activeId = workspacesData.list[0].id;
@@ -704,25 +705,25 @@
       if (e) e.stopPropagation();
       const target = workspacesData.list.find(w => w.id === workspaceId);
       if (!target) return;
-      const newName = prompt('Rename deck:', target.name);
+      const newName = prompt('Rename this set:', target.name);
       if (!newName || !newName.trim()) return;
       target.name = newName.trim();
       saveWorkspaceState();
-      if (typeof showToast !== 'undefined') showToast('Deck renamed');
+      if (typeof showToast !== 'undefined') showToast('Set renamed');
     }
 
     function resetWorkbenchPrompt() {
-      if (!confirm('Reset to a single clean deck? This will clear custom decks and pinned tools.')) return;
+      if (!confirm('Remove all your saved tools and sets? This cannot be undone.')) return;
       workspacesData = {
         activeId: 'main',
         list: [
-          { id: 'main', name: 'Main Deck', tools: [] }
+          { id: 'main', name: 'My tools', tools: [] }
         ]
       };
       activeWorkspace = workspacesData.list[0];
       activePinnedTools = activeWorkspace.tools;
       saveWorkspaceState();
-      if (typeof showToast !== 'undefined') showToast('Workspace reset to clean deck');
+      if (typeof showToast !== 'undefined') showToast('Saved tools cleared');
     }
 
     function renderWorkspaceTabs() {
@@ -740,7 +741,7 @@
  }">
             <span class="${isActive ? 'text-workspace-accent font-semibold' : ''}">${escapeHtml(w.name)}</span>
             <span class="text-xs px-1.5 py-0.5 rounded-md font-mono ${isActive ? 'bg-workspace-bg text-workspace-accent border border-workspace-border' : 'bg-workspace-surface/50 text-workspace-muted'}">${w.tools.length}</span>
-            ${canDelete ? `<button onclick="deleteWorkspace('${safeId}', event)" class="opacity-0 group-hover:opacity-100 hover:text-workspace-danger ml-0.5 text-xs text-workspace-muted leading-none p-0.5 rounded hover:bg-workspace-surfaceHover" title="Delete deck">&times;</button>` : ''}
+            ${canDelete ? `<button onclick="deleteWorkspace('${safeId}', event)" class="opacity-0 group-hover:opacity-100 hover:text-workspace-danger ml-0.5 text-xs text-workspace-muted leading-none p-0.5 rounded hover:bg-workspace-surfaceHover" title="Delete this set">&times;</button>` : ''}
           </div>
         `;
       }).join('');
@@ -766,16 +767,16 @@
         }
         activePinnedTools.push(toolId);
         saveWorkspaceState();
-        if (typeof showToast !== 'undefined') showToast(`Pinned ${TOOLS_REGISTRY[toolId].name}`);
+        if (typeof showToast !== 'undefined') showToast(`Saved to my tools: ${TOOLS_REGISTRY[toolId].name}`);
       } else {
-        if (typeof showToast !== 'undefined') showToast(`${TOOLS_REGISTRY[toolId].name} is already pinned.`);
+        if (typeof showToast !== 'undefined') showToast(`${TOOLS_REGISTRY[toolId].name} is already in my tools.`);
       }
     }
 
     function unpinTool(toolId) {
       activePinnedTools = activePinnedTools.filter(id => id !== toolId);
       saveWorkspaceState();
-      if (typeof showToast !== 'undefined') showToast('Tool unpinned from workbench');
+      if (typeof showToast !== 'undefined') showToast('Removed from my tools');
     }
 
     function toggleCardWidth(toolId) {
@@ -927,7 +928,7 @@
                     </svg>
                   </a>
                 ` : ''}
-                <button onclick="unpinTool('${toolId}')" title="Remove from deck" class="text-workspace-muted hover:text-workspace-danger hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
+                <button onclick="unpinTool('${toolId}')" title="Remove from my tools" class="text-workspace-muted hover:text-workspace-danger hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1179,7 +1180,7 @@
  ? 'bg-workspace-bg border border-workspace-border text-workspace-muted' 
  : 'bg-workspace-accent hover:bg-workspace-accentHover text-black'
  }">
-                ${isPinned ? 'Pinned' : '+ Pin'}
+                ${isPinned ? 'Saved' : 'Save'}
               </button>
             </div>
           </div>

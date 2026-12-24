@@ -200,7 +200,7 @@
       panel.setAttribute('aria-labelledby', 'toolPanelTitle');
       panel.innerHTML =
         '<header><h2 id="toolPanelTitle" tabindex="-1">' + escapeHtml(row.querySelector('.name').textContent) + '</h2>' +
-        '<button type="button" class="tool-btn" data-deck="' + id + '">Keep in my deck</button>' +
+        '<button type="button" class="tool-btn" data-deck="' + id + '">Save to my tools</button>' +
         '<a class="tool-btn" href="' + tool.standaloneUrl + '">Read the guide</a>' +
         '<button type="button" class="tool-btn" data-close>Close</button></header>' +
         '<div class="panel-body">' + tool.render(instanceId) + '</div>';
