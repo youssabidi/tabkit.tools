@@ -113,7 +113,7 @@
         </p>
         <ul>
           <li><strong>Accidental API Key &amp; Token Exposure:</strong> Production payloads often contain bearer tokens, private keys, database connection strings, and webhook secrets. Sending these over public networks violates enterprise zero-trust standards.</li>
-          <li><strong>PII &amp; GDPR Breaches:</strong> Customer email addresses, phone numbers, and transactional records pasted into third-party sites constitute an unauthorized data transfer under GDPR, CCPA, and regional privacy frameworks.</li>
+          <li><strong>Personal Data Leaks:</strong> Pasting customer email addresses, phone numbers, and transactional records into third-party sites can be an unauthorized data transfer under GDPR, CCPA, and regional privacy laws.</li>
           <li><strong>Server Access Logs &amp; CDN Caching:</strong> Even well-intentioned sites often log incoming HTTP POST request bodies in Nginx/Apache logs, Datadog traces, or CDN edge caches where they persist indefinitely.</li>
         </ul>
       </section>
