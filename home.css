@@ -349,6 +349,7 @@ body.ledger .info-form :is(input, select, textarea):focus { outline: 2px solid v
   .ledger .top .brand img { width: 30px; height: 30px; }
   .ledger .tool-btn .long { display: none; }
   .ledger #btnOpenCommandPalette { border-color: transparent; background: none; padding: 0; }
+  .ledger #btnOpenCommandPalette:hover { color: var(--ink); }
   .ledger h1 { font-size: clamp(34px, 11.4vw, 60px); line-height: 48px; }
   .ledger .sub { font-size: 17px; line-height: 24px; min-height: 96px; }
   .ledger .drop { flex-direction: column; align-items: stretch; justify-content: center; text-align: center; gap: 14px; min-height: calc(var(--r) * 4); padding: 0 16px; }
