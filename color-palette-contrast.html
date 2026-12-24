@@ -24,9 +24,9 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
-  <link rel="stylesheet" href="home.css?v=8e00d53f" />
-  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
+  <link rel="stylesheet" href="styles.css?v=d456f091" />
+  <link rel="stylesheet" href="home.css?v=51386e82" />
+  <link rel="stylesheet" href="tool.css?v=1a5ed85d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -128,7 +128,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=2ea43c22" defer></script>
+  <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=ad29b776" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -173,7 +173,7 @@
           <div class="flex items-center gap-3">
             <input type="color" id="fgColorPicker" value="#FFFFFF" aria-label="Foreground color picker" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 p-0" oninput="syncColor('fg', this.value)" />
             <div class="relative flex-1">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted font-mono text-sm">#</span>
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted tk-code font-mono text-sm">#</span>
               <input aria-label="Foreground hex color" type="text" id="fgHexInput" value="FFFFFF" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('fg', this.value)" />
             </div>
           </div>
@@ -187,7 +187,7 @@
           <div class="flex items-center gap-3">
             <input type="color" id="bgColorPicker" value="#0F172A" aria-label="Background color picker" class="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 p-0" oninput="syncColor('bg', this.value)" />
             <div class="relative flex-1">
-              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted font-mono text-sm">#</span>
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-workspace-muted tk-code font-mono text-sm">#</span>
               <input aria-label="Background hex color" type="text" id="bgHexInput" value="0F172A" maxlength="6" class="w-full pl-8 pr-3 py-2.5 bg-workspace-bg border border-workspace-border rounded-xl font-mono text-sm font-semibold focus:outline-none focus:border-workspace-accent" oninput="handleHexInput('bg', this.value)" />
             </div>
           </div>
@@ -598,7 +598,7 @@
         };
         swatch.innerHTML = `
           <span class="block w-full h-8 rounded-lg mb-1.5" style="background-color: ${hex}"></span>
-          <span class="text-xs font-mono font-semibold text-workspace-text">${hex}</span>
+          <span class="tk-code text-xs font-mono font-semibold text-workspace-text">${hex}</span>
         `;
         wrap.appendChild(swatch);
       });

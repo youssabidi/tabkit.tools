@@ -528,6 +528,45 @@ function searchCities(data, q, limit) {
   return scored.slice(0, limit).map(s => s[2]);
 }
 
+// Case Converter (page + deck). Returns the converted text and the message to show.
+const CASE_LABELS = {
+  upper: 'UPPERCASE', lower: 'lowercase', title: 'Title Case', sentence: 'Sentence case', camel: 'camelCase',
+  pascal: 'PascalCase', snake: 'snake_case', kebab: 'kebab-case', constant: 'CONSTANT_CASE'
+};
+function convertCase(text, type) {
+  if (type === 'dedupe') {
+    const lines = text.split('\n');
+    const unique = Array.from(new Set(lines));
+    return { text: unique.join('\n'), message: `Removed ${lines.length - unique.length} duplicate line(s)` };
+  }
+  const cap = (w) => w.replace(/^./u, (c) => c.toUpperCase());
+  // "getHTTPResponse v2" -> get, HTTP, Response, v2. Accents are dropped so the result works as a code name.
+  const words = (line) => line.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/['’]/g, '')
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2').replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean).map((w) => w.toLowerCase());
+  const join = {
+    camel: (w) => w.map((x, i) => (i ? cap(x) : x)).join(''),
+    pascal: (w) => w.map(cap).join(''),
+    snake: (w) => w.join('_'),
+    kebab: (w) => w.join('-'),
+    constant: (w) => w.join('_').toUpperCase()
+  };
+  let out = text;
+  if (type === 'upper') out = text.toUpperCase();
+  else if (type === 'lower') out = text.toLowerCase();
+  else if (type === 'title') out = text.replace(/[\p{L}\p{N}]\S*/gu, (w) => cap(w.toLowerCase()));
+  else if (type === 'sentence') {
+    out = text.toLowerCase()
+      .replace(/(^|\n|[.!?…]["'”’)\]]*\s)([^\p{L}\p{N}\n]*)(\p{L})/gu, (m, end, gap, c, at, all) => (
+        end[0] === '.' && /\.\p{L}$/u.test(all.slice(Math.max(0, at - 2), at)) ? m : end + gap + c.toUpperCase())) // not after "e.g."
+      .replace(/(^|[^\p{L}\p{N}_.])i(?=$|[\s,;:!?)'’]|\.(?:\s|$))/gu, '$1I');
+  } else if (join[type]) {
+    // One name per line, so a list of headings becomes a list of names.
+    out = text.split('\n').map((line) => line.match(/^\s*/)[0] + join[type](words(line))).join('\n');
+  }
+  return { text: out, message: `Converted to ${CASE_LABELS[type] || type}` };
+}
+
 // Click IDs and campaign tags from the big ad, email and social platforms. Only names that are
 // tracking-only everywhere; generic names like "ref" or "source" are left alone so links keep working.
 const TRACKING_PARAMS = new Set([

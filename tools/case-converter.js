@@ -7,24 +7,9 @@ function transformCase(toolId, type) {
     return;
   }
 
-  let val = input.value;
-  if (type === 'upper') {
-    val = val.toUpperCase();
-    showToast('Converted to UPPERCASE');
-  } else if (type === 'lower') {
-    val = val.toLowerCase();
-    showToast('Converted to lowercase');
-  } else if (type === 'title') {
-    val = val.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase());
-    showToast('Converted to Title Case');
-  } else if (type === 'dedupe') {
-    const lines = val.split('\n');
-    const unique = Array.from(new Set(lines));
-    val = unique.join('\n');
-    showToast(`Removed ${lines.length - unique.length} duplicate line(s)`);
-  }
-
-  input.value = val;
+  const result = convertCase(input.value, type); // utils.js
+  showToast(result.message);
+  input.value = result.text;
   input.dispatchEvent(new Event('input'));
 }
 
@@ -47,11 +32,17 @@ window.TOOLS_REGISTRY['case-converter'] = Object.assign(window.TOOLS_REGISTRY['c
     description: 'Deduplicate lines, toggle cases, and count words and characters without uploads.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-2.5 font-sans">
-        <div class="grid grid-cols-4 gap-1.5 text-xs font-mono">
+        <div class="grid grid-cols-2 xs:grid-cols-3 gap-1.5 text-xs">
           <button onclick="transformCase('${toolId}', 'upper')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">UPPER</button>
           <button onclick="transformCase('${toolId}', 'lower')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">lower</button>
           <button onclick="transformCase('${toolId}', 'title')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Title</button>
-          <button onclick="transformCase('${toolId}', 'dedupe')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Dedupe</button>
+          <button onclick="transformCase('${toolId}', 'sentence')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Sentence</button>
+          <button onclick="transformCase('${toolId}', 'camel')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">camelCase</button>
+          <button onclick="transformCase('${toolId}', 'pascal')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">PascalCase</button>
+          <button onclick="transformCase('${toolId}', 'snake')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">snake_case</button>
+          <button onclick="transformCase('${toolId}', 'kebab')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">kebab-case</button>
+          <button onclick="transformCase('${toolId}', 'constant')" class="py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">CONSTANT</button>
+          <button onclick="transformCase('${toolId}', 'dedupe')" class="xs:col-span-3 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-borderLight rounded text-workspace-text">Dedupe</button>
         </div>
         <textarea id="${toolId}_input" aria-label="Text to reformat" class="w-full h-36 bg-workspace-bg border border-workspace-border rounded-lg p-2.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:outline-none resize-none" placeholder="Paste text to reformat..."></textarea>
         <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">

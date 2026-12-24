@@ -68,7 +68,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
 
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-xs font-mono text-workspace-muted">
-          <span>Symbolic: <strong id="${toolId}_symbolic" class="text-workspace-text">-rwxr-xr-x</strong></span>
+          <span>Symbolic: <strong id="${toolId}_symbolic" class="tk-code font-mono text-workspace-text">-rwxr-xr-x</strong></span>
           <span>Linux Command</span>
         </div>
         <div class="flex items-center gap-2">

@@ -31,7 +31,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
       </div>
 
       <!-- Action Bar -->
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">Add at least 2 PDFs</span>
         <button id="${toolId}_btnMerge" disabled class="px-3.5 py-1.5 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition shadow-[0_0_10px_rgba(16,185,129,0.2)]">Merge & Save</button>
       </div>
@@ -146,7 +146,7 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
           <div class="flex items-center gap-2 flex-[1_1_220px] min-w-0">
             <span class="text-xs font-mono text-workspace-muted shrink-0">${idx + 1}.</span>
             <span class="font-mono text-workspace-text min-w-0 [overflow-wrap:anywhere]" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
-            <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-accent font-mono shrink-0">${f.pages} pgs</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-workspace-bg text-workspace-accent font-mono shrink-0">${f.pages} ${f.pages === 1 ? 'page' : 'pages'}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="window._pdfMergerMove('${toolId}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="text-workspace-muted hover:text-workspace-text disabled:opacity-20 w-11 h-11 text-lg" title="Move up" aria-label="Move ${escapeHtml(f.name)} up">&uarr;</button>

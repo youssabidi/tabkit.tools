@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_status" class="text-workspace-muted text-xs">100% Local Sandbox</span>
         <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition">Download Sanitized</button>
       </div>

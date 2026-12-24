@@ -12,6 +12,11 @@ const declared = (src) => [...src.matchAll(/^(?:let|const|class)\s+([A-Za-z_$][\
 const owner = {};
 for (const f of SHARED) declared(fs.readFileSync(path.join(root, f), 'utf8')).forEach(n => { owner[n] = f; });
 
+const functionOwner = {};
+for (const f of SHARED) for (const m of fs.readFileSync(path.join(root, f), 'utf8').matchAll(/^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/gm)) functionOwner[m[1]] = f;
+// Same job in both places, so it does not matter which one wins.
+const SAME_ON_PURPOSE = ['time-zone-converter.html:loadCitiesDatabase', 'time-zone-converter.html:fallbackIntlZones'];
+
 let problems = 0;
 for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');
@@ -22,6 +27,16 @@ for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
     const name = m[1];
     if (owner[name] && loaded.includes(owner[name])) {
       console.error(`${page}: "${name}" is already declared in ${owner[name]}`);
+      problems++;
+    }
+  }
+  // Shared scripts are deferred, so they run after the inline script and silently replace a function
+  // of the same name (the case converter's Copy button did nothing for that reason).
+  for (const m of inline.matchAll(/^\s{0,6}(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/gm)) {
+    const name = m[1];
+    if (SAME_ON_PURPOSE.includes(`${page}:${name}`)) continue;
+    if (functionOwner[name] && loaded.includes(functionOwner[name])) {
+      console.error(`${page}: function "${name}" is replaced by the one in ${functionOwner[name]}`);
       problems++;
     }
   }

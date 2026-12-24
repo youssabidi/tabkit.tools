@@ -57,7 +57,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       <div class="space-y-2 bg-workspace-surface/80 p-3 rounded-2xl border border-workspace-border">
         <div class="flex items-center justify-between">
           <span class="text-xs font-mono text-workspace-muted">Crontab Expression:</span>
-          <span id="${toolId}_cronDisplay" class="font-mono text-sm font-semibold text-white bg-workspace-bg px-2.5 py-0.5 rounded-lg border border-workspace-borderLight select-all">*/5 * * * *</span>
+          <span id="${toolId}_cronDisplay" class="tk-code font-mono text-sm font-semibold text-white bg-workspace-bg px-2.5 py-0.5 rounded-lg border border-workspace-borderLight select-all">*/5 * * * *</span>
         </div>
         <div class="text-xs text-emerald-400 font-medium flex items-start gap-1.5 pt-1 border-t border-workspace-border/50">
           

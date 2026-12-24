@@ -141,7 +141,7 @@ window.TOOLS_REGISTRY['markdown-preview'] = Object.assign(window.TOOLS_REGISTRY[
         </div>
       </div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span class="text-workspace-muted text-xs">Live HTML Generator</span>
         <div class="flex items-center gap-1.5">
           <button onclick="chainMarkdownHtmlTo('${toolId}', 'css-html-minifier')" title="Send rendered HTML to Minifier" class="px-2 py-1 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent text-workspace-muted rounded-lg transition">&rarr; Minify</button>

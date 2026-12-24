@@ -18,9 +18,9 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
       </div>
 
       <div class="space-y-2 bg-workspace-bg/60 p-2.5 rounded-xl border border-workspace-border">
-        <div class="flex items-center justify-between text-xs font-mono">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span class="text-workspace-muted">Quality: <strong id="${toolId}_qualityLabel" class="text-workspace-accent">80%</strong></span>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-workspace-muted">Scale:</span>
             <select id="${toolId}_scale" aria-label="Scale" class="bg-workspace-surface border border-workspace-border rounded px-1.5 py-0.5 text-xs text-workspace-text font-mono focus:outline-none">
               <option value="1">100% (Original)</option>
@@ -40,7 +40,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
 
       <div id="${toolId}_batchList" class="hidden max-h-20 overflow-y-auto space-y-1 bg-workspace-bg p-1.5 rounded-lg border border-workspace-border text-xs font-mono"></div>
 
-      <div class="flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
+      <div class="tk-actions-bar flex items-center justify-between pt-1 border-t border-workspace-border text-xs font-mono">
         <span id="${toolId}_stats" class="text-workspace-muted text-xs">No files selected</span>
         <div class="flex items-center gap-1.5">
           <button id="${toolId}_btnDownload" disabled class="px-3 py-1 bg-workspace-accent disabled:opacity-40 text-black font-semibold rounded-lg transition">Download</button>

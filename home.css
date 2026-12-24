@@ -170,6 +170,13 @@ body.ledger::after { right: 0; border-left: 2px dashed var(--perf); }
 .ledger.is-dragging .drop { outline: 3px dashed #fff; outline-offset: -12px; }
 .ledger.is-dragging .stripes, .ledger.is-dragging .rows { opacity: .45; }
 
+/* Words and figures inside the tools use Archivo. Code, keys and typed values keep the code font;
+   add .tk-code (with .font-mono) to code shown in a div or span. */
+body.ledger :is(.workspace, .panel-body, .deck, .tool-card) .font-mono:not(textarea, pre, code, kbd, mark, input, .tk-code) { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+body.ledger :is(.workspace, .panel-body, .deck, .tool-card) .font-mono :is(textarea, pre, code) { font-family: var(--font-mono); }
+/* A long dropdown or value gives way instead of pushing the button beside it off a phone screen */
+body.ledger :is(.workspace, .panel-body, .deck, .tool-card) .flex > :is(input, select) { min-width: 0; }
+
 /* The file drop band inside a tool: same markup on tool pages, in homepage panels and in deck cards */
 .ledger .tk-drop { min-height: calc(var(--r) * 3); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 20px 36px; background: var(--green); color: var(--on-green); text-align: left; cursor: pointer; }
 .ledger .tk-drop.hidden { display: none; }

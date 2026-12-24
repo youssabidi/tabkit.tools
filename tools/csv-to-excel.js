@@ -27,7 +27,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
         <div class="tk-field">
           <label for="${toolId}_delimiterSelect" class="text-workspace-muted block mb-0.5">Input Delimiter:</label>
           <select id="${toolId}_delimiterSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-            <option value="auto" selected>Auto-Detect (, or \t or ;)</option>
+            <option value="auto" selected>Auto-detect (comma, tab, semicolon)</option>
             <option value=",">Comma (,)</option>
             <option value="&#9;">Tab (\t)</option>
             <option value=";">Semicolon (;)</option>

@@ -112,14 +112,14 @@ window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['reg
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1">
-        <span class="text-workspace-muted font-mono text-xs">/</span>
+        <span class="tk-code text-workspace-muted font-mono text-xs">/</span>
         <input id="${toolId}_pattern" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}" class="flex-1 min-w-0 bg-transparent font-mono text-xs text-workspace-text focus:outline-none placeholder-workspace-muted" aria-label="Regular expression pattern" />
-        <span class="text-workspace-muted font-mono text-xs">/</span>
+        <span class="tk-code text-workspace-muted font-mono text-xs">/</span>
         <input id="${toolId}_flags" type="text" value="g" autocorrect="off" autocapitalize="none" spellcheck="false" title="Flags (g, i, m, s)" class="w-14 shrink-0 text-center bg-workspace-surface border border-workspace-border rounded text-xs font-mono text-workspace-accent focus:outline-none" aria-label="Regex flags (g, i, m, s)" />
       </div>
 
       <div class="relative flex-1 min-h-[140px]">
-        <div id="${toolId}_highlight" class="absolute inset-0 p-2.5 border border-transparent font-mono text-base sm:text-xs leading-relaxed overflow-y-auto whitespace-pre-wrap break-words pointer-events-none text-workspace-text"></div>
+        <div id="${toolId}_highlight" class="tk-code absolute inset-0 p-2.5 border border-transparent font-mono text-base sm:text-xs leading-relaxed overflow-y-auto whitespace-pre-wrap break-words pointer-events-none text-workspace-text"></div>
         <textarea id="${toolId}_text" aria-label="Sample text for regex matching" autocorrect="off" autocapitalize="none" spellcheck="false" class="absolute inset-0 w-full h-full bg-transparent border border-workspace-border rounded-lg p-2.5 font-mono text-base sm:text-xs text-transparent caret-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none resize-none leading-relaxed select-text" placeholder="Paste sample text here to test against regex pattern..."></textarea>
       </div>
 

@@ -24,10 +24,10 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7e97d5d" />
-  <link rel="stylesheet" href="home.css?v=8e00d53f" />
-  <link rel="stylesheet" href="tool.css?v=78fdd5a3" />
-  <script src="utils.js?v=2ea43c22" defer></script>
+  <link rel="stylesheet" href="styles.css?v=d456f091" />
+  <link rel="stylesheet" href="home.css?v=51386e82" />
+  <link rel="stylesheet" href="tool.css?v=1a5ed85d" />
+  <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=ad29b776" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -88,13 +88,13 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Apply Case or Cleanup Rules",
-            "text": "Click UPPER, lower, Title, Sentence, camelCase/snake_case, or Dedupe to normalize formatting in a single click."
+            "text": "Click UPPERCASE, lowercase, Title Case or Sentence case for text, camelCase, PascalCase, snake_case, kebab-case or CONSTANT_CASE for code names, or Remove Duplicates for lists."
           },
           {
             "@type": "HowToStep",
             "position": 3,
             "name": "Copy Normalized Output",
-            "text": "Click Copy Text once line counts and casing match your publication, database, or code requirements."
+            "text": "Click Copy once line counts and casing match your publication, database, or code requirements."
           }
         ]
       },
@@ -115,7 +115,7 @@
             "name": "Does this converter preserve acronyms and numeric prefixes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The engine intelligently tokenizes numbers and multi-letter acronyms (such as HTML or API) so that transformed strings remain syntactically valid in code."
+              "text": "Acronyms stay together as one word: getHTTPResponse becomes get_http_response in snake_case and getHttpResponse in camelCase. Numbers stay attached to the word before them, so utf8 stays utf8. A name that starts with a number still starts with one after converting, and most programming languages do not accept that."
             }
           },
           {
@@ -166,10 +166,16 @@
       <div class="flex flex-col space-y-4 font-sans">
         
         <!-- Action Buttons -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-semibold">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3 text-sm font-semibold">
           <button onclick="transformCase('upper')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">UPPERCASE</button>
           <button onclick="transformCase('lower')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">lowercase</button>
           <button onclick="transformCase('title')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">Title Case</button>
+          <button onclick="transformCase('sentence')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">Sentence case</button>
+          <button onclick="transformCase('camel')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">camelCase</button>
+          <button onclick="transformCase('pascal')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">PascalCase</button>
+          <button onclick="transformCase('snake')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">snake_case</button>
+          <button onclick="transformCase('kebab')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">kebab-case</button>
+          <button onclick="transformCase('constant')" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-accent hover:text-workspace-accent rounded-xl text-workspace-text transition">CONSTANT_CASE</button>
           <button onclick="transformCase('dedupe')" title="Remove duplicate lines" class="py-2.5 bg-workspace-bg border border-workspace-border hover:border-workspace-danger hover:text-workspace-danger rounded-xl text-workspace-text transition">Remove Duplicates</button>
         </div>
         
@@ -182,7 +188,7 @@
             <span class="flex flex-col sm:flex-row sm:gap-2 items-center"><span class="text-workspace-muted text-xs">Chars:</span> <strong id="statsChars" class="text-base text-workspace-accent">0</strong></span>
             <span class="flex flex-col sm:flex-row sm:gap-2 items-center"><span class="text-workspace-muted text-xs">Lines:</span> <strong id="statsLines" class="text-base text-workspace-accent">0</strong></span>
           </div>
-          <button onclick="copyTextTool()" class="px-4 py-2 bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-workspace-text rounded-lg transition font-semibold">Copy</button>
+          <button onclick="copyTextTool('text')" class="px-4 py-2 bg-workspace-surface hover:bg-workspace-border border border-workspace-border text-workspace-text rounded-lg transition font-semibold">Copy</button>
         </div>
       </div>
     </div>
@@ -197,7 +203,7 @@
           String casing conventions are critical in software architecture, API contract design, database naming, and editorial typography. Translating text between <strong>camelCase</strong> (JavaScript/TypeScript variables), <strong>PascalCase</strong> (classes and React components), <strong>snake_case</strong> (Python and PostgreSQL columns), and <strong>kebab-case</strong> (CSS classes and URLs) manually is error-prone.
         </p>
         <p class="mt-3">
-          TabKit Case Converter transforms text strings instantly in local memory. It supports title case capitalization (conforming to AP and Chicago Manual of Style rules), sentence case, screaming snake case for constants, and alternating case. Processing runs 100% client-side, ensuring private credentials, schema definitions, and draft manuscripts are never exposed.
+          TabKit Case Converter transforms text strings instantly in local memory. It has four styles for text (UPPERCASE, lowercase, Title Case, Sentence case) and five for code names (camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE). Everything runs in your browser, so schema definitions and draft manuscripts never leave your device.
         </p>
       </div>
       
@@ -205,8 +211,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Transform Text Casing & Deduplicate Lines</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Raw Copy or Lists:</strong> Enter paragraphs, headings, CSV columns, or identifier lists into the editor while watching live word, character, and line metrics.</li>
-          <li><strong class="text-workspace-text">Apply Case or Cleanup Rules:</strong> Click UPPER, lower, Title, Sentence, camelCase/snake_case, or Dedupe to normalize formatting in a single click.</li>
-          <li><strong class="text-workspace-text">Copy Normalized Output:</strong> Click Copy Text once line counts and casing match your publication, database, or code requirements.</li>
+          <li><strong class="text-workspace-text">Apply Case or Cleanup Rules:</strong> Click UPPERCASE, lowercase, Title Case or Sentence case for text, camelCase, PascalCase, snake_case, kebab-case or CONSTANT_CASE for code names, or Remove Duplicates for lists.</li>
+          <li><strong class="text-workspace-text">Copy Normalized Output:</strong> Click Copy once line counts and casing match your publication, database, or code requirements.</li>
         </ol>
       </div>
 
@@ -214,10 +220,10 @@
         <h2 class="text-xl font-semibold text-white mb-3">Casing Conventions & Text Normalization Notes</h2>
         <p>Consistent capitalization and whitespace hygiene prevent broken slug routing, duplicate tags, and inconsistent heading styles across content pipelines.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Title Case vs. Sentence Case:</strong> Title Case capitalizes major words for headlines and navigation labels, while Sentence case keeps body headings clean and scannable.</li>
-          <li><strong class="text-workspace-text">Line Deduplication Order:</strong> Running Dedupe removes repeated lines while preserving the first occurrence, ideal for cleaning keyword lists or log outputs.</li>
+          <li><strong class="text-workspace-text">Title Case vs. Sentence Case:</strong> Title Case capitalizes every word, for headlines and navigation labels. Sentence case capitalizes only the start of each sentence and line, plus the word "I", so names such as Paris or NASA need their capitals put back by hand.</li>
+          <li><strong class="text-workspace-text">Line Deduplication Order:</strong> Remove Duplicates deletes repeated lines and keeps the first one, ideal for cleaning keyword lists or log outputs.</li>
           <li><strong class="text-workspace-text">Word Count Counting Rules:</strong> Counts split on whitespace boundaries so hyphenated compounds count once and trailing blank lines do not inflate totals.</li>
-          <li><strong class="text-workspace-text">Database Identifier Cleanliness:</strong> Converting text to snake_case or kebab-case strips special punctuation and normalizes accents, making strings safe for SQL column names and URL routing.</li>
+          <li><strong class="text-workspace-text">Database Identifier Cleanliness:</strong> Converting text to snake_case or kebab-case removes punctuation and drops accents (é becomes e), which suits SQL column names and web addresses.</li>
         </ul>
       </div>
 
@@ -230,7 +236,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this converter preserve acronyms and numeric prefixes?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The engine intelligently tokenizes numbers and multi-letter acronyms (such as HTML or API) so that transformed strings remain syntactically valid in code.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Acronyms stay together as one word: getHTTPResponse becomes get_http_response in snake_case and getHttpResponse in camelCase. Numbers stay attached to the word before them, so utf8 stays utf8. A name that starts with a number still starts with one after converting, and most programming languages do not accept that.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text stored or sent over the network?</h3>
@@ -262,48 +268,69 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Editorial Title Casing & Publication Standards</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Content managers and technical writers must conform to formal title capitalization standards (such as AP Stylebook, Chicago Manual of Style, or APA). Converting headings ensures consistent capitalization of principal words while properly lowercasing minor prepositions and conjunctions.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Title Case gives every heading in a list the same starting point. It capitalizes every word. AP, Chicago and APA keep short words such as "of", "and" or "the" in lowercase inside a title, so change those by hand if you follow one of these guides.</p>
             </div>
           </div>
         </div>
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What Each Button Does</h3>
+          <p class="text-xs text-workspace-muted leading-relaxed">All examples start from the same text: <code>getHTTPResponse for école</code>. The five code styles work line by line, so a list of headings becomes a list of names.</p>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
                 <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
+                  <th class="p-3">Button</th>
+                  <th class="p-3 text-workspace-accent">Result</th>
+                  <th class="p-3 text-workspace-muted">Used for</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-workspace-border text-workspace-muted">
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Conversion Styles</td>
-                  <td class="p-3 text-workspace-accent font-medium">camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case</td>
-                  <td class="p-3">Limited to basic upper/lower transformations</td>
+                  <td class="p-3 font-semibold text-workspace-text">UPPERCASE</td>
+                  <td class="p-3 text-workspace-accent font-medium">GETHTTPRESPONSE FOR ÉCOLE</td>
+                  <td class="p-3">Every letter becomes a capital.</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Acronym Preservation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Intelligent detection preserving acronyms (e.g. parseJSONPayload)</td>
-                  <td class="p-3">Splits acronyms into separated letters (parse_j_s_o_n)</td>
+                  <td class="p-3 font-semibold text-workspace-text">lowercase</td>
+                  <td class="p-3 text-workspace-accent font-medium">gethttpresponse for école</td>
+                  <td class="p-3">Every letter becomes small.</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary source code and documentation stay in browser RAM</td>
-                  <td class="p-3">Transmitted to cloud server with potential logging</td>
+                  <td class="p-3 font-semibold text-workspace-text">Title Case</td>
+                  <td class="p-3 text-workspace-accent font-medium">Gethttpresponse For École</td>
+                  <td class="p-3">Every word starts with a capital, short words included.</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Unicode Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Compliant with Unicode 15.0 case folding rules</td>
-                  <td class="p-3">Restricted to basic ASCII A-Z letters</td>
+                  <td class="p-3 font-semibold text-workspace-text">Sentence case</td>
+                  <td class="p-3 text-workspace-accent font-medium">Gethttpresponse for école</td>
+                  <td class="p-3">A capital at the start of each sentence and each line. Names need fixing by hand.</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 1ms instant client-side string tokenization</td>
-                  <td class="p-3">150ms - 400ms server network latency</td>
+                  <td class="p-3 font-semibold text-workspace-text">camelCase</td>
+                  <td class="p-3 text-workspace-accent font-medium">getHttpResponseForEcole</td>
+                  <td class="p-3">JavaScript and TypeScript variables, Java methods.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">PascalCase</td>
+                  <td class="p-3 text-workspace-accent font-medium">GetHttpResponseForEcole</td>
+                  <td class="p-3">Classes and React components.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">snake_case</td>
+                  <td class="p-3 text-workspace-accent font-medium">get_http_response_for_ecole</td>
+                  <td class="p-3">Python names, SQL columns.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">kebab-case</td>
+                  <td class="p-3 text-workspace-accent font-medium">get-http-response-for-ecole</td>
+                  <td class="p-3">Web addresses, CSS classes.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-workspace-text">CONSTANT_CASE</td>
+                  <td class="p-3 text-workspace-accent font-medium">GET_HTTP_RESPONSE_FOR_ECOLE</td>
+                  <td class="p-3">Constants and environment variables.</td>
                 </tr>
               </tbody>
             </table>
@@ -316,15 +343,15 @@
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Acronym Mutilation During Casing Conversions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">A common failure in naive case converters is splitting acronyms into individual single-character words. For instance, converting "getHTTPResponse" into snake_case can incorrectly produce "get_h_t_t_p_response" instead of the idiomatic "get_http_response". TabKit uses boundary-aware regex to preserve acronym cohesion.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">A common failure in naive case converters is splitting acronyms into individual single-character words. For instance, converting "getHTTPResponse" into snake_case can incorrectly produce "get_h_t_t_p_response" instead of the idiomatic "get_http_response". TabKit keeps a run of capitals together as one word, so you get "get_http_response".</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Locale-Sensitive Unicode Casing Quirks (The Turkish Dotless I)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In standard JavaScript, String.prototype.toUpperCase() is influenced by host system locale. In Turkish, the uppercase equivalent of lowercase "i" is "İ" (with a dot), and the lowercase of "I" is "ı" (dotless). TabKit enforces standardized Unicode invariants to guarantee deterministic cross-platform behavior.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">In Turkish, the uppercase of "i" is "İ" (with a dot), and the lowercase of "I" is "ı" (dotless). TabKit uses the general Unicode rules on every computer, whatever its language setting, so "i" becomes "I". Turkish text needs these letters corrected by hand.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Punctuation and Delimiter Stripping in Technical Identifiers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Converting strings containing existing delimiters (such as periods in dotted object paths or hyphens in CSS variables) requires context-sensitive parsing. Blindly stripping all non-alphanumeric characters breaks namespace hierarchies.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">The code styles treat every period, slash and hyphen as a gap between words. A dotted path such as "user.firstName" therefore becomes one name, "user_first_name". To keep the path, put each part on its own line, convert, and join them again.</p>
             </div>
           </div>
         </div>
@@ -362,45 +389,16 @@
     }
 
     function transformCase(type) {
-      let val = input.value;
+      const val = input.value;
       if (!val) {
         showToast("Please enter some text first.");
         return;
       }
       
-      if (type === 'upper') {
-        val = val.toUpperCase();
-        showToast("Converted to UPPERCASE");
-      } 
-      else if (type === 'lower') {
-        val = val.toLowerCase();
-        showToast("Converted to lowercase");
-      } 
-      else if (type === 'title') {
-        val = val.replace(/\w\S*/g, function(txt) {
-          return txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase();
-        });
-        showToast("Converted to Title Case");
-      } 
-      else if (type === 'dedupe') {
-        const originalLines = val.split('\n');
-        const uniqueLines = Array.from(new Set(originalLines));
-        val = uniqueLines.join('\n');
-        const removed = originalLines.length - uniqueLines.length;
-        showToast(`Removed ${removed} duplicate line(s)`);
-      }
-      
-      input.value = val;
+      const result = convertCase(val, type); // utils.js
+      showToast(result.message);
+      input.value = result.text;
       updateStats();
-    }
-
-    function copyTextTool() {
-      if (input.value) {
-        navigator.clipboard.writeText(input.value);
-        showToast('Text copied to clipboard!');
-      } else {
-        showToast('Nothing to copy.');
-      }
     }
 
     input.addEventListener('input', updateStats);

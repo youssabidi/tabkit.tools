@@ -183,10 +183,10 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       formulaBox.innerHTML = `
         <div class="text-workspace-accent font-semibold">${f.title}</div>
         <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-xs text-white">
-          <span class="text-workspace-muted select-none">Syntax: </span>${f.syntax}
+          <span class="text-workspace-muted select-none">Syntax: </span><span class="tk-code font-mono">${f.syntax}</span>
         </div>
         <div class="p-2 rounded bg-workspace-surface border border-workspace-border text-xs text-emerald-400">
-          <span class="text-workspace-muted select-none">Example: </span>${f.example}
+          <span class="text-workspace-muted select-none">Example: </span><span class="tk-code font-mono">${f.example}</span>
         </div>
         <p class="text-xs text-workspace-muted leading-relaxed font-sans">${f.why}</p>
       `;

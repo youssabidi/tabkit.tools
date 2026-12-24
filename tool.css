@@ -83,6 +83,7 @@
 .ledger.tool-page article > div:not([data-enriched]) > *, .ledger.tool-page article [data-enriched] > div > * { grid-column: 2; margin-block: 0 16px; max-width: 70ch; }
 .ledger.tool-page article > div:not([data-enriched]) > :last-child, .ledger.tool-page article [data-enriched] > div > :last-child { margin-bottom: 0; }
 .ledger.tool-page article > div:not([data-enriched]) > :is(h2, h3), .ledger.tool-page article [data-enriched] > div > :is(h2, h3) { grid-column: 1; grid-row: 1 / span 12; margin: 0; padding-right: 24px; font-size: 26px; line-height: 32px; font-weight: 800; font-stretch: 108%; letter-spacing: -.02em; color: var(--ink); }
+.ledger.tool-page article :is(p, li) { overflow-wrap: anywhere; }
 .ledger.tool-page article strong { color: inherit; }
 .ledger.tool-page article :is(ol, ul, div, p).text-sm, .ledger.tool-page article :is(ul, div, p).text-xs { font-size: inherit; line-height: inherit; color: inherit; }
 .ledger.tool-page article code { background: none !important; color: inherit !important; font-family: var(--ledger-mono); font-stretch: 80%; font-size: .85em; }
@@ -147,14 +148,20 @@
 .ledger.tool-page .tk-actions-bar button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--green); color: var(--on-green) !important; font: 700 17px var(--font-sans); cursor: pointer; }
 .ledger.tool-page .tk-actions-bar button:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar button:disabled { opacity: .5; cursor: not-allowed; }
-.ledger.tool-page .tk-actions-bar button.tk-btn-secondary { border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink) !important; }
-.ledger.tool-page .tk-actions-bar button.tk-btn-secondary:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
+.ledger.tool-page .tk-actions-bar button:is(.tk-btn-secondary, :not(.bg-workspace-accent)) { border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink) !important; }
+.ledger.tool-page .tk-actions-bar button:is(.tk-btn-secondary, :not(.bg-workspace-accent)):hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar span { font: 500 15px var(--font-sans); color: var(--soft); }
 .ledger.tool-page .tk-split-editors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) {
   .ledger.tool-page .tk-split-editors { grid-template-columns: 1fr; }
   .ledger.tool-page .tk-actions-bar button { width: 100%; }
+  /* Buttons grouped in one row share it, and wrap when they do not fit */
+  .ledger.tool-page .tk-actions-bar > div { flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .ledger.tool-page .tk-actions-bar > div > button { width: auto; flex: 1 1 auto; padding: 0 14px; white-space: nowrap; }
 }
+
+/* Archivo reads smaller than the code font it replaced */
+.ledger.tool-page .workspace :is(label, .font-mono).text-xs:not(textarea, pre, code, kbd, input, .tk-code) { font-size: 14px; line-height: 20px; }
 
 /* Unified ledger paper/ink skin for standalone & JS-rendered tools that don't yet use tk-* classes */
 .ledger.tool-page .workspace > div.rounded-2xl { max-width: none; margin: 0; padding: 24px 0 0; border: 0; border-radius: 0; background: none !important; box-shadow: none !important; }
