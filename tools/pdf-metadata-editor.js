@@ -77,6 +77,7 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
 
     let pdfBytes = null;
     let originalName = 'document';
+    let clearAll = false;
 
     function ensurePdfLib() {
       return new Promise((resolve, reject) => {
@@ -118,14 +119,15 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
       try {
         const lib = await ensurePdfLib();
         pdfBytes = await file.arrayBuffer();
-        const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+        const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true, updateMetadata: false });
 
+        clearAll = false;
         pageMeta.textContent = `${doc.getPageCount()} pages • ${(file.size / 1024).toFixed(1)} KB`;
 
         metaTitle.value = doc.getTitle() || '';
         metaAuthor.value = doc.getAuthor() || '';
         metaSubject.value = doc.getSubject() || '';
-        metaKeywords.value = (doc.getKeywords() || []).join(', ');
+        metaKeywords.value = doc.getKeywords() || '';
         metaCreator.value = doc.getCreator() || '';
         metaProducer.value = doc.getProducer() || '';
 
@@ -142,7 +144,34 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
       }
     }
 
+    // Many PDFs hold a second copy of these details in XMP streams, and pdf-lib writes back every
+    // object it has read, used or not. So: unlink the XMP, then drop everything the file no longer uses.
+    function removeHiddenCopies(lib, doc) {
+      const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream } = lib;
+      const ctx = doc.context;
+      const metadata = PDFName.of('Metadata');
+      const used = new Set();
+      const queue = [ctx.trailerInfo.Root, ctx.trailerInfo.Info];
+      while (queue.length) {
+        let obj = queue.pop();
+        if (obj instanceof PDFRef) {
+          if (used.has(obj)) continue;
+          used.add(obj);
+          obj = ctx.lookup(obj);
+        }
+        const dict = obj instanceof PDFStream ? obj.dict : obj;
+        if (dict instanceof PDFDict) {
+          dict.delete(metadata);
+          dict.values().forEach(v => queue.push(v));
+        } else if (obj instanceof PDFArray) {
+          obj.asArray().forEach(v => queue.push(v));
+        }
+      }
+      ctx.enumerateIndirectObjects().forEach(([ref]) => { if (!used.has(ref)) ctx.delete(ref); });
+    }
+
     btnStrip.onclick = async () => {
+      clearAll = true;
       metaTitle.value = '';
       metaAuthor.value = '';
       metaSubject.value = '';
@@ -158,15 +187,26 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
 
       try {
         const lib = await ensurePdfLib();
-        const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+        const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true, updateMetadata: false });
 
-        doc.setTitle(metaTitle.value.trim());
-        doc.setAuthor(metaAuthor.value.trim());
-        doc.setSubject(metaSubject.value.trim());
-        const kw = metaKeywords.value.split(',').map(s => s.trim()).filter(Boolean);
-        doc.setKeywords(kw);
-        doc.setCreator(metaCreator.value.trim());
-        doc.setProducer(metaProducer.value.trim());
+        const ctx = doc.context;
+        // "Clear all fields" also drops the dates and any custom fields.
+        if (clearAll) ctx.trailerInfo.Info = undefined;
+        const info = ctx.trailerInfo.Info && ctx.lookup(ctx.trailerInfo.Info);
+        const fields = [
+          ['Title', metaTitle, v => doc.setTitle(v)],
+          ['Author', metaAuthor, v => doc.setAuthor(v)],
+          ['Subject', metaSubject, v => doc.setSubject(v)],
+          ['Keywords', metaKeywords, v => doc.setKeywords([v])],
+          ['Creator', metaCreator, v => doc.setCreator(v)],
+          ['Producer', metaProducer, v => doc.setProducer(v)]
+        ];
+        fields.forEach(([key, box, set]) => {
+          const value = box.value.trim();
+          if (value) set(value);
+          else if (info instanceof lib.PDFDict) info.delete(lib.PDFName.of(key));
+        });
+        removeHiddenCopies(lib, doc);
 
         const savedBytes = await doc.save();
         const blob = new Blob([savedBytes], { type: 'application/pdf' });

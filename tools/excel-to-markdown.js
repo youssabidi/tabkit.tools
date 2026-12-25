@@ -130,7 +130,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       const stringRows = tableRows.map(row => {
         const rowArr = [];
         for (let i = 0; i < maxCols; i++) {
-          const val = row[i] !== undefined && row[i] !== null ? String(row[i]).replace(/\|/g, '\\|') : '';
+          const val = row[i] !== undefined && row[i] !== null ? String(row[i]).replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, '<br>') : '';
           rowArr.push(val);
           if (val.length > colWidths[i]) colWidths[i] = val.length;
         }

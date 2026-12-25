@@ -8,6 +8,8 @@ function togglePomodoroTimer(toolId) {
 
   if (t.isRunning) {
     clearInterval(t.interval);
+    t.timeLeft = Math.max(0, Math.ceil((t.endsAt - Date.now()) / 1000));
+    updatePomodoroTimerDisplay(toolId);
     t.isRunning = false;
     if (btn) {
       btn.textContent = 'Resume';
@@ -25,12 +27,16 @@ function togglePomodoroTimer(toolId) {
       btn.classList.add('bg-workspace-danger/20', 'text-workspace-danger');
       btn.classList.remove('bg-workspace-accent/15', 'text-workspace-accent');
     }
-    t.interval = setInterval(() => {
+    // Count from the clock: browsers slow down intervals in hidden tabs.
+    t.endsAt = Date.now() + t.timeLeft * 1000;
+    t.tick = () => {
+      if (!t.isRunning) return;
+      t.timeLeft = Math.max(0, Math.ceil((t.endsAt - Date.now()) / 1000));
       if (t.timeLeft > 0) {
-        t.timeLeft--;
         updatePomodoroTimerDisplay(toolId);
         document.title = `(${Math.floor(t.timeLeft/60)}:${(t.timeLeft%60).toString().padStart(2,'0')}) TabKit Timer`;
       } else {
+        updatePomodoroTimerDisplay(toolId);
         clearInterval(t.interval);
         t.isRunning = false;
         document.title = 'TabKit Tools';
@@ -60,9 +66,14 @@ function togglePomodoroTimer(toolId) {
           showToast('Session complete! Time for a break!');
         }
       }
-    }, 1000);
+    };
+    t.interval = setInterval(t.tick, 250);
   }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) Object.values(pomodoroTimers).forEach(t => t.tick && t.tick());
+});
 
 function setPomodoroTimer(toolId, minutes) {
   const t = pomodoroTimers[toolId];

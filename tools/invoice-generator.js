@@ -294,7 +294,90 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       }
     });
 
+    const PRINT_CSS = `
+      .tk-print-sheet { display: none; }
+      @media print {
+        @page { margin: 16mm; }
+        html, body.tk-printing { background: #fff !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+        body.tk-printing > *:not(.tk-print-sheet) { display: none !important; }
+        body.tk-printing::before, body.tk-printing::after { display: none !important; }
+        .tk-print-sheet { display: block; font: 11pt/1.45 Arial, Helvetica, sans-serif; color: #000; background: #fff; }
+        .tk-print-sheet h1 { font: 700 22pt/1.2 Arial, Helvetica, sans-serif; margin: 0 0 4mm; color: #000; }
+        .tk-print-sheet p { margin: 0; color: #000; overflow-wrap: anywhere; white-space: pre-line; }
+        .tk-print-sheet .pair { display: flex; gap: 12mm; margin-bottom: 8mm; }
+        .tk-print-sheet .pair > div { flex: 1; min-width: 0; }
+        .tk-print-sheet table { width: 100%; border-collapse: collapse; }
+        .tk-print-sheet thead { display: table-header-group; }
+        .tk-print-sheet tr, .tk-print-sheet .totals, .tk-print-sheet .notes { break-inside: avoid; }
+        .tk-print-sheet th, .tk-print-sheet td { padding: 2mm; text-align: right; vertical-align: top; border-bottom: 1px solid #bbb; color: #000; white-space: nowrap; }
+        .tk-print-sheet th { border-bottom: 2px solid #000; }
+        .tk-print-sheet :is(th, td):first-child { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+        .tk-print-sheet .totals { margin: 6mm 0 0 auto; width: 80mm; }
+        .tk-print-sheet .totals p { display: flex; justify-content: space-between; padding: 1mm 2mm; }
+        .tk-print-sheet .totals p:last-child { border-top: 2px solid #000; font-weight: 700; font-size: 13pt; }
+        .tk-print-sheet .notes { margin-top: 10mm; }
+      }`;
+
+    // The sheet is built with textContent only, so nothing typed into the form can become HTML.
+    function buildPrintSheet() {
+      const el = (tag, text, cls) => {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (cls) node.className = cls;
+        return node;
+      };
+      const box = (cls, ...children) => { const d = el('div', '', cls); d.append(...children); return d; };
+      const strong = (text) => { const p = el('p'); p.append(el('strong', text)); return p; };
+      const row = (label, value) => { const p = el('p'); p.append(el('span', label), el('span', value)); return p; };
+      const money = (n) => currency.value + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const sheet = el('div', '', 'tk-print-sheet');
+      const style = el('style', PRINT_CSS);
+      const table = el('table');
+      const head = el('tr');
+      ['Description', 'Qty', 'Unit rate', 'Total'].forEach(h => head.append(el('th', h)));
+      const thead = el('thead');
+      thead.append(head);
+      const tbody = el('tbody');
+      items.forEach(i => {
+        const tr = el('tr');
+        const qty = Number(i.qty) || 0;
+        const rate = Number(i.rate) || 0;
+        [i.desc, String(qty), money(rate), money(qty * rate)].forEach(v => tr.append(el('td', v)));
+        tbody.append(tr);
+      });
+      table.append(thead, tbody);
+
+      const totals = box('totals', row('Subtotal', subtotalEl.textContent));
+      if (Number(discount.value)) totals.append(row('Discount', discountDisplayEl.textContent));
+      if (Number(taxRate.value)) totals.append(row(`Tax / VAT (${Number(taxRate.value)}%)`, taxAmountEl.textContent));
+      totals.append(row('Balance due', grandTotalEl.textContent));
+
+      sheet.append(
+        style,
+        el('h1', 'Invoice'),
+        box('pair', box('', strong('Invoice number'), el('p', invNumber.value)), box('', strong('Issue date'), el('p', issueDate.value)), box('', strong('Due date'), el('p', dueDate.value))),
+        box('pair', box('', strong('From'), el('p', fromName.value), el('p', fromEmail.value)), box('', strong('Billed to'), el('p', toName.value), el('p', toEmail.value))),
+        table,
+        totals
+      );
+      if (notes.value.trim()) sheet.append(box('notes', strong('Notes'), el('p', notes.value)));
+      return sheet;
+    }
+
     btnPrintPdf.addEventListener('click', () => {
+      document.querySelectorAll('.tk-print-sheet').forEach(n => n.remove());
+      const sheet = buildPrintSheet();
+      const pageTitle = document.title;
+      document.body.append(sheet);
+      document.body.classList.add('tk-printing');
+      // Browsers suggest the page title as the PDF file name.
+      document.title = invNumber.value.trim() || 'Invoice';
+      window.addEventListener('afterprint', () => {
+        sheet.remove();
+        document.body.classList.remove('tk-printing');
+        document.title = pageTitle;
+      }, { once: true });
       window.print();
     });
 

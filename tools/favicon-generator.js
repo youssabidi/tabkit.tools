@@ -147,7 +147,11 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
           ctx.clip();
         }
 
-        ctx.drawImage(loadedImage, 0, 0, target.size, target.size);
+        // Fit the whole image and center it. Some SVG files report no size: treat those as square.
+        const w = loadedImage.naturalWidth || 1;
+        const h = loadedImage.naturalHeight || 1;
+        const scale = target.size / Math.max(w, h);
+        ctx.drawImage(loadedImage, (target.size - w * scale) / 2, (target.size - h * scale) / 2, w * scale, h * scale);
         ctx.restore();
 
         const dataUrl = canvas.toDataURL('image/png');

@@ -150,6 +150,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
         const pos = posSelect.value;
 
         const effectiveTotal = skipCover ? count - 1 : count;
+        const lastNum = initialNum + effectiveTotal - 1;
         let currentNum = initialNum;
 
         for (let i = 0; i < count; i++) {
@@ -160,8 +161,8 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
           const fontSize = 10;
 
           let label = '';
-          if (fmt === 'page_n_of_total') label = `Page ${currentNum} of ${effectiveTotal}`;
-          else if (fmt === 'n_slash_total') label = `${currentNum} / ${effectiveTotal}`;
+          if (fmt === 'page_n_of_total') label = `Page ${currentNum} of ${lastNum}`;
+          else if (fmt === 'n_slash_total') label = `${currentNum} / ${lastNum}`;
           else if (fmt === 'n_only') label = `${currentNum}`;
           else if (fmt === 'hyphen_n') label = `- ${currentNum} -`;
 

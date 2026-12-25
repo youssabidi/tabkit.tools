@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=afe45cd9" defer></script>
+  <script src="registry.js?v=ad278c9d" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -184,7 +184,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Handling Heterogeneous API JSON Records</h2>
         <p>Real-world webhook logs and NoSQL exports rarely share identical keys on every item, making union-key discovery critical for complete exports.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Fields That Only Some Records Have:</strong> Optional fields such as errorMessage or discountCode always get a column, whichever Header Style you pick. Records without the field have an empty cell.</li>
+          <li><strong class="text-workspace-text">Fields That Only Some Records Have:</strong> Optional fields such as errorMessage or discountCode get their own column when Columns is set to All keys, the normal setting. Records without the field have an empty cell. The other setting keeps only the fields of the first object.</li>
           <li><strong class="text-workspace-text">Excel Cell Character Limit:</strong> Microsoft Excel enforces a 32,767-character limit per cell; a longer text stops the export with an error, so shorten or remove such fields first.</li>
           <li><strong class="text-workspace-text">Sanitized Text Cells:</strong> Values starting with =, +, -, or @ are automatically protected against formula execution when opened by stakeholders.</li>
         </ul>
@@ -252,7 +252,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Sheet names that Excel refuses</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">The sheet name is cut to 31 characters. Signs such as / \ ? * [ and ] are not allowed and give an error, so use letters, numbers and spaces.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">The sheet name is cut to 31 characters. Excel does not allow the signs : / \ ? * [ and ], so they are changed to an underscore.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Very large JSON files</h3>

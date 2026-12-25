@@ -25,10 +25,10 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
           <input id="${toolId}_sheetNameInput" type="text" value="JSON_Export" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-xs text-workspace-text focus:outline-none" aria-label="sheet Name Input" />
         </div>
         <div class="tk-field">
-          <label for="${toolId}_headerStyleSelect" class="text-workspace-muted block mb-0.5">Header Style:</label>
+          <label for="${toolId}_headerStyleSelect" class="text-workspace-muted block mb-0.5">Columns:</label>
           <select id="${toolId}_headerStyleSelect" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-xs text-workspace-text focus:outline-none">
-            <option value="first" selected>Auto Keys (from first object)</option>
-            <option value="all">Union of All Keys (all objects)</option>
+            <option value="all" selected>All keys (from every object)</option>
+            <option value="first">Only the keys of the first object</option>
           </select>
         </div>
       </div>
@@ -168,9 +168,14 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
           return flat;
         });
 
+        if (headerStyleSelect.value === 'first' && records.length) {
+          const keys = Object.keys(records[0]);
+          records = records.map(r => Object.fromEntries(keys.map(k => [k, r[k] === undefined ? '' : r[k]])));
+        }
+
         const ws = XLSX.utils.json_to_sheet(records);
         const wb = XLSX.utils.book_new();
-        const sheetName = (sheetNameInput.value || 'JSON_Export').trim().slice(0, 31);
+        const sheetName = sheetNameInput.value.replace(/[:\\/?*[\]]/g, '_').trim().slice(0, 31).replace(/^'+|'+$/g, '') || 'JSON_Export';
         XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
         XLSX.writeFile(wb, `${originalBaseName}.xlsx`);

@@ -105,7 +105,7 @@
             "name": "Will minification alter the behavior or appearance of my website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It can in a few cases, so check the page afterwards. The space between two inline tags, such as two links, is removed, and so are the spaces around a plus sign in calc(). In CSS, \".menu :hover\" becomes \".menu:hover\", which means something else."
+              "text": "It can in a few cases, so check the page afterwards. In HTML, the space between two inline tags, such as two links, is removed, so they can touch on the page. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed."
             }
           },
           {
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=afe45cd9" defer></script>
+  <script src="registry.js?v=ad278c9d" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -193,7 +193,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Safe Minification Rules for Stylesheets & Markup</h2>
         <p>Aggressive regex stripping can accidentally break calc() expressions or inline &lt;pre&gt; formatting if structural whitespace rules are ignored.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Check calc() with a Plus Sign:</strong> CSS needs spaces around + and - inside calc(). This tool removes the spaces around the plus sign, so calc(100% + 2rem) stops working. Put them back by hand.</li>
+          <li><strong class="text-workspace-text">Spaces Inside calc():</strong> CSS needs spaces around + and - inside calc(). This tool keeps them, so calc(100% + 2rem) still works after you minify.</li>
           <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> The content of &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is kept as it is. Line breaks in a &lt;code&gt; tag outside a &lt;pre&gt; become spaces.</li>
           <li><strong class="text-workspace-text">Real Compression Gains:</strong> Strip comments and redundant semicolons before gzip/Brotli delivery to trim critical-path render-blocking CSS bytes.</li>
           <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files down even smaller without syntax ambiguity.</li>
@@ -206,7 +206,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will minification alter the behavior or appearance of my website?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">It can in a few cases, so check the page afterwards. The space between two inline tags, such as two links, is removed, and so are the spaces around a plus sign in calc(). In CSS, ".menu :hover" becomes ".menu:hover", which means something else.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">It can in a few cases, so check the page afterwards. In HTML, the space between two inline tags, such as two links, is removed, so they can touch on the page. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this minifier support inline scripts and CSS styles?</h3>
@@ -265,7 +265,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">calc() with a plus sign</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Inside calc(), CSS needs a space on both sides of + and -. The tool keeps the spaces around the minus sign but removes those around the plus sign, so calc(100% + 20px) becomes invalid and the browser ignores the line. Search the result for calc( before you use it.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Inside calc(), CSS needs a space on both sides of + and -. Without them, as in calc(100%+20px), the browser ignores the line. This tool keeps the spaces, but it does not add them if your own code has none.</p>
             </div>
           </div>
         </div>

@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=afe45cd9" defer></script>
+  <script src="registry.js?v=ad278c9d" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -222,7 +222,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h3 class="text-sm font-semibold text-workspace-text mb-2">Cleaning data before analysis</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Remove empty rows and columns before you load a sheet into Pandas or a similar tool, so they do not turn into missing values. Set the column types after loading, because cells are saved as text.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Remove empty rows and columns before you load a sheet into Pandas or a similar tool, so they do not turn into missing values. Numbers stay numbers, but dates are saved as text.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h3 class="text-sm font-semibold text-workspace-text mb-2">Contact lists before an import</h3>
@@ -259,8 +259,8 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Cells containing only invisible spaces, non-breaking spaces (&nbsp;), or tab characters appear visually blank but evaluate as non-empty in standard blank-detection algorithms. TabKit trims cells before evaluating emptiness.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Numbers are saved as text</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Every cell is written as text. A negative number such as -25.5 also gets an apostrophe in front, as a guard against harmful formulas, so sums can skip it. Turn these cells back into numbers before you calculate.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Dates are saved as text</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Numbers stay numbers, so sums still work. Dates are written as text in the form 2026-12-31. A text that starts with =, +, - or @ gets an apostrophe in front, as a guard against harmful formulas.</p>
             </div>
           </div>
         </div>

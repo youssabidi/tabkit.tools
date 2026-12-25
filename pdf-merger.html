@@ -137,7 +137,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=afe45cd9" defer></script>
+  <script src="registry.js?v=ad278c9d" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -264,7 +264,7 @@
             <li>Whole files are joined. To leave out some pages, take them out with the PDF splitter first.</li>
             <li>Every page keeps its own size and direction, so portrait and landscape pages can sit in one file.</li>
             <li>A PDF that needs a password cannot be merged. Save an unlocked copy and add that instead.</li>
-            <li>Bookmarks and working form fields are not copied, and the file is not compressed.</li>
+            <li>Bookmarks are not copied, and the file is not compressed. Form fields stay fillable, but signatures do not stay valid.</li>
           </ul>
         </div>
         <!-- Common problems -->
@@ -276,8 +276,8 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Merging portrait letter documents with landscape spreadsheet schedules requires preserving individual page media boxes (/MediaBox) rather than forcing a uniform page size across the entire merged file.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Fillable form fields stop working</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">After merging, form boxes keep the look they had, but you can no longer type in them. Fill in your forms first, save them, and then merge the finished files.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Forms with the same field names</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">You can still type in form fields after merging. If two files both have a field called Name, the second one becomes Name_2, so each keeps its own value. Sums or checks made with a script may stop working for the renamed fields.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Repeated fonts make the file bigger</h3>

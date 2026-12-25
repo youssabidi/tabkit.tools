@@ -42,6 +42,20 @@ function csvCellValue(raw) {
   return v;
 }
 
+// One column for every key found in any object. Lists and objects are written as JSON in one cell.
+function jsonRowsToCsv(arr) {
+  const isObject = (r) => r !== null && typeof r === 'object' && !Array.isArray(r);
+  const rows = arr.map(r => isObject(r) ? r : { value: r });
+  const keys = [...new Set(rows.flatMap(r => Object.keys(r)))];
+  const cell = (raw) => {
+    if (raw === null || raw === undefined) return '';
+    const plain = typeof raw === 'object' ? JSON.stringify(raw) : raw;
+    const v = String(typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(plain) : plain);
+    return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  };
+  return [keys.map(cell).join(','), ...rows.map(r => keys.map(k => cell(Object.hasOwn(r, k) ? r[k] : '')).join(','))].join('\n');
+}
+
 function convertCsvToJsonTool(toolId) {
   const input = document.getElementById(`${toolId}_input`);
   const output = document.getElementById(`${toolId}_output`);
@@ -55,19 +69,7 @@ function convertCsvToJsonTool(toolId) {
       const arr = Array.isArray(parsed) ? parsed : [parsed];
       if (arr.length === 0) return;
 
-      const keys = Object.keys(arr[0]);
-      const csvRows = [keys.join(',')];
-      arr.forEach(row => {
-        const vals = keys.map(k => {
-          let v = row[k] === null || row[k] === undefined ? '' : String(typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(row[k]) : row[k]);
-          if (v.includes(',') || v.includes('"') || v.includes('\n')) {
-            v = `"${v.replace(/"/g, '""')}"`;
-          }
-          return v;
-        });
-        csvRows.push(vals.join(','));
-      });
-      output.value = csvRows.join('\n');
+      output.value = jsonRowsToCsv(arr);
       if (typeof showToast !== 'undefined') showToast('Converted JSON to CSV!');
       return;
     }

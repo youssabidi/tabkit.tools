@@ -133,8 +133,8 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
       let rows = rawRows.map(r => r.map(c => {
         if (c === undefined || c === null) return '';
-        let s = String(c);
-        return doTrim ? s.trim() : s;
+        // Numbers and true/false keep their type, so sums still work in the cleaned file.
+        return doTrim && typeof c === 'string' ? c.trim() : c;
       }));
 
       const origRowCount = rows.length;
@@ -160,7 +160,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
             removedColsCount++;
           }
         }
-        filteredRows = filteredRows.map(row => keptColIndices.map(ci => row[ci] || ''));
+        filteredRows = filteredRows.map(row => keptColIndices.map(ci => row[ci] ?? ''));
       }
 
       cleanRows = filteredRows;

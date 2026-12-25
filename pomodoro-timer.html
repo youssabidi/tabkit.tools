@@ -116,7 +116,7 @@
             "name": "Will the timer keep running if I switch to another browser tab?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, but it can run late. Browsers slow down pages in the background, and this timer counts the seconds one by one. Keep the tab visible if the exact time matters."
+              "text": "Yes. The timer follows the clock of your device, so the time left stays right. Browsers slow down hidden tabs, so the beep can come up to a minute late there."
             }
           },
           {
@@ -227,7 +227,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will the timer keep running if I switch to another browser tab?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes, but it can run late. Browsers slow down pages in the background, and this timer counts the seconds one by one. Keep the tab visible if the exact time matters.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The timer follows the clock of your device, so the time left stays right. Browsers slow down hidden tabs, so the beep can come up to a minute late there.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this timer need an account or upload my sessions?</h3>
@@ -275,8 +275,8 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">The timer can run late in a hidden tab</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">To save battery, browsers slow down timers in tabs you are not looking at, and this timer counts the seconds one by one. Keep it in its own window if you need the exact time.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The beep can be late in a hidden tab</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">To save battery, browsers slow down tabs you are not looking at. The time left is still right, but the beep can come up to a minute late. Keep the timer in its own window if you need the beep on time.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">You may not hear the beep</h3>
@@ -310,12 +310,16 @@
     let timeLeft = 25 * 60;
     let isRunning = false;
     let interval = null;
+    let endsAt = 0;
+    const secondsLeft = () => Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     const originalTitle = document.title;
 
     function toggleTimer() {
       if (isRunning) {
         clearInterval(interval);
+        timeLeft = secondsLeft();
         isRunning = false;
+        updateTimerDisplay();
         document.getElementById('pomo_btnToggle').textContent = 'Resume';
         document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-bg text-workspace-text border border-workspace-border hover:border-workspace-borderLight font-semibold text-lg rounded-2xl transition";
       } else {
@@ -323,11 +327,17 @@
         document.getElementById('pomo_btnToggle').textContent = 'Pause';
         document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-semibold text-lg rounded-2xl transition shadow-inner";
         
-        interval = setInterval(() => {
-          if (timeLeft > 0) {
-            timeLeft--;
-            updateTimerDisplay();
-          } else {
+        // Count from the clock: browsers slow down intervals in hidden tabs.
+        endsAt = Date.now() + timeLeft * 1000;
+        interval = setInterval(tick, 250);
+      }
+    }
+
+    function tick() {
+          if (!isRunning) return;
+          timeLeft = secondsLeft();
+          updateTimerDisplay();
+          if (timeLeft === 0) {
             clearInterval(interval);
             isRunning = false;
             document.getElementById('pomo_btnToggle').textContent = 'Start';
@@ -344,9 +354,9 @@
               osc.stop(ctx.currentTime + 0.2);
             } catch(e){}
           }
-        }, 1000);
-      }
     }
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
     function setTimer(minutes) {
       clearInterval(interval);

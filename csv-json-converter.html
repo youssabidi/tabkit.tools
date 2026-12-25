@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=afe45cd9" defer></script>
+  <script src="registry.js?v=ad278c9d" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -191,7 +191,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Quoted Fields with Commas:</strong> Values containing embedded commas or line breaks (such as street addresses) must be wrapped in double quotes per RFC 4180 so columns do not shift.</li>
           <li><strong class="text-workspace-text">ZIP Codes & Leading Zeros:</strong> CSV fields like "02138" remain strings if preserved cleanly, whereas naive numeric casting strips leading zeros from postal codes and IDs.</li>
-          <li><strong class="text-workspace-text">Uniform Key Extraction:</strong> The columns come from the first object in your JSON. A field that appears only in a later object is left out, so put an object with all the fields first. Missing values become empty cells.</li>
+          <li><strong class="text-workspace-text">Uniform Key Extraction:</strong> The columns come from all the objects in your JSON, so a field that appears only once still gets a column. Missing values become empty cells.</li>
         </ul>
       </div>
 
@@ -242,8 +242,8 @@
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
             <li>The first CSV row is used for the field names.</li>
             <li>The word null in a CSV stays text, and an empty cell becomes empty text.</li>
-            <li>An object inside an object cannot be put in one CSV cell. It comes out as [object Object], so use the JSON to CSV tool for nested data.</li>
-            <li>A comma in a JSON field name moves the columns, because field names are not put in quotes.</li>
+            <li>An object or list inside an object is written as JSON text in one cell. To give each inner field its own column, use the JSON to CSV tool.</li>
+            <li>Field names and values that contain a comma, a quote or a line break are put in quotes.</li>
           </ul>
         </div>
         <!-- Common problems -->

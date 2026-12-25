@@ -172,6 +172,73 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
       renderFileList();
     };
 
+    // copyPages copies the boxes on the page but not the form list, and without that list a reader
+    // treats them as pictures. Rebuild it from the copied boxes.
+    function keepFormFields(lib, srcDoc, mergedDoc, pages, usedNames) {
+      const { PDFName, PDFDict, PDFArray, PDFHexString } = lib;
+      const name = (n) => PDFName.of(n);
+      const ctx = mergedDoc.context;
+      const srcForm = srcDoc.catalog.lookup(name('AcroForm'));
+      if (!(srcForm instanceof PDFDict)) return;
+
+      const roots = new Set();
+      pages.forEach(page => {
+        const annots = page.node.lookup(name('Annots'));
+        if (!(annots instanceof PDFArray)) return;
+        annots.asArray().forEach(ref => {
+          const widget = ctx.lookup(ref);
+          if (!(widget instanceof PDFDict) || widget.get(name('Subtype')) !== name('Widget')) return;
+          widget.set(name('P'), page.ref);
+          let root = ref;
+          let type = widget.lookup(name('FT'));
+          for (let depth = 0; depth < 32; depth++) {
+            const parent = ctx.lookup(root).get(name('Parent'));
+            if (!parent || !(ctx.lookup(parent) instanceof PDFDict)) break;
+            root = parent;
+            type = type || ctx.lookup(root).lookup(name('FT'));
+          }
+          // A signature is no longer valid in a merged file, so it stays a picture.
+          if (type !== name('Sig')) roots.add(root);
+        });
+      });
+      if (!roots.size) return;
+
+      let form = mergedDoc.catalog.lookup(name('AcroForm'));
+      if (!(form instanceof PDFDict)) {
+        form = ctx.obj({ Fields: [] });
+        mergedDoc.catalog.set(name('AcroForm'), ctx.register(form));
+      }
+      const copier = lib.PDFObjectCopier.for(srcDoc.context, ctx);
+      const defaultLook = srcForm.lookup(name('DA'));
+      if (defaultLook && !form.get(name('DA'))) form.set(name('DA'), copier.copy(defaultLook));
+      const srcRes = srcForm.lookup(name('DR'));
+      if (srcRes instanceof PDFDict) {
+        if (!form.get(name('DR'))) form.set(name('DR'), ctx.obj({}));
+        const res = form.lookup(name('DR'));
+        srcRes.entries().forEach(([kind, value]) => {
+          const group = srcDoc.context.lookup(value);
+          if (!(group instanceof PDFDict)) return;
+          if (!res.get(kind)) res.set(kind, ctx.obj({}));
+          const target = res.lookup(kind);
+          group.entries().forEach(([k, v]) => { if (!target.get(k)) target.set(k, copier.copy(v)); });
+        });
+      }
+
+      const fields = form.lookup(name('Fields'));
+      roots.forEach(ref => {
+        const field = ctx.lookup(ref);
+        const t = field.lookup(name('T'));
+        const base = t && t.decodeText ? t.decodeText() : 'field';
+        // Two fields with one name share one value, so a second "Name" becomes "Name_2".
+        let unique = base;
+        for (let i = 2; usedNames.has(unique); i++) unique = `${base}_${i}`;
+        usedNames.add(unique);
+        if (unique !== base || !t) field.set(name('T'), PDFHexString.fromText(unique));
+        if (defaultLook && !field.get(name('DA'))) field.set(name('DA'), copier.copy(defaultLook));
+        fields.push(ref);
+      });
+    }
+
     btnMerge.onclick = async () => {
       if (loadedFiles.length < 2) return;
       status.textContent = 'Merging PDFs...';
@@ -181,14 +248,16 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
         const lib = await ensurePdfLib();
         const mergedDoc = await lib.PDFDocument.create();
 
+        const usedNames = new Set();
         for (const f of loadedFiles) {
           const srcDoc = await lib.PDFDocument.load(f.bytes);
           const indices = srcDoc.getPageIndices();
           const copiedPages = await mergedDoc.copyPages(srcDoc, indices);
           copiedPages.forEach(p => mergedDoc.addPage(p));
+          keepFormFields(lib, srcDoc, mergedDoc, copiedPages, usedNames);
         }
 
-        const mergedBytes = await mergedDoc.save();
+        const mergedBytes = await mergedDoc.save({ updateFieldAppearances: false });
         const blob = new Blob([mergedBytes], { type: 'application/pdf' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);

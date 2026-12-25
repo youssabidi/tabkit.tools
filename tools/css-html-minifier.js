@@ -27,12 +27,12 @@ function minifyCss(css) {
     .replace(/\/\*[\s\S]*?\*\//g, '')
     // Normalize whitespace
     .replace(/\s+/g, ' ')
-    // Remove space around operators and braces
-    .replace(/\s*([{}:;,>+~])\s*/g, '$1')
+    // Remove space around braces and separators. The space before a colon stays (".a :hover" is not
+    // ".a:hover"), and so do the spaces around a plus sign, which calc() needs.
+    .replace(/\s*([{};,>~])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
     // Remove trailing semicolons before closing brace
     .replace(/;}/g, '}')
-    // Normalize zeroes
-    .replace(/\b0(px|em|rem|%|in|cm|mm|pt|pc)\b/gi, '0')
     // Remove empty rules
     .replace(/[^{};]+\{\}/g, '')
     .trim());
