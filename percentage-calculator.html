@@ -92,8 +92,8 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Read Exact Ratios & Copy Output",
-            "text": "Compare absolute difference alongside percentage change for SaaS growth metrics, tax margins, or shopping discounts."
+            "name": "Read the Result",
+            "text": "The answer appears next to the boxes, with up to four decimals. Select it with the mouse if you want to copy it."
           }
         ]
       },
@@ -131,7 +131,7 @@
   }
   </script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -221,7 +221,7 @@
           Calculating percentage increases, commercial discounts, sales tax rates, and gross profit margins is a daily necessity for business owners, accountants, shoppers, and students.
         </p>
         <p class="mt-3">
-          TabKit Percentage Calculator provides real-time math for all common percentage formulations: finding what percentage X is of Y, calculating percentage increase/decrease between two values, applying retail discounts, and computing profit margins.
+          TabKit Percentage Calculator does three sums as you type: X% of Y, what percentage X is of Y, and the percentage increase or decrease between two values. You can work out discounts, tax and profit margins from these.
         </p>
       </div>
       
@@ -230,7 +230,7 @@
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Pick the Calculation Mode You Need:</strong> Choose X% of Y (discounts/tips), X is what % of Y (share/completion), or Percentage Increase/Decrease between two values.</li>
           <li><strong class="text-workspace-text">Enter Numeric Values:</strong> Type whole numbers or decimals into the paired inputs—results update live without needing to reload or submit forms.</li>
-          <li><strong class="text-workspace-text">Read Exact Ratios & Copy Output:</strong> Compare absolute difference alongside percentage change for SaaS growth metrics, tax margins, or shopping discounts.</li>
+          <li><strong class="text-workspace-text">Read the Result:</strong> The answer appears next to the boxes, with up to four decimals. Select it with the mouse if you want to copy it.</li>
         </ol>
       </div>
 
@@ -263,91 +263,54 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Margin, Markup & Discount Modeling</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Margin, Markup & Discount Modeling</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Retail analysts and e-commerce operators compute gross profit margins ((Revenue - Cost) / Revenue), retail markups ((Price - Cost) / Cost), and multi-tier promotional discounts on product catalogs to maintain profitability.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Financial Performance & Revenue Growth Analysis</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial Performance & Revenue Growth Analysis</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts compute quarter-over-quarter percentage increases, inflation adjustments, and annual recurring revenue (ARR) variance to evaluate corporate performance metrics.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">A/B Test Conversion Rate Lift & Statistical Metrics</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">A/B Test Conversion Rate Lift & Statistical Metrics</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Growth marketers and product managers calculate relative percentage increases between conversion rates in experiment variants to determine winning UI treatments.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Calculation Types</td>
-                  <td class="p-3 text-workspace-accent font-medium">Percentage of value, Percentage Change, Reverse Percentage, Margin vs Markup</td>
-                  <td class="p-3">Basic "X% of Y" only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Mathematical Precision</td>
-                  <td class="p-3 text-workspace-accent font-medium">High-precision decimal calculations with configurable rounding</td>
-                  <td class="p-3">Truncates decimal results causing inaccuracy</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Formula Transparency</td>
-                  <td class="p-3 text-workspace-accent font-medium">Step-by-step algebraic breakdown of every calculation</td>
-                  <td class="p-3">Displays raw answer without explanation</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary financial revenues and margin goals remain strictly in RAM</td>
-                  <td class="p-3">Transmitted over network or saved in server logs</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Real-Time Evaluation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Calculates results instantaneously on every keystroke</td>
-                  <td class="p-3">Requires manual button submission</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">How to use the three sums</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Each sum has two boxes and shows its answer at once.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Discount: to take 20% off 80, work out 20% of 80, which is 16, and subtract it. The price is 64.</li>
+            <li>Tax: to add 15% to 200, work out 15% of 200, which is 30, and add it. The total is 230.</li>
+            <li>Profit margin: for a cost of 100 and a price of 150, the profit is 50. Ask what percentage 50 is of 150. The margin is 33.3333%.</li>
+            <li>If the total is 0, the page shows a dash, because you cannot divide by zero.</li>
+            <li>Results are not saved.</li>
+            <li>Type plain numbers, without the percent sign.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Dangerous Profit Margin vs Markup Confusion</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The Dangerous Profit Margin vs Markup Confusion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">A 50% markup on a $100 cost produces a $150 selling price, which represents a 33.3% gross profit margin. Conflating margin with markup is one of the most common causes of negative profitability in retail and consulting pricing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Asymmetric Compounding of Percentage Losses and Gains</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Asymmetric Compounding of Percentage Losses and Gains</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">A 20% loss followed by a 20% gain does not return to the original value: $100 drops by 20% to $80, and $80 increases by 20% to $96 (a net 4% loss). Recovering from a 50% drop requires a 100% gain.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Percentage Points vs Relative Percentage Change Discrepancy</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Percentage Points vs Relative Percentage Change Discrepancy</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Moving an interest rate from 10% to 12% is an increase of 2 percentage points, but a 20% relative percentage increase. Conflating these two distinct metrics creates misleading statistical conclusions.</p>
             </div>
           </div>

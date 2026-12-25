@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>JSON to Excel (.xlsx) Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert JSON arrays and objects directly into formatted Microsoft Excel (.xlsx) spreadsheets locally in your browser. 100% private, zero server uploads." />
+  <meta name="description" content="Convert a JSON array into an Excel (.xlsx) file in your browser. Every key becomes a column. Free, and your data is never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/json-to-excel" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="JSON to Excel (.xlsx) Converter | TabKit Tools" />
-  <meta property="og:description" content="Convert JSON arrays and objects directly into formatted Microsoft Excel (.xlsx) spreadsheets locally in your browser. 100% private, zero server uploads." />
+  <meta property="og:description" content="Convert a JSON array into an Excel (.xlsx) file in your browser. Every key becomes a column. Free, and your data is never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/json-to-excel" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JSON to Excel (.xlsx) Converter | TabKit Tools" />
-  <meta name="twitter:description" content="Convert JSON arrays and objects directly into formatted Microsoft Excel (.xlsx) spreadsheets locally in your browser. 100% private, zero server uploads." />
+  <meta name="twitter:description" content="Convert a JSON array into an Excel (.xlsx) file in your browser. Every key becomes a column. Free, and your data is never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert JSON arrays and objects directly into formatted Microsoft Excel (.xlsx) spreadsheets locally in your browser. 100% private, zero server uploads."
+        "description": "Convert a JSON array into an Excel (.xlsx) file in your browser. Every key becomes a column. Free, and your data is never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -92,13 +92,13 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Paste JSON Array or Load Sample",
-            "text": "Insert your array of JSON records and pick Auto Keys (first object) or Union of All Keys (scan every record)."
+            "text": "Paste your array of JSON records, or open a .json or .txt file. Every key found in any record gets a column."
           },
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Verify Column Preview",
-            "text": "Check generated worksheet headers and nested field extraction before writing binary workbook data."
+            "name": "Check the Record Count",
+            "text": "The line above the box shows how many objects were found. Type a sheet name if you want your own."
           },
           {
             "@type": "HowToStep",
@@ -117,7 +117,7 @@
             "name": "How does the converter handle nested JSON objects and arrays?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nested object keys are flattened using dot notation (e.g. user.address.city) into dedicated spreadsheet columns, ensuring no data attributes are omitted during export."
+              "text": "They are not split into columns. A nested object or list is written as JSON text in one cell. If you want one column per nested key, use the JSON to CSV converter."
             }
           },
           {
@@ -166,7 +166,7 @@
           Backend web applications, microservices, and modern SaaS platforms expose business data through JSON REST APIs. However, business stakeholders, finance teams, and operations managers require spreadsheets in Microsoft Excel (<code class="text-workspace-accent font-mono font-semibold">.xlsx</code>) format for analysis and reporting.
         </p>
         <p class="mt-3">
-          TabKit's JSON to Excel converter bridges this gap instantly. It analyzes your JSON structure, flattens nested key hierarchies into standardized table columns, formats cell values, and compiles a downloadable Excel workbook in seconds. Because execution occurs entirely client-side, sensitive database dumps, API tokens, and confidential financial metrics remain strictly private.
+          TabKit's JSON to Excel converter bridges this gap instantly. Each object becomes a row and each key becomes a column in an .xlsx file with one sheet. Nested objects and lists are written as JSON text in one cell. The work is done in your browser, so your data is not uploaded.
         </p>
       </div>
 
@@ -174,8 +174,8 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Export JSON Payloads to Native Excel (.xlsx)</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Paste JSON Array or Load Sample:</strong> Insert your array of JSON records and pick Auto Keys (first object) or Union of All Keys (scan every record).</li>
-          <li><strong class="text-workspace-text">Verify Column Preview:</strong> Check generated worksheet headers and nested field extraction before writing binary workbook data.</li>
+          <li><strong class="text-workspace-text">Paste JSON Array or Load Sample:</strong> Paste your array of JSON records, or open a .json or .txt file. Every key found in any record gets a column.</li>
+          <li><strong class="text-workspace-text">Check the Record Count:</strong> The line above the box shows how many objects were found. Type a sheet name if you want your own.</li>
           <li><strong class="text-workspace-text">Convert & Download .xlsx:</strong> Export a real Excel spreadsheet workbook with formula-injection protection applied to string values.</li>
         </ol>
       </div>
@@ -184,8 +184,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">Handling Heterogeneous API JSON Records</h2>
         <p>Real-world webhook logs and NoSQL exports rarely share identical keys on every item, making union-key discovery critical for complete exports.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Union of All Keys vs. Auto Keys:</strong> Choose Union of All Keys when optional fields like errorMessage or discountCode only appear on a subset of objects in the array.</li>
-          <li><strong class="text-workspace-text">Excel Cell Character Limit:</strong> Microsoft Excel enforces a 32,767-character limit per cell; truncate massive base64 blobs or raw HTML fields before converting if needed.</li>
+          <li><strong class="text-workspace-text">Fields That Only Some Records Have:</strong> Optional fields such as errorMessage or discountCode always get a column, whichever Header Style you pick. Records without the field have an empty cell.</li>
+          <li><strong class="text-workspace-text">Excel Cell Character Limit:</strong> Microsoft Excel enforces a 32,767-character limit per cell; a longer text stops the export with an error, so shorten or remove such fields first.</li>
           <li><strong class="text-workspace-text">Sanitized Text Cells:</strong> Values starting with =, +, -, or @ are automatically protected against formula execution when opened by stakeholders.</li>
         </ul>
       </div>
@@ -195,7 +195,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the converter handle nested JSON objects and arrays?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Nested object keys are flattened using dot notation (e.g. <code class="text-workspace-accent font-mono">user.address.city</code>) into dedicated spreadsheet columns, ensuring no data attributes are omitted during export.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">They are not split into columns. A nested object or list is written as JSON text in one cell. If you want one column per nested key, use the JSON to CSV converter.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I paste raw JSON text or upload a .json file directly?</h3>
@@ -209,92 +209,54 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Executive Financial & Operational Reporting</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Transforming JSON API payloads directly into styled Microsoft Excel workbooks (.xlsx) with auto-formatted column widths, bold header bars, and freeze panes creates polished presentation-ready reports for business leaders and audit committees.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Reports for people who use Excel</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Turn an API response into an .xlsx file that a manager can open, sort and filter. The sheet is plain: column widths, bold headers and frozen rows are not set.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multi-Endpoint Consolidation into Tabbed Worksheets</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Full-stack developers can bundle responses from multiple distinct API endpoints into separate named worksheets inside a single unified Excel spreadsheet, simplifying multi-entity reconciliation.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">One file for each set of data</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Every run makes one sheet. If your data comes from several API endpoints, convert them one at a time and copy the sheets into one workbook in Excel.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Data Export for Non-Technical Stakeholders</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data Export for Non-Technical Stakeholders</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Product managers and developers providing data extracts to customer support, finance, and legal teams can export structured JSON into native Excel files, eliminating the CSV formatting pitfalls non-technical users frequently encounter.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Format</td>
-                  <td class="p-3 text-workspace-accent font-medium">Native Microsoft Excel (.xlsx) OpenXML Workbook</td>
-                  <td class="p-3">Plain text or basic CSV format</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Cell Typing</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves numbers, booleans, and dates as typed Excel cells</td>
-                  <td class="p-3">Treats all cell values as raw text</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Styling & Layout</td>
-                  <td class="p-3 text-workspace-accent font-medium">Styled header rows, freeze panes, and auto-fitted columns</td>
-                  <td class="p-3">Unstyled plain data grid</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary business metrics and API keys remain strictly local</td>
-                  <td class="p-3">Uploaded to remote web conversion APIs</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Volume</td>
-                  <td class="p-3 text-workspace-accent font-medium">Supports workbooks with tens of thousands of rows efficiently</td>
-                  <td class="p-3">Browser memory crash on medium datasets</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the JSON to Excel tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste JSON or open a file, then download a workbook with one sheet.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Text that starts with =, +, - or @ is stored with an apostrophe in front, so it cannot run as a formula.</li>
+            <li>Nested values are not split into columns. To get a column such as address.city, use the JSON to CSV converter.</li>
+            <li>True, false and number values keep their type. Dates stay as the text in your JSON.</li>
+            <li>A single object gives a sheet with one row.</li>
+            <li>The column titles come from the field names in your JSON.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Excel 32,767 Character Cell Limit Overflow</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Microsoft Excel enforces a strict maximum limit of 32,767 characters per individual cell. Attempting to embed massive JSON string blobs, base64 data, or stack traces exceeding this limit can corrupt the workbook file structure upon opening. TabKit truncates or splits overflowing cells.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Cells with more than 32,767 characters</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Excel does not allow more than 32,767 characters in a cell. If a field is longer, for example an image saved as text, the export stops with an error. Remove that field and try again.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Worksheet Name Length and Special Character Restrictions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Excel strictly limits worksheet tab names to 31 characters and forbids characters like \, /, ?, *, [, and ]. Attempting to name a worksheet after a full API URL or endpoint path causes Excel generation libraries to crash. TabKit automatically sanitizes worksheet titles.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Sheet names that Excel refuses</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The sheet name is cut to 31 characters. Signs such as / \ ? * [ and ] are not allowed and give an error, so use letters, numbers and spaces.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Memory Exhaustion When Parsing Massive JSON Trees</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Parsing massive 50MB+ JSON datasets directly into complex DOM tables can freeze browser tabs. TabKit streams data through memory-efficient transformation pipelines directly into binary Excel archives.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Very large JSON files</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The whole text is kept in memory while the file is made, so a very large one can freeze the tab. Split it into smaller parts if that happens.</p>
             </div>
           </div>
         </div>

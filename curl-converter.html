@@ -115,7 +115,7 @@
             "name": "Which programming languages are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can convert cURL requests directly to JavaScript (Fetch API), Python (Requests library), Node.js, and standard HTTP specifications."
+              "text": "JavaScript (fetch and axios), Python (requests) and Go (net/http)."
             }
           }
         ]
@@ -135,9 +135,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -177,7 +177,7 @@
           Browser Developer Tools and API documentation commonly provide HTTP requests as command-line <code class="text-workspace-accent font-mono font-semibold">curl</code> syntax. Translating these commands into native programming language HTTP clients (such as JavaScript <code class="text-workspace-accent font-mono">fetch</code> or <code class="text-workspace-accent font-mono">axios</code>, Python <code class="text-workspace-accent font-mono">requests</code>, or Go) by hand takes valuable developer time.
         </p>
         <p class="mt-3">
-          TabKit converts cURL commands into clean, production-ready code snippets locally. It parses request methods (GET, POST, PUT, DELETE), custom headers, authentication tokens (Bearer, Basic), URL query parameters, and JSON payloads without sending your private authorization keys or internal endpoints to any server.
+          TabKit converts cURL commands into code you can copy. It parses request methods (GET, POST, PUT, DELETE), custom headers, authentication tokens (Bearer, Basic), URL query parameters, and JSON payloads without sending your private authorization keys or internal endpoints to any server.
         </p>
       </div>
       
@@ -194,7 +194,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">DevTools cURL Flags & Auth Hygiene</h2>
         <p>Browser DevTools "Copy as cURL" exports verbose session cookies and anti-CSRF headers that often need trimming before committing code.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Handling -d, --data-raw & -F:</strong> Form URL-encoded bodies (-d key=val) and raw JSON (-H "Content-Type: application/json" --data-raw) map differently across fetch and Python requests.</li>
+          <li><strong class="text-workspace-text">Handling -d, --data-raw & -F:</strong> Form URL-encoded bodies (-d key=val) and raw JSON (-H "Content-Type: application/json" --data-raw) map differently across fetch and Python requests. Form uploads with -F are not converted.</li>
           <li><strong class="text-workspace-text">Scrubbing Secrets After Conversion:</strong> Always move extracted Authorization: Bearer tokens and Cookie values into environment variables instead of hardcoding them in client repos.</li>
           <li><strong class="text-workspace-text">Follow Redirects (-L):</strong> Remember cURL does not follow 301/302 redirects unless -L is present, whereas browser fetch follows redirects by default.</li>
           <li><strong class="text-workspace-text">Streaming & Large Uploads:</strong> When translating cURL commands that upload multi-part binary files via --data-binary @file, use native Blob or FormData streaming in JavaScript and Python to avoid buffering entire gigabyte files in RAM.</li>
@@ -214,96 +214,57 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Which programming languages are supported?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">You can convert cURL requests directly to JavaScript (Fetch API), Python (Requests library), Node.js, and standard HTTP specifications.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">JavaScript (fetch and axios), Python (requests) and Go (net/http).</p>
           </div>
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Browser Network Tab to Production Code Conversion</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When reverse-engineering internal APIs or automating web workflows, developers frequently use "Copy as cURL" from Chrome or Firefox DevTools. This tool translates complex multi-line cURL commands—including cookies, headers, and request bodies—into clean, production-ready JavaScript (fetch/axios), Python (requests/httpx), Go, or PHP code within seconds.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">From the browser network tab to code</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Use "Copy as cURL" in Chrome or Firefox DevTools, paste the command here, and get the same request in JavaScript (fetch or axios), Python (requests) or Go, with its headers, cookies and body.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">API Integration Testing & Script Automation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Quality assurance and backend engineers migrating manual testing workflows into automated test suites can convert cURL examples directly into programmatic HTTP clients for Jest, pytest, or Postman collections, eliminating repetitive manual request construction.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Starting an automated test</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Turn a cURL example from API documentation into a request you can paste into a Jest or pytest file. You still write the checks yourself.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Secure Webhook Reproduction & Debugging</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Secure Webhook Reproduction & Debugging</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reproducing complex webhooks from third-party payment providers (Stripe, PayPal, Adyen) or CI systems requires exact HTTP header reproduction. Converting commands locally protects client secrets and live signature tokens from third-party server exposure.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Parsing Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">In-browser CLI AST argument tokenizer</td>
-                  <td class="p-3">Remote cloud API translation service</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">API keys and Bearer tokens never leave memory</td>
-                  <td class="p-3">Credentials transmitted over HTTPS to cloud server</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Target Languages</td>
-                  <td class="p-3 text-workspace-accent font-medium">Modern ES6+ fetch, Axios, Python Requests, Go, PHP</td>
-                  <td class="p-3">Varies by provider; often outdated syntax</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 5ms instant local compilation</td>
-                  <td class="p-3">150ms - 500ms network round-trip latency</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Escaping Integrity</td>
-                  <td class="p-3 text-workspace-accent font-medium">Robust handling of nested quotes and multiline slashes</td>
-                  <td class="p-3">Prone to escaping syntax breakages</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the cURL converter does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste one cURL command and switch between four outputs: fetch, axios, Python requests and Go.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It reads the method (-X), headers (-H), data (-d and --json), login (-u), cookies (-b), user agent (-A) and referrer (-e).</li>
+            <li>The request is never sent. The tool only writes code, so test it yourself.</li>
+            <li>Options such as proxies, certificates and retries are left out.</li>
+            <li>A login given with -u becomes an Authorization header, and anyone can turn that header back into your password. Take it out before you share the code.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Windows CMD vs Bash Shell Quoting Incompatibilities</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Windows CMD vs Bash Shell Quoting Incompatibilities</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">cURL commands designed for Unix Bash use single quotes (') to wrap JSON payloads. Windows Command Prompt (cmd.exe) does not recognize single quotes as string boundaries, interpreting them as literal characters and failing with HTTP 400 Bad Request errors. On Windows, always convert to escaped double quotes (\") or use PowerShell.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Missing Content-Type Header Pitfall</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When passing data with the -d or --data flag, cURL automatically defaults to "application/x-www-form-urlencoded" unless an explicit -H "Content-Type: application/json" header is supplied. Failing to include the header causes modern REST APIs to reject JSON bodies.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The missing Content-Type header</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">With -d, cURL sends "application/x-www-form-urlencoded" unless you set another type. This tool does not add a Content-Type for you. Put -H "Content-Type: application/json" in the command when you send JSON.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Multiline Backslash Line Continuation Errors</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Multiline Backslash Line Continuation Errors</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Copying multiline cURL commands with trailing backslashes (\) into non-Bash environments or text editors can introduce invisible trailing spaces after the backslash, causing the shell to execute an incomplete command and misinterpret following lines as independent commands.</p>
             </div>
           </div>

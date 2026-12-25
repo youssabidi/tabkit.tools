@@ -10,17 +10,17 @@ const total = tools.filter(t => !/^convert-.*-statement-to-excel$/.test(t.id)).l
 
 let content = `# TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of ${total} free, in-browser developer utilities engineered with strict 100% client-side privacy. User files and inputs are never uploaded, and tools already used keep working offline.
+> TabKit Tools is an open catalog of ${total} free, in-browser utilities for PDFs, spreadsheets, images, text and code. User files and inputs are never uploaded, and tools already used keep working offline.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 
-- **100% Client-Side Execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. No input payloads, credentials, or code snippets ever leave the client.
-- **Offline / Air-Gapped Ready**: A tool that has been used once is cached and keeps working without a connection.
-- **Privacy Compliance**: Complies with corporate zero-data-leakage policies for formatting proprietary payloads, tokens, and logs.
+- **Client-side execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. Input payloads, credentials and code snippets are not sent to a server.
+- **Offline use**: A tool that has been used once is cached and keeps working without a connection.
+- **Ads and counts**: The site shows ads and counts page visits and tool use by tool name, as the privacy page explains.
 
 ## Core Pages & Documentation
 
-- [TabKit Tools Home](https://tabkit.tools/): The ${total} tools in one directory, with a deck for the ones you use most.
+- [TabKit Tools Home](https://tabkit.tools/): The ${total} tools in one directory, with a My tools section for the ones you pin.
 - [TabKit Tools Guide](https://tabkit.tools/guide): Technical overview of Web Workers, Web Crypto, and offline execution.
 - [Frequently Asked Questions](https://tabkit.tools/faq): Privacy, browser compatibility, file limits and offline use.
 - [About TabKit Tools](https://tabkit.tools/about): What the tools are for and how they work.

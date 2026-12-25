@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Empty Rows & Whitespace Stripper | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel and CSV files. 100% private, zero uploads." />
+  <meta name="description" content="Remove blank rows, empty columns and extra spaces from Excel and CSV files in your browser. Cleans the first sheet. Files are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/excel-empty-cleaner" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Empty Rows &amp; Whitespace Stripper | TabKit Tools" />
-  <meta property="og:description" content="Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel and CSV files. 100% private, zero uploads." />
+  <meta property="og:description" content="Remove blank rows, empty columns and extra spaces from Excel and CSV files in your browser. Cleans the first sheet. Files are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/excel-empty-cleaner" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Empty Rows &amp; Whitespace Stripper | TabKit Tools" />
-  <meta name="twitter:description" content="Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel and CSV files. 100% private, zero uploads." />
+  <meta name="twitter:description" content="Remove blank rows, empty columns and extra spaces from Excel and CSV files in your browser. Cleans the first sheet. Files are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel and CSV files. 100% private, zero uploads."
+        "description": "Remove blank rows, empty columns and extra spaces from Excel and CSV files in your browser. Cleans the first sheet. Files are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -130,10 +130,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I clean large Excel files with multiple worksheets?",
+            "name": "Can I clean a workbook with several sheets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. TabKit handles multi-sheet workbooks smoothly, scanning and compacting each sheet before packaging the cleaned output into a fresh, downloadable file."
+              "text": "Only the first sheet is cleaned and saved. For the others, move each sheet to the front or save it as its own file. Each file can be up to 50 MB."
             }
           }
         ]
@@ -170,7 +170,7 @@
           Spreadsheet exports generated from legacy enterprise software and database queries frequently include hundreds of ghost rows, trailing empty cells, and blank divider columns. These empty records cause ETL pipeline errors, inflate workbook file sizes, and break automated charting or pivot tables.
         </p>
         <p class="mt-3">
-          The TabKit Excel Empty Cleaner inspects every cell in your worksheet grid in local memory. It detects empty strings, whitespace-only characters, and null entries, safely pruning redundant blank rows and columns while preserving your valid records, headers, and cell formatting intact.
+          The TabKit Excel Empty Cleaner inspects every cell in your worksheet grid in local memory. It finds empty cells and cells that hold only spaces, then removes the rows and columns that are completely empty. Your values stay, but colors, formulas and number formats are not kept.
         </p>
       </div>
 
@@ -189,7 +189,7 @@
         <p>Legacy PDF-to-CSV exports and human-edited spreadsheets commonly leave whitespace-only cells that look empty visually but still fail VLOOKUP and ISBLANK checks.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Whitespace-Only Ghost Rows:</strong> A row containing a single space character passes naive emptiness tests; trimming cell contents first ensures truly blank lines are pruned.</li>
-          <li><strong class="text-workspace-text">Non-Breaking Spaces (NBSP):</strong> Copy-pasted web tables often insert U+00A0 non-breaking spaces that Excel TRIM() leaves behind; collapsing stray whitespace fixes broken lookups.</li>
+          <li><strong class="text-workspace-text">Non-Breaking Spaces (NBSP):</strong> Copy-pasted web tables often insert U+00A0 non-breaking spaces that Excel TRIM() leaves behind; the trim option here removes them at the start and end of a cell, but not in the middle.</li>
           <li><strong class="text-workspace-text">Smaller Downstream Imports:</strong> Deleting thousands of empty formatted trailing rows dramatically reduces .xlsx file weight and database import timeouts.</li>
           <li><strong class="text-workspace-text">Conditional Formatting Residuals:</strong> Clearing empty rows removes hidden spreadsheet formatting artifacts that cause Excel scrollbars to stretch across 100,000 empty cells, restoring quick scrollbar navigation.</li>
         </ul>
@@ -207,99 +207,60 @@
             <p class="text-xs text-workspace-muted leading-relaxed">No. Every spreadsheet transformation runs entirely inside client-side JavaScript memory. No data is sent over the internet or saved to remote databases.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I clean large Excel files with multiple worksheets?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. TabKit handles multi-sheet workbooks smoothly, scanning and compacting each sheet before packaging the cleaned output into a fresh, downloadable file.</p>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I clean a workbook with several sheets?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">Only the first sheet is cleaned and saved. For the others, move each sheet to the front or save it as its own file. Each file can be up to 50 MB.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Machine Learning Training Data Preprocessing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Data scientists cleaning raw spreadsheet datasets strip completely empty rows, phantom columns, and sparse noise before ingestion into Pandas and PyTorch training pipelines, preventing NaN propagation errors during model training.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Cleaning data before analysis</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Remove empty rows and columns before you load a sheet into Pandas or a similar tool, so they do not turn into missing values. Set the column types after loading, because cells are saved as text.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">CRM & Contact Database Sanitization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Sales operations professionals purge blank rows and orphaned records from contact exports before importing into CRM platforms, avoiding import errors and preserving clean contact counts.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Contact lists before an import</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Take blank rows out of a contact export before you import it into a CRM, so you avoid import errors and get the right count.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Inflated File Size Reduction & Ghost Cell Elimination</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Users frequently apply formatting to empty cells thousands of rows below their data, causing Excel to save millions of blank cells and inflating file sizes from 200KB to over 50MB. Sanitizing the sheet resets the used range, slashing file size.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Files that are far too big</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Formatting thousands of empty cells below your data can make a small sheet weigh many megabytes. The cleaned copy holds only the cells you use, so it is often much smaller.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Sanitization Scope</td>
-                  <td class="p-3 text-workspace-accent font-medium">Removes empty rows, empty columns, and whitespace-only cells</td>
-                  <td class="p-3">Removes completely empty rows only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Threshold Configuration</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable: 100% empty vs missing required key columns</td>
-                  <td class="p-3">Rigid all-or-nothing cleaning</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Confidential business spreadsheets stay 100% in local memory</td>
-                  <td class="p-3">Uploaded to remote web servers with retention risk</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Performance</td>
-                  <td class="p-3 text-workspace-accent font-medium">High-speed matrix scanning supporting 100,000+ row datasets</td>
-                  <td class="p-3">Sluggish execution on large workbooks</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Preservation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves formula calculations and valid data types intact</td>
-                  <td class="p-3">Prone to stripping valid sparse data rows</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the empty row cleaner does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open an .xlsx, .xls or .csv file, choose what to remove, and download a copy with "_cleaned" in its name.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>There are three switches: empty rows, empty columns, and spaces around text.</li>
+            <li>A row or column is removed only when every cell in it is empty. A heading row with text in one cell stays.</li>
+            <li>You see how many rows and columns were taken out.</li>
+            <li>Save the result as CSV or .xlsx.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Excel Ghost Rows and Used Range Ballooning Defect</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">If a user accidentally clicks in cell Z100000 or applies a background color to an entire column, Excel permanently tracks all 100,000 rows as part of the worksheet's used range. This inflates file size and causes the scrollbar thumb to shrink to a tiny sliver. TabKit resets the used range.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">A tiny scroll bar and thousands of empty rows</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If someone colors a whole column or types in a far cell by mistake, Excel treats all the rows in between as used. The cleaned copy is a new file that ends where your data ends.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Whitespace-Only Cells Evading Standard Blank Checks</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Whitespace-Only Cells Evading Standard Blank Checks</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Cells containing only invisible spaces, non-breaking spaces (&nbsp;), or tab characters appear visually blank but evaluate as non-empty in standard blank-detection algorithms. TabKit trims cells before evaluating emptiness.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Accidental Deletion of Section Headers in Sparse Sheets</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In executive financial reports, section divider rows often contain text in only the first column while remaining columns are blank. Configuring an aggressive 80% blank threshold can accidentally delete critical section headers. Adjust thresholds carefully.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Numbers are saved as text</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Every cell is written as text. A negative number such as -25.5 also gets an apostrophe in front, as a guard against harmful formulas, so sums can skip it. Turn these cells back into numbers before you calculate.</p>
             </div>
           </div>
         </div>

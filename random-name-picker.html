@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A6B45" />
-  <title>Random Name Picker &amp; Wheel | TabKit Tools</title>
+  <title>Random Name Picker &amp; Number Generator | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
   <meta name="description" content="Randomly pick a name from a list or generate a random number within a range. Clean, free, and works offline." />
   <meta name="keywords" content="random name picker, randomizer, offline random picker, random number generator, choice generator" />
   <link rel="canonical" href="https://tabkit.tools/random-name-picker" />
 
-  <meta property="og:title" content="Random Name Picker &amp; Wheel | TabKit Tools" />
+  <meta property="og:title" content="Random Name Picker &amp; Number Generator | TabKit Tools" />
   <meta property="og:description" content="Pick a random item from a list or generate a secure random number." />
   <meta property="og:url" content="https://tabkit.tools/random-name-picker" />
   <meta property="og:type" content="website" />
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -37,7 +37,7 @@
       {
         "@type": "WebApplication",
         "@id": "https://tabkit.tools/random-name-picker#app",
-        "name": "Random Name Picker & Wheel",
+        "name": "Random Name Picker & Number Generator",
         "url": "https://tabkit.tools/random-name-picker",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
@@ -68,7 +68,7 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Random Name Picker & Wheel",
+            "name": "Random Name Picker & Number Generator",
             "item": "https://tabkit.tools/random-name-picker"
           }
         ]
@@ -87,14 +87,14 @@
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Choose Draw Options & Click Roll",
-            "text": "Pick a random winner using browser crypto-backed randomness, optionally removing drawn names so duplicates never win twice."
+            "name": "Click Pick Random Winner",
+            "text": "One name is chosen at random. It stays in the list, so delete the line yourself if the same name must not win again."
           },
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Run Subsequent Rounds Smoothly",
-            "text": "Track previously picked winners clearly below the stage for transparent classroom, raffle, or sprint ceremonies."
+            "name": "Draw Again for More Names",
+            "text": "Each new result replaces the last one, so write the winners down as you go."
           }
         ]
       },
@@ -104,10 +104,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does TabKit guarantee fair and unbiased random picking?",
+            "name": "How does the picker keep the draw fair?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Rather than using predictable pseudo-random seeds, TabKit taps directly into your device's hardware entropy pool via the Web Crypto API, guaranteeing every participant has an equal probability of selection."
+              "text": "It uses the random numbers of your browser's Web Crypto API, and every line in the list has the same chance. A name that is in the list twice has twice the chance."
             }
           },
           {
@@ -115,7 +115,7 @@
             "name": "Can I pick multiple unique winners from the same list?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can paste any list of names or entries, draw winners sequentially, or remove drawn names to conduct multi-round prize giveaways without duplicate winners."
+              "text": "Yes, one at a time. Delete the winner's line from the list before you draw again, so the same name cannot win twice."
             }
           },
           {
@@ -141,7 +141,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Random Name Picker &amp; Wheel | TabKit Tools" />
+  <meta name="twitter:title" content="Random Name Picker &amp; Number Generator | TabKit Tools" />
   <meta name="twitter:description" content="Pick a random item from a list or generate a secure random number." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
@@ -227,8 +227,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Pick Unbiased Winners or Randomize Lists</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter One Participant or Item Per Line:</strong> Paste classroom rosters, giveaway entrants, standup speaker names, or team pairings into the entry box.</li>
-          <li><strong class="text-workspace-text">Choose Draw Options & Click Roll:</strong> Pick a random winner using browser crypto-backed randomness, optionally removing drawn names so duplicates never win twice.</li>
-          <li><strong class="text-workspace-text">Run Subsequent Rounds Smoothly:</strong> Track previously picked winners clearly below the stage for transparent classroom, raffle, or sprint ceremonies.</li>
+          <li><strong class="text-workspace-text">Click Pick Random Winner:</strong> One name is chosen at random. It stays in the list, so delete the line yourself if the same name must not win again.</li>
+          <li><strong class="text-workspace-text">Draw Again for More Names:</strong> Each new result replaces the last one, so write the winners down as you go.</li>
         </ol>
       </div>
 
@@ -236,7 +236,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Fairness & Duplicate-Handling Tips for Raffles</h2>
         <p>Using `crypto.getRandomValues` prevents the subtle modulo bias and predictable cycling common in naive Math.random() wheel animations.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Clean Whitespace & Blank Lines:</strong> Remove accidental blank trailing lines or extra spaces around pasted email addresses so blank slots do not appear in the draw pool.</li>
+          <li><strong class="text-workspace-text">Clean Whitespace & Blank Lines:</strong> Blank lines are skipped, so you do not need to remove them before the draw.</li>
           <li><strong class="text-workspace-text">Elimination vs. Replacement Draws:</strong> Remove winners after each round when assigning distinct prizes or speaking order; retain names only when independent multi-prize entries are allowed.</li>
           <li><strong class="text-workspace-text">Deduplicate Entrants Before Rolling:</strong> Paste lists through a deduplicator first if one-entry-per-person giveaway rules apply.</li>
           <li><strong class="text-workspace-text">Audit Logs for Fair Drawings:</strong> Save the drawn winners list before closing the browser tab to maintain a verifiable paper trail for team standups, student prizes, and promotional contests.</li>
@@ -247,12 +247,12 @@
         <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does TabKit guarantee fair and unbiased random picking?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Rather than using predictable pseudo-random seeds, TabKit taps directly into your device's hardware entropy pool via the Web Crypto API, guaranteeing every participant has an equal probability of selection.</p>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the picker keep the draw fair?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">It uses the random numbers of your browser's Web Crypto API, and every line in the list has the same chance. A name that is in the list twice has twice the chance.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I pick multiple unique winners from the same list?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can paste any list of names or entries, draw winners sequentially, or remove drawn names to conduct multi-round prize giveaways without duplicate winners.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, one at a time. Delete the winner's line from the list before you draw again, so the same name cannot win twice.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my contestant list or participant data saved anywhere?</h3>
@@ -262,92 +262,54 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Agile Scrum Standup & Retrospective Moderation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Agile Scrum Standup & Retrospective Moderation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Scrum masters and engineering team leads randomly select speaker order in daily standup meetings and retrospective discussions to promote engagement and eliminate speaking hierarchy biases.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Verifiable Giveaway & Community Raffle Drawings</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Community managers conduct transparent, unbiased drawings for webinar prizes, conference ticket giveaways, and community contests with provable randomness.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Giveaways and raffles</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Draw a winner for a small prize or a community contest. The page gives no proof or record of the draw, so record your screen if people need to see that it was fair.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Fair Code Review & On-Call Rotation Distribution</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Fair Code Review & On-Call Rotation Distribution</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineering teams select random code reviewers from active contributor pools to distribute review workloads evenly across senior and junior team members.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Randomness Source</td>
-                  <td class="p-3 text-workspace-accent font-medium">Cryptographically secure window.crypto.getRandomValues() CSPRNG</td>
-                  <td class="p-3">Predictable pseudo-random Math.random()</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Draw Modes</td>
-                  <td class="p-3 text-workspace-accent font-medium">With Replacement (items can repeat) & Without Replacement (elimination)</td>
-                  <td class="p-3">Single draw mode only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Animation & Sound</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive visual wheel spin and winner celebration display</td>
-                  <td class="p-3">Plain text output without visual feedback</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Employee rosters and customer lists remain 100% in local browser RAM</td>
-                  <td class="p-3">Names uploaded to third-party raffle websites</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">List Management</td>
-                  <td class="p-3 text-workspace-accent font-medium">Bulk paste, local storage persistence, and export of winning records</td>
-                  <td class="p-3">Requires manual re-entry on page refresh</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the picker does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Use the list to draw a name, or the number boxes to draw a whole number.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>In a number draw, the first and last number can both come up. If you type them the wrong way round, it still works.</li>
+            <li>There is no spinning wheel, no sound and no way to draw several winners at once.</li>
+            <li>Teams or groups are not made for you. Draw names one by one and place them yourself.</li>
+            <li>You cannot give one name a better chance, except by adding it more than once.</li>
+            <li>Put each name on its own line. Empty lines are skipped.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Pseudo-Random Math.random() Clustering Artifacts</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Standard JavaScript Math.random() uses PRNG algorithms (such as xorshift128+) that are deterministic and can produce perceptible clustering over small sample sizes. TabKit uses the browser's cryptographic random number generator to guarantee uniform mathematical probability.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Pseudo-Random Math.random() Clustering Artifacts</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Standard JavaScript Math.random() uses PRNG algorithms (such as xorshift128+) that are deterministic and can produce perceptible clustering over small sample sizes. TabKit uses the browser's cryptographic random number generator instead, so every line has the same chance.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Duplicate Name Ambiguities in Participant Pools</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">If a participant list contains common names (e.g. multiple "Alex" entries), selecting without index numbers creates confusion over who won. TabKit assigns unique line identifiers to distinguish duplicate entries.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Two people with the same name</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If the list has two people called Alex, you cannot tell which one won. Add a last name, a number or an email to each line before you draw.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Accidental Re-Selection in Elimination Draws</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In multi-prize raffles, failing to remove winning names from the active drawing pool allows a single participant to win multiple times. TabKit provides an instant "Remove Winner from Pool" toggle.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The same person winning twice</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The winner is not taken out of the list. Before the next prize, delete that line, or the same name can come up again.</p>
             </div>
           </div>
         </div>

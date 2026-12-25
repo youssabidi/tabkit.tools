@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
   name: 'CSV to Excel (.xlsx) Converter',
   category: 'Text & Data',
   standaloneUrl: '/csv-to-excel',
-  description: 'Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.',
+  description: 'Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->

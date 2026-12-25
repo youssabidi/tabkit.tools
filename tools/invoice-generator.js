@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Free Invoice Generator & Excel Exporter',
   category: 'Productivity & Math',
   standaloneUrl: '/invoice-generator',
-  description: 'Generate professional freelance and business invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.',
+  description: 'Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-4 font-sans text-xs">
       <!-- Top Meta Grid -->

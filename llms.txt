@@ -1,16 +1,16 @@
 # TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of 60 free, in-browser developer utilities engineered with strict 100% client-side privacy. User files and inputs are never uploaded, and tools already used keep working offline.
+> TabKit Tools is an open catalog of 60 free, in-browser utilities for PDFs, spreadsheets, images, text and code. User files and inputs are never uploaded, and tools already used keep working offline.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 
-- **100% Client-Side Execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. No input payloads, credentials, or code snippets ever leave the client.
-- **Offline / Air-Gapped Ready**: A tool that has been used once is cached and keeps working without a connection.
-- **Privacy Compliance**: Complies with corporate zero-data-leakage policies for formatting proprietary payloads, tokens, and logs.
+- **Client-side execution**: All processing (JSON parsing, regex matching, cryptographic hashing, formatting, minification) executes entirely inside the user's browser sandbox. Input payloads, credentials and code snippets are not sent to a server.
+- **Offline use**: A tool that has been used once is cached and keeps working without a connection.
+- **Ads and counts**: The site shows ads and counts page visits and tool use by tool name, as the privacy page explains.
 
 ## Core Pages & Documentation
 
-- [TabKit Tools Home](https://tabkit.tools/): The 60 tools in one directory, with a deck for the ones you use most.
+- [TabKit Tools Home](https://tabkit.tools/): The 60 tools in one directory, with a My tools section for the ones you pin.
 - [TabKit Tools Guide](https://tabkit.tools/guide): Technical overview of Web Workers, Web Crypto, and offline execution.
 - [Frequently Asked Questions](https://tabkit.tools/faq): Privacy, browser compatibility, file limits and offline use.
 - [About TabKit Tools](https://tabkit.tools/about): What the tools are for and how they work.
@@ -28,17 +28,17 @@
 - [Cron Expression Generator & Explainer](https://tabkit.tools/cron-expression-generator): Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.
 - [CSS & HTML Minifier & Beautifier](https://tabkit.tools/css-html-minifier): Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.
 - [CSV ↔ JSON Converter](https://tabkit.tools/csv-json-converter): Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.
-- [CSV to Excel (.xlsx) Converter](https://tabkit.tools/csv-to-excel): Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks.
+- [CSV to Excel (.xlsx) Converter](https://tabkit.tools/csv-to-excel): Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.
 - [cURL to Fetch / Axios / Python Converter](https://tabkit.tools/curl-converter): Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.
 - [Days Between Dates Calculator](https://tabkit.tools/date-calculator): Calculate days between dates or add/subtract days from a date.
 - [Empty Rows & Whitespace Stripper](https://tabkit.tools/excel-empty-cleaner): Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
 - [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.
-- [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.
+- [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Search 29 common Excel and Google Sheets formulas and fill in the blanks.
 - [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
 - [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
 - [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.
-- [Favicon & PWA App Icon Generator](https://tabkit.tools/favicon-generator): Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.
-- [Free Invoice Generator & Excel Exporter](https://tabkit.tools/invoice-generator): Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export.
+- [Favicon & PWA App Icon Generator](https://tabkit.tools/favicon-generator): Make PNG favicons, an Apple touch icon and Android app icons from one image.
+- [Free Invoice Generator & Excel Exporter](https://tabkit.tools/invoice-generator): Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.
 - [Free QR Code Generator](https://tabkit.tools/qr-code-generator): Generate high-contrast QR codes for links, phone dialer numbers, or plain text.
 - [HEX to RGB Color Converter](https://tabkit.tools/hex-color-converter): Convert colors between HEX, RGB, and HSL formats.
 - [Image Compressor & WebP](https://tabkit.tools/image-compressor): Compress PNG, JPEG, and WebP images.
@@ -46,7 +46,7 @@
 - [Images to PDF Converter](https://tabkit.tools/images-to-pdf): Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.
 - [JSON Formatter & Validator](https://tabkit.tools/json-formatter): Format, validate, and minify JSON strings instantly.
 - [JSON to CSV & TSV Converter](https://tabkit.tools/json-to-csv): Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.
-- [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.
+- [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.
 - [JSON to TypeScript & Zod Schema](https://tabkit.tools/json-to-typescript): Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.
 - [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims with expiration validation.
 - [Markdown Live Editor & HTML Preview](https://tabkit.tools/markdown-preview): Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.
@@ -54,19 +54,19 @@
 - [Password Strength & Entropy Meter](https://tabkit.tools/password-strength): Evaluate cryptographic password strength, entropy bits, and brute force crack duration.
 - [PDF Bank Statement to Excel Converter](https://tabkit.tools/bank-statement-to-excel): Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.
 - [PDF Merger & Combiner](https://tabkit.tools/pdf-merger): Combine multiple PDF documents into a single file.
-- [PDF Metadata Inspector & Stripper](https://tabkit.tools/pdf-metadata-editor): View, edit, or completely wipe author, producer, and title metadata from PDF files.
+- [PDF Metadata Inspector & Stripper](https://tabkit.tools/pdf-metadata-editor): View, edit or clear the title, author, subject, keywords and creator fields of a PDF file.
 - [PDF Page Numberer](https://tabkit.tools/pdf-page-numberer): Add page numbers, pagination headers, or footers to PDF documents.
 - [PDF Page Rotator](https://tabkit.tools/pdf-rotator): Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.
 - [PDF Password Protect](https://tabkit.tools/pdf-password-protect): Encrypt and lock sensitive PDF documents with custom passwords.
-- [PDF Signature & Stamp](https://tabkit.tools/pdf-sign-stamp): Draw or type your digital signature and stamp it onto any page of a PDF.
+- [PDF Signature & Stamp](https://tabkit.tools/pdf-sign-stamp): Draw your signature and stamp it on the first, last or every page of a PDF.
 - [PDF Splitter & Page Remover](https://tabkit.tools/pdf-splitter): Extract specific pages or split multi-page PDF documents.
-- [PDF Text & Markdown Extractor](https://tabkit.tools/pdf-text-extractor): Extract raw text, paragraphs, and formatted markdown from PDF files.
+- [PDF Text & Markdown Extractor](https://tabkit.tools/pdf-text-extractor): Extract plain text from PDF files, with English text recognition for scanned pages.
 - [PDF to Images (PNG/JPG)](https://tabkit.tools/pdf-to-images): Convert every page of a PDF document into high-resolution PNG or JPG images.
 - [PDF Watermark & Stamp](https://tabkit.tools/pdf-watermarker): Stamp custom text or diagonal watermark overlays onto every page of a PDF document.
 - [Photo EXIF & GPS Metadata Stripper](https://tabkit.tools/exif-metadata-stripper): Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.
 - [Pomodoro Timer Online](https://tabkit.tools/pomodoro-timer): A simple Pomodoro countdown timer for focused work sessions.
-- [Random Name Picker & Wheel](https://tabkit.tools/random-name-picker): Pick a random name from a list or generate a random number.
-- [Regular Expression (Regex) Live Tester](https://tabkit.tools/regex-tester): Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.
+- [Random Name Picker & Number Generator](https://tabkit.tools/random-name-picker): Pick a random name from a list or generate a random number.
+- [Regular Expression (Regex) Live Tester](https://tabkit.tools/regex-tester): Test regular expressions against sample text with live match highlighting and ready-made patterns.
 - [Secure Password Generator](https://tabkit.tools/secure-password-generator): Generate cryptographically secure passwords or numeric PIN codes.
 - [SHA-256 Hash Generator](https://tabkit.tools/sha256-hash-generator): Generate SHA-256, SHA-384, and SHA-512 hashes instantly.
 - [Social Media & Google SERP Previewer](https://tabkit.tools/social-seo-previewer): Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).

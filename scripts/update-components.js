@@ -28,7 +28,7 @@ const TABKIT_TOOLS_MAP = {
   "percentage-calculator": { n: "Online Percentage Calculator", c: "Productivity & Math" },
   "pomodoro-timer": { n: "Pomodoro Timer Online", c: "Productivity & Math" },
   "qr-code-generator": { n: "Free QR Code Generator", c: "Media & Design" },
-  "random-name-picker": { n: "Random Name Picker & Wheel", c: "Productivity & Math" },
+  "random-name-picker": { n: "Random Name Picker & Number Generator", c: "Productivity & Math" },
   "secure-password-generator": { n: "Secure Password Generator", c: "Privacy & Security" },
   "sha256-hash-generator": { n: "SHA-256 Hash Generator", c: "Privacy & Security" },
   "social-seo-previewer": { n: "Social Media & SERP Previewer", c: "Media & Design" },
@@ -149,7 +149,7 @@ class TabkitFooter extends HTMLElement {
                 <a data-tk-href="/\${id}" class="spotlight-card card-specular p-3.5 rounded-2xl bg-workspace-surface/60 border border-workspace-border hover:border-workspace-accent/50 hover:bg-workspace-surfaceHover transition-all flex flex-col justify-between group shadow-sm">
                   <div class="text-xs font-bold text-workspace-text group-hover:text-workspace-accent transition-colors line-clamp-1">\${t.n}</div>
                   <div class="text-xs font-mono text-workspace-muted mt-3 flex items-center justify-between">
-                    <span class="text-emerald-400/90 font-medium">100% Private</span>
+                    <span class="text-emerald-400/90 font-medium">Not uploaded</span>
                     <span class="group-hover:translate-x-0.5 transition-transform text-workspace-accent">&rarr;</span>
                   </div>
                 </a>
@@ -256,7 +256,7 @@ class ToolHeader extends HTMLElement {
 function copyCitation(toolName) {
   const name = toolName || document.title.split('|')[0].trim() || 'TabKit Tool';
   const url = window.location.href.split('?')[0].split('#')[0];
-  const md = \`[\${name}](\${url}) — Free in-browser developer utility (100% private, client-side).\`;
+  const md = \`[\${name}](\${url}) — Free in-browser developer utility (files and inputs are not uploaded).\`;
   if (navigator.clipboard) {
     navigator.clipboard.writeText(md).then(() => {
       if (typeof showToast === 'function') {

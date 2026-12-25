@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -182,7 +182,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Mapping Spreadsheet Headers to Clean JSON Keys</h2>
         <p>Turning human-edited Excel sheets into typed JSON payloads works best when header rows follow consistent naming before export.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Clean Row-1 Headers:</strong> Avoid merged header cells or duplicate column titles in Row 1; duplicate headers overwrite earlier properties when building object keys.</li>
+          <li><strong class="text-workspace-text">Clean Row-1 Headers:</strong> Avoid merged header cells or duplicate column titles in Row 1; a repeated title gets a number at the end, such as Status_1.</li>
           <li><strong class="text-workspace-text">Array of Objects vs. 2D Array:</strong> Use Array of Objects for REST/GraphQL fixtures and seed scripts, or 2D Array when importing raw matrices where column order matters most.</li>
           <li><strong class="text-workspace-text">Empty Cell Omission:</strong> Blank trailing cells may be omitted per object depending on sparse row representation—validate optional fields before feeding strict TypeScript schemas.</li>
         </ul>
@@ -206,92 +206,54 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Product Catalog & Inventory Hydration</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Product Catalog & Inventory Hydration</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Web developers converting supplier product spreadsheets, pricing matrices, and inventory lists into JSON arrays can directly hydrate frontend search indexes, Algolia engines, and Shopify/WooCommerce product databases.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Microservice Database Seeding & Integration Testing</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Microservice Database Seeding & Integration Testing</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Backend engineering teams transform business department spreadsheets into structured JSON fixtures to seed staging databases and execute end-to-end integration tests without manual data entry.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multilingual i18n Translation Syncing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Localization managers maintain translations in Excel spreadsheets with language columns (en, es, fr, de). Converting rows to nested JSON files generates production-ready locale files for i18next and react-intl.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Translation files</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If your translations sit in a sheet with one column per language, you can export it as JSON. Each row becomes a flat object, so files with nested keys need one more step in your code.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Schemas</td>
-                  <td class="p-3 text-workspace-accent font-medium">Row Object Arrays ([{...}]) and Columnar Schema Arrays</td>
-                  <td class="p-3">Rigid single-format output</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Type Preservation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves numbers, booleans, and dates as typed primitives</td>
-                  <td class="p-3">Converts all cell values to strings</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Privacy</td>
-                  <td class="p-3 text-workspace-accent font-medium">Executive financial models and customer lists remain 100% local</td>
-                  <td class="p-3">Files uploaded to remote conversion servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Memory Optimization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Processes 50,000+ rows smoothly in browser memory</td>
-                  <td class="p-3">Fails on medium-to-large workbooks</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Empty Row Filtering</td>
-                  <td class="p-3 text-workspace-accent font-medium">Automatically prunes trailing blank rows and ghost cells</td>
-                  <td class="p-3">Generates arrays of empty objects ({})</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Excel to JSON tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open an .xlsx, .xls or .csv file, pick a sheet and a shape, then copy the JSON or download it.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>There are three shapes: a list of objects, a list of rows (2D array), or one object with the first column as the key.</li>
+            <li>If the first column has the same value twice, the second key becomes, for example, "Ann (2)".</li>
+            <li>Choose 2 spaces, 4 spaces or one compact line.</li>
+            <li>Titles with dots, such as address.city, are not turned into nested objects.</li>
+            <li>Formulas are exported as their last saved result.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Column Header Collisions and Trailing Whitespace</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In Excel, two columns can share the same header name, or have invisible trailing spaces (e.g. "Status" and "Status "). In JSON, object keys must be unique. Duplicate keys cause subsequent columns to silently overwrite preceding data. TabKit deduplicates header keys.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Two columns with the same title</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">JSON keys must be different from each other. If two columns are called Status, the second becomes Status_1. A title with a space at the end stays a separate key, so clean your titles first.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Ghost Rows Phenomenon in Excel Files</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Users frequently apply formatting to empty rows at the bottom of an Excel sheet. Excel flags these thousands of empty rows as part of the "used range", causing naive converters to produce thousands of useless empty JSON objects. TabKit strips ghost rows automatically.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Blank rows at the bottom of the sheet</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Excel often counts formatted but empty rows as part of the sheet. The two object formats skip them. The 2D array format keeps them as empty lists.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Date Timezone Shifting in ISO 8601 Serialization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Converting Excel date serials to ISO 8601 UTC strings can result in date shifts (e.g. a date entered as "2023-05-01" in a US timezone may serialize to "2023-04-30T20:00:00Z"). TabKit handles timezone normalization cleanly.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Dates that move by one day</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Turning a date into a UTC time can move it to the day before. Here, dates are written as plain text in the form YYYY-MM-DD, so the day stays the same.</p>
             </div>
           </div>
         </div>

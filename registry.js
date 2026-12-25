@@ -47,7 +47,7 @@ window.TOOLS_REGISTRY = {
     "name": "Free Invoice Generator & Excel Exporter",
     "category": "Productivity & Math",
     "standaloneUrl": "/invoice-generator",
-    "description": "Generate professional invoices with live calculations, active formula Excel (.xlsx) workbooks, and print-ready PDF export."
+    "description": "Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button."
   },
   "excel-shortcuts": {
     "id": "excel-shortcuts",
@@ -104,7 +104,7 @@ window.TOOLS_REGISTRY = {
     "name": "Excel Formula Builder Cheat Sheet",
     "category": "Text & Data",
     "standaloneUrl": "/excel-formula-builder",
-    "description": "Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder."
+    "description": "Search 29 common Excel and Google Sheets formulas and fill in the blanks."
   },
   "exif-metadata-stripper": {
     "id": "exif-metadata-stripper",
@@ -118,7 +118,7 @@ window.TOOLS_REGISTRY = {
     "name": "Favicon & PWA App Icon Generator",
     "category": "Media & Design",
     "standaloneUrl": "/favicon-generator",
-    "description": "Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image."
+    "description": "Make PNG favicons, an Apple touch icon and Android app icons from one image."
   },
     "color-palette-contrast": {
     "id": "color-palette-contrast",
@@ -185,7 +185,7 @@ window.TOOLS_REGISTRY = {
   },
   "random-name-picker": {
     "id": "random-name-picker",
-    "name": "Random Name Picker & Wheel",
+    "name": "Random Name Picker & Number Generator",
     "category": "Productivity & Math",
     "standaloneUrl": "/random-name-picker",
     "description": "Pick a random name from a list or generate a random number."
@@ -272,7 +272,7 @@ window.TOOLS_REGISTRY = {
     "name": "Regular Expression (Regex) Live Tester",
     "category": "Developer & Code",
     "standaloneUrl": "/regex-tester",
-    "description": "Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets."
+    "description": "Test regular expressions against sample text with live match highlighting and ready-made patterns."
   },
   "jwt-decoder": {
     "id": "jwt-decoder",
@@ -335,7 +335,7 @@ window.TOOLS_REGISTRY = {
     "name": "PDF Metadata Inspector & Stripper",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-metadata-editor",
-    "description": "View, edit, or completely wipe author, producer, and title metadata from PDF files."
+    "description": "View, edit or clear the title, author, subject, keywords and creator fields of a PDF file."
   },
   "pdf-page-numberer": {
     "id": "pdf-page-numberer",
@@ -370,14 +370,14 @@ window.TOOLS_REGISTRY = {
     "name": "PDF Text & Markdown Extractor",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-text-extractor",
-    "description": "Extract raw text, paragraphs, and formatted markdown from PDF files."
+    "description": "Extract plain text from PDF files, with English text recognition for scanned pages."
   },
   "csv-to-excel": {
     "id": "csv-to-excel",
     "name": "CSV to Excel (.xlsx) Converter",
     "category": "Text & Data",
     "standaloneUrl": "/csv-to-excel",
-    "description": "Convert raw CSV and TSV files or pasted text into styled Microsoft Excel (.xlsx) workbooks."
+    "description": "Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks."
   },
   "json-to-csv": {
     "id": "json-to-csv",
@@ -391,7 +391,7 @@ window.TOOLS_REGISTRY = {
     "name": "JSON to Excel (.xlsx) Converter",
     "category": "Text & Data",
     "standaloneUrl": "/json-to-excel",
-    "description": "Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks."
+    "description": "Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks."
   },
   "excel-to-markdown": {
     "id": "excel-to-markdown",
@@ -433,7 +433,7 @@ window.TOOLS_REGISTRY = {
     "name": "PDF Signature & Stamp",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-sign-stamp",
-    "description": "Draw or type your digital signature and stamp it onto any page of a PDF."
+    "description": "Draw your signature and stamp it on the first, last or every page of a PDF."
   },
   "svg-to-png": {
     "id": "svg-to-png",

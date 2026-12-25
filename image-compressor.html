@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Free Image Compressor (PNG, JPG, WebP) No Upload | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Compress PNG, JPEG, and WebP images online without losing quality. 100% free, instant, and private — runs locally with zero server uploads." />
+  <meta name="description" content="Compress and resize PNG, JPEG and WebP images in your browser. Set the quality and compare sizes. Free, and your images are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/image-compressor" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Free Image Compressor (PNG, JPG, WebP) No Upload | TabKit" />
-  <meta property="og:description" content="Compress PNG, JPEG, and WebP images online without losing quality. 100% free, instant, and private — runs locally with zero server uploads." />
+  <meta property="og:description" content="Compress and resize PNG, JPEG and WebP images in your browser. Set the quality and compare sizes. Free, and your images are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/image-compressor" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Compress PNG, JPEG, and WebP images online without losing quality. 100% free, instant, and private — runs locally with zero server uploads."
+        "description": "Compress and resize PNG, JPEG and WebP images in your browser. Set the quality and compare sizes. Free, and your images are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -140,7 +140,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Image Compressor (PNG, JPG, WebP) No Upload | TabKit" />
-  <meta name="twitter:description" content="Compress PNG, JPEG, and WebP images online without losing quality. 100% free, instant, and private — runs locally with zero server uploads." />
+  <meta name="twitter:description" content="Compress and resize PNG, JPEG and WebP images in your browser. Set the quality and compare sizes. Free, and your images are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -170,7 +170,7 @@
           Unoptimized images are the leading cause of slow page load times, poor Google Core Web Vitals scores, and excessive mobile data consumption. Compressing banners, product photography, and UI screenshots is essential for maintaining high search rankings and responsive user experiences.
         </p>
         <p class="mt-3">
-          TabKit executes image compression entirely within your browser utilizing hardware-accelerated HTML5 Canvas and native browser image codecs. You can adjust compression quality, convert uncompressed formats to modern WebP or JPEG, and reduce file weights by up to 80% without transmitting sensitive graphics, proprietary mockups, or personal photos over the internet.
+          TabKit executes image compression entirely within your browser utilizing hardware-accelerated HTML5 Canvas and native browser image codecs. You can adjust compression quality, convert uncompressed formats to modern WebP or JPEG, and make files smaller without transmitting sensitive graphics, proprietary mockups, or personal photos over the internet.
         </p>
       </div>
 
@@ -213,91 +213,53 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Core Web Vitals Largest Contentful Paint (LCP) Optimization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">E-commerce and SaaS marketing teams compress high-resolution hero banners, feature screenshots, and product catalog imagery to under 100KB without visible perceptual degradation, drastically slashing First Contentful Paint and LCP times.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Faster web pages</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Make hero pictures, product photos and screenshots smaller so pages load sooner. Compare the result with the original, because strong compression can blur small text.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Mobile App Asset Trimming & Cellular Download Budgets</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Mobile App Asset Trimming & Cellular Download Budgets</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Mobile application engineers compress embedded splash screens and iconography before bundling them into iOS IPA and Android APK archives, keeping initial install downloads well below app store cellular warning thresholds.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Email Campaign HTML Newsletter Payload Reduction</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Email Campaign HTML Newsletter Payload Reduction</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Email marketing specialists compress marketing headers to ensure newsletters load rapidly on low-bandwidth mobile connections, preventing recipient abandonment and preserving engagement metrics.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Compression Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-Side HTML5 Canvas & WebAssembly WebP/JPEG encoders</td>
-                  <td class="p-3">Server-side cloud conversion queue</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Personal photos and proprietary product mockups never leave your device</td>
-                  <td class="p-3">Photos uploaded to remote cloud storage with privacy risks</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Visual Quality Control</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive real-time split-screen slider comparison</td>
-                  <td class="p-3">Blind compression without preview</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Standards</td>
-                  <td class="p-3 text-workspace-accent font-medium">Next-gen WebP, optimized JPEG, and crushed PNG formats</td>
-                  <td class="p-3">Restricted to legacy JPEG format only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Compression Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sub-second local processing leveraging client GPU acceleration</td>
-                  <td class="p-3">Network upload + remote queue + download time</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the image compressor does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Add one or many images, set the quality and the size, and download each result.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Quality goes from 10 to 100 and starts at 80. For PNG, the quality setting changes nothing, so reduce the size instead.</li>
+            <li>Images can be kept at 100% or made smaller at 75%, 50% or 25%.</li>
+            <li>If the new file is bigger than your original, the original is kept.</li>
+            <li>HEIC photos are skipped, and a moving GIF becomes one still picture.</li>
+            <li>You cannot aim for an exact file size, and there is no ZIP download.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Compounding Lossy Re-Compression Artifacts</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Recompressing an image that has already been saved with heavy JPEG compression introduces cumulative Discrete Cosine Transform (DCT) blocking artifacts, pixel halos, and color banding. Always source original uncompressed master files (PNG or TIFF) when generating optimized web assets.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Compressing the same picture again and again</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Each time a JPEG is saved at lower quality it loses detail, and blocks or color bands can appear. Always start from the original file, not from a copy you compressed before.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">PNG Transparency Inversion on JPEG Export</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">PNG Transparency Inversion on JPEG Export</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">JPEG format has no alpha transparency channel. When converting a transparent PNG logo to JPEG without explicit background compositing, the transparent alpha channel defaults to solid black, ruining logo presentation. TabKit composites transparent layers over clean white background buffers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Animated GIF File Size Explosion on Canvas Export</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Animated GIF File Size Explosion on Canvas Export</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Drawing an animated GIF to a standard HTML5 Canvas context extracts only the first static keyframe. To optimize multi-frame animations, modern engineering best practices mandate converting GIFs to WebM or MP4 video files, which achieve 90% size reductions.</p>
             </div>
           </div>

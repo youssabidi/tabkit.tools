@@ -4,7 +4,7 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
   id: 'social-seo-previewer',
   name: 'Social Media & Google SERP Previewer',
   category: 'Media & Design',
-  description: 'Simulate how your meta tags, title, and description will look on Google Search, X (Twitter), and LinkedIn.',
+  description: 'Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="space-y-1.5">

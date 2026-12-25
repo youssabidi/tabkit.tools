@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Excel Transpose: Flip Rows & Columns Online | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool with zero server uploads and 100% privacy." />
+  <meta name="description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool, and your file is never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/excel-transpose" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Excel Transpose: Flip Rows & Columns Online | TabKit" />
-  <meta property="og:description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool with zero server uploads and 100% privacy." />
+  <meta property="og:description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool, and your file is never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/excel-transpose" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Excel Transpose: Flip Rows &amp; Columns Online | TabKit" />
-  <meta name="twitter:description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool with zero server uploads and 100% privacy." />
+  <meta name="twitter:description" content="Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool, and your file is never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool with zero server uploads and 100% privacy."
+        "description": "Transpose Excel and CSV rows to columns and columns to rows online in seconds. Free browser tool, and your file is never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -91,7 +91,7 @@
           {
             "@type": "HowToStep",
             "position": 1,
-            "name": "Load Your Workbook or Paste Tabular Data",
+            "name": "Load Your Workbook",
             "text": "Select an .xlsx or .csv file whose horizontal headers need to become vertical rows (or vice versa)."
           },
           {
@@ -133,7 +133,7 @@
             "name": "Can I download the transposed output directly as an Excel file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Once rotated, you can export your transformed data directly as a native .xlsx spreadsheet or copy the results as CSV text."
+              "text": "Yes. Once rotated, you can export your transformed data directly as a native .xlsx file or as a .csv file."
             }
           }
         ]
@@ -178,7 +178,7 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Flip Rows and Columns (Transpose) in Excel & CSV</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Load Your Workbook or Paste Tabular Data:</strong> Select an .xlsx or .csv file whose horizontal headers need to become vertical rows (or vice versa).</li>
+          <li><strong class="text-workspace-text">Load Your Workbook:</strong> Select an .xlsx or .csv file whose horizontal headers need to become vertical rows (or vice versa).</li>
           <li><strong class="text-workspace-text">Preview the Rotated Grid:</strong> Verify how Row 1 headers map cleanly into Column A and column entries pivot into horizontal records.</li>
           <li><strong class="text-workspace-text">Download Transposed CSV or .xlsx:</strong> Export the rotated spreadsheet immediately without fighting Excel clipboard paste limits.</li>
         </ol>
@@ -188,7 +188,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">When to Transpose Wide vs. Tall Datasets</h2>
         <p>Reports exported for human reading often span dozens of monthly date columns horizontally, whereas BI dashboards and SQL tables expect tall normalized rows.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Overcoming Excel Column Limits:</strong> Pasting huge transposed blocks inside legacy tools can hit memory warnings; matrix transposition handles arbitrary M×N dimensions cleanly.</li>
+          <li><strong class="text-workspace-text">The Excel Column Limit:</strong> A sheet can hold 16,384 columns at most. If your table has more rows than that, it will not fit in Excel after you flip it.</li>
           <li><strong class="text-workspace-text">Preserving Header Alignment:</strong> Verify row 1 becomes column 1 without stray merged cells that shift subsequent rows out of alignment.</li>
           <li><strong class="text-workspace-text">Export Format Parity:</strong> Download either native .xlsx for pivot analysis or .csv for direct Python pandas and database bulk ingestion.</li>
         </ul>
@@ -207,97 +207,59 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I download the transposed output directly as an Excel file?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Once rotated, you can export your transformed data directly as a native <code class="text-workspace-accent font-mono">.xlsx</code> spreadsheet or copy the results as CSV text.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Once rotated, you can export your transformed data directly as a native <code class="text-workspace-accent font-mono">.xlsx</code> file or as a .csv file.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Financial Model & Time-Series Realignment</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial Model & Time-Series Realignment</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts transforming quarterly models where financial line items are organized vertically and dates horizontally can transpose the matrix 90 degrees to orient dates vertically, preparing the dataset for relational database loading or BI dashboards.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Survey Response & Questionnaire Restructuring</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Survey Response & Questionnaire Restructuring</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Research teams transposing survey exports where questions are arranged in rows can restructure data into standard database records where columns represent survey questions and rows represent individual respondents.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Data Visualization & Charting Library Feed Preparation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data Visualization & Charting Library Feed Preparation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reshaping tabular matrices to conform to the input data expectations of charting frameworks (Chart.js, D3.js, Highcharts) allows analysts to generate multi-series bar and line charts without writing complex transformation scripts.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Matrix Transformation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Full M x N Row-Column Transposition in local memory</td>
-                  <td class="p-3">Slow manual copy-paste transpose in desktop Excel</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Format Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Microsoft Excel (.xlsx, .xls) and CSV workbooks</td>
-                  <td class="p-3">CSV only or limited format options</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Formula Handling</td>
-                  <td class="p-3 text-workspace-accent font-medium">Evaluates formulas to fixed values before rotating</td>
-                  <td class="p-3">Breaks relative formula references (#REF!)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary financial matrices remain strictly local in browser</td>
-                  <td class="p-3">Spreadsheets uploaded to external conversion servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 100ms instant matrix transposition for large tables</td>
-                  <td class="p-3">150ms - 400ms server network latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the transpose tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open an .xlsx, .xls or .csv file, check the preview, and download the turned table with "_transposed" in its name.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Only the first sheet is read.</li>
+            <li>You see the size before and after, and a preview of the first 6 rows and 6 columns.</li>
+            <li>Colors, column widths, merged cells and charts are not kept.</li>
+            <li>Cells that start with =, +, - or @ as text get an apostrophe in front, so they cannot run as a formula.</li>
+            <li>The whole table is turned. To flip only a part, copy that part to a new file first.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Exceeding Excel's Maximum 16,384 Column Limit</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Exceeding Excel's Maximum 16,384 Column Limit</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Microsoft Excel enforces a strict maximum boundary of 16,384 columns (column XFD) versus 1,048,576 rows. Transposing a dataset containing more than 16,384 rows horizontally will exceed Excel's maximum column capacity, causing catastrophic data truncation.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Broken Relative Formula References (#REF! Errors)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Transposing cells containing relative formulas (such as =A1+B1) rotates cell coordinates 90 degrees, causing formulas to point to invalid cell addresses and returning #REF! errors. TabKit transposes evaluated cell values to preserve calculation integrity.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Formulas become plain values</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Turning a formula on its side would make it point to the wrong cells. This tool copies the results only, so the new sheet has numbers and text but no working formulas.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Header and Data Type Inversion</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Header and Data Type Inversion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In standard tables, each column represents a single data type (e.g. Column A is dates, Column B is currency). Transposing the matrix causes rows to contain mixed data types. Verify your target schema handles heterogeneous rows.</p>
             </div>
           </div>

@@ -108,7 +108,7 @@ window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['reg
   name: 'Regular Expression (Regex) Live Tester',
   category: 'Developer & Code',
   standaloneUrl: '/regex-tester',
-  description: 'Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.',
+  description: 'Test regular expressions against sample text with live match highlighting and ready-made patterns.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1">

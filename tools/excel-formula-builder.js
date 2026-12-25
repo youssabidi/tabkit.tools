@@ -5,11 +5,11 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
     name: 'Excel Formula Builder Cheat Sheet',
     category: 'Text & Data',
     standaloneUrl: '/excel-formula-builder',
-    description: 'Massive offline registry of Excel/Sheets formulas with a fill-in-the-blanks builder.',
+    description: 'Search 29 common Excel and Google Sheets formulas and fill in the blanks.',
     render: (toolId) => `
       <div class="flex flex-col h-[480px] font-sans relative overflow-hidden">
         <div id="${toolId}_view_list" class="flex flex-col h-full space-y-3 transition-transform duration-300">
-          <input id="${toolId}_search" type="text" placeholder="Search 90+ formulas (e.g. VLOOKUP, PMT)..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" aria-label="Search 90+ formulas (e.g. VLOOKUP, PMT)" />
+          <input id="${toolId}_search" type="text" placeholder="Search formulas (e.g. VLOOKUP, SUMIFS)..." class="w-full bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 text-base sm:text-xs font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" aria-label="Search formulas (e.g. VLOOKUP, SUMIFS)" />
           <div id="${toolId}_categories" class="flex flex-wrap gap-1"></div>
           <div id="${toolId}_list" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
         </div>

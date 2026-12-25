@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>PDF Text & Markdown Extractor | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Extract raw text, paragraphs, and formatted markdown from PDF files locally in your browser. 100% private, zero server uploads." />
+  <meta name="description" content="Extract plain text from a PDF in your browser, with English text recognition for scanned pages. Copy it or save it. Files are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/pdf-text-extractor" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="PDF Text &amp; Markdown Extractor | TabKit Tools" />
-  <meta property="og:description" content="Extract raw text, paragraphs, and formatted markdown from PDF files locally in your browser. 100% private, zero server uploads." />
+  <meta property="og:description" content="Extract plain text from a PDF in your browser, with English text recognition for scanned pages. Copy it or save it. Files are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/pdf-text-extractor" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF Text &amp; Markdown Extractor | TabKit Tools" />
-  <meta name="twitter:description" content="Extract raw text, paragraphs, and formatted markdown from PDF files locally in your browser. 100% private, zero server uploads." />
+  <meta name="twitter:description" content="Extract plain text from a PDF in your browser, with English text recognition for scanned pages. Copy it or save it. Files are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Extract raw text, paragraphs, and formatted markdown from PDF files locally in your browser. 100% private, zero server uploads."
+        "description": "Extract plain text from a PDF in your browser, with English text recognition for scanned pages. Copy it or save it. Files are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -117,7 +117,7 @@
             "name": "Can this tool extract text from scanned paper photos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This tool extracts native digital text embedded in PDF files. Scanned images without an embedded text layer require OCR processing."
+              "text": "Yes, for English. Pages without text are read with OCR, and you can tick a box to use it on every page. The first time, your browser downloads the OCR engine. Your PDF is not uploaded."
             }
           },
           {
@@ -125,7 +125,7 @@
             "name": "Does this support international languages and Arabic?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The text extractor reads full Unicode character streams, preserving multilingual text and right-to-left scripts."
+              "text": "It reads the letters stored in the PDF, in any language. Arabic and other right-to-left text can come out in the wrong order, depending on how the PDF was made. OCR works for English only."
             }
           },
           {
@@ -150,7 +150,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">PDF Text & Markdown Extractor</h1>
-        <p class="sub">Pull selectable text and formatted paragraphs from multi-page PDF documents. View live word counts, add page markers, and export to plain text (.txt) or markdown (.md).</p>
+        <p class="sub">Get the text out of a PDF, page by page. See the word count, add page markers, and save it as a .txt or .md file.</p>
       </div>
     </div>
 
@@ -186,8 +186,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">Handling Multi-Column Layouts & Scanned PDFs</h2>
         <p>PDFs position glyphs by X/Y page coordinates rather than semantic HTML tags, making reading-order reconstruction the main technical challenge.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Two-Column Academic Papers:</strong> Coordinate-sorted extraction keeps left and right column streams readable instead of merging horizontal sentences across columns.</li>
-          <li><strong class="text-workspace-text">Image-Only Scans Need OCR:</strong> If copying highlights nothing in Chrome or Preview, the PDF consists of scanned bitmap photographs rather than text glyphs and requires OCR software first.</li>
+          <li><strong class="text-workspace-text">Two-Column Academic Papers:</strong> The tool does not look for columns. Depending on how the PDF was made, two columns can come out mixed, so read the text before you use it.</li>
+          <li><strong class="text-workspace-text">Scanned Pages Use OCR:</strong> Pages without any text are read with built-in text recognition (OCR), which works for English only. Check names and numbers, because OCR makes mistakes.</li>
           <li><strong class="text-workspace-text">Token Savings for LLM Context:</strong> Extracting raw text/Markdown trims megabytes of binary font streams down to clean plain text before feeding documents to AI workflows.</li>
           <li><strong class="text-workspace-text">Ligature & Kerning Unpacking:</strong> Modern vector fonts combine "fi", "fl", or "ffi" into single glyphs; text extraction unpacks unicode ligatures into distinct standard characters so search indexing works accurately.</li>
         </ul>
@@ -198,11 +198,11 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can this tool extract text from scanned paper photos?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">This tool extracts native digital text embedded in PDF files. Scanned images without an embedded text layer require OCR processing.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, for English. Pages without text are read with OCR, and you can tick a box to use it on every page. The first time, your browser downloads the OCR engine. Your PDF is not uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this support international languages and Arabic?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The text extractor reads full Unicode character streams, preserving multilingual text and right-to-left scripts.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">It reads the letters stored in the PDF, in any language. Arabic and other right-to-left text can come out in the wrong order, depending on how the PDF was made. OCR works for English only.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my confidential PDF text stored or transmitted?</h3>
@@ -211,92 +211,54 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Automated Document Ingestion & NLP Data Pipelines</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Automated Document Ingestion & NLP Data Pipelines</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Machine learning engineers extract raw text from contracts, financial reports, and whitepapers for natural language processing, vector embedding generation, and semantic search indexing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Accessibility & Screen-Reader Processing</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Accessibility & Screen-Reader Processing</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting visual PDF documents into structured text enables screen readers and text-to-speech assistive tools to read documents aloud to visually impaired users.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Content Recovery from Orphaned PDF Files</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Content Recovery from Orphaned PDF Files</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Recovering textual content from legacy PDF archives whose original word processor files were lost allows teams to update documentation without re-typing text.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Extraction Pipeline</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-side PDF.js text matrix parser with spatial bounding box heuristics</td>
-                  <td class="p-3">Server-side command-line pdftotext tool</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Layout Reconstruction</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves paragraph breaks, reading order, and column hierarchies</td>
-                  <td class="p-3">Interleaves columns into unreadable text</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sensitive contracts and proprietary research stay in local RAM</td>
-                  <td class="p-3">Uploaded across public network to third-party servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Options</td>
-                  <td class="p-3 text-workspace-accent font-medium">Copy to clipboard, download formatted plain text (.txt), or export JSON</td>
-                  <td class="p-3">Plain text download only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sub-second extraction for 100+ page documents in browser memory</td>
-                  <td class="p-3">150ms - 600ms network round-trip latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the text extractor does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one PDF to get all of its text in one box, with a page count and a word count.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Page markers between the pages can be turned on or off.</li>
+            <li>Copy the text, or save it as .txt or .md. Both files hold the same plain text. Headings, bold text, tables and links are not marked up.</li>
+            <li>Images, page layout and fonts are left out.</li>
+            <li>A PDF that needs a password cannot be read.</li>
+            <li>OCR downloads its engine from a public server the first time, so you need a connection for that step.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Multi-Column Reading Order Scrambling</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">PDFs store text as positioned graphic glyphs rather than linear paragraphs. Naive extractors read across the page horizontally, interleaving sentences from column 1 and column 2 into gibberish. TabKit's spatial bounding box algorithm reconstructs column reading order.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Text in columns can come out mixed</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A PDF stores pieces of text with a position on the page, not whole paragraphs. This tool does not detect columns, so lines from the left and right side can be joined. Check newspapers and research papers with care.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Scanned Bitmap PDFs Lacking Digital Text Layers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">If a PDF was generated by scanning paper without an Optical Character Recognition (OCR) step, the document contains only flat bitmap images. Text extraction on these files yields zero characters. Verify your PDF has selectable text.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Scanned pages and photos</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A scan holds a picture and no letters. The tool reads such pages with English OCR. It is slower, and blurry or handwritten pages give poor results.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Missing ToUnicode CMaps Causing Font Scrambling</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Some PDFs use custom font encodings without providing a ToUnicode mapping table. Extracting text from these files produces scrambled characters or unreadable symbols. TabKit decodes standard font encodings.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Strange symbols instead of letters</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Some PDFs use their own font codes and do not say which letter is which. The text then comes out as symbols. If this happens, tick the OCR box to read the page as a picture.</p>
             </div>
           </div>
         </div>

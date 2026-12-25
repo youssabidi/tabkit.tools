@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>JSON to CSV &amp; TSV Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side, zero cloud uploads." />
+  <meta name="description" content="Flatten nested JSON objects into CSV or TSV tables in your browser. Choose the separator and the column names. Your data is never uploaded." />
   <meta name="keywords" content="json to csv converter, flatten json to csv, json to tsv, nested json converter, offline json spreadsheet tool" />
   <link rel="canonical" href="https://tabkit.tools/json-to-csv" />
 
   <meta property="og:title" content="JSON to CSV &amp; TSV Converter | TabKit Tools" />
-  <meta property="og:description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side." />
+  <meta property="og:description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. Your data is never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/json-to-csv" />
   <meta property="og:type" content="website" />
 
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side, zero cloud uploads."
+        "description": "Flatten nested JSON objects into CSV or TSV tables in your browser. Choose the separator and the column names. Your data is never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -105,7 +105,7 @@
             "name": "Why does TabKit include a UTF-8 BOM option?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Older and international versions of Microsoft Excel often default to ANSI or ASCII encoding when opening CSV files, which mangles non-Latin characters (such as Arabic, French, or Chinese text). The UTF-8 Byte Order Mark (BOM) instructs Excel to immediately interpret the file as UTF-8 Unicode, guaranteeing perfect character rendering without requiring manual import wizards."
+              "text": "Older and international versions of Microsoft Excel often default to ANSI or ASCII encoding when opening CSV files, which mangles non-Latin characters (such as Arabic, French, or Chinese text). The UTF-8 Byte Order Mark (BOM) tells Excel to read the file as UTF-8, so these characters show correctly without the import wizard."
             }
           },
           {
@@ -123,8 +123,8 @@
   </script>
 
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -136,7 +136,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JSON to CSV &amp; TSV Converter | TabKit Tools" />
-  <meta name="twitter:description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. 100% private, client-side." />
+  <meta name="twitter:description" content="Flatten nested JSON objects and arrays into structured CSV spreadsheets or TSV tables locally. Your data is never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -197,7 +197,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Why does TabKit include a UTF-8 BOM option?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Older and international versions of Microsoft Excel often default to ANSI or ASCII encoding when opening CSV files, which mangles non-Latin characters (such as Arabic, French, or Chinese text). The UTF-8 Byte Order Mark (BOM) instructs Excel to immediately interpret the file as UTF-8 Unicode, guaranteeing perfect character rendering without requiring manual import wizards.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Older and international versions of Microsoft Excel often default to ANSI or ASCII encoding when opening CSV files, which mangles non-Latin characters (such as Arabic, French, or Chinese text). The UTF-8 Byte Order Mark (BOM) tells Excel to read the file as UTF-8, so these characters show correctly without the import wizard.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What happens if different objects in my JSON array have different keys?</h3>
@@ -206,91 +206,53 @@
         </div>
       </div>
     
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">API Export to Spreadsheet Business Intelligence</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">API Export to Spreadsheet Business Intelligence</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Marketing analysts and operations teams flatten complex JSON API responses from payment processors (Stripe), e-commerce engines (Shopify), or CRM systems into clean tabular CSV files for pivot table analysis in Excel and Google Sheets.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Document Database to Relational Warehouse Migration</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Document Database to Relational Warehouse Migration</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Data engineers transforming NoSQL collections (MongoDB, Firestore, DynamoDB) into tabular format generate CSV files ready for bulk loading into Snowflake, BigQuery, Amazon Redshift, and PostgreSQL.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Customer Survey & Webhook Event Reporting</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Customer Survey & Webhook Event Reporting</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting incoming webhook payloads and survey responses into human-readable CSV spreadsheets facilitates cross-departmental sharing with non-technical stakeholders.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Object Flattening</td>
-                  <td class="p-3 text-workspace-accent font-medium">Recursively flattens nested objects (user.address.city)</td>
-                  <td class="p-3">Omits nested properties or outputs [object Object]</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Array Serialization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable array serialization (delimited list or JSON string)</td>
-                  <td class="p-3">Corrupts row alignment when arrays appear</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Key Discovery</td>
-                  <td class="p-3 text-workspace-accent font-medium">Traverses entire dataset to construct comprehensive header row</td>
-                  <td class="p-3">Only checks first record; misses subsequent keys</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Customer records and sensitive data stay in browser RAM</td>
-                  <td class="p-3">Transmitted to cloud server with potential logging</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">RFC 4180 Escaping</td>
-                  <td class="p-3 text-workspace-accent font-medium">Properly escapes quotes, commas, and multiline values</td>
-                  <td class="p-3">Produces malformed CSV breaking on special characters</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the JSON to CSV tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste JSON or open a .json or .txt file. Each object becomes a row, and you can copy the table or download it.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>If your list sits inside another object, for example {"data": [...]}, the tool finds it.</li>
+            <li>Nested objects become columns such as address.city. You choose a dot, underscore or slash between the names.</li>
+            <li>A list inside a record stays in one cell as JSON text. It is not spread over several rows.</li>
+            <li>Broken JSON shows an error and is not repaired. The JSON formatter can help you find the mistake.</li>
+            <li>You cannot choose or reorder columns here, so do that later in your spreadsheet.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Jagged Key Distribution Across Non-Uniform Objects</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Jagged Key Distribution Across Non-Uniform Objects</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In document databases, different JSON records frequently possess different property sets. Naive converters that only extract header keys from the first record in the array will silently omit columns present in subsequent objects. TabKit scans all objects to build an exhaustive master header row.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The [object Object] Stringification Pitfall</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The [object Object] Stringification Pitfall</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a JSON property contains a child object (e.g. "address": { "city": "NYC" }), simple string conversion produces the useless string "[object Object]". TabKit unpacks nested objects into dot-notated column names (address.city) for complete data preservation.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Null Value vs Empty String Confusion in Database Imports</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Null Value vs Empty String Confusion in Database Imports</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In CSV format, representing a null property as literal "null" causes relational database bulk loaders to import the literal 4-character string "null" instead of a SQL NULL. TabKit outputs clean empty fields for null properties.</p>
             </div>
           </div>

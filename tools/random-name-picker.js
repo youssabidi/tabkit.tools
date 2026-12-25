@@ -25,7 +25,7 @@ function pickRandom(toolId) {
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['random-name-picker'] = Object.assign(window.TOOLS_REGISTRY['random-name-picker'] || {}, {
     id: 'random-name-picker',
-    name: 'Random Name Picker & Wheel',
+    name: 'Random Name Picker & Number Generator',
     category: 'Productivity & Math',
     standaloneUrl: '/random-name-picker',
     description: 'Pick a random name from a list or generate a random number.',

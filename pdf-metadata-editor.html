@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>PDF Metadata Inspector &amp; Stripper | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Inspect, edit, or wipe author, producer, title, and creation metadata from PDF documents locally in your browser. 100% private, zero uploads." />
+  <meta name="description" content="View, edit or clear the title, author, subject, keywords, creator and producer fields of a PDF in your browser. Files are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/pdf-metadata-editor" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="PDF Metadata Inspector &amp;amp; Stripper | TabKit Tools" />
-  <meta property="og:description" content="Inspect, edit, or wipe author, producer, title, and creation metadata from PDF documents locally in your browser. 100% private, zero uploads." />
+  <meta property="og:description" content="View, edit or clear the title, author, subject, keywords, creator and producer fields of a PDF in your browser. Files are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/pdf-metadata-editor" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Inspect, edit, or wipe author, producer, title, and creation metadata from PDF documents locally in your browser. 100% private, zero uploads."
+        "description": "View, edit or clear the title, author, subject, keywords, creator and producer fields of a PDF in your browser. Files are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -85,13 +85,13 @@
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Edit Fields or Click Wipe All Metadata",
-            "text": "Clear author usernames, internal software versions, and creation dates—or enter clean publication titles for SEO."
+            "name": "Edit Fields or Click Clear all fields",
+            "text": "Empty all six fields, or type a clean title and author. Dates stored in the file are not removed."
           },
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Save Sanitized PDF",
+            "name": "Save the PDF",
             "text": "Write updated metadata bytes cleanly back into a downloadable PDF without altering visible page layout."
           }
         ]
@@ -105,7 +105,7 @@
             "name": "What metadata fields can I edit in my PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can edit the Title, Author, Subject, Keywords, and Creator fields, or wipe all fields to anonymize the document."
+              "text": "You can edit Title, Author, Subject, Keywords, Creator and Producer, or clear all six at once. The XMP copy and the dates in the file are not removed."
             }
           },
           {
@@ -113,7 +113,7 @@
             "name": "Will editing metadata modify the page content or text formatting?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Only the document information dictionary and XMP metadata stream are modified. Page contents and formatting remain unchanged."
+              "text": "No. Only the document information fields are changed. Page contents and formatting remain unchanged."
             }
           },
           {
@@ -140,7 +140,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF Metadata Inspector &amp;amp; Stripper | TabKit Tools" />
-  <meta name="twitter:description" content="Inspect, edit, or wipe author, producer, title, and creation metadata from PDF documents locally in your browser. 100% private, zero uploads." />
+  <meta name="twitter:description" content="View, edit or clear the title, author, subject, keywords, creator and producer fields of a PDF in your browser. Files are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -151,7 +151,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">PDF Metadata Inspector &amp; Stripper</h1>
-        <p class="sub">Inspect hidden file properties, remove personal author tags, software producer fingerprints, and title metadata before submitting or sharing documents.</p>
+        <p class="sub">See, change or clear the property fields of a PDF, such as author and title. A second hidden copy that some files have (XMP) is not changed.</p>
       </div>
     </div>
 
@@ -168,13 +168,13 @@
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">View and Edit PDF Document Properties & Metadata</h2>
         <p>
-          PDF documents contain embedded metadata properties including Title, Author, Subject, Keywords, Creator application, and Producer tool. Before publishing research papers or legal filings, editing or stripping these properties is critical for privacy, compliance, and professional formatting.
+          PDF documents contain embedded metadata properties including Title, Author, Subject, Keywords, Creator application, and Producer tool. Before publishing research papers or legal filings, it is worth checking what these fields say.
         </p>
         <p class="mt-3">
-          TabKit PDF Metadata Editor reads and updates document info dictionaries locally. Modify title tags, update author credits, or clear legacy metadata completely without uploading sensitive PDF files to external servers.
+          TabKit PDF Metadata Editor reads and updates document info dictionaries locally. Change the title, correct the author, or clear all six fields without uploading the PDF.
         </p>
         <p class="mt-3">
-          By inspecting and updating metadata before distribution, you eliminate hidden author paths, software versions, and internal network usernames embedded in files by word processors.
+          This changes what most PDF readers show under Document Properties. It does not reach the XMP copy that many programs also write inside the file, so someone with the right software may still find the old author name there.
         </p>
       </div>
       
@@ -182,8 +182,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Inspect, Edit & Wipe Hidden PDF Metadata</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop a PDF Document:</strong> Load any PDF locally to expose embedded Info dictionary fields including Title, Author, Subject, Keywords, Creator, and Producer.</li>
-          <li><strong class="text-workspace-text">Edit Fields or Click Wipe All Metadata:</strong> Clear author usernames, internal software versions, and creation dates—or enter clean publication titles for SEO.</li>
-          <li><strong class="text-workspace-text">Save Sanitized PDF:</strong> Write updated metadata bytes cleanly back into a downloadable PDF without altering visible page layout.</li>
+          <li><strong class="text-workspace-text">Edit Fields or Click Clear all fields:</strong> Empty all six fields, or type a clean title and author. Dates stored in the file are not removed.</li>
+          <li><strong class="text-workspace-text">Save the PDF:</strong> Write updated metadata bytes cleanly back into a downloadable PDF without altering visible page layout.</li>
         </ol>
       </div>
 
@@ -192,9 +192,9 @@
         <p>Word processors and design suites routinely write employee usernames, file server paths, and software build numbers into hidden PDF metadata tags.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Why Creator & Author Matter for Privacy:</strong> Exporting from desktop Word or Acrobat often embeds your full OS login name and internal draft title, visible to anyone inspecting Document Properties.</li>
-          <li><strong class="text-workspace-text">Metadata vs. XMP Streams:</strong> Wiping top-level Info fields cleans standard Document Properties dialogs across Adobe Reader, Preview, and browser PDF viewers.</li>
+          <li><strong class="text-workspace-text">Info Fields and XMP:</strong> Many programs save the same details twice: in the Info fields and in an XMP block. This tool changes the Info fields only, and some readers show the XMP copy instead.</li>
           <li><strong class="text-workspace-text">Clean SEO Titles for Public Docs:</strong> For public whitepapers or manuals, setting an accurate PDF Title prevents browser tabs from displaying raw filenames like Final_v3_edit.pdf.</li>
-          <li><strong class="text-workspace-text">Sanitizing Legal Exhibits:</strong> Before submitting electronic evidence or sealed filings, verify that redactions, author usernames, and original software timestamps are completely scrubbed from document properties.</li>
+          <li><strong class="text-workspace-text">Sanitizing Legal Exhibits:</strong> For court files or very private documents, check the saved PDF with a program that shows XMP data. This page alone cannot prove that a file is clean.</li>
         </ul>
       </div>
 
@@ -203,11 +203,11 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What metadata fields can I edit in my PDF?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">You can edit the Title, Author, Subject, Keywords, and Creator fields, or wipe all fields to anonymize the document.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">You can edit Title, Author, Subject, Keywords, Creator and Producer, or clear all six at once. The XMP copy and the dates in the file are not removed.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will editing metadata modify the page content or text formatting?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Only the document information dictionary and XMP metadata stream are modified. Page contents and formatting remain unchanged.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. Only the document information fields are changed. Page contents and formatting remain unchanged.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF documents uploaded to external servers?</h3>
@@ -216,91 +216,52 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Document Title & Search Engine Optimization Normalization</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Document Title & Search Engine Optimization Normalization</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Content managers update internal PDF Title, Author, Subject, and Keywords attributes so search engines and browser tabs display professional document names rather than internal file paths (e.g. Doc_v2_final_final.pdf).</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Corporate Privacy Sanitization & Author Anonymization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Legal and compliance teams strip internal author usernames, local workstation file paths, and software build versions from PDF metadata before distributing documents publicly.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Removing a name before you share</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Clear the author and software names from the document properties before you send a PDF outside your company. If the name must not be found at all, check for an XMP copy too.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Academic & Regulatory Repository Cataloging</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Librarians and researchers embed standardized Dublin Core metadata required by academic archives and open-access repositories.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Labelling files for an archive</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Libraries and researchers can fill in the title, author, subject and keywords, so a PDF is easier to find in a folder or a document system.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Editable Fields</td>
-                  <td class="p-3 text-workspace-accent font-medium">Title, Author, Subject, Keywords, Creator, and Producer</td>
-                  <td class="p-3">Title and Author only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Metadata Standards</td>
-                  <td class="p-3 text-workspace-accent font-medium">Synchronizes classic /Info dictionary and XML-based XMP metadata</td>
-                  <td class="p-3">Edits /Info only, leaving stale XMP metadata</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Confidential file paths and author names stripped locally in RAM</td>
-                  <td class="p-3">Transmitted to remote server with logging risks</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Lossless Modification</td>
-                  <td class="p-3 text-workspace-accent font-medium">Modifies metadata streams without re-compressing page pixels</td>
-                  <td class="p-3">Re-compresses pages degrading visual fidelity</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sub-second metadata updating directly in browser memory</td>
-                  <td class="p-3">150ms - 400ms server network latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the metadata editor does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one PDF to see six fields: title, author, subject, keywords, creator and producer. Change them or empty them, then save a new copy.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>The new file is saved with "-clean" at the end of its name. Your original stays the same.</li>
+            <li>Clear all fields only empties the six boxes. Nothing changes until you click Save PDF.</li>
+            <li>The Producer box shows the name of the library this page uses (pdf-lib), not the program that made your PDF.</li>
+            <li>The XMP copy, the dates, comments and any names written on the pages stay in the file.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Dual Metadata Dilemma (/Info vs XMP Streams)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Modern PDFs contain both a legacy /Info object dictionary and an XML-based Extensible Metadata Platform (XMP) stream. Editing /Info while leaving XMP untouched causes search engines and modern PDF readers to display conflicting metadata. TabKit synchronizes both metadata models.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The same details can be stored twice</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A PDF can hold its details in the Info fields and again in an XMP block. This tool changes the Info fields only. After you clear them, the old author can still be inside the XMP copy.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Leaking Internal Workstation Paths in Producer Strings</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Leaking Internal Workstation Paths in Producer Strings</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">PDF creation engines (like Word or InDesign) frequently embed host machine file paths (e.g. C:\Users\jsmith\Projects\...) in metadata, inadvertently exposing internal network naming conventions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Invalidating Cryptographic Digital Signatures</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Invalidating Cryptographic Digital Signatures</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Modifying any byte in a cryptographically signed PDF—even non-visual metadata—breaks the cryptographic document hash and invalidates digital signatures. Always edit metadata before applying signatures.</p>
             </div>
           </div>

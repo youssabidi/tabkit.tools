@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Client-Side Images to PDF Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert JPG, PNG, and WebP images, receipts, and scans into a multi-page PDF document locally in your browser. 100% private, zero server uploads." />
+  <meta name="description" content="Combine JPG, PNG, WebP and GIF images into one PDF in your browser. Choose A4, US Letter or fit to image. Your pictures are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/images-to-pdf" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Client-Side Images to PDF Converter | TabKit Tools" />
-  <meta property="og:description" content="Convert JPG, PNG, and WebP images, receipts, and scans into a multi-page PDF document locally in your browser. 100% private, zero server uploads." />
+  <meta property="og:description" content="Combine JPG, PNG, WebP and GIF images into one PDF in your browser. Choose A4, US Letter or fit to image. Your pictures are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/images-to-pdf" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert JPG, PNG, and WebP images, receipts, and scans into a multi-page PDF document locally in your browser. 100% private, zero server uploads."
+        "description": "Combine JPG, PNG, WebP and GIF images into one PDF in your browser. Choose A4, US Letter or fit to image. Your pictures are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -80,7 +80,7 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Select or Drop JPG & PNG Images",
-            "text": "Load scans, receipts, or design mockups in memory and drag or reorder pages into the desired sequence."
+            "text": "Load scans, receipts, or design mockups and use the arrows to put the pages in the right order."
           },
           {
             "@type": "HowToStep",
@@ -105,7 +105,7 @@
             "name": "Can I rearrange the order of pages before creating the PDF?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can drag and drop image thumbnails to organize the exact page sequence before compilation."
+              "text": "Yes. Use the arrow buttons next to each image to move it up or down before you make the PDF."
             }
           },
           {
@@ -121,7 +121,7 @@
             "name": "Are my personal photos saved or sent to any cloud server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All PDF generation executes in client-side WebAssembly and JavaScript memory. Nothing is transmitted over the internet."
+              "text": "No. The PDF is made by JavaScript in your browser. Your photos are not uploaded."
             }
           }
         ]
@@ -140,7 +140,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Client-Side Images to PDF Converter | TabKit Tools" />
-  <meta name="twitter:description" content="Convert JPG, PNG, and WebP images, receipts, and scans into a multi-page PDF document locally in your browser. 100% private, zero server uploads." />
+  <meta name="twitter:description" content="Combine JPG, PNG, WebP and GIF images into one PDF in your browser. Choose A4, US Letter or fit to image. Your pictures are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -171,7 +171,7 @@
           Converting receipt photos, scanned identity documents, whiteboards, and photo sets into a unified, shareable PDF document is essential for administrative, academic, and business filings. Sending multiple loose JPEG or PNG attachments often results in lost documents or out-of-order review.
         </p>
         <p class="mt-3">
-          TabKit Images to PDF compiles multiple JPEG, PNG, and WebP images into a standardized PDF file directly on your device. You can reorder pages, configure margins and orientation, and generate your PDF locally without uploading personal documents to third-party converters.
+          TabKit Images to PDF compiles multiple JPEG, PNG, and WebP images into a standardized PDF file directly on your device. You can reorder pages, choose the page size and orientation, and generate your PDF locally without uploading personal documents to third-party converters.
         </p>
         <p class="mt-3">
           Our client-side compilation engine preserves high resolution while optimizing page sizing for standard A4 and US Letter document standards. Everything runs locally in browser memory without sending private photos over the network.
@@ -181,7 +181,7 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Combine Multiple Images into a Single PDF</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Select or Drop JPG & PNG Images:</strong> Load scans, receipts, or design mockups in memory and drag or reorder pages into the desired sequence.</li>
+          <li><strong class="text-workspace-text">Select or Drop JPG & PNG Images:</strong> Load scans, receipts, or design mockups and use the arrows to put the pages in the right order.</li>
           <li><strong class="text-workspace-text">Pick Page Size & Orientation:</strong> Choose Fit to Image (preserves native aspect ratio), A4 Portrait, A4 Landscape, or US Letter framing.</li>
           <li><strong class="text-workspace-text">Generate & Download PDF Document:</strong> Click Generate PDF to assemble crisp multi-page PDF output cleanly in local browser memory.</li>
         </ol>
@@ -193,7 +193,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Fit to Image vs. Standard Paper:</strong> Use Fit to Image for digital screen reading so images are never boxed with uneven white margins; pick A4 or US Letter when preparing documents for physical printing.</li>
           <li><strong class="text-workspace-text">Normalize Resolution Before Merging:</strong> Mixing 4000px smartphone photos with 800px screenshots causes jarring zoom jumps between PDF pages—resize photos uniformly first if needed.</li>
-          <li><strong class="text-workspace-text">Color Profile Preservation:</strong> Verify high-contrast text scans remain sharp at 100% zoom prior to submitting official expense or visa paperwork.</li>
+          <li><strong class="text-workspace-text">Check Scans Before You Send Them:</strong> Verify high-contrast text scans remain sharp at 100% zoom prior to submitting official expense or visa paperwork.</li>
         </ul>
       </div>
 
@@ -202,7 +202,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I rearrange the order of pages before creating the PDF?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can drag and drop image thumbnails to organize the exact page sequence before compilation.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Use the arrow buttons next to each image to move it up or down before you make the PDF.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this converter preserve full photo resolution?</h3>
@@ -210,97 +210,61 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my personal photos saved or sent to any cloud server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All PDF generation executes in client-side WebAssembly and JavaScript memory. Nothing is transmitted over the internet.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. The PDF is made by JavaScript in your browser. Your photos are not uploaded.</p>
           </div>
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Expense Receipt & Invoice Reimbursement Packaging</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Expense Receipt & Invoice Reimbursement Packaging</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Business travelers convert smartphone photos of receipts, taxi vouchers, and hotel folios into a single organized PDF document for corporate expense reporting systems.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Design Portfolio & Visual Case Study Delivery</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Design Portfolio & Visual Case Study Delivery</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Designers and photographers convert high-resolution graphic renders and architectural plans into standardized PDF presentations for client review.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Historical Paper Document Archive Digitization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Archivists and paralegals assemble photographic scans of historical records, deed books, and paper contracts into clean, searchable PDF files.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Keeping paper records</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Put photos of old records, deeds and contracts into one PDF. The pages are pictures, so you cannot search or copy the text in them.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Input Formats</td>
-                  <td class="p-3 text-workspace-accent font-medium">PNG, JPEG, WebP, GIF, and BMP raster formats</td>
-                  <td class="p-3">JPEG only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Page Geometry</td>
-                  <td class="p-3 text-workspace-accent font-medium">Auto-fit to standard page sizes (US Letter, A4) or fit to image aspect ratio</td>
-                  <td class="p-3">Forces square or distorted page sizes</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Margin Controls</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable margin padding (None, Small, Normal)</td>
-                  <td class="p-3">Fixed margins that crop image edges</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Personal identification photos and receipts never leave browser memory</td>
-                  <td class="p-3">Uploaded to remote cloud conversion servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Compression Tuning</td>
-                  <td class="p-3 text-workspace-accent font-medium">Adjustable JPEG compression quality to manage file size budgets</td>
-                  <td class="p-3">No compression control leading to 50MB+ files</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the image to PDF tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Add your pictures, put them in order, choose a page size, and save one PDF. Each picture gets its own page.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Page sizes are A4 portrait, A4 landscape, US Letter and fit to image.</li>
+            <li>On paper sizes, the picture is centered with a small fixed margin and keeps its shape. It is not cropped or stretched.</li>
+            <li>Two or more pictures on one page are not possible.</li>
+            <li>Text recognition is not included, and you cannot add page numbers here.</li>
+            <li>Each picture can be up to 50 MB.</li>
+            <li>You can add JPG, PNG, WebP and GIF pictures.</li>
+            <li>Choose fit to image for screenshots, because each page then has the shape of its picture. Choose A4 or US Letter if you want to print the file.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Smartphone High-Megapixel File Size Explosion</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Converting multiple 12MP or 48MP smartphone photos directly into a PDF can create a massive 80MB document that exceeds corporate email attachment limits. TabKit provides intelligent compression options to maintain readability while keeping file size under 10MB.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Phone photos make large files</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Pictures are stored at full size without extra compression, so a few phone photos can make a PDF that is too big for email. Make them smaller first with the image compressor.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Non-Uniform Aspect Ratio Stretching and Distortion</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Non-Uniform Aspect Ratio Stretching and Distortion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Forcing smartphone photos (4:3 or 16:9) to stretch across fixed A4 dimensions without letterboxing distorts imagery. TabKit centers and scales images proportionally within page boundaries.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">CMYK JPEG Color Inversion Artifacts</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Photographs exported in print CMYK color mode can render as inverted negatives in web canvas renderers. TabKit normalizes color spaces into standard sRGB before PDF compilation.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">iPhone photos and moving GIFs</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">HEIC photos from an iPhone are not accepted, so save them as JPG first. A moving GIF becomes one still picture.</p>
             </div>
           </div>
         </div>

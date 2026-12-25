@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
   name: 'JSON to Excel (.xlsx) Converter',
   category: 'Text & Data',
   standaloneUrl: '/json-to-excel',
-  description: 'Convert JSON arrays or objects directly into formatted Microsoft Excel (.xlsx) workbooks.',
+  description: 'Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->

@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -83,7 +83,7 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Select Focus or Break Length",
-            "text": "Click 25m Focus for deep work sprints, 5m Break for quick recovery, or 15m Rest after 4 completed cycles."
+            "text": "Choose 25 minutes to work or 5 minutes to rest. Changing the length starts the countdown again from the top."
           },
           {
             "@type": "HowToStep",
@@ -116,7 +116,7 @@
             "name": "Will the timer keep running if I switch to another browser tab?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The timer calculates elapsed time based on system clock timestamps rather than relying solely on background thread intervals, ensuring accurate timekeeping even when minimized."
+              "text": "Yes, but it can run late. Browsers slow down pages in the background, and this timer counts the seconds one by one. Keep the tab visible if the exact time matters."
             }
           },
           {
@@ -124,7 +124,7 @@
             "name": "Does this timer need an account or upload my sessions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. TabKit requires no login, never uploads your session data, and stores session data purely in temporary browser memory."
+              "text": "No. TabKit requires no login, never uploads your session data, and keeps no history."
             }
           }
         ]
@@ -194,7 +194,7 @@
           The <strong>Pomodoro Technique</strong>, invented by Francesco Cirillo in the late 1980s, is a time-management methodology designed to maintain intense cognitive focus while preventing mental fatigue. By structuring work into dedicated 25-minute sprints separated by short 5-minute restorative breaks, the brain sustains high analytical throughput without burnout.
         </p>
         <p class="mt-3">
-          TabKit's in-browser Pomodoro timer provides clean visual countdowns, customizable interval lengths, audio notifications, and session counters. It needs no account, and your session data stays in your browser. Once you have used it, it also opens without a connection.
+          TabKit's in-browser Pomodoro timer gives you a 25-minute focus countdown, a 5-minute break and a short beep at the end. The two lengths are fixed, and finished sessions are not counted. It needs no account. Once you have used it, it also opens without a connection.
         </p>
       </div>
 
@@ -202,7 +202,7 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Run Focus & Break Intervals with Pomodoro</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Select Focus or Break Length:</strong> Click 25m Focus for deep work sprints, 5m Break for quick recovery, or 15m Rest after 4 completed cycles.</li>
+          <li><strong class="text-workspace-text">Select Focus or Break Length:</strong> Choose 25 minutes to work or 5 minutes to rest. Changing the length starts the countdown again from the top.</li>
           <li><strong class="text-workspace-text">Press START FOCUS:</strong> Track remaining minutes/seconds with live tab-title countdown visibility while working offline.</li>
           <li><strong class="text-workspace-text">Pause, Reset & Listen for Completion Chime:</strong> An unobtrusive synthesized Web Audio chime plays at zero so you can step away smoothly without glaring phone alarms.</li>
         </ol>
@@ -214,7 +214,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Protect Breaks from Screens:</strong> Step away from monitors, stretch, or hydrate during 5m breaks instead of scrolling feeds, which maintains mental fatigue across sessions.</li>
           <li><strong class="text-workspace-text">Handle Interruptions Cleanly:</strong> Note quick incoming thoughts on paper or a local scratchpad rather than switching tabs mid-timer; handle them during the break block.</li>
-          <li><strong class="text-workspace-text">Adjust Sprint Lengths to Task Depth:</strong> Complex software debugging often suits 45m/10m blocks once you hit flow, while administrative triage responds well to classic 25m sprints.</li>
+          <li><strong class="text-workspace-text">Adjust Sprint Lengths to Task Depth:</strong> Complex software debugging often suits 45m/10m blocks once you hit flow, while administrative triage responds well to classic 25m sprints. This timer has 25 and 5 minutes only.</li>
         </ul>
       </div>
 
@@ -227,102 +227,64 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will the timer keep running if I switch to another browser tab?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The timer calculates elapsed time based on system clock timestamps rather than relying solely on background thread intervals, ensuring accurate timekeeping even when minimized.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, but it can run late. Browsers slow down pages in the background, and this timer counts the seconds one by one. Keep the tab visible if the exact time matters.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this timer need an account or upload my sessions?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit requires no login, never uploads your session data, and stores session data purely in temporary browser memory.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit requires no login, never uploads your session data, and keeps no history.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Deep Work & Cognitive Fatigue Mitigation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Deep Work & Cognitive Fatigue Mitigation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Software developers, writers, and knowledge workers structure intense 25-minute focus intervals separated by 5-minute cognitive breaks to maintain high mental stamina and prevent burnout during complex coding sprints.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Sprint Task Estimation & Velocity Calibration</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Engineers track elapsed Pomodoro intervals per user story to calibrate story point estimation accuracy and understand the true time investment required for complex features.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Planning how long a task takes</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Write down how many 25-minute blocks a task needed, and use that number when you plan the next one. The timer does not keep the count for you.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">ADHD Support & Procrastination Overcoming</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">ADHD Support & Procrastination Overcoming</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Individuals struggling with executive dysfunction utilize bounded, structured work blocks to overcome initial task friction without feeling overwhelmed by open-ended work days.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Timer Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Self-correcting wall-clock timestamp comparison (performance.now)</td>
-                  <td class="p-3">Naive setInterval throttled by browser background tabs</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Audio Synthesis</td>
-                  <td class="p-3 text-workspace-accent font-medium">Browser-native Web Audio API synthesized chimes (no audio asset load)</td>
-                  <td class="p-3">External MP3 audio files failing on network lag</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Desktop Alerts</td>
-                  <td class="p-3 text-workspace-accent font-medium">HTML5 Desktop Notifications with sound fallback</td>
-                  <td class="p-3">In-page text alert only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Privacy & Storage</td>
-                  <td class="p-3 text-workspace-accent font-medium">Session history and focus streaks saved in local IndexedDB/LocalStorage</td>
-                  <td class="p-3">Activity telemetry tracked by third-party servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Customization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Adjustable work intervals, short breaks, and long breaks with cycle counts</td>
-                  <td class="p-3">Rigid unchangeable 25/5 intervals</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the timer does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Pick a length, press start, and the time left is shown on the page and in the tab title.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>You can pause and continue whenever you like.</li>
+            <li>Longer breaks and your own lengths are not available. For a 15-minute rest, run the 5-minute break three times.</li>
+            <li>If you close or reload the page, the countdown is lost.</li>
+            <li>It does not send notifications to your phone or desktop.</li>
+            <li>Nothing is saved, so the page cannot tell you how many blocks you finished today.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Background Tab Timer Throttling in Modern Browsers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">To conserve battery, modern browsers (Chrome, Safari, Edge) aggressively throttle setInterval and setTimeout in inactive background tabs to fire only once per second or once per minute. Timers relying on naive counter increments lose minutes. TabKit synchronizes against system wall-clock timestamps to maintain millisecond precision.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The timer can run late in a hidden tab</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">To save battery, browsers slow down timers in tabs you are not looking at, and this timer counts the seconds one by one. Keep it in its own window if you need the exact time.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Audio Autoplay Policy Restrictions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Web browsers block automated audio playback unless the user has actively interacted with the page during the session. If a user starts a timer without audio permission, alarms may fail to sound. TabKit initializes audio contexts on the initial user click.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">You may not hear the beep</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The sound is a short beep from the browser. If the tab, computer or phone is muted, you will not hear it. The tab title also shows when the time is up.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Breaking Flow States with Inflexible Intervals</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Forcing an arbitrary break in the middle of a complex algorithmic flow state can destroy focus. When in deep flow, extend intervals dynamically and take longer breaks later.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stopping in the middle of a good idea</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">You do not have to stop when it beeps. Finish your thought, then start the break yourself. The break never starts on its own.</p>
             </div>
           </div>
         </div>

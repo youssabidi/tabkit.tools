@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -105,7 +105,7 @@
             "name": "Does optimizing an SVG cause visual quality loss?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The optimization removes only non-rendering metadata and redundant code, keeping vector curves and path fidelity visually identical."
+              "text": "Usually not. The tool removes data that is not drawn and rounds numbers to three decimals. Compare the preview with your original, above all for very small or detailed drawings."
             }
           },
           {
@@ -169,7 +169,7 @@
           Scalable Vector Graphics (SVG) exported from graphic design applications like Figma, Adobe Illustrator, or Inkscape contain substantial metadata bloat, including editor tags, unused namespaces, redundant group wrappers, and excessive decimal coordinates.
         </p>
         <p class="mt-3">
-          TabKit SVG Optimizer strips vector bloat in local memory. It removes comments, simplifies paths, strips unused XML attributes, and collapses whitespace while preserving vector visual fidelity. Your proprietary logo designs and iconography stay 100% private on your machine.
+          TabKit SVG Optimizer strips vector bloat in local memory. It removes comments, editor data, unused namespaces and empty groups, shortens numbers to three decimals, and collapses whitespace. Your SVG code is not uploaded.
         </p>
         <p class="mt-3">
           Clean SVGs load faster, improve web accessibility, and reduce DOM element counts in high-traffic frontend web applications.
@@ -189,10 +189,10 @@
         <h2 class="text-xl font-semibold text-white mb-3">Figma/Illustrator SVG Bloat & React Attribute Differences</h2>
         <p>Vector editors leave hidden Inkscape/Adobe XML namespaces, redundant decimal precision, and empty <g> wrappers inside exported icons.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion automatically maps them to strokeWidth, fillRule, and className.</li>
+          <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion maps them to strokeWidth, fillRule, and className. Others, such as stop-color, need a change by hand.</li>
           <li><strong class="text-workspace-text">Inline CSS Data URI Rules:</strong> Encoding # as %23 allows tiny vector icons and noise textures to embed cleanly directly inside CSS background-image url(...) rules without Base64 overhead.</li>
           <li><strong class="text-workspace-text">Keep viewBox Intact:</strong> Always preserve the viewBox="0 0 W H" attribute so responsive CSS width/height classes scale vectors cleanly without clipping artwork.</li>
-          <li><strong class="text-workspace-text">Strip Invisible Metadata:</strong> Exporting from Illustrator or Inkscape leaves hidden editor metadata, guides, and empty groups; stripping them cuts SVG weight by 30% to 60% without affecting visual rendering.</li>
+          <li><strong class="text-workspace-text">Strip Invisible Metadata:</strong> Exporting from Illustrator or Inkscape leaves hidden editor metadata, guides, and empty groups; stripping them makes the file smaller, most often with no visible change.</li>
         </ul>
       </div>
 
@@ -201,7 +201,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does optimizing an SVG cause visual quality loss?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. The optimization removes only non-rendering metadata and redundant code, keeping vector curves and path fidelity visually identical.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Usually not. The tool removes data that is not drawn and rounds numbers to three decimals. Compare the preview with your original, above all for very small or detailed drawings.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the optimized SVG markup directly for React or HTML?</h3>
@@ -214,92 +214,53 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Production Web Vector & Icon Payload Optimization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Front-end developers strip bloated vector editor metadata (Adobe Illustrator generator tags, Figma exported comments, Inkscape namespaces) from SVG icons, reducing vector payload sizes by 40% to 75% for faster page rendering.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Smaller icons for a website</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Take out the hidden data that Illustrator, Figma and Inkscape leave in exported icons. The page shows the size before and after. Files with a lot of editor data shrink the most.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Inline SVG DOM Component Performance</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Cleaning SVGs before inlining them directly into React, Vue, or Svelte components eliminates useless attributes (xmlns:xlink, unused ids) and prevents SVG markup from inflating the virtual DOM memory footprint.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Icons inside React, Vue or Svelte</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Clean an SVG before you paste it into a component, so your code is shorter and easier to read. For React, choose the JSX output.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Design System Vector Normalization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Design technologists normalize complex path coordinate data and nested groups across icon libraries, ensuring consistent stroke widths, fill behaviors, and scaling properties across enterprise UI design systems.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Tidying an icon set</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Run each icon through the tool to remove editor data and long numbers. Colors, stroke widths and sizes are not changed, and icons are cleaned one at a time.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Optimization Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-Side SVGO-compliant Abstract Syntax Tree (AST) optimizer</td>
-                  <td class="p-3">Regex text replacement only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">File Size Reduction</td>
-                  <td class="p-3 text-workspace-accent font-medium">Typically achieves 40% - 75% size reduction on raw editor exports</td>
-                  <td class="p-3">Minimal 5-10% whitespace removal</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Coordinate Precision</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable floating-point decimal precision (1 to 3 decimal places)</td>
-                  <td class="p-3">Fixed precision causing shape distortion</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary vector illustrations remain 100% in local browser RAM</td>
-                  <td class="p-3">Artwork uploaded to remote optimization servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Safety Rules</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves viewBox attributes and responsive scaling by default</td>
-                  <td class="p-3">Prone to stripping viewBox and breaking layout</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the SVG optimizer does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste SVG code and copy it as a smaller SVG, a CSS background or a React component.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>You paste code. To use a file, open it in a text editor and copy everything.</li>
+            <li>The viewBox is kept, so the icon still scales.</li>
+            <li>Shapes are not merged or redrawn, so a complex drawing stays complex.</li>
+            <li>If the code is not valid SVG, only a simple clean-up of spaces and comments is done.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Over-Aggressive Decimal Precision Truncation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Over-Aggressive Decimal Precision Truncation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reducing path coordinate precision from 3 decimal places down to 1 rounds curve control points aggressively, causing subtle geometric vectors and smooth curves to develop visible polygon jaggedness. Always visually inspect optimized vectors at high zoom levels.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Stripping Critical viewBox Attributes</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Critical viewBox Attributes</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Naive vector minifiers often strip the viewBox attribute in favor of fixed width and height dimensions. Removing viewBox destroys the SVG's ability to scale responsively with CSS (e.g. width: 100%), causing vector assets to clip or overflow on responsive viewports.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">ID Attribute Collisions in Inline Web Documents</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When multiple inline SVGs contain elements with identical ID attributes (such as id="a" or id="linear-gradient-1"), the first gradient definition in the DOM overrides all subsequent icons, causing icons to display incorrect colors. TabKit namespaces or flattens IDs.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Two icons with the same ID</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If two SVGs on a page both use an ID such as "a" for a gradient, the first one wins and the second icon shows the wrong color. This tool keeps IDs as they are, so rename them yourself.</p>
             </div>
           </div>
         </div>

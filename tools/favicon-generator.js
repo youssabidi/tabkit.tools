@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
   name: 'Favicon & PWA App Icon Generator',
   category: 'Media & Design',
   standaloneUrl: '/favicon-generator',
-  description: 'Generate multi-resolution favicons, Apple touch icons, and Android PWA manifest icons from any image.',
+  description: 'Make PNG favicons, an Apple touch icon and Android app icons from one image.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Upload Zone -->

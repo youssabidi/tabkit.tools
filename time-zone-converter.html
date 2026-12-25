@@ -85,7 +85,7 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Drag the 24-Hour UTC Timeline Slider",
-            "text": "Slide across 00:00–23:00 UTC to watch every pinned city’s local clock and day-rollover shift live in sync."
+            "text": "Slide across 00:00–23:00 UTC to see the local time in every pinned city change together."
           },
           {
             "@type": "HowToStep",
@@ -104,7 +104,7 @@
             "name": "How does the tool account for Daylight Saving Time (DST)?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It utilizes native browser Intl APIs powered by the official IANA timezone database, automatically accounting for regional DST adjustments."
+              "text": "It uses the time zone data in your browser and today's date. You cannot pick a future date, so check again after the clocks change."
             }
           },
           {
@@ -129,7 +129,7 @@
   }
   </script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -209,7 +209,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Compare Global Working Hours & Plan Meetings</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Search & Pin Team Cities:</strong> Search any major city or country in the autocomplete bar to pin team locations to your timeline board.</li>
-          <li><strong class="text-workspace-text">Drag the 24-Hour UTC Timeline Slider:</strong> Slide across 00:00–23:00 UTC to watch every pinned city’s local clock and day-rollover shift live in sync.</li>
+          <li><strong class="text-workspace-text">Drag the 24-Hour UTC Timeline Slider:</strong> Slide across 00:00–23:00 UTC to see the local time in every pinned city change together.</li>
           <li><strong class="text-workspace-text">Spot Overlapping Work Windows:</strong> Identify mutually friendly morning/afternoon business hours across New York, London, Dubai, or Tokyo at a glance.</li>
         </ol>
       </div>
@@ -218,10 +218,10 @@
         <h2 class="text-xl font-semibold text-white mb-3">Daylight Saving Time (DST) & UTC Offset Nuances</h2>
         <p>US, UK, European, and Southern Hemisphere countries enter and exit Daylight Saving Time on different calendar weeks—breaking fixed-hour mental offsets twice a year.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">IANA Timezone Precision:</strong> Powered by your browser’s built-in Intl.DateTimeFormat IANA database, conversions automatically account for regional DST jumps and half-hour zones like India (UTC+5:30).</li>
-          <li><strong class="text-workspace-text">Watch Date-Line Rollovers:</strong> Scheduling a 4:00 PM San Francisco call maps to 9:00 AM the NEXT morning in Tokyo—check weekday indicators carefully before sending invites.</li>
+          <li><strong class="text-workspace-text">IANA Timezone Precision:</strong> Powered by your browser’s built-in Intl.DateTimeFormat IANA database, the tool uses today’s offset for each city, including half-hour zones like India (UTC+5:30). For a meeting after a clock change, check again closer to the date.</li>
+          <li><strong class="text-workspace-text">Watch Date-Line Rollovers:</strong> Scheduling a 4:00 PM San Francisco call maps to 9:00 AM the NEXT morning in Tokyo—the tool shows the hour only, so check the date before sending invites.</li>
           <li><strong class="text-workspace-text">Pinned Persistence:</strong> Your saved city deck stays cached in localStorage so frequent international coordination opens ready for instant checks.</li>
-          <li><strong class="text-workspace-text">Calendar Date Line Transitions:</strong> When collaborating between North America and Asia-Pacific, morning meetings often fall on the following calendar day; check day-of-week badges before booking invites across the international date line.</li>
+          <li><strong class="text-workspace-text">Calendar Date Line Transitions:</strong> When collaborating between North America and Asia-Pacific, morning meetings often fall on the following calendar day; the tool does not show the day, so check it in your calendar before you book.</li>
         </ul>
       </div>
 
@@ -230,7 +230,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the tool account for Daylight Saving Time (DST)?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">It utilizes native browser Intl APIs powered by the official IANA timezone database, automatically accounting for regional DST adjustments.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">It uses the time zone data in your browser and today's date. You cannot pick a future date, so check again after the clocks change.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I compare multiple cities simultaneously?</h3>
@@ -243,92 +243,53 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Global Distributed Team Meeting Scheduling</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Global Distributed Team Meeting Scheduling</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineering team leads coordinate sprint syncs across time zones (e.g. San Francisco PST, London GMT, Dubai GST, Singapore SGT) to find overlapping business hours without scheduling anyone at midnight.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Synchronized Worldwide Product Launches</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Synchronized Worldwide Product Launches</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Product marketing and release engineering teams set synchronized deployment times for major software updates, webinars, and embargoed announcements across global markets.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Incident Post-Mortem Multi-Region Log Correlation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Incident Post-Mortem Multi-Region Log Correlation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Site Reliability Engineers (SREs) align server logs recorded in UTC with customer incident timestamps recorded in regional local times during outage investigations.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Timezone Database</td>
-                  <td class="p-3 text-workspace-accent font-medium">Complete IANA Time Zone Database (TZDB) standard coverage</td>
-                  <td class="p-3">Limited hardcoded time zones</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Daylight Saving Transitions</td>
-                  <td class="p-3 text-workspace-accent font-medium">Automated historical and future DST shift calculations</td>
-                  <td class="p-3">Static offsets failing during DST transitions</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Format Options</td>
-                  <td class="p-3 text-workspace-accent font-medium">12-Hour AM/PM, 24-Hour Military, and ISO 8601 UTC offsets</td>
-                  <td class="p-3">Single display format only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Privacy & Security</td>
-                  <td class="p-3 text-workspace-accent font-medium">Meeting details and working hours stay 100% in local browser memory</td>
-                  <td class="p-3">Uploaded to calendar synchronization servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Fractional Timezones</td>
-                  <td class="p-3 text-workspace-accent font-medium">Full support for half-hour (UTC+5:30) and 45-minute (UTC+5:45) zones</td>
-                  <td class="p-3">Rounds all timezones to nearest whole hour</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the time zone tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Pin the cities you need, move the slider, and read the local time for each one in 24-hour form.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It starts with Qatar, Tunis, UTC and New York. Remove them or add your own, and your list is remembered in this browser.</li>
+            <li>The slider moves in whole hours of UTC time, not in your local time.</li>
+            <li>Hours from 9 to 18 are highlighted as working hours. You cannot change these hours, and weekends and holidays are not marked.</li>
+            <li>It does not send invitations or connect to a calendar.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Non-Synchronous Regional Daylight Saving Transitions</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Non-Synchronous Regional Daylight Saving Transitions</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">The United States switches to Daylight Saving Time on the second Sunday of March, while European countries transition on the last Sunday of March. During these three intervening weeks, the time difference between New York and London shrinks from 5 hours to 4 hours. Hardcoded offsets cause missed meetings.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Half-Hour and 45-Minute Fractional Timezone Blindspots</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Half-Hour and 45-Minute Fractional Timezone Blindspots</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Not all time zones are whole-hour offsets from UTC. For example, India is UTC+05:30, Iran is UTC+03:30, and Nepal is UTC+05:45. Basic timezone tools that only permit whole-hour adjustments generate significant scheduling errors in these regions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">International Date Line Calendar Day Crossing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Scheduling a morning meeting in Tokyo with colleagues in California means the US participant must attend the previous afternoon. Failing to track the calendar day component causes participants to show up on the wrong day.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The day can be different too</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A morning meeting in Tokyo is the afternoon of the day before in California. The tool shows the hour but not the day, so write the date for each city in your invitation.</p>
             </div>
           </div>
         </div>

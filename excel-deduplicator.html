@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -150,7 +150,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Remove Duplicate Rows in Excel &amp; CSV</h1>
-        <p class="sub">Purge duplicate records from customer lists, mailing databases, and transaction logs. Filter by specific columns (e.g. Email, Phone, ID) or entire rows with optional whitespace trimming.</p>
+        <p class="sub">Purge duplicate records from customer lists, mailing databases, and transaction logs. Compare one column (e.g. Email, Phone or ID) or entire rows, with optional whitespace trimming.</p>
       </div>
     </div>
 
@@ -169,7 +169,7 @@
           Duplicate records in customer email lists, sales rosters, and financial datasets cause skewed analytics, redundant billing, and wasted marketing spend. Manually reviewing thousands of spreadsheet rows to identify duplicates is slow and vulnerable to human oversight.
         </p>
         <p class="mt-3">
-          TabKit Excel Deduplicator hashes and compares rows in local memory. You can deduplicate based on all columns or target specific primary key columns (such as Email or ID), stripping duplicate occurrences while retaining the original record. Your files never touch external servers, safeguarding private customer records.
+          TabKit Excel Deduplicator hashes and compares rows in local memory. You can compare whole rows or one column (such as Email or ID). The first row of each group is kept and the later ones are removed. Your files never touch external servers, safeguarding private customer records.
         </p>
       </div>
       
@@ -211,92 +211,55 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">CRM Lead List & Marketing Contact Deduplication</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">CRM Lead List & Marketing Contact Deduplication</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Sales operations teams scrub raw conference attendee lists and marketing leads before importing into Salesforce or HubSpot, preventing duplicate prospect records, conflicting sales ownership, and wasted marketing spend.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Inventory SKU & Catalog Reconciliation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Inventory SKU & Catalog Reconciliation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Catalog managers merging multi-vendor inventory feeds deduplicate items by unique identifiers (SKU, UPC, ISBN, or barcode) to prevent duplicate product listings and consolidate stock level counts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Financial Audit & Double-Billing Elimination</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial Audit & Double-Billing Elimination</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Corporate accounting teams review vendor invoice exports and expense reports to identify duplicate invoice numbers, repeated transactions, and accidental double payments prior to monthly financial closes.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Deduplication Logic</td>
-                  <td class="p-3 text-workspace-accent font-medium">Target specific primary key columns or entire row matching</td>
-                  <td class="p-3">Entire row matching only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Retention Policy</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable: Keep First Occurrence, Keep Last, or Isolate Duplicates</td>
-                  <td class="p-3">Forces keeping first occurrence with no review</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary customer lists and transaction records stay in RAM</td>
-                  <td class="p-3">Database records uploaded to cloud servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Algorithm Complexity</td>
-                  <td class="p-3 text-workspace-accent font-medium">High-performance O(N) hash-set lookup supporting 100k+ rows</td>
-                  <td class="p-3">Sluggish O(N^2) comparison freezing browser</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Sanitization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Automatic trimming of invisible whitespace and case normalization</td>
-                  <td class="p-3">Fails when capitalization or spacing differs</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the duplicate remover does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open an .xlsx, .xls or .csv file, choose what to compare, and download a clean copy with "_deduped" in its name.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Only the first sheet is read. The first row is treated as the header.</li>
+            <li>You see how many rows were removed and a preview of the first five rows.</li>
+            <li>Trim spaces is on and ignore case is off when you start. Change them to suit your data.</li>
+            <li>The new file holds values only. Colors, formulas, column widths and other sheets are not kept.</li>
+            <li>Cells that start with =, +, - or @ get an apostrophe in front as a guard against harmful formulas. This also affects negative numbers saved as text.</li>
+            <li>Similar spellings, such as "Jon" and "John", are not matched.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Case-Sensitivity and Invisible Whitespace Mismatches</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Case-Sensitivity and Invisible Whitespace Mismatches</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Deduplicating contact records by email where some entries have uppercase letters ("User@Example.com") and others have trailing spaces ("user@example.com ") allows duplicates to evade naive checks. TabKit provides normalization toggles before hashing keys.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Accidental Loss of Newer Record Data</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Accidental Loss of Newer Record Data</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Blindly keeping the first occurrence can discard more recent updates (such as a corrected address or phone number) present in later duplicate entries. Always verify your dataset's chronological sort order before deduplication.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Multi-Column Composite Key Requirement</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Deduplicating on a single column (e.g. "First Name") destroys valid records. Many business datasets require composite keys (e.g. "First Name" + "Last Name" + "Postal Code") to accurately identify genuine duplicate entities.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Matching on two or three columns</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The tool compares one column or the whole row. If a duplicate means the same first name, last name and postal code, join those cells into one helper column in Excel first, then pick that column here.</p>
             </div>
           </div>
         </div>

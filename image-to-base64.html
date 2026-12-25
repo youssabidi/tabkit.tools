@@ -131,8 +131,8 @@
   </script>
 
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="components.js?v=aa4b28eb" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -219,91 +219,53 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Above-the-Fold Critical CSS Asset Inlining</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Above-the-Fold Critical CSS Asset Inlining</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Performance engineers inline small vector icons, logo marks, and WebP thumbnails directly into critical CSS files as Base64 data URIs (data:image/webp;base64,...), eliminating extra HTTP round-trips and accelerating First Contentful Paint.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Self-Contained HTML Email & Offline Documentation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Self-Contained HTML Email & Offline Documentation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Developers authoring automated email reports, PDF exports, and offline documentation bundle images directly into HTML documents as Base64 strings, ensuring all visual assets render even when external image hosting is firewalled.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">LocalStorage & IndexedDB Client-Side Image Caching</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">LocalStorage & IndexedDB Client-Side Image Caching</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Web applications storing user avatars or cached UI icons offline serialize image blobs into Base64 strings for persistence in browser LocalStorage or IndexedDB without maintaining file system handles.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Format Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">PNG, JPEG, WebP, SVG, GIF, and ICO image formats</td>
-                  <td class="p-3">Limited to PNG or JPEG</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Formats</td>
-                  <td class="p-3 text-workspace-accent font-medium">Raw Base64 string, CSS background-image url(), and HTML &lt;img&gt; tag</td>
-                  <td class="p-3">Raw string only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary design assets and confidential photos stay in RAM</td>
-                  <td class="p-3">Uploaded to remote web conversion APIs</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sub-millisecond local FileReader API conversion</td>
-                  <td class="p-3">150ms - 400ms server network latency</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Size Diagnostics</td>
-                  <td class="p-3 text-workspace-accent font-medium">Displays exact byte count and 33% encoding expansion factor</td>
-                  <td class="p-3">No size analysis provided</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Base64 image tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one image and copy it as text, in one of three forms.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>The forms are the plain data URI, an HTML img tag and a CSS background-image line.</li>
+            <li>The page shows how long the text is, so you can decide if it is too big for your page.</li>
+            <li>The image is not made smaller or changed. Compress it first if it is heavy.</li>
+            <li>It works one way only. Turning Base64 back into an image is not available here.</li>
+            <li>The img tag has no real description, so write your own alt text.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The 33% Base64 Data Expansion Overhead</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The 33% Base64 Data Expansion Overhead</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Base64 encoding expands raw binary data by approximately 33% because 3 binary bytes are represented by 4 ASCII characters. Inlining large imagery (>50KB) inside HTML documents artificially inflates page payload size, delays DOM parsing, and degrades Core Web Vitals.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Loss of Independent Browser Asset Caching</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Loss of Independent Browser Asset Caching</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When an image is embedded inside an HTML or CSS file, any minor update to the code invalidates the entire cached document, forcing the client to re-download the embedded image bytes. Standalone image files leverage separate HTTP caching.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Malformed MIME Type Prefix Corruption</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Malformed MIME Type Prefix Corruption</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Failing to include the precise MIME type prefix (e.g. data:image/png;base64,) before the Base64 payload prevents web browsers and CSS parsers from determining how to decode the binary stream, resulting in broken image icons.</p>
             </div>
           </div>

@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Merge PDF Offline Free (No Upload, Private) | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Merge and combine multiple PDF files into one document locally in your browser. 100% private with zero server uploads and complete client-side security." />
+  <meta name="description" content="Merge and combine multiple PDF files into one document in your browser. Free, no watermark, and your files are never uploaded." />
   <meta name="keywords" content="merge pdf offline, combine pdf in browser, merge pdf without uploading, private pdf merger, free pdf combine local" />
   <link rel="canonical" href="https://tabkit.tools/pdf-merger" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tabkit.tools/pdf-merger" />
-  <meta property="og:title" content="Merge PDF Offline Free (No Upload, 100% Private) | TabKit Tools" />
-  <meta property="og:description" content="Merge multiple PDF files locally in your browser. 100% private with zero server uploads." />
+  <meta property="og:title" content="Merge PDF Offline Free (No Upload, Private) | TabKit Tools" />
+  <meta property="og:description" content="Merge multiple PDF files in your browser. Your files are never uploaded." />
   <meta property="og:site_name" content="TabKit Tools" />
 
   <!-- Twitter -->
-    <meta name="twitter:title" content="Merge PDF Offline Free (No Upload, 100% Private) | TabKit Tools" />
+    <meta name="twitter:title" content="Merge PDF Offline Free (No Upload, Private) | TabKit Tools" />
   <meta name="twitter:description" content="Combine PDF files directly on your device. Your files are never uploaded." />
 
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
@@ -39,7 +39,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Merge and combine multiple PDF files into one document locally in your browser. 100% private with zero server uploads and complete client-side security."
+        "description": "Merge and combine multiple PDF files into one document in your browser. Free, no watermark, and your files are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -99,7 +99,7 @@
             "name": "Are my PDF files uploaded to any external server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All file processing, page merging, and binary assembly occur directly inside your browser memory using WebAssembly. Disconnecting your internet connection before merging will still work 100%."
+              "text": "No. The files are read and joined inside your browser. Once you have used the tool, it also works without a connection."
             }
           },
           {
@@ -115,7 +115,7 @@
             "name": "Can I reorder files before merging?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Use the up and down arrow controls next to each uploaded PDF file in the queue to specify the exact sequence of pages in the output document."
+              "text": "Yes. Use the up and down arrow controls next to each uploaded PDF file in the queue to set the order of the files. The pages inside each file keep their own order."
             }
           }
         ]
@@ -135,9 +135,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -178,18 +178,18 @@
           Most commercial online PDF utilities upload your documents to third-party cloud servers to perform merging operations. If you are handling sensitive documents such as tax returns, NDAs, medical records, or proprietary corporate agreements, uploading them to unknown cloud servers creates serious privacy and compliance risks.
         </p>
         <p class="mt-3">
-          <strong>TabKit Tools PDF Merger</strong> executes entirely inside your browser using client-side WebAssembly and JavaScript binary streams. Your files are never uploaded, so there is no upload or queue to wait for. Each file can be up to 50 MB.
+          <strong>TabKit Tools PDF Merger</strong> runs entirely inside your browser with JavaScript. Your files are never uploaded, so there is no upload or queue to wait for. Each file can be up to 50 MB.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-sm font-semibold text-white mb-1">Drag, Drop &amp; Reorder</h3>
-          <p class="text-xs text-workspace-muted">Easily reorder pages and files using arrow controls before generating your final merged file.</p>
+          <p class="text-xs text-workspace-muted">Change the order of your files with the arrow buttons before you save the merged PDF.</p>
         </div>
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
           <h3 class="text-sm font-semibold text-white mb-1">Preserve Vector Quality</h3>
-          <p class="text-xs text-workspace-muted">All original vector paths, typography, form fields, and embedded images remain pixel-perfect.</p>
+          <p class="text-xs text-workspace-muted">Text, fonts, drawings and images are copied as they are, not turned into pictures.</p>
         </div>
       </div>
 
@@ -206,11 +206,11 @@
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">Vector Preservation & Password-Locked PDF Limits</h2>
-        <p>Client-side binary page copying preserves selectable text, bookmarks structure, and vector crispness instead of rasterizing pages into heavy bitmaps.</p>
+        <p>Pages are copied, not turned into pictures, so text stays selectable and drawings stay sharp. Bookmarks are not carried over.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Encrypted Inputs Must Be Unlocked First:</strong> PDFs protected by an open password cannot have their page trees copied unless unlocked before merging.</li>
           <li><strong class="text-workspace-text">Mixed Page Orientations:</strong> Merging a portrait letter document with landscape slides retains each page’s native MediaBox dimensions without cropping wide charts.</li>
-          <li><strong class="text-workspace-text">Browser Memory Sizing:</strong> Merging dozens of multi-hundred-MB scan PDFs depends on tab RAM; batch huge archives cleanly in chunks if browser tabs approach memory caps.</li>
+          <li><strong class="text-workspace-text">Browser Memory Sizing:</strong> Each file can be up to 50 MB. Joining many large scans needs a lot of memory, so merge them in smaller groups if the tab slows down.</li>
         </ul>
       </div>
 
@@ -219,7 +219,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my PDF files uploaded to any external server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All file processing, page merging, and binary assembly occur directly inside your browser memory using WebAssembly. Disconnecting your internet connection before merging will still work 100%.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. The files are read and joined inside your browser. Once you have used the tool, it also works without a connection.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is there any file size limit or watermarking?</h3>
@@ -227,99 +227,61 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I reorder files before merging?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Use the up and down arrow controls next to each uploaded PDF file in the queue to specify the exact sequence of pages in the output document.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Use the up and down arrow controls next to each uploaded PDF file in the queue to set the order of the files. The pages inside each file keep their own order.</p>
           </div>
         </div>
       </div>
 
       <!-- Related Tools for SEO Internal Linking -->
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legal & Corporate Transaction Binder Compilation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Legal & Corporate Transaction Binder Compilation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Attorneys and paralegals merge contracts, disclosure schedules, corporate resolutions, and scanned signature pages into unified PDF closing binders.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Job Application Dossier Assembly</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Job Application Dossier Assembly</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Job seekers combine cover letters, resumes, design portfolios, transcripts, and recommendation letters into a single professional submission file.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multi-Department Executive Board Packets</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Multi-Department Executive Board Packets</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Executive assistants consolidate monthly financial reports, marketing decks, and operations summaries from different departments into a cohesive board packet.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Merging Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">High-performance client-side pdf-lib stream merger</td>
-                  <td class="p-3">Server-side cloud conversion queue</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Page Reordering</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive drag-and-drop file and page thumbnail reordering</td>
-                  <td class="p-3">Blind merge following alphabetical filenames</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Executive board packets and financial reports remain local</td>
-                  <td class="p-3">Uploaded to third-party servers with retention risk</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Quality Preservation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Retains original vector shapes, embedded text, and color profiles</td>
-                  <td class="p-3">Re-rasterizes documents into blurry bitmaps</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant client-side assembly in browser memory</td>
-                  <td class="p-3">Upload and download round-trip latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the PDF merger does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Add two or more PDF files, put them in order, and save them as one new document. Your original files are not changed.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>The list shows each file with its page count. Use the arrows to move a file up or down, or remove it.</li>
+            <li>Whole files are joined. To leave out some pages, take them out with the PDF splitter first.</li>
+            <li>Every page keeps its own size and direction, so portrait and landscape pages can sit in one file.</li>
+            <li>A PDF that needs a password cannot be merged. Save an unlocked copy and add that instead.</li>
+            <li>Bookmarks and working form fields are not copied, and the file is not compressed.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Heterogeneous Page Geometry and Orientation Inconsistencies</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Heterogeneous Page Geometry and Orientation Inconsistencies</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Merging portrait letter documents with landscape spreadsheet schedules requires preserving individual page media boxes (/MediaBox) rather than forcing a uniform page size across the entire merged file.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">AcroForm Interactive Form Field Name Collisions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When merging two PDF forms that both contain fields with identical names (such as "Signature" or "Date"), standard PDF viewers link the fields, causing changes in one field to overwrite the other. TabKit namespaces form fields.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Fillable form fields stop working</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">After merging, form boxes keep the look they had, but you can no longer type in them. Fill in your forms first, save them, and then merge the finished files.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Duplicate Embedded Font Table Ballooning</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Merging multiple documents generated by the same tool can duplicate identical embedded fonts unless font dictionaries are deduplicated, unnecessarily inflating file size.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Repeated fonts make the file bigger</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Files made by the same program often carry their own copy of the same font. The merged PDF keeps every copy, so expect a size close to the sum of all your files.</p>
             </div>
           </div>
         </div>

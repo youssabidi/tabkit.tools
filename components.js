@@ -105,7 +105,7 @@ const TABKIT_TOOLS_MAP = {
     "c": "Media & Design"
   },
   "random-name-picker": {
-    "n": "Random Name Picker & Wheel",
+    "n": "Random Name Picker & Number Generator",
     "c": "Productivity & Math"
   },
   "secure-password-generator": {
@@ -403,7 +403,7 @@ class ToolHeader extends HTMLElement {
 function copyCitation(toolName) {
   const name = toolName || document.title.split('|')[0].trim() || 'TabKit Tool';
   const url = window.location.href.split('?')[0].split('#')[0];
-  const mdCitation = `[${name}](${url}) — Free in-browser developer utility (100% private, client-side).`;
+  const mdCitation = `[${name}](${url}) — Free in-browser developer utility (files and inputs are not uploaded).`;
   const badgeMarkdown = `[![Privacy: 100% Client-Side](https://tabkit.tools/badges/tabkit-private.svg)](${url})`;
 
   let modal = document.getElementById('citeModal');

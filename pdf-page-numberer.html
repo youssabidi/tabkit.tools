@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Client-Side PDF Page Numberer | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Add page numbers and footer pagination to PDF documents locally in your browser. 100% private with zero cloud uploads." />
+  <meta name="description" content="Add page numbers to a PDF in your browser. Pick the format, position and first number, or skip the cover page. Files are never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/pdf-page-numberer" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Client-Side PDF Page Numberer &amp;amp; Pagination | TabKit Tools" />
-  <meta property="og:description" content="Add page numbers and footer pagination to PDF documents locally in your browser. 100% private with zero cloud uploads." />
+  <meta property="og:description" content="Add page numbers to a PDF in your browser. Pick the format, position and first number, or skip the cover page. Files are never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/pdf-page-numberer" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Add page numbers and footer pagination to PDF documents locally in your browser. 100% private with zero cloud uploads."
+        "description": "Add page numbers to a PDF in your browser. Pick the format, position and first number, or skip the cover page. Files are never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -113,7 +113,7 @@
             "name": "What numbering formats are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You can choose simple numbers (1, 2, 3), \"Page X\", or full pagination (\"Page X of Y\") in various font sizes and alignments."
+              "text": "You can choose \"Page 1 of 10\", \"1 / 10\", \"1\" or \"- 1 -\". The number goes at the bottom center, bottom left, bottom right or top right. The font and size are fixed."
             }
           },
           {
@@ -140,7 +140,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Client-Side PDF Page Numberer &amp;amp; Pagination | TabKit Tools" />
-  <meta name="twitter:description" content="Add page numbers and footer pagination to PDF documents locally in your browser. 100% private with zero cloud uploads." />
+  <meta name="twitter:description" content="Add page numbers to a PDF in your browser. Pick the format, position and first number, or skip the cover page. Files are never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -171,10 +171,10 @@
           Assembling multi-page reports, legal briefs, and business proposals requires standardized pagination for easy referencing. Adding page numbers across merged PDF files ensures professional document presentation and effortless navigation.
         </p>
         <p class="mt-3">
-          TabKit PDF Page Numberer stamps clean page numbering onto any PDF document. Configure starting numbers, choose positioning (bottom-center, bottom-right, header), customize formats (e.g. "Page X of Y"), and download the paginated PDF instantly without uploading files to remote servers.
+          TabKit PDF Page Numberer stamps clean page numbering onto any PDF document. Configure starting numbers, choose the position (bottom center, bottom left, bottom right or top right), customize formats (e.g. "Page X of Y"), and download the paginated PDF instantly without uploading files to remote servers.
         </p>
         <p class="mt-3">
-          The vector stamping engine integrates seamlessly with existing margins, producing crisp numerical pagination readable on digital screens and high-resolution printouts alike.
+          Numbers are added as real text in small gray Helvetica, so they stay sharp on screen and on paper.
         </p>
       </div>
       
@@ -191,10 +191,10 @@
         <h2 class="text-xl font-semibold text-white mb-3">Typography Margins & Cover-Page Pagination Tips</h2>
         <p>Consistent page numbering is mandatory for court exhibits, bound training packets, and multi-chapter PDF submissions.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Checking Existing Footer Overlap:</strong> Preview margins if your original PDF already places dense footnotes or company footers near the bottom 25pt edge.</li>
+          <li><strong class="text-workspace-text">Checking Existing Footer Overlap:</strong> Numbers sit 28 points from the edge of the page. If your PDF already has a footer there, choose Top Right instead.</li>
           <li><strong class="text-workspace-text">Rotated & Landscape Pages:</strong> Check documents mixing portrait and landscape exhibits so stamped coordinates land cleanly within each page’s visible trim box.</li>
-          <li><strong class="text-workspace-text">Font Embedding Size Impact:</strong> Using standard PDF Type-1 Helvetica metrics stamps crisp crisp labels across hundreds of pages while adding only a few kilobytes to file size.</li>
-          <li><strong class="text-workspace-text">Bilingual & Roman Numeral Prefaces:</strong> For documents with roman-numeral introductions, begin numbering from the first Arabic page and skip introductory pages to maintain professional publishing standards.</li>
+          <li><strong class="text-workspace-text">Font Embedding Size Impact:</strong> Using standard PDF Type-1 Helvetica metrics stamps crisp labels across hundreds of pages while adding only a few kilobytes to file size.</li>
+          <li><strong class="text-workspace-text">Introductions With Roman Numerals:</strong> Roman numerals are not available, and only the first page can be skipped. To leave a longer introduction without numbers, split it off, number the rest, and merge the two files.</li>
         </ul>
       </div>
 
@@ -207,7 +207,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What numbering formats are supported?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">You can choose simple numbers (1, 2, 3), "Page X", or full pagination ("Page X of Y") in various font sizes and alignments.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">You can choose "Page 1 of 10", "1 / 10", "1" or "- 1 -". The number goes at the bottom center, bottom left, bottom right or top right. The font and size are fixed.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my PDF document kept private?</h3>
@@ -216,92 +216,54 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legal Brief & Court Filing Bates Numbering</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Paralegals and litigation attorneys apply standardized sequential Bates numbering (e.g. BATES-000100) across legal exhibits to comply with judicial filing standards.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Numbering court and legal papers</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Add "Page 3 of 40" to briefs and exhibits so people can point to a page. Bates numbers with a prefix, such as BATES-000100, are not available.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Academic Thesis & Dissertation Pagination Compliance</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Graduate students format thesis documents with custom page numbers, skipping cover pages and beginning Arabic numbering on introductory chapters.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Thesis and report pages</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Students can leave the cover page without a number and choose the first number to use. Chapter names and roman numerals cannot be added.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Multi-Document Merged Binder Renumbering</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Multi-Document Merged Binder Renumbering</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Renumbering combined packets of disparate documents ensures the complete assembled binder shares consistent, continuous page numbering.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Numbering Styles</td>
-                  <td class="p-3 text-workspace-accent font-medium">Arabic (1, 2, 3), Page X of Y, and Custom Bates Prefix (EXHIBIT-001)</td>
-                  <td class="p-3">Basic 1, 2, 3 numbers only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Positioning</td>
-                  <td class="p-3 text-workspace-accent font-medium">Top Left/Center/Right and Bottom Left/Center/Right with margin offsets</td>
-                  <td class="p-3">Fixed bottom center only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">First Page Suppression</td>
-                  <td class="p-3 text-workspace-accent font-medium">Toggle to skip cover/title pages and start numbering on page 2</td>
-                  <td class="p-3">Forces numbering on cover page</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary legal filings remain 100% in local browser memory</td>
-                  <td class="p-3">Uploaded to third-party web servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Font Customization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable font family, size, color, and margin offset</td>
-                  <td class="p-3">Rigid unchangeable font settings</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the page numberer does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one PDF, choose how the number looks and where it goes, and save a numbered copy. Your original file is not changed.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>There are four formats: "Page 1 of 10", "1 / 10", "1" and "- 1 -".</li>
+            <li>The first number can be anything from 1 to 999.</li>
+            <li>Numbers are printed in gray 10-point Helvetica. You cannot change the font, size or color.</li>
+            <li>There is no preview, so open the saved PDF and look at a few pages, above all pages that were scanned or turned sideways.</li>
+            <li>Old page numbers already on the pages are not removed.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Page Number Collisions with Existing Document Content</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Stamping page numbers too close to the page margin can cause numbers to overlap existing footer text or charts. TabKit provides adjustable margin padding controls to ensure clean placement.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Numbers printed over an existing footer</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The distance from the edge of the page is fixed at 28 points. If your pages already have text in that place, choose another corner and check the saved file.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Unwanted Page Numbering on Title and Cover Pages</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Displaying "Page 1" on an executive proposal cover page looks unprofessional. TabKit includes a toggle to suppress numbering on the first page while maintaining accurate overall page counts.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Numbering the cover page</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A "Page 1" on a title page looks odd. Turn on the option to skip the first page. The cover is then left out of the total too, so a 10-page file starts with "Page 1 of 9" on its second page.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Font Embedding Failures Causing Glyph Scrambling</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Stamping text without embedding standard font metrics can cause page numbers to render with fallback fonts on systems lacking specific fonts. TabKit embeds standard PDF font subsets.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The first number does not change the total</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If a 10-page file starts at 5, its last page says "Page 14 of 10". When you start at another number, pick a format without the total.</p>
             </div>
           </div>
         </div>

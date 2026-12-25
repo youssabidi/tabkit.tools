@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>PDF to Images (PNG/JPG) | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser. 100% private, zero server uploads." />
+  <meta name="description" content="Convert PDF pages into PNG or JPG images up to 300 DPI in your browser. Works on the first 50 pages of a file, which is never uploaded." />
   <link rel="canonical" href="https://tabkit.tools/pdf-to-images" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="PDF to Images (PNG/JPG) | TabKit Tools" />
-  <meta property="og:description" content="Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser. 100% private, zero server uploads." />
+  <meta property="og:description" content="Convert PDF pages into PNG or JPG images up to 300 DPI in your browser. Works on the first 50 pages of a file, which is never uploaded." />
   <meta property="og:url" content="https://tabkit.tools/pdf-to-images" />
   <meta property="og:type" content="website" />
   <script>
@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="components.js?v=aa4b28eb" defer></script>
+  <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=0e611732" defer></script>
+  <script src="registry.js?v=f6a57fd3" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PDF to Images (PNG/JPG) | TabKit Tools" />
-  <meta name="twitter:description" content="Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser. 100% private, zero server uploads." />
+  <meta name="twitter:description" content="Convert PDF pages into PNG or JPG images up to 300 DPI in your browser. Works on the first 50 pages of a file, which is never uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert every page of a PDF document into high-resolution PNG or JPG images locally in your browser. 100% private, zero server uploads."
+        "description": "Convert PDF pages into PNG or JPG images up to 300 DPI in your browser. Works on the first 50 pages of a file, which is never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -125,7 +125,7 @@
             "name": "Can I convert multi-page documents all at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool processes each page sequentially and lets you download individual page images or package all converted pages together."
+              "text": "Yes, up to 50 pages. Download All saves every page as its own image, one after another, so your browser may ask you to allow several downloads. There is no ZIP file."
             }
           },
           {
@@ -150,7 +150,7 @@
     <div class="stripes">
       <div class="in">
         <h1>PDF to Images Converter</h1>
-        <p class="sub">Extract every page of your PDF into crisp, high-resolution PNG or JPG image files. Save individual pages or download all pages at once with zero server uploads.</p>
+        <p class="sub">Turn the pages of a PDF into PNG or JPG images. Save one page or all of them, up to the first 50. Nothing is uploaded.</p>
       </div>
     </div>
 
@@ -170,7 +170,7 @@
           Extracting high-resolution visuals, slide decks, diagrams, and pages from PDF documents into separate standalone image files is essential for presentations, blog posts, and web publishing. Using screenshot tools often results in blurry text, clipped margins, and inconsistent resolutions.
         </p>
         <p class="mt-3">
-          This utility utilizes Mozilla's hardware-accelerated PDF.js rendering engine directly in your browser. It renders every vector path, font glyph, and embedded image at crisp native resolution, allowing you to download individual pages or batch-export complete documents as clean PNG or JPEG images with zero cloud uploads.
+          This utility utilizes Mozilla's hardware-accelerated PDF.js rendering engine directly in your browser. It renders every vector path, font glyph, and embedded image at crisp native resolution, so you can save one page, or up to 50 pages one after another, as PNG or JPEG images without uploading the PDF.
         </p>
       </div>
 
@@ -190,7 +190,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">PNG for Diagrams & Small Typography:</strong> Use lossless PNG whenever PDF pages contain tables, UI wireframes, or fine serif text so JPEG blocking artifacts do not fuzz letters.</li>
           <li><strong class="text-workspace-text">2.0x Scale for Retina & Print Sharpness:</strong> Doubling render scale quadruples pixel resolution cleanly, eliminating blurry text on high-DPI laptop screens and LinkedIn carousels.</li>
-          <li><strong class="text-workspace-text">Watch Tab RAM on Long Books:</strong> Rasterizing 100+ pages simultaneously at 2.0x allocates huge canvas buffers; use 1.0x/1.5x or split batches for very large catalogs.</li>
+          <li><strong class="text-workspace-text">Long Documents:</strong> Only the first 50 pages are converted. Split a longer PDF into parts first, and use 1.0x or 1.5x if the tab slows down.</li>
         </ul>
       </div>
 
@@ -203,7 +203,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I convert multi-page documents all at once?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The tool processes each page sequentially and lets you download individual page images or package all converted pages together.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes, up to 50 pages. Download All saves every page as its own image, one after another, so your browser may ask you to allow several downloads. There is no ZIP file.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF documents uploaded to external servers?</h3>
@@ -213,91 +213,52 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Interactive Document Preview & Thumbnail Generation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Interactive Document Preview & Thumbnail Generation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Web developers and SaaS platforms convert PDF pages into high-resolution PNG or JPEG images to display interactive document previews inside web applications without requiring PDF viewer plugins.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Slide Deck & Social Media Carousel Publishing</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Slide Deck & Social Media Carousel Publishing</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Marketers convert PDF slide decks into crisp raster images for sharing in LinkedIn document carousels, Twitter image threads, and marketing presentations.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Universal Compatibility for Legacy Digital Displays</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Universal Compatibility for Legacy Digital Displays</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Rendering PDF pages into standalone image files allows content to be displayed on digital signage, mobile devices, and kiosks lacking native PDF rendering engines.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Resolution Quality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable rendering resolution up to 300 DPI for print clarity</td>
-                  <td class="p-3">Fixed low-resolution 72 DPI screen rendering</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Formats</td>
-                  <td class="p-3 text-workspace-accent font-medium">Lossless PNG, compressed JPEG, and modern WebP formats</td>
-                  <td class="p-3">JPEG format only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Batch Export</td>
-                  <td class="p-3 text-workspace-accent font-medium">Download all pages as a zip archive or export individual pages</td>
-                  <td class="p-3">Single page export only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary presentations and contracts never leave browser memory</td>
-                  <td class="p-3">Uploaded to remote web conversion servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Hardware-accelerated client-side canvas rendering</td>
-                  <td class="p-3">Server queue delay and network download time</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the PDF to image tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one PDF, pick PNG or JPG and a size, and save the pages as pictures.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>There are four sizes: 1x, 1.5x, 2x (144 DPI) and 4.17x (300 DPI, for print). A bigger size gives a sharper and heavier image.</li>
+            <li>Files are named after your PDF, with the page number at the end.</li>
+            <li>Each page becomes one full image. Pulling out a single photo or logo from a page is not possible, so crop the image afterwards.</li>
+            <li>The text in the images can no longer be selected or searched.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Low Default 72 DPI Resolution Causing Text Blurriness</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Low Default 72 DPI Resolution Causing Text Blurriness</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Rendering PDF pages at standard 72 DPI screen resolution causes small body text (8pt to 10pt) to appear blurry and pixelated when viewed on high-density Retina displays. TabKit renders at up to 4.17x scale (300 DPI) for crisp text.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Browser Memory Exhaustion on Massive Document Batches</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Attempting to render hundreds of PDF pages simultaneously into full-resolution canvas buffers can exceed browser memory limits. TabKit renders, compresses, and zips pages sequentially to maintain smooth performance.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Documents with more than 50 pages</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The tool stops after page 50 to keep the tab from running out of memory. Cut a long PDF into parts of 50 pages with the PDF splitter, then convert each part.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Flattening Interactive Hyperlinks and Text Selection</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Flattening Interactive Hyperlinks and Text Selection</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting PDF pages to raster images permanently flattens selectable text, hyperlinks, and form fields into static pixels. Keep original PDF files alongside image previews.</p>
             </div>
           </div>
