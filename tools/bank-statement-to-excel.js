@@ -133,7 +133,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         <input type="file" id="${toolId}_fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF" />
         <div class="tk-drop-text">
           <div class="tk-drop-title">Drop your bank statement PDF here</div>
-          <p class="tk-drop-hint">Supports Chase, Bank of America, Wells Fargo, PayPal, Barclays, QNB & standard statements</p>
+          <p class="tk-drop-hint">One PDF at a time, up to 50 MB</p>
         </div>
         <button type="button">Choose a PDF</button>
       </div>

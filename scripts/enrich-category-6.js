@@ -1,44 +1,6 @@
 const fs = require('fs');
 
 const category6Data = {
-  'bank-statement-to-excel.html': {
-    title: 'Enterprise Technical Architecture & Deep Dive',
-    useCases: [
-      {
-        heading: 'Corporate Tax Preparation & Year-End Accounting Audits',
-        desc: 'Small business owners, CPAs, and corporate accounting teams convert annual PDF bank statements from checking and credit card accounts into structured Excel worksheets, accelerating QuickBooks, Xero, and Sage general ledger reconciliation without manual data entry.'
-      },
-      {
-        heading: 'Mortgage Underwriting & Loan Application Verification',
-        desc: 'Loan underwriters, mortgage brokers, and credit analysts extract transaction histories from applicant bank statements to verify payroll deposit consistency, track debt obligations, and calculate average daily balances for risk assessment.'
-      },
-      {
-        heading: 'Forensic Financial Audits & Fraud Investigation',
-        desc: 'Forensic accountants and legal investigators convert legacy PDF statements into tabular spreadsheets to run automated transaction matching, identify anomalous withdrawals, and build court-admissible financial exhibits.'
-      }
-    ],
-    tableRows: [
-      ['Extraction Pipeline', 'Client-Side PDF.js text matrix parser with heuristic column detection', 'Server-side OCR cloud API with data retention'],
-      ['Financial Confidentiality', 'Bank account numbers, balances, and transaction details stay 100% in RAM', 'Uploaded across public internet to third-party databases'],
-      ['Format Support', 'Exports native Microsoft Excel (.xlsx) and clean RFC 4180 CSV', 'Restricted to plain text or basic CSV'],
-      ['Multi-Page Continuity', 'Seamlessly handles 50+ page continuous statements without losing rows', 'Fails or drops rows on page boundary transitions'],
-      ['Processing Speed', 'Instant client-side parsing (10-30 pages processed in under 3 seconds)', '10 - 60 seconds server processing and queue delay']
-    ],
-    pitfalls: [
-      {
-        title: 'Scanned Raster PDFs vs Native Vector Text Streams',
-        text: 'PDF bank statements downloaded directly from banking portals contain native digital text streams that can be extracted with 100% precision. In contrast, paper statements scanned with a smartphone or flatbed scanner are flat pixel images lacking text, requiring Optical Character Recognition (OCR). Verify your PDF contains selectable text.'
-      },
-      {
-        title: 'Multi-Line Transaction Description Wrapping',
-        text: 'Long merchant descriptions (such as wire transfer details or foreign exchange notes) frequently wrap onto two or three lines in PDF tables. Naive parsers treat each wrapped line as an independent transaction, misaligning debit and credit columns. TabKit merges wrapped description lines into single transaction records.'
-      },
-      {
-        title: 'Negative Number Discrepancies (Parentheses vs Minus Signs)',
-        text: 'Financial institutions format withdrawals differently: some use parentheses ($100.00), others use trailing minus signs (100.00-), and others rely on separate Debit/Credit columns without negative signs. TabKit normalizes amounts into standardized signed floating-point numbers.'
-      }
-    ]
-  },
   'convert-chase-statement-to-excel.html': {
     title: 'Enterprise Technical Architecture & Deep Dive',
     useCases: [

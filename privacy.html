@@ -93,7 +93,7 @@
     <div class="stripes">
       <div class="in">
         <h1>Privacy &amp; Security Policy</h1>
-        <p class="sub">Last updated: December 24, 2026. TabKit Tools is engineered from the ground up to protect your privacy by doing the work on your own device: your files, data, and passwords never leave your browser.</p>
+        <p class="sub">Last updated: December 25, 2026. TabKit Tools is engineered from the ground up to protect your privacy by doing the work on your own device: your files, data, and passwords never leave your browser.</p>
       </div>
     </div>
 
@@ -111,7 +111,7 @@
 
       <div>
         <h2>Local Sandbox Storage</h2>
-        <p>Workspace layouts are stored locally in your browser's localStorage. You can export or clear data with a single click.</p>
+        <p>Your saved tools, settings and notes are kept in your browser's localStorage, on your own device. Section 4 lists what is saved and how to remove it.</p>
       </div>
     </div>
     <div>
@@ -122,7 +122,7 @@
           Unlike conventional online utility websites that transmit your confidential files, spreadsheets, text documents, or passwords to remote cloud servers for conversion or parsing, <strong>TabKit Tools executes 100% of its computation client-side</strong>. 
         </p>
         <p>
-          When you upload an image for compression, a PDF for merging, a JSON payload for formatting, or generate a cryptographically strong password, that data stays in your computer or phone's volatile RAM memory. It is never transmitted across the network.
+          When you open an image for compression, a PDF for merging or a JSON text for formatting, or generate a password, the work happens on your computer or phone. Your files and text are not sent over the network. A few features save text in your own browser, as listed in section 4.
         </p>
       </section>
 
@@ -133,9 +133,9 @@
         </p>
         <ul>
           <li><strong>No Personal Identifiable Information (PII):</strong> We do not require account registration, names, email addresses, phone numbers, or credit card numbers.</li>
-          <li><strong>No File or Text Content:</strong> Any file dropped onto TabKit (PDF, Excel, CSV, image, SQL, markdown) is parsed solely in browser memory via WebAssembly and HTML5 File APIs.</li>
+          <li><strong>No File or Text Content:</strong> Any file dropped onto TabKit (PDF, Excel, CSV, image, SQL, markdown) is read in your browser and is never sent to us.</li>
           <li><strong>No Password or Crypto Storage:</strong> Passwords and hashes generated with the Web Cryptography API (<code>window.crypto</code>) exist solely on your screen and are never logged or stored.</li>
-          <li><strong>No Stored IP Address or Location:</strong> We do not store your IP address and we do not request geolocation. Daily visitor counts use a one-way hash, described in section 4.</li>
+          <li><strong>No Stored IP Address, No Device Location:</strong> We do not store your IP address, and we never ask your device for its location. We do count visits by country and use a one-way hash to count daily visitors. Both are described in section 4.</li>
         </ul>
       </section>
 
@@ -168,17 +168,30 @@
       <section>
         <h2>4. Browser Storage &amp; Cookies</h2>
         <p>
-          We utilize standard browser Web Storage (<code>localStorage</code>) strictly for functional user preferences:
+          TabKit saves the following in your browser's <code>localStorage</code>. It stays on your device and is not sent to us:
         </p>
         <ul>
-          <li><strong>My tools:</strong> Storing which tools you saved and the names of your sets.</li>
-          <li><strong>Theme &amp; Layout:</strong> Remembering your card width toggles (1 column vs 2 columns) and visual preferences.</li>
+          <li><strong>My tools:</strong> The tools you saved, the names of your sets, and the tools you opened recently.</li>
+          <li><strong>Display settings:</strong> Light or dark theme, and the width of your cards.</li>
+          <li><strong>Time zones:</strong> The zones you pinned in the time zone converter.</li>
+          <li><strong>Notes:</strong> What you write in the notes mode of the text diff checker.</li>
+          <li><strong>Issue reports:</strong> A copy of your last 50 reports from the Report Issue page, including the contact details you typed there. We receive a report only if you email it to us.</li>
+          <li><strong>Text sent from one tool to another:</strong> It is saved until the other tool opens, and then deleted.</li>
         </ul>
         <p>
-          <strong>Page-view &amp; tool-count analytics:</strong> We use Cloudflare Web Analytics and a cookieless first-party pulse counter to measure aggregate page views, anonymous tool usage counts, and page load speed. It sets no cookies and does not read what you type or upload into a tool. It counts running a tool, copying or exporting a result, chaining tools, and tool errors (by tool name). The page path is sent without the query string. To count daily unique visitors we store a one-way hash of your IP address and browser details mixed with a server-side value, cleared out within a few days; the IP address itself is not stored. When a script error happens, only its type (for example TypeError) and line number are sent with the page name, never the error message. Error records are deleted 14 days after they last occurred; daily counts are kept as anonymous aggregates. Advertising cookies set by Google AdSense are described in section 3.
+          <strong>Page-view &amp; tool-count analytics:</strong> We use Cloudflare Web Analytics and our own counter. Our counter sets no cookies and does not read what you type or upload into a tool. It keeps daily totals of:
+        </p>
+        <ul>
+          <li>page views for each page, how long pages stay open, whether they are read, and how fast they load;</li>
+          <li>visits by country (Cloudflare works out the country from your IP address), by device type (phone, tablet or computer), and by the website you came from;</li>
+          <li>the campaign tag in the link you followed, if it has one (<code>utm_source</code> or <code>ref</code>). The rest of the query string is not sent;</li>
+          <li>running a tool, copying or exporting a result, sending text to another tool, and tool errors, all by tool name.</li>
+        </ul>
+        <p>
+          These totals are not linked to individual visitors. To count daily unique visitors we store a one-way hash of your IP address and browser details mixed with a server-side value, cleared out within a few days; the IP address itself is not stored. When a script error happens, only its type (for example TypeError) and line number are sent with the page name, never the error message. Error records are deleted 14 days after they last occurred; daily counts are kept as anonymous aggregates. Advertising cookies set by Google AdSense are described in section 3.
         </p>
         <p>
-          You have full control over this data. You can inspect it directly in your browser's Developer Tools, export a complete JSON backup at any time, or click <em>Reset Workspace</em> to wipe it completely.
+          To see what is saved, open your browser's developer tools. In the homepage menu, <em>Export Backup</em> downloads a copy, and <em>Clear my tools</em> removes your saved tools and sets. To remove everything, notes and reports included, clear the site data for tabkit.tools in your browser settings.
         </p>
       </section>
 
@@ -190,6 +203,7 @@
         <ul>
           <li><strong>Strict CSP Directives:</strong> Disallows object execution (<code>object-src 'none'</code>), prevents clickjacking (<code>frame-ancestors 'none'</code>), and restricts script origins.</li>
           <li><strong>Open Source Client Libraries:</strong> Client-side libraries (such as PDF-lib, SheetJS, and Tailwind CSS) are delivered over secure HTTPS and run locally without calling remote APIs.</li>
+          <li><strong>Two Outside Libraries:</strong> The QR code library loads from cdnjs on the homepage and the QR code page. The scan reader (Tesseract) loads from jsDelivr when a tool needs to read a scanned PDF. These services receive a normal web request, which includes your IP address, but not your files.</li>
           <li><strong>Offline Service Worker:</strong> Our Service Worker caches the tools you have used, so they keep working if you disconnect from the internet.</li>
         </ul>
       </section>
