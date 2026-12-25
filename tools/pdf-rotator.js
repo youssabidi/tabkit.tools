@@ -133,6 +133,17 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
         const lib = await ensurePdfLib();
         pdfBytes = await file.arrayBuffer();
         const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+
+        // The pages of a protected PDF are encrypted, so saving here would damage the file.
+        if (doc.isEncrypted) {
+          pdfBytes = null;
+          pageMeta.textContent = 'Protected PDF: save an unlocked copy first';
+          status.textContent = 'Protected PDF';
+          btnRotate.disabled = true;
+          customRange.disabled = true;
+          if (typeof showToast !== 'undefined') showToast('This PDF is protected. Save an unlocked copy first.', 'error');
+          return;
+        }
         totalPages = doc.getPageCount();
 
         pageMeta.textContent = `${totalPages} page${totalPages === 1 ? '' : 's'} • ${(file.size / 1024).toFixed(1)} KB`;

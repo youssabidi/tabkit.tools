@@ -136,8 +136,8 @@
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
-  <script src="utils.js?v=a3ae05f7" defer></script>
-  <script src="registry.js?v=d68324b7" defer></script>
+  <script src="utils.js?v=a00d7d73" defer></script>
+  <script src="registry.js?v=3f0ee695" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -206,7 +206,7 @@
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">Vector Preservation & Password-Locked PDF Limits</h2>
-        <p>Pages are copied, not turned into pictures, so text stays selectable and drawings stay sharp. Bookmarks are not carried over.</p>
+        <p>Pages are copied, not turned into pictures, so text stays selectable and drawings stay sharp. Bookmarks that open a page are carried over, file by file.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Encrypted Inputs Must Be Unlocked First:</strong> PDFs protected by an open password cannot have their page trees copied unless unlocked before merging.</li>
           <li><strong class="text-workspace-text">Mixed Page Orientations:</strong> Merging a portrait letter document with landscape slides retains each page’s native MediaBox dimensions without cropping wide charts.</li>
@@ -263,8 +263,8 @@
             <li>The list shows each file with its page count. Use the arrows to move a file up or down, or remove it.</li>
             <li>Whole files are joined. To leave out some pages, take them out with the PDF splitter first.</li>
             <li>Every page keeps its own size and direction, so portrait and landscape pages can sit in one file.</li>
-            <li>A PDF that needs a password cannot be merged. Save an unlocked copy and add that instead.</li>
-            <li>Bookmarks are not copied, and the file is not compressed. Form fields stay fillable, but signatures do not stay valid.</li>
+            <li>A protected PDF cannot be merged, even if it opens without a password. Save an unlocked copy and add that instead.</li>
+            <li>Bookmarks that open a web page are not copied, and the file is not compressed. Form fields stay fillable, but signatures do not stay valid.</li>
           </ul>
         </div>
         <!-- Common problems -->

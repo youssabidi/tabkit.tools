@@ -114,10 +114,9 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
         const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
-        wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
-        rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        rawRows = excelRows(sheet);
         processCleaning();
         status.textContent = 'Spreadsheet cleaned';
       } catch (err) {
@@ -179,8 +178,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
     btnDownloadCsv.addEventListener('click', () => {
       if (!cleanRows.length) return;
-      const safeRows = sanitizeSpreadsheetRows(cleanRows);
-      const ws = window.XLSX.utils.aoa_to_sheet(safeRows);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(cleanRows, false));
       const csv = window.XLSX.utils.sheet_to_csv(ws);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -195,8 +193,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (!cleanRows.length) return;
-      const safeRows = sanitizeSpreadsheetRows(cleanRows);
-      const ws = window.XLSX.utils.aoa_to_sheet(safeRows);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(cleanRows, true));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "CleanedData");
       window.XLSX.writeFile(wb, `${originalBaseName}_cleaned.xlsx`);

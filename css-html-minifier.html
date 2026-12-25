@@ -105,7 +105,7 @@
             "name": "Will minification alter the behavior or appearance of my website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It can in a few cases, so check the page afterwards. In HTML, the space between two inline tags, such as two links, is removed, so they can touch on the page. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed."
+              "text": "It should not. The HTML minifier always leaves one space where there was space between two tags, so two links next to each other do not touch, and it leaves pre, script and style blocks alone. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed. Still, check the page before you publish it."
             }
           },
           {
@@ -130,9 +130,9 @@
   }
   </script>
 
-  <script src="utils.js?v=a3ae05f7" defer></script>
+  <script src="utils.js?v=a00d7d73" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=d68324b7" defer></script>
+  <script src="registry.js?v=3f0ee695" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -206,7 +206,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will minification alter the behavior or appearance of my website?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">It can in a few cases, so check the page afterwards. In HTML, the space between two inline tags, such as two links, is removed, so they can touch on the page. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">It should not. The HTML minifier always leaves one space where there was space between two tags, so two links next to each other do not touch, and it leaves &lt;pre&gt;, &lt;script&gt; and &lt;style&gt; blocks alone. In CSS, only comments, extra spaces, empty rules and the last semicolon are removed. Still, check the page before you publish it.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this minifier support inline scripts and CSS styles?</h3>
@@ -257,7 +257,7 @@
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Spaces that matter</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">HTML shows the space between two inline elements, such as two links next to each other. The tool removes the space between tags, so the two links can touch on the page. Put the space inside one of the tags instead.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">HTML shows the space between two inline elements, such as two links next to each other. The tool keeps one space there. If you delete it by hand to save a byte, the two links touch on the page.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Omission of Semicolons in Cascading Style Sheets</h3>

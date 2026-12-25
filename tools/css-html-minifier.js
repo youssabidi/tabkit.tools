@@ -63,8 +63,8 @@ function minifyHtml(html) {
   return restore(masked
     // Remove standard comments (keep conditional comments)
     .replace(/<!--(?!\s*\[if)[\s\S]*?-->/g, '')
-    // Collapse whitespace between tags
-    .replace(/>\s+</g, '><')
+    // Keep one space between tags: the page shows it when both are inline, such as two links
+    .replace(/>\s+</g, '> <')
     // Collapse multi-spaces within tags or text
     .replace(/\s{2,}/g, ' ')
     .trim());

@@ -497,17 +497,44 @@ function findJsonRecords(parsed) {
   return [parsed];
 }
 
-function excelDatesToText(sheet) {
+function excelDateText(date) {
   const pad = (n) => String(n).padStart(2, '0');
+  // SheetJS 0.20 returns the sheet's wall-clock value as UTC; round off float noise (14:30:00.002).
+  const d = new Date(Math.round(date.getTime() / 1000) * 1000);
+  const time = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${d.getUTCSeconds() ? ':' + pad(d.getUTCSeconds()) : ''}`;
+  if (d.getTime() < Date.UTC(1900, 0, 1)) return time; // a time without a day
+  const day = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  return d.getTime() % 86400000 ? `${day} ${time}` : day;
+}
+
+// Rows of a sheet read with { cellDates: true }. Dates stay Date objects holding the sheet's time as UTC.
+function excelRows(sheet) {
+  return window.XLSX.utils.sheet_to_json(sheet, { header: 1, UTC: true });
+}
+
+function excelCellText(val) {
+  if (val === undefined || val === null) return '';
+  return val instanceof Date && !isNaN(val) ? excelDateText(val) : String(val);
+}
+
+// Safe rows for a download: real dates in Excel files, 2026-12-31 text in CSV files.
+function excelExportRows(rows, keepDates) {
+  return rows.map(row => row.map(val => {
+    if (!(val instanceof Date) || isNaN(val)) return sanitizeSpreadsheetCell(val);
+    if (!keepDates) return excelDateText(val);
+    let seconds = Math.round((val.getTime() - Date.UTC(1899, 11, 30)) / 1000);
+    if (seconds < 61 * 86400) seconds -= 86400; // Excel counts a 29 February 1900 that never was
+    const time = seconds % 60 ? 'hh:mm:ss' : 'hh:mm';
+    const format = seconds < 86400 ? time : seconds % 86400 === 0 ? 'yyyy-mm-dd' : `yyyy-mm-dd ${time}`;
+    return { t: 'n', v: seconds / 86400, z: format };
+  }));
+}
+
+function excelDatesToText(sheet) {
   Object.keys(sheet || {}).forEach((addr) => {
     const cell = sheet[addr];
     if (addr[0] === '!' || !cell || cell.t !== 'd' || !(cell.v instanceof Date) || isNaN(cell.v)) return;
-    // SheetJS 0.20 returns the sheet's wall-clock value as UTC; round off float noise (14:30:00.002).
-    const d = new Date(Math.round(cell.v.getTime() / 1000) * 1000);
-    let text = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-    if (d.getUTCHours() || d.getUTCMinutes() || d.getUTCSeconds()) {
-      text += ` ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}${d.getUTCSeconds() ? ':' + pad(d.getUTCSeconds()) : ''}`;
-    }
+    const text = excelDateText(cell.v);
     sheet[addr] = { t: 's', v: text, w: text };
   });
   return sheet;

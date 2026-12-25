@@ -1,4 +1,104 @@
 // Tool: pdf-merger (Client-Side PDF Merger & Combiner)
+
+// Bookmarks of one source file as a plain tree. pageRefs[i] is the merged copy of source page i.
+// Only bookmarks that open a page (or hold ones that do) are kept: web links and scripts are left out.
+function readPdfBookmarks(lib, srcDoc, pageRefs) {
+  const { PDFName, PDFDict, PDFArray, PDFString, PDFHexString, PDFNumber, PDFNull } = lib;
+  const name = (n) => PDFName.of(n);
+  const ctx = srcDoc.context;
+  const isText = (o) => o instanceof PDFString || o instanceof PDFHexString;
+  const newRef = new Map(srcDoc.getPages().map((p, i) => [p.ref.toString(), pageRefs[i]]));
+
+  // Named destinations: the old /Dests dictionary and the newer /Names tree.
+  const named = new Map();
+  const oldDests = ctx.lookup(srcDoc.catalog.get(name('Dests')));
+  if (oldDests instanceof PDFDict) oldDests.entries().forEach(([k, v]) => named.set(k.decodeText(), v));
+  const seenNodes = new Set();
+  const readNames = (value) => {
+    const node = ctx.lookup(value);
+    if (!(node instanceof PDFDict) || seenNodes.has(node)) return;
+    seenNodes.add(node);
+    const names = node.lookup(name('Names'));
+    if (names instanceof PDFArray) {
+      for (let i = 0; i + 1 < names.size(); i += 2) {
+        const key = names.lookup(i);
+        if (isText(key)) named.set(key.decodeText(), names.get(i + 1));
+      }
+    }
+    const kids = node.lookup(name('Kids'));
+    if (kids instanceof PDFArray) kids.asArray().forEach(readNames);
+  };
+  const nameTrees = ctx.lookup(srcDoc.catalog.get(name('Names')));
+  if (nameTrees instanceof PDFDict) readNames(nameTrees.get(name('Dests')));
+
+  const readDest = (value) => {
+    let dest = ctx.lookup(value);
+    if (dest instanceof PDFName || isText(dest)) dest = ctx.lookup(named.get(dest.decodeText()));
+    if (dest instanceof PDFDict) dest = dest.lookup(name('D'));
+    if (!(dest instanceof PDFArray) || !dest.size()) return null;
+    const target = dest.get(0);
+    const ref = target instanceof PDFNumber ? pageRefs[target.asNumber()] : newRef.get(String(target));
+    if (!ref) return null;
+    const view = dest.asArray().slice(1).map(v => ctx.lookup(v));
+    return [ref, ...view.map(v => (v instanceof PDFName || v instanceof PDFNumber ? v : PDFNull))];
+  };
+
+  const seen = new Set();
+  const readItems = (value, depth) => {
+    const items = [];
+    let item = ctx.lookup(value);
+    while (item instanceof PDFDict && !seen.has(item)) {
+      seen.add(item);
+      const title = item.lookup(name('Title'));
+      const action = item.lookup(name('A'));
+      const dest = item.get(name('Dest'))
+        ? readDest(item.get(name('Dest')))
+        : action instanceof PDFDict && action.lookup(name('S')) === name('GoTo') ? readDest(action.get(name('D'))) : null;
+      const count = item.lookup(name('Count'));
+      const children = depth < 32 ? readItems(item.get(name('First')), depth + 1) : [];
+      if (dest || children.length) {
+        items.push({ title: isText(title) ? title.decodeText() : '', dest, children, open: count instanceof PDFNumber && count.asNumber() > 0 });
+      }
+      item = ctx.lookup(item.get(name('Next')));
+    }
+    return items;
+  };
+  const root = ctx.lookup(srcDoc.catalog.get(name('Outlines')));
+  return root instanceof PDFDict ? readItems(root.get(name('First')), 0) : [];
+}
+
+function writePdfBookmarks(lib, mergedDoc, items) {
+  if (!items.length) return;
+  const { PDFName, PDFHexString } = lib;
+  const ctx = mergedDoc.context;
+  // Returns how many entries a reader shows below this parent.
+  const write = (list, parent, parentRef) => {
+    const refs = list.map(() => ctx.nextRef());
+    let shown = 0;
+    list.forEach((item, i) => {
+      const dict = ctx.obj({ Parent: parentRef });
+      dict.set(PDFName.of('Title'), PDFHexString.fromText(item.title));
+      if (item.dest) dict.set(PDFName.of('Dest'), ctx.obj(item.dest));
+      if (i > 0) dict.set(PDFName.of('Prev'), refs[i - 1]);
+      if (i < refs.length - 1) dict.set(PDFName.of('Next'), refs[i + 1]);
+      ctx.assign(refs[i], dict);
+      shown++;
+      if (item.children.length) {
+        const below = write(item.children, dict, refs[i]);
+        dict.set(PDFName.of('Count'), ctx.obj(item.open ? below : -below));
+        if (item.open) shown += below;
+      }
+    });
+    parent.set(PDFName.of('First'), refs[0]);
+    parent.set(PDFName.of('Last'), refs[refs.length - 1]);
+    return shown;
+  };
+  const root = ctx.obj({ Type: 'Outlines' });
+  const rootRef = ctx.register(root);
+  root.set(PDFName.of('Count'), ctx.obj(write(items, root, rootRef)));
+  mergedDoc.catalog.set(PDFName.of('Outlines'), rootRef);
+}
+
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-merger'] || {}, {
   id: 'pdf-merger',
@@ -105,6 +205,10 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
         try {
           const buffer = await file.arrayBuffer();
           const doc = await lib.PDFDocument.load(buffer, { ignoreEncryption: true });
+          if (doc.isEncrypted) {
+            if (typeof showToast !== 'undefined') showToast(`${file.name} is protected. Save an unlocked copy first.`, 'error');
+            continue;
+          }
           const pages = doc.getPageCount();
           loadedFiles.push({
             id: 'file_' + Math.random().toString(36).substr(2, 9),
@@ -249,14 +353,21 @@ window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-m
         const mergedDoc = await lib.PDFDocument.create();
 
         const usedNames = new Set();
+        const bookmarks = [];
         for (const f of loadedFiles) {
           const srcDoc = await lib.PDFDocument.load(f.bytes);
           const indices = srcDoc.getPageIndices();
           const copiedPages = await mergedDoc.copyPages(srcDoc, indices);
           copiedPages.forEach(p => mergedDoc.addPage(p));
           keepFormFields(lib, srcDoc, mergedDoc, copiedPages, usedNames);
+          try {
+            bookmarks.push(...readPdfBookmarks(lib, srcDoc, copiedPages.map(p => p.ref)));
+          } catch (err) {
+            console.warn('Bookmarks not copied:', f.name, err); // damaged bookmarks must not stop the merge
+          }
         }
 
+        writePdfBookmarks(lib, mergedDoc, bookmarks);
         const mergedBytes = await mergedDoc.save({ updateFieldAppearances: false });
         const blob = new Blob([mergedBytes], { type: 'application/pdf' });
         const a = document.createElement('a');

@@ -132,14 +132,13 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
         const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
-        wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const firstSheetName = wb.SheetNames[0];
         const sheet = wb.Sheets[firstSheetName];
 
-        const json2d = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        const json2d = excelRows(sheet);
         if (!json2d || json2d.length === 0) throw new Error('File appears to be empty.');
 
-        headers = json2d[0].map(h => String(h || '').trim());
+        headers = json2d[0].map(h => excelCellText(h).trim());
         rawData = json2d.slice(1).filter(row => row.some(cell => cell !== undefined && cell !== null && cell !== ''));
 
         columnSelect.innerHTML = '<option value="__ALL__">All Columns (Exact Duplicate Rows)</option>';
@@ -197,7 +196,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
     }
 
     function normalizeVal(val, doTrim, doIgnoreCase) {
-      let str = val !== undefined && val !== null ? String(val) : '';
+      let str = excelCellText(val);
       if (doTrim) str = str.trim();
       if (doIgnoreCase) str = str.toLowerCase();
       return str;
@@ -219,8 +218,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       sampleRows.forEach(row => {
         html += '<tr class="hover:bg-workspace-surface/50">';
         headers.forEach((_, idx) => {
-          const cellVal = row[idx] !== undefined && row[idx] !== null ? row[idx] : '';
-          html += `<td class="p-1 border border-workspace-border truncate max-w-[120px]">${escapeHtml(String(cellVal))}</td>`;
+          html += `<td class="p-1 border border-workspace-border truncate max-w-[120px]">${escapeHtml(excelCellText(row[idx]))}</td>`;
         });
         html += '</tr>';
       });
@@ -235,8 +233,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
 
     btnDownloadCsv.addEventListener('click', () => {
       if (cleanedData.length === 0) return;
-      const fullRows = sanitizeSpreadsheetRows([headers, ...cleanedData]);
-      const ws = window.XLSX.utils.aoa_to_sheet(fullRows);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows([headers, ...cleanedData], false));
       const csv = window.XLSX.utils.sheet_to_csv(ws);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -251,8 +248,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (cleanedData.length === 0) return;
-      const fullRows = sanitizeSpreadsheetRows([headers, ...cleanedData]);
-      const ws = window.XLSX.utils.aoa_to_sheet(fullRows);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows([headers, ...cleanedData], true));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "CleanedData");
       window.XLSX.writeFile(wb, `${originalBaseName}_deduped.xlsx`);

@@ -100,10 +100,9 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
         const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
-        wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
-        const json2d = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+        const json2d = excelRows(sheet);
         if (!json2d || json2d.length === 0) throw new Error('File has no readable cells.');
 
         const origRows = json2d.length;
@@ -140,8 +139,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
       sample.forEach((row, rIdx) => {
         html += `<tr class="${rIdx === 0 ? 'bg-workspace-surface font-semibold text-workspace-accent' : 'hover:bg-workspace-surface/50'}">`;
         row.slice(0, 6).forEach(cell => {
-          const val = cell !== undefined && cell !== null ? String(cell) : '';
-          html += `<td class="p-1 border border-workspace-border truncate max-w-[100px]">${escapeHtml(val)}</td>`;
+          html += `<td class="p-1 border border-workspace-border truncate max-w-[100px]">${escapeHtml(excelCellText(cell))}</td>`;
         });
         if (row.length > 6) html += '<td class="p-1 border border-workspace-border text-workspace-muted">...</td>';
         html += '</tr>';
@@ -154,8 +152,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
 
     btnDownloadCsv.addEventListener('click', () => {
       if (!transposedData.length) return;
-      const safeData = sanitizeSpreadsheetRows(transposedData);
-      const ws = window.XLSX.utils.aoa_to_sheet(safeData);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(transposedData, false));
       const csv = window.XLSX.utils.sheet_to_csv(ws);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -170,8 +167,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (!transposedData.length) return;
-      const safeData = sanitizeSpreadsheetRows(transposedData);
-      const ws = window.XLSX.utils.aoa_to_sheet(safeData);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(transposedData, true));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "Transposed");
       window.XLSX.writeFile(wb, `${originalBaseName}_transposed.xlsx`);
