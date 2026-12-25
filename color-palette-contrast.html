@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A6B45" />
-  <title>WCAG Color Contrast Checker & Palette Generator | TabKit</title>
+  <title>WCAG Color Contrast Checker & Shade Generator | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
   
-  <meta name="description" content="Free offline WCAG 2.1 color contrast checker and accessible palette generator. Check AA and AAA contrast ratios for normal and large text instantly." />
+  <meta name="description" content="Free WCAG 2.1 color contrast checker. See if two colors pass AA and AAA for normal and large text, with lighter and darker shades of your background." />
   <meta name="keywords" content="color contrast checker, wcag contrast ratio, accessible color palette, wcag aaa compliance, text contrast ratio, web accessibility tool" />
   <link rel="canonical" href="https://tabkit.tools/color-palette-contrast" />
 
-  <meta property="og:title" content="WCAG Color Contrast Checker & Palette Generator | TabKit" />
+  <meta property="og:title" content="WCAG Color Contrast Checker & Shade Generator | TabKit" />
   <meta property="og:description" content="Calculate WCAG 2.1 contrast ratios and preview accessible text and UI colors locally in your browser." />
   <meta property="og:url" content="https://tabkit.tools/color-palette-contrast" />
   <meta property="og:type" content="website" />
@@ -44,7 +44,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free offline WCAG 2.1 color contrast checker and accessible palette generator. Check AA and AAA contrast ratios for normal and large text instantly."
+        "description": "Free WCAG 2.1 color contrast checker. See if two colors pass AA and AAA for normal and large text, with lighter and darker shades of your background."
       },
       {
         "@type": "BreadcrumbList",
@@ -79,7 +79,7 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Pick Foreground & Background Hex Colors",
-            "text": "Enter hex values or use the color pickers to set your text/accent color against Dark, Light, Indigo, or Emerald surfaces."
+            "text": "Enter hex values or use the color pickers for the text and the background, or start from a preset such as Dark / White or Indigo / White."
           },
           {
             "@type": "HowToStep",
@@ -90,8 +90,8 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Inspect Shade Ramp & Export Tokens",
-            "text": "Use the generated tonal scale and live UI preview cards to pick accessible hover and border variants."
+            "name": "Look at the Shades",
+            "text": "The page shows six lighter and darker shades of the background. Their contrast is not checked, so test a shade here before you use it."
           }
         ]
       },
@@ -120,7 +120,7 @@
             "name": "Are my brand colors or custom palettes uploaded to any server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All relative luminance equations, hex conversions, and harmonious shade generations are executed strictly client-side inside your browser memory."
+              "text": "No. The contrast, the hex values and the shades are all worked out in your browser."
             }
           }
         ]
@@ -140,7 +140,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WCAG Color Contrast Checker &amp; Palette Generator | TabKit" />
+  <meta name="twitter:title" content="WCAG Color Contrast Checker &amp; Shade Generator | TabKit" />
   <meta name="twitter:description" content="Calculate WCAG 2.1 contrast ratios and preview accessible text and UI colors locally in your browser." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
@@ -154,7 +154,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Color Contrast Checker & Palette Studio</h1>
-        <p class="sub">Calculate WCAG 2.1 compliance ratios for foreground and background colors in real time. Features live typography previews, AA/AAA rating badges, and color harmony generators.</p>
+        <p class="sub">Calculate WCAG 2.1 compliance ratios for foreground and background colors in real time. It shows a live text preview, AA and AAA results, and lighter and darker shades of the background.</p>
       </div>
     </div>
 
@@ -312,9 +312,9 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Audit WCAG Contrast & Preview UI Themes</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Pick Foreground & Background Hex Colors:</strong> Enter hex values or use the color pickers to set your text/accent color against Dark, Light, Indigo, or Emerald surfaces.</li>
+          <li><strong class="text-workspace-text">Pick Foreground & Background Hex Colors:</strong> Enter hex values or use the color pickers for the text and the background, or start from a preset such as Dark / White or Indigo / White.</li>
           <li><strong class="text-workspace-text">Check AA and AAA Compliance Badges:</strong> Read the calculated luminance ratio (e.g., 4.5:1 or 7.0:1) to verify pass/fail status for normal body text and large headings.</li>
-          <li><strong class="text-workspace-text">Inspect Shade Ramp & Export Tokens:</strong> Use the generated tonal scale and live UI preview cards to pick accessible hover and border variants.</li>
+          <li><strong class="text-workspace-text">Look at the Shades:</strong> The page shows six lighter and darker shades of the background. Their contrast is not checked, so test a shade here before you use it.</li>
         </ol>
       </div>
 
@@ -341,96 +341,57 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my brand colors or custom palettes uploaded to any server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All relative luminance equations, hex conversions, and harmonious shade generations are executed strictly client-side inside your browser memory.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. The contrast, the hex values and the shades are all worked out in your browser.</p>
           </div>
         </div>
       </div>
     
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">WCAG 2.2 AA & AAA Enterprise Accessibility Auditing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Digital product teams and accessibility compliance officers verify contrast ratios between text foregrounds and background surfaces. Adhering to WCAG 2.2 Level AA (minimum 4.5:1 for regular text, 3:1 for large text) and Level AAA (7:1) is legally mandated for enterprise, government, and educational web platforms.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Checking text before a release</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Test your text colors before a page goes online. Level AA asks for 4.5:1 for normal text and 3:1 for large text. Level AAA asks for 7:1 and 4.5:1. Many public websites must meet AA by law, so find out what applies to yours.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Design System Semantic Token Ramp Generation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Design engineers construct accessible color ramps (canvas -> surface -> elevated -> border -> accent) across light and dark modes. Generating harmonious, contrast-verified shades prevents legibility issues in complex dashboards and data tables.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Choosing a text color for a design</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Try your text color on each background you use, such as the page, a card and a button, and write down the pairs that pass. The page checks one pair at a time. It also shows six shades of the background, but it does not build a full palette.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">State-Dependent Interaction Contrast Verification</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Interactive UI components require adequate contrast across all seven states: default, hover, focus-visible, active, disabled, loading, and error. Auditing keyboard focus indicators ensures compliance with WCAG 2.4.13 Focus Appearance requirements.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Buttons, borders and focus rings</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Check the colors a button has when it is hovered, focused or pressed, one by one. Borders, icons and focus rings need at least 3:1 against the color next to them.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Contrast Standard</td>
-                  <td class="p-3 text-workspace-accent font-medium">WCAG 2.1 & 2.2 Relative Luminance Formula</td>
-                  <td class="p-3">Simple RGB Euclidean distance approximation</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Color Space Precision</td>
-                  <td class="p-3 text-workspace-accent font-medium">Perceptually uniform OKLCH, CIELAB, and sRGB color models</td>
-                  <td class="p-3">Basic 8-bit RGB without color space calibration</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Compliance Evaluation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Automated Pass/Fail badges for Normal, Large, and UI components</td>
-                  <td class="p-3">Displays raw ratio without compliance guidance</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary brand palettes remain strictly local in browser RAM</td>
-                  <td class="p-3">Transmitted to cloud server with potential logging</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Interactive Harmony</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant palette generation with complementary and split-complementary shades</td>
-                  <td class="p-3">Single-pair contrast check only</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the contrast checker does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Enter a text color and a background color, and read the contrast ratio with a pass or fail for each level.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Type a hex code or use the color picker.</li>
+            <li>Swap Colors turns the pair around.</li>
+            <li>Transparent colors are not supported. Enter the color you see on the screen.</li>
+            <li>It does not scan a website or read a design file.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The APCA vs WCAG 2 Polarity Discrepancy</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">WCAG 2 calculates relative luminance symmetrically, giving identical scores whether dark text sits on light backgrounds or white text on dark surfaces. The Advanced Perceptual Contrast Algorithm (APCA) models human ocular biology, recognizing that dark backgrounds cause halation and require different contrast thresholds for equal readability.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">WCAG 2 treats light and dark the same</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The WCAG 2 formula gives the same ratio for dark text on white and white text on dark, but people do not read both equally well. A newer method called APCA takes this into account. This page uses the WCAG 2 formula only.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Gradient Background Contrast Ambiguities</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Testing text contrast against multi-color CSS gradients requires evaluating the contrast ratio at the lowest contrast coordinate along the text path rather than testing against an average color. Failing to test the worst-case background coordinate leads to hidden readability drop-offs.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Text on gradients and photos</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">This page compares two flat colors. For text on a gradient or a photo, test the spot where the text and the background are most alike.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Subpixel Antialiasing and Thin Typography Weights</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Subpixel Antialiasing and Thin Typography Weights</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Mathematical contrast formulas assume solid rasterized shapes. When thin typography (font-weight 300 or lighter) is rendered, subpixel antialiasing blends edge pixels with the background, effectively reducing real-world contrast. Always pair lighter font weights with higher contrast ratios.</p>
             </div>
           </div>

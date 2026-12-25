@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -79,8 +79,8 @@
           {
             "@type": "HowToStep",
             "position": 1,
-            "name": "Enter Page Title, Meta Description & URL",
-            "text": "Type your draft &lt;title&gt;, meta description, slug path, and og:image asset URL into the metadata editor."
+            "name": "Enter the Title and Description",
+            "text": "Type the title and the description you plan to use."
           },
           {
             "@type": "HowToStep",
@@ -91,7 +91,7 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Trim Truncated Copy & Export Meta Tags",
+            "name": "Shorten Long Text",
             "text": "Refine wording inside safe character/pixel budgets so primary keywords and CTAs remain visible without ellipses."
           }
         ]
@@ -113,7 +113,7 @@
             "name": "Why doesn't social media update my card preview after publishing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Social networks aggressively cache metadata for shared URLs. When updating tags, use official platform debuggers (such as Twitter Card Validator or Facebook Sharing Debugger) to force a cache refresh."
+              "text": "Social networks aggressively cache metadata for shared URLs. After a change, use the Facebook Sharing Debugger or the LinkedIn Post Inspector to make them read the page again."
             }
           },
           {
@@ -121,7 +121,7 @@
             "name": "Does this previewer scrape my site through a backend proxy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. You can test your meta tag values manually or paste HTML snippets directly. Everything renders client-side in your current browser tab without outbound scraping servers."
+              "text": "No. You type the title and description yourself. The page does not open your website."
             }
           }
         ]
@@ -167,7 +167,7 @@
           When links are shared on social media platforms like X (Twitter), Facebook, LinkedIn, Slack, and Discord, web crawlers scan the page's HTML head for <strong>Open Graph</strong> (<code class="text-workspace-accent font-mono font-semibold">og:title</code>, <code class="text-workspace-accent font-mono font-semibold">og:image</code>, <code class="text-workspace-accent font-mono font-semibold">og:description</code>) and <strong>Twitter Card</strong> meta tags. If tags are missing, misconfigured, or improperly sized, links appear as plain text or broken cards, drastically reducing click-through rates.
         </p>
         <p class="mt-3">
-          This previewer provides instant visual simulation of how your website preview will look across major search and social feeds. Test title lengths to prevent truncation (under 60 characters), verify description readability (under 160 characters), and preview image aspect ratios (1200x630px recommended) before deploying changes to production.
+          This page shows a simple view of your title and description on Google and on X. Keep the title under about 60 characters and the description under about 160. Pictures are not shown.
         </p>
       </div>
 
@@ -175,9 +175,9 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Preview Google SERP & Social OpenGraph Cards</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Enter Page Title, Meta Description & URL:</strong> Type your draft &lt;title&gt;, meta description, slug path, and og:image asset URL into the metadata editor.</li>
+          <li><strong class="text-workspace-text">Enter the Title and Description:</strong> Type the title and the description you plan to use.</li>
           <li><strong class="text-workspace-text">Toggle Between Google SERP & X/Twitter Cards:</strong> Compare how copy truncates on Google Search results versus social share cards before shipping HTML changes.</li>
-          <li><strong class="text-workspace-text">Trim Truncated Copy & Export Meta Tags:</strong> Refine wording inside safe character/pixel budgets so primary keywords and CTAs remain visible without ellipses.</li>
+          <li><strong class="text-workspace-text">Shorten Long Text:</strong> Refine wording inside safe character/pixel budgets so primary keywords and CTAs remain visible without ellipses.</li>
         </ol>
       </div>
 
@@ -200,101 +200,63 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Why doesn't social media update my card preview after publishing?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Social networks aggressively cache metadata for shared URLs. When updating tags, use official platform debuggers (such as Twitter Card Validator or Facebook Sharing Debugger) to force a cache refresh.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Social networks aggressively cache metadata for shared URLs. After a change, use the Facebook Sharing Debugger or the LinkedIn Post Inspector to make them read the page again.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this previewer scrape my site through a backend proxy?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. You can test your meta tag values manually or paste HTML snippets directly. Everything renders client-side in your current browser tab without outbound scraping servers.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. You type the title and description yourself. The page does not open your website.</p>
           </div>
         </div>
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Omnichannel Social Media Card Validation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Digital marketing teams and growth engineers simulate exactly how web pages, blog posts, and landing pages render when shared across Twitter/X (summary_large_image), Facebook Open Graph, LinkedIn, Discord, and Slack, ensuring branded presentation across all platforms.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Before you publish a page</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Type the title and description to see how they could look on Google and on X. Facebook, LinkedIn, Slack and other sites are not shown.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Click-Through Rate (CTR) Headline & Metadata Tuning</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Content creators test title character limits (under 60 characters) and description lengths (under 155 characters) against real-time platform simulation cards to ensure marketing copy is not truncated with awkward ellipses (...).</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Writing a title that fits</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The counters warn you when a title is longer than 60 characters or a description is longer than 160. Google measures width, not letters, and sometimes writes its own text, so treat this as a guide.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Social Crawling & Meta Tag Diagnostic Audits</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">SEO specialists audit pages to verify required meta tags—such as og:image, og:image:width, og:image:height, twitter:card, and canonical URLs—are populated with absolute HTTPS links before launching public marketing campaigns.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Finding missing tags</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">This page does not read your website, so it cannot tell you which tags are missing. Use View source in your browser, or the Facebook Sharing Debugger for a page that is already online.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Simulated Platforms</td>
-                  <td class="p-3 text-workspace-accent font-medium">Twitter / X, Facebook Open Graph, LinkedIn, Discord, Slack</td>
-                  <td class="p-3">Single platform generic card preview</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Aspect Ratio Check</td>
-                  <td class="p-3 text-workspace-accent font-medium">Validates 1.91:1 (1200x630px) recommended social dimensions</td>
-                  <td class="p-3">No aspect ratio validation</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Real-Time Emulation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant live preview updating on every keystroke</td>
-                  <td class="p-3">Requires manual page refresh or server fetch</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Unreleased product announcements stay 100% in local memory</td>
-                  <td class="p-3">Requires public URL crawled by third-party debuggers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Tag Generator</td>
-                  <td class="p-3 text-workspace-accent font-medium">Outputs copy-pasteable HTML &lt;meta&gt; tags ready for deployment</td>
-                  <td class="p-3">Preview only without tag generation</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the previewer does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Type a title and a description, and switch between the Google view and the X view.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>The views are imitations. Google and X change their look from time to time.</li>
+            <li>No picture is shown, and you cannot upload one. Check it with the Facebook Sharing Debugger.</li>
+            <li>It does not write the HTML tags for you.</li>
+            <li>A title in capital letters takes more room on Google, so it can be cut even below 60 characters.</li>
+            <li>Google can show another title or text than the one you wrote, often taken from the page itself.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Persistent Social Platform Crawler Caching</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Platforms like Facebook, LinkedIn, and Twitter aggressively cache scraped Open Graph metadata for days. Deploying updated meta tags to your server will not update existing social cards until forced via platform-specific tools like the Facebook Sharing Debugger or Twitter Card Validator.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Old previews stay for days</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Facebook, LinkedIn and X keep a copy of your title and picture. After a change, ask them to read the page again with the Facebook Sharing Debugger or the LinkedIn Post Inspector.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Social Image File Size Exceeding Platform Limits</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Social Image File Size Exceeding Platform Limits</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Facebook and Twitter automatically ignore og:image declarations if the linked image file exceeds 5MB or 8MB, falling back to a plain text link card without imagery. Keep social preview cards under 1MB for reliable worldwide delivery.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Relative URL Paths Breaking Social Crawlers</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Relative URL Paths Breaking Social Crawlers</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Social scrapers do not execute client-side JavaScript and cannot resolve relative image paths (e.g. content="/og-image.png"). All Open Graph image, URL, and audio tags strictly require absolute HTTPS URLs (e.g. content="https://example.com/og-image.png").</p>
             </div>
           </div>

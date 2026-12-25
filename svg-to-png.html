@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>SVG to PNG &amp; WebP Converter | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert vector SVG files and raw code into high-resolution PNG or WebP raster images locally. Scale up to 5x with transparent background support. 100% private." />
+  <meta name="description" content="Convert an SVG file or SVG code to PNG or WebP in your browser. Up to 4x size or a width you choose, with a transparent background. Nothing is uploaded." />
   <meta name="keywords" content="svg to png converter, svg to webp, vector to raster, client side svg converter, high res svg export" />
   <link rel="canonical" href="https://tabkit.tools/svg-to-png" />
 
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert vector SVG files and raw code into high-resolution PNG or WebP raster images locally. Scale up to 5x with transparent background support. 100% private."
+        "description": "Convert an SVG file or SVG code to PNG or WebP in your browser. Up to 4x size or a width you choose, with a transparent background. Nothing is uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -105,7 +105,7 @@
             "name": "Are my vector graphics uploaded to any external server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Everything happens client-side directly within your browser's V8 engine. Your SVGs never leave your device, ensuring maximum privacy for proprietary company logos and UI assets."
+              "text": "No. Everything happens client-side directly within your browser's V8 engine. Your SVGs are not uploaded."
             }
           },
           {
@@ -113,7 +113,7 @@
             "name": "Can I copy the converted image directly to my clipboard?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! Simply click \"Copy to Clipboard\", and TabKit uses the modern Asynchronous Clipboard API to write a native PNG blob ready to paste into Figma, Photoshop, Slack, or Google Docs."
+              "text": "Yes! Simply click \"Copy Image\", and TabKit uses the modern Asynchronous Clipboard API to write a native PNG blob ready to paste into Figma, Photoshop, Slack, or Google Docs."
             }
           }
         ]
@@ -124,7 +124,7 @@
 
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -189,7 +189,7 @@
         <p>Many email clients, PowerPoint versions, and legacy CMS uploaders block .svg uploads for XSS safety, requiring high-resolution PNG exports.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Watch Missing Embedded Fonts:</strong> If your SVG relies on custom @font-face Google Fonts not installed locally, outline text to <path> in Figma/Illustrator first so fallback Arial does not break layout.</li>
-          <li><strong class="text-workspace-text">Retina 2x/4x Crispness:</strong> Exporting a 256px logo at 4x (1024px) guarantees razor-sharp scaling on 4K displays and print collateral with zero JPEG fuzz.</li>
+          <li><strong class="text-workspace-text">Retina 2x/4x Crispness:</strong> Exporting a 256px logo at 4x gives a 1024px picture, which looks sharp on most screens.</li>
           <li><strong class="text-workspace-text">Transparent Alpha Channel:</strong> PNG output keeps empty canvas areas completely transparent for clean placement on dark or colored slides.</li>
           <li><strong class="text-workspace-text">High-DPI Canvas Scaling:</strong> By rendering SVGs at 2x or 4x pixel density, icons and charts remain razor-sharp on Retina displays and large 4K monitors without visual pixelation or blurry edges.</li>
         </ul>
@@ -200,101 +200,64 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my vector graphics uploaded to any external server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Everything happens client-side directly within your browser's V8 engine. Your SVGs never leave your device, ensuring maximum privacy for proprietary company logos and UI assets.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. Everything happens client-side directly within your browser's V8 engine. Your SVGs are not uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the converted image directly to my clipboard?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes! Simply click "Copy to Clipboard", and TabKit uses the modern Asynchronous Clipboard API to write a native PNG blob ready to paste into Figma, Photoshop, Slack, or Google Docs.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes! Simply click "Copy Image", and TabKit uses the modern Asynchronous Clipboard API to write a native PNG blob ready to paste into Figma, Photoshop, Slack, or Google Docs.</p>
           </div>
         </div>
       </div>
     
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">High-Resolution Vector to Raster Asset Rasterization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Designers and software developers convert scalable vector graphics into crisp, lossless PNGs at custom scale multipliers (1x, 2x, 4x, 8x) for marketing slide decks, print collateral, and social media banners where vector formats are unsupported.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Pictures for slides and posts</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Turn a logo or chart into a PNG or WebP picture for a slide or a post. Choose 1x to 4x, or type the width you need, up to 8,192 pixels.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Legacy Software & Email Client Compatibility</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Enterprise email campaigns and legacy desktop software platforms frequently fail to render SVG vector graphics. Converting vector artwork to transparent PNGs ensures universal rendering across all desktop and mobile email clients.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Email and older programs</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Gmail, Outlook and many older programs do not show SVG pictures. A PNG with a transparent background works in almost all of them.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Retina Display & Mobile High-DPI App Icon Export</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Mobile application developers generate @2x and @3x raster icon assets from a single master SVG file, ensuring razor-sharp visual fidelity on high-density smartphone screens without manual recreation.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Icons for phone screens</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Phone apps often need the same icon in several sizes. Export it at 1x, 2x and 3x, one after the other, from the same SVG file.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Rasterization Pipeline</td>
-                  <td class="p-3 text-workspace-accent font-medium">Hardware-accelerated HTML5 Canvas 2D with custom scaling</td>
-                  <td class="p-3">Server-side headless browser or ImageMagick</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Alpha Channel Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Full preservation of 32-bit transparent backgrounds</td>
-                  <td class="p-3">Fills transparent backgrounds with solid black/white</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Scale Factors</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable multipliers (1x, 2x, 4x, 8x) up to 8192px resolution</td>
-                  <td class="p-3">Fixed 1x resolution export only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary vector marks remain 100% in local browser memory</td>
-                  <td class="p-3">Transmitted to cloud conversion server</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Latency</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant client-side canvas rasterization (< 50ms)</td>
-                  <td class="p-3">150ms - 600ms network round-trip</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the SVG converter does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open an SVG file or paste its code, choose the size and background, and save or copy the picture.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It converts one file at a time. Several files together are not supported.</li>
+            <li>The background can be transparent, white, dark slate or black.</li>
+            <li>A moving SVG is saved as one still picture.</li>
+            <li>It does not turn a PNG back into an SVG.</li>
+            <li>WebP files are usually smaller than PNG files, but some older programs cannot open them.</li>
+            <li>Shapes and text stay sharp at every size. A photo placed inside an SVG does not get sharper when you make it larger.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Missing Root Dimensions Causing 300x150px Default Cropping</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In HTML5 Canvas specification, drawing an SVG that lacks explicit width, height, or viewBox attributes causes browser rasterization engines to default to an arbitrary 300x150 pixel viewport, clipping artwork or rendering tiny blurry images. TabKit ensures dimensions are parsed before drawing.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">SVG files without a size</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If the file has no width and height, the size is taken from the viewBox. If that is missing too, the picture becomes 300 × 300 pixels. Type a width if the result is too small.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Unloaded External Web Fonts Rendering as Fallback Glyphs</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When an SVG contains text elements utilizing external web fonts (such as Google Fonts loaded via @import), drawing the SVG to a canvas before the font has fully loaded causes the canvas to render system fallback fonts (Arial or Times). Ensure fonts are preloaded.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Fonts that change</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">An SVG that uses a web font, such as one from Google Fonts, shows another font in the picture, because files from other websites are not loaded. Turn the text into shapes (outlines) in Figma or Illustrator first.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Browser Canvas Maximum Dimension Memory Limits</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Web browsers enforce strict limits on HTML5 canvas memory allocations (e.g. iOS Safari limits canvas dimensions to 16,384 x 16,384 pixels or total pixel memory limits). Attempting to export at 16x scale on a large vector will throw an out-of-memory exception.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Very large pictures</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Browsers limit the size of a picture they can draw, and phones have a lower limit than computers. If the export fails or comes out empty, use a smaller scale or width.</p>
             </div>
           </div>
         </div>

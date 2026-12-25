@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Convert CSV to Excel (.xlsx) Free — No Upload | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Convert CSV and TSV files or raw text to formatted Excel (.xlsx) spreadsheets in your browser. 100% free, instant, private, zero server uploads." />
+  <meta name="description" content="Convert a CSV or TSV file, or pasted text, to an Excel (.xlsx) file in your browser. Leading zeros are kept. Free, and nothing is uploaded." />
   <link rel="canonical" href="https://tabkit.tools/csv-to-excel" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Convert CSV to Excel (.xlsx) Free — No Upload | TabKit" />
-  <meta property="og:description" content="Convert CSV and TSV files or raw text to formatted Excel (.xlsx) spreadsheets in your browser. 100% free, instant, private, zero server uploads." />
+  <meta property="og:description" content="Convert a CSV or TSV file, or pasted text, to an Excel (.xlsx) file in your browser. Leading zeros are kept. Free, and nothing is uploaded." />
   <meta property="og:url" content="https://tabkit.tools/csv-to-excel" />
   <meta property="og:type" content="website" />
   <script>
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Convert CSV to Excel (.xlsx) Free — No Upload | TabKit" />
-  <meta name="twitter:description" content="Convert CSV and TSV files or raw text to formatted Excel (.xlsx) spreadsheets in your browser. 100% free, instant, private, zero server uploads." />
+  <meta name="twitter:description" content="Convert a CSV or TSV file, or pasted text, to an Excel (.xlsx) file in your browser. Leading zeros are kept. Free, and nothing is uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
   <script type="application/ld+json">
   {
@@ -57,7 +57,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert CSV and TSV files or raw text to formatted Excel (.xlsx) spreadsheets in your browser. 100% free, instant, private, zero server uploads."
+        "description": "Convert a CSV or TSV file, or pasted text, to an Excel (.xlsx) file in your browser. Leading zeros are kept. Free, and nothing is uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -117,7 +117,7 @@
             "name": "Why should I convert CSV to XLSX instead of opening CSV directly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Converting to genuine XLSX preserves exact string data types, prevents Excel from automatically dropping leading zeroes from postal codes or account numbers, and ensures seamless compatibility across Microsoft Excel, Google Sheets, and Apple Numbers."
+              "text": "An .xlsx file says which cells are text, so the zeros at the start of postal codes and account numbers are kept. It also opens in Google Sheets and Apple Numbers."
             }
           },
           {
@@ -125,7 +125,7 @@
             "name": "Is my spreadsheet uploaded to any server or third party?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All file reading, string parsing, and binary workbook packaging occur entirely in your local browser window. TabKit has no backend server, so nothing is uploaded."
+              "text": "No. All file reading, string parsing, and binary workbook packaging occur entirely in your local browser window. Your file is not uploaded."
             }
           },
           {
@@ -195,11 +195,11 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Why should I convert CSV to XLSX instead of opening CSV directly?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Converting to genuine XLSX preserves exact string data types, prevents Excel from automatically dropping leading zeroes from postal codes or account numbers, and ensures seamless compatibility across Microsoft Excel, Google Sheets, and Apple Numbers.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">An .xlsx file says which cells are text, so the zeros at the start of postal codes and account numbers are kept. It also opens in Google Sheets and Apple Numbers.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my spreadsheet uploaded to any server or third party?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All file reading, string parsing, and binary workbook packaging occur entirely in your local browser window. TabKit has no backend server, so nothing is uploaded.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All file reading, string parsing, and binary workbook packaging occur entirely in your local browser window. Your file is not uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool support international CSV delimiters like semicolons?</h3>
@@ -209,91 +209,51 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Executive & Stakeholder Reporting Presentation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Data engineers and business analysts convert raw database CSV exports and log extracts into formatted Microsoft Excel (.xlsx) workbooks for non-technical leadership and external clients who expect professional spreadsheet presentation.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Sending a data export to someone</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A CSV export can open badly on another computer. An .xlsx file opens with its columns already split. The sheet is plain: colors, bold headers and column widths are not set.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Preventing Auto-Formatting Truncation of Leading Zeros</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Preventing Auto-Formatting Truncation of Leading Zeros</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Opening CSV files directly in desktop Microsoft Excel causes Excel to automatically format numeric-looking text columns as numbers, destroying leading zeros in postal codes, employee IDs, and bank routing numbers. Pre-converting to native .xlsx with explicit text cell types preserves leading zeros.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Consolidating Multiple CSV Files into Multi-Sheet Workbooks</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Operations teams combine disparate daily or regional CSV exports into a single organized multi-tab Excel workbook for centralized record-keeping and streamlined file sharing.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">One file at a time</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Each run makes one workbook with one sheet. To put several CSV files in one workbook, convert them one by one, then move the sheets together in Excel.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Standard</td>
-                  <td class="p-3 text-workspace-accent font-medium">Native OOXML Microsoft Excel (.xlsx) Workbook</td>
-                  <td class="p-3">Basic text file with .xlsx file extension (invalid)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Encoding Handling</td>
-                  <td class="p-3 text-workspace-accent font-medium">Injects UTF-8 Byte Order Mark (BOM) preventing Mojibake</td>
-                  <td class="p-3">Accented characters corrupted in Excel</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Type Integrity</td>
-                  <td class="p-3 text-workspace-accent font-medium">Preserves leading zeros in IDs, phone numbers, and codes</td>
-                  <td class="p-3">Desktop Excel strips leading zeros automatically</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sensitive financial exports never touch third-party servers</td>
-                  <td class="p-3">Uploaded across public network to cloud converters</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 250ms instant client-side binary compilation</td>
-                  <td class="p-3">Dependent on server queue and network bandwidth</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the CSV to Excel tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one .csv, .tsv or .txt file, or paste the text, and download an .xlsx file.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Numbers with a zero at the start, and numbers with 16 digits or more, are saved as text.</li>
+            <li>Formulas are not created. A cell that starts with = is saved as text.</li>
+            <li>Charts, colors and filters are not added.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Notorious Excel Leading Zero Truncation Defect</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The Notorious Excel Leading Zero Truncation Defect</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When double-clicking a CSV file to open it in Microsoft Excel, Excel uses its default text import engine, automatically converting strings like "01234" to the number 1234. Converting the CSV into an authentic .xlsx file with explicit string cell formatting prevents this irreversible data loss.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Mojibake and UTF-8 Accented Character Scrambling</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">When Excel opens a standard UTF-8 CSV on Windows without a Byte Order Mark (BOM), it defaults to the legacy Windows-1252 code page. Accented characters like "é" or "ñ" appear as scrambled glyphs ("Ã©"). TabKit injects the necessary UTF-8 BOM byte sequence.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Strange signs instead of accents</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">When Excel opens a CSV file directly, it can guess the wrong character set and show "Ã©" instead of "é". An .xlsx file stores its text as Unicode, so this does not happen. Save your CSV as UTF-8 before you open it here.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Scientific Notation Conversion on Long Numeric Identifiers</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Scientific Notation Conversion on Long Numeric Identifiers</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Excel automatically displays numeric strings longer than 11 digits (such as credit card numbers or FedEx tracking IDs) in scientific notation (e.g. 1.23457E+15). Saving the file permanently truncates the trailing digits to zeros unless preserved as text.</p>
             </div>
           </div>

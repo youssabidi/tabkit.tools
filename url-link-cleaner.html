@@ -82,12 +82,12 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Paste One or More Cluttered URLs",
-            "text": "Drop marketing links stuffed with ?utm_source=, fbclid=, gclid=, mc_cid=, or referral query tokens (one URL per line)."
+            "text": "Paste links with ?utm_source=, fbclid=, gclid= or mc_cid=, or a whole text that contains them."
           },
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Click Sanitize URLs",
+            "name": "Click Sanitize & Extract",
             "text": "Automatically strip known analytics and ad-attribution parameters while leaving required destination IDs (?v=, ?id=, ?page=) intact."
           },
           {
@@ -115,7 +115,7 @@
             "name": "Will stripping parameters break the target website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Essential query parameters required for page functionality are preserved, while only non-essential advertising and analytics trackers are safely deleted."
+              "text": "Rarely. Only known tracking tags are removed, and everything else in the link is kept. Open the clean link once to check it before you share it."
             }
           },
           {
@@ -155,7 +155,7 @@
     <div class="stripes">
       <div class="in">
         <h1>URL Tracking Link Cleaner</h1>
-        <p class="sub">Paste a messy block of text or a giant tracking link. We will extract the URLs and strip out all the marketing spy tags instantly.</p>
+        <p class="sub">Paste a messy block of text or a giant tracking link. We will extract the URLs and strip out the known tracking tags.</p>
       </div>
     </div>
 
@@ -196,15 +196,15 @@
           When copying links from social media platforms, newsletters, and search engines, URLs are routinely cluttered with tracking parameters (such as UTM campaign tags, Facebook Click IDs, and Google Click IDs). These query strings monitor user browsing habits and inflate link lengths.
         </p>
         <p class="mt-3">
-          TabKit URL Cleaner strips tracking parameters and marketing telemetry in local browser memory. Paste any text or list of links, and the tool automatically extracts valid URLs, strips over 30 common tracking keys, removes duplicate links, and produces clean, canonical URLs with zero server logging.
+          TabKit URL Cleaner strips tracking parameters and marketing telemetry in local browser memory. Paste any text or list of links, and the tool automatically extracts valid URLs, strips over 30 common tracking keys, removes duplicate links, and shows the clean links. Nothing is uploaded.
         </p>
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Strip Tracking Parameters from Shared URLs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Paste One or More Cluttered URLs:</strong> Drop marketing links stuffed with ?utm_source=, fbclid=, gclid=, mc_cid=, or referral query tokens (one URL per line).</li>
-          <li><strong class="text-workspace-text">Click Sanitize URLs:</strong> Automatically strip known analytics and ad-attribution parameters while leaving required destination IDs (?v=, ?id=, ?page=) intact.</li>
+          <li><strong class="text-workspace-text">Paste One or More Cluttered URLs:</strong> Paste links with ?utm_source=, fbclid=, gclid= or mc_cid=, or a whole text that contains them.</li>
+          <li><strong class="text-workspace-text">Click Sanitize &amp; Extract:</strong> Automatically strip known analytics and ad-attribution parameters while leaving required destination IDs (?v=, ?id=, ?page=) intact.</li>
           <li><strong class="text-workspace-text">Copy Clean Links or Open Directly:</strong> Verify sanitized destinations look crisp and click Copy to share clean, readable links.</li>
         </ol>
       </div>
@@ -213,7 +213,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Preserving Functional Query Params While Cleaning Trackers</h2>
         <p>Blindly deleting everything after the "?" breaks YouTube video IDs, search queries, and pagination—accurate cleaning targets only known tracking keys.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Common Attribution Bloat Removed:</strong> Strips Google Analytics tags (utm_source/medium/campaign/term/content), Meta click IDs (fbclid), Google Ads (gclid), and Amazon ref tags.</li>
+          <li><strong class="text-workspace-text">Common Attribution Bloat Removed:</strong> Strips Google Analytics tags (utm_source/medium/campaign/term/content), Meta click IDs (fbclid), and Google Ads (gclid). The ref tag on Amazon links is kept.</li>
           <li><strong class="text-workspace-text">Essential Functional Keys Kept:</strong> Retains core route state such as YouTube watch?v=..., search ?q=..., and product variant parameters so cleaned links land on the exact intended resource.</li>
           <li><strong class="text-workspace-text">Cleaner Markdown & Chat Previews:</strong> Short sanitized links keep Slack, Discord, and README citations readable instead of wrapping across 5 lines of encoded tracking tokens.</li>
         </ul>
@@ -228,7 +228,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will stripping parameters break the target website?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Essential query parameters required for page functionality are preserved, while only non-essential advertising and analytics trackers are safely deleted.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Rarely. Only known tracking tags are removed, and everything else in the link is kept. Open the clean link once to check it before you share it.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my links logged or monitored?</h3>
@@ -237,92 +237,53 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Privacy-Conscious Internal Link Distribution</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Privacy-Conscious Internal Link Distribution</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When sharing links across corporate Slack channels, Discord communities, or customer support tickets, raw copied URLs frequently contain personal click identifiers (fbclid, gclid, msclkid) that associate the link with the sharer's private account profile. Sanitizing URLs strips intrusive marketing telemetry while maintaining direct access to destination content.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">SEO Canonicalization & Clean Sitemap Audits</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Digital marketing and SEO teams must ensure inbound links, sitemaps, and internal navigation structures use clean canonical URLs. Eliminating redundant tracking query strings prevents search engine crawlers from indexing duplicate URL variations, consolidating domain authority and preserving crawl budget.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Links on your own website</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Links copied from a newsletter often carry utm tags. Clean them before you put them on your site or in a sitemap, so the same page does not appear under several addresses.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Affiliate Marketing & Tracking Transparency</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">E-commerce analysts and affiliate managers frequently inspect affiliate links to determine whether affiliate codes, referral parameters, or sub-IDs have been injected by browser extensions or adware. TabKit reveals the stripped parameters so analysts can audit the precise tracking mechanisms employed.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Seeing what was removed</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Only the clean link is shown. The page does not list the tags it took out, so compare the link with the original if you want to know. Affiliate codes such as tag= or ref= are kept.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Filtering Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Browser URL & URLSearchParams DOM APIs</td>
-                  <td class="p-3">Cloud-based link shortener / redirect service</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Network Requests</td>
-                  <td class="p-3 text-workspace-accent font-medium">Your links are never sent anywhere</td>
-                  <td class="p-3">Sends request to remote redirect service</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Parameter Blacklist</td>
-                  <td class="p-3 text-workspace-accent font-medium">50+ tracking tokens (UTM, Facebook, Google, Mailchimp)</td>
-                  <td class="p-3">Dependent on service database</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Destination Integrity</td>
-                  <td class="p-3 text-workspace-accent font-medium">Path and functional routing parameters preserved</td>
-                  <td class="p-3">Risk of broken redirect chains or 404 links</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 1ms local regex and query token parsing</td>
-                  <td class="p-3">100ms - 400ms server ping and redirect</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the link cleaner does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste links, or a text with links in it, and get a list of clean links.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Links must start with http:// or https://.</li>
+            <li>Short links such as bit.ly are not opened, so the real address stays hidden.</li>
+            <li>A comma or quote mark ends a link, so a link that contains one is cut short.</li>
+            <li>The clean link is not tested. Open it to see if it works.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Stripping Required Functional Parameters</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Required Functional Parameters</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Not all query parameters are marketing trackers. For example, YouTube videos require the "v" parameter (?v=dQw4w9WgXcQ), and e-commerce stores require product IDs (?id=1024). Naively stripping all query strings breaks application navigation. TabKit removes every utm_*, pk_* and mtm_* tag plus about 50 known click IDs and campaign keys (Google, Meta, Microsoft, TikTok, X, LinkedIn, HubSpot, Mailchimp and others) while safely preserving functional routing query parameters.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Nested URLs & Redirect Wrappers</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Many corporate email scanners (such as Proofpoint or Outlook SafeLinks) wrap destination URLs inside a redirect wrapper parameter (e.g. https://safelinks.protection.outlook.com/?url=https%3A%2F%2Ftarget.com). To clean these links, the embedded URL must be fully extracted and percent-decoded before stripping secondary tracking parameters.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Links inside other links</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Email filters such as Outlook Safe Links hide the real address inside a longer one. The page does not unpack these. Open the link, then copy the address from your browser.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Fragment Tracking (#utm_campaign=...) Patterns</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Some single-page applications and modern marketing engines append tracking parameters after the hash symbol (#) instead of the query string (?) to avoid server-side caching invalidation. TabKit evaluates both the URL search query and the URL hash fragment to eliminate all tracking footprints.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Tags after the # sign</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Some sites put tracking tags after the # sign. The page cleans only the part after the question mark, so remove the rest by hand.</p>
             </div>
           </div>
         </div>

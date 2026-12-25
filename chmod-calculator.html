@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -239,92 +239,52 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Linux Server Hardening & Least Privilege Access</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Linux Server Hardening & Least Privilege Access</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps and systems engineers routinely audit file permissions on production web servers running Nginx, Apache, or Node.js. Setting precise numeric modes—such as 640 on configuration files, 750 on web directories, and 600 on SSH private keys (~/.ssh/id_rsa)—enforces the principle of least privilege, preventing unauthorized read access across unprivileged service accounts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Rootless Docker Container & Kubernetes Deployment</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Security benchmarks require container workloads to execute as non-root users (UID 1000). When crafting Dockerfiles or Kubernetes SecurityContexts, developers must configure appropriate ownership and sticky bits so non-root worker processes can write to runtime directories (/tmp or /app/cache) without granting dangerous root escalation permissions.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Files inside containers</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">When a container runs as a normal user instead of root, that user must be able to read the app folder. Work out the mode here, such as 750 for folders and 640 for files, then put the chmod line in your Dockerfile.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Resolving Web Server HTTP 403 Forbidden Errors</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Resolving Web Server HTTP 403 Forbidden Errors</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In POSIX file systems, web servers require the execute bit (x) on every parent directory in a path to traverse into child folders. A common cause of persistent 403 Forbidden errors is assigning 644 permissions to directories instead of 755. This calculator allows administrators to quickly construct correct directory masks.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Permission Calculation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-Side Octal & Symbolic Bitwise Engine</td>
-                  <td class="p-3">Manual calculation or external man page lookups</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Special Bits Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive toggles for SUID (4), SGID (2), Sticky (1)</td>
-                  <td class="p-3">Frequently omitted in basic calculators</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Command Generation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant copy-ready chmod [octal] and chmod [symbolic]</td>
-                  <td class="p-3">Static text without dynamic flags</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Privacy</td>
-                  <td class="p-3 text-workspace-accent font-medium">Runs in local memory; your input is never sent</td>
-                  <td class="p-3">Subject to remote server request logging</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Offline Availability</td>
-                  <td class="p-3 text-workspace-accent font-medium">Works offline once you have used it</td>
-                  <td class="p-3">Requires active internet connection</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the chmod calculator does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Tick the boxes for owner, group and others, or pick a ready-made mode. The number, the letters and the command change together.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It gives you a command to copy. It does not touch your files.</li>
+            <li>The command is for Linux and macOS. Windows uses a different system of permissions.</li>
+            <li>To change the owner of a file, use chown, which this page does not cover.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Critical Difference Between File and Directory Execute Bits</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The Critical Difference Between File and Directory Execute Bits</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">On executable scripts or binaries, the execute bit (x) allows the kernel to invoke the file. However, on a directory, the execute bit controls traversal permissions (the ability to cd into the directory or access file inodes within it). Setting a directory to 644 removes traversal permissions, rendering all contained files inaccessible to non-owners even if the files themselves are 644.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Catastrophic Security Risks of chmod 777</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The Catastrophic Security Risks of chmod 777</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Granting 777 (read, write, execute to User, Group, and World) is frequently used as a lazy troubleshooting step for permission errors. In production, 777 allows any compromised low-privilege daemon process or local attacker to overwrite scripts, upload web shells, or tamper with system logs. Always use targeted ownership (chown) with 755 or 750 permissions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">SUID/SGID Elevation Exploits</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">The SUID bit (4000) causes an executable to run with the permissions of the file owner (frequently root) rather than the calling user. Setting SUID on administrative scripting utilities or language runtimes creates an immediate root privilege escalation vector. Never assign SUID unless strictly required by compiled, audited system binaries.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Special bits are not covered</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Linux also has the SUID (4000), SGID (2000) and sticky (1000) bits. This page works with the three normal digits only. Be careful with SUID: a program with that bit runs with the rights of its owner, often root.</p>
             </div>
           </div>
         </div>

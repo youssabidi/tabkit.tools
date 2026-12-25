@@ -104,7 +104,7 @@ window.TOOLS_REGISTRY = {
     "name": "Excel Formula Builder Cheat Sheet",
     "category": "Text & Data",
     "standaloneUrl": "/excel-formula-builder",
-    "description": "Search 29 common Excel and Google Sheets formulas and fill in the blanks."
+    "description": "Search 88 Excel and Google Sheets formulas and fill in the blanks."
   },
   "exif-metadata-stripper": {
     "id": "exif-metadata-stripper",

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>CSS & HTML Minifier & Beautifier | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Minify, compress, or beautify CSS stylesheets and HTML markup offline in your browser. Real-time byte metrics, zero server uploads, 100% private." />
+  <meta name="description" content="Minify or beautify CSS and HTML in your browser, and see how many bytes you save. Your code is never uploaded." />
   <meta name="keywords" content="css minifier online, html minifier, minify css offline, beautify html, html formatter, clean css code" />
   <link rel="canonical" href="https://tabkit.tools/css-html-minifier" />
 
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Minify, compress, or beautify CSS stylesheets and HTML markup offline in your browser. Real-time byte metrics, zero server uploads, 100% private."
+        "description": "Minify or beautify CSS and HTML in your browser, and see how many bytes you save. Your code is never uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -85,7 +85,7 @@
           {
             "@type": "HowToStep",
             "position": 2,
-            "name": "Toggle Minify, Beautify & Comment Removal",
+            "name": "Choose Minify or Beautify",
             "text": "Choose Minify to collapse whitespace for production payloads, or Beautify to indent compressed code for debugging."
           },
           {
@@ -105,7 +105,7 @@
             "name": "Will minification alter the behavior or appearance of my website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Minification strips only non-executable whitespace and comments while preserving all semantic markup, CSS selectors, media queries, and attribute values."
+              "text": "It can in a few cases, so check the page afterwards. The space between two inline tags, such as two links, is removed, and so are the spaces around a plus sign in calc(). In CSS, \".menu :hover\" becomes \".menu:hover\", which means something else."
             }
           },
           {
@@ -113,7 +113,7 @@
             "name": "Does this minifier support inline scripts and CSS styles?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. It collapses inline style blocks and script tags without corrupting quoted string literals or regular expressions."
+              "text": "They stay in the HTML, but they are not made smaller. Copy the CSS out and minify it in CSS mode. JavaScript is not supported."
             }
           },
           {
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -173,10 +173,10 @@
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Optimize Web Assets with Client-Side Minification</h2>
         <p>
-          Minifying production HTML and CSS code removes redundant whitespace, comments, trailing semicolons, and unneeded line breaks. This compression directly reduces network payload bytes, accelerates First Contentful Paint (FCP), and improves Google Core Web Vitals rankings.
+          Minifying production HTML and CSS code removes redundant whitespace, comments, trailing semicolons, and unneeded line breaks. Smaller files are sent faster, so a page can show up a little sooner.
         </p>
         <p class="mt-3">
-          TabKit performs instant minification right in your browser. Unlike web minifiers that require uploading source files to remote backends, TabKit guarantees that proprietary frontend templates, inline SVG assets, and confidential internal styling rules stay entirely inside your computer.
+          TabKit performs instant minification right in your browser. Unlike web minifiers that require uploading source files to remote backends, TabKit does the work on your computer, so your templates and style rules are not uploaded.
         </p>
       </div>
       
@@ -184,7 +184,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Minify or Beautify CSS and HTML Snippets</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Source CSS or HTML:</strong> Insert raw stylesheet rules or HTML markup and choose Auto-Detect, CSS, or HTML mode.</li>
-          <li><strong class="text-workspace-text">Toggle Minify, Beautify & Comment Removal:</strong> Choose Minify to collapse whitespace for production payloads, or Beautify to indent compressed code for debugging.</li>
+          <li><strong class="text-workspace-text">Choose Minify or Beautify:</strong> Choose Minify to collapse whitespace for production payloads, or Beautify to indent compressed code for debugging.</li>
           <li><strong class="text-workspace-text">Check Savings & Copy Code:</strong> Review original vs. minified byte savings before copying the clean output into your build or CMS.</li>
         </ol>
       </div>
@@ -193,8 +193,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">Safe Minification Rules for Stylesheets & Markup</h2>
         <p>Aggressive regex stripping can accidentally break calc() expressions or inline &lt;pre&gt; formatting if structural whitespace rules are ignored.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Preserve calc() Operator Spacing:</strong> CSS requires spaces around + and - inside calc(100% - 2rem); valid minifiers keep those spaces intact while collapsing outer formatting.</li>
-          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> Avoid collapsing interior newlines inside &lt;pre&gt;, &lt;code&gt;, or &lt;textarea&gt; tags where whitespace directly affects rendered layout.</li>
+          <li><strong class="text-workspace-text">Check calc() with a Plus Sign:</strong> CSS needs spaces around + and - inside calc(). This tool removes the spaces around the plus sign, so calc(100% + 2rem) stops working. Put them back by hand.</li>
+          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> The content of &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is kept as it is. Line breaks in a &lt;code&gt; tag outside a &lt;pre&gt; become spaces.</li>
           <li><strong class="text-workspace-text">Real Compression Gains:</strong> Strip comments and redundant semicolons before gzip/Brotli delivery to trim critical-path render-blocking CSS bytes.</li>
           <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files down even smaller without syntax ambiguity.</li>
           <li><strong class="text-workspace-text">Source Map Retention:</strong> Keep your unminified source code and generated source maps in your version control repository so production debugging remains straightforward.</li>
@@ -206,11 +206,11 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will minification alter the behavior or appearance of my website?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Minification strips only non-executable whitespace and comments while preserving all semantic markup, CSS selectors, media queries, and attribute values.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">It can in a few cases, so check the page afterwards. The space between two inline tags, such as two links, is removed, and so are the spaces around a plus sign in calc(). In CSS, ".menu :hover" becomes ".menu:hover", which means something else.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this minifier support inline scripts and CSS styles?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. It collapses inline style blocks and script tags without corrupting quoted string literals or regular expressions.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">They stay in the HTML, but they are not made smaller. Copy the CSS out and minify it in CSS mode. JavaScript is not supported.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the minified code directly to my clipboard?</h3>
@@ -219,92 +219,53 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Core Web Vitals & First Contentful Paint (FCP) Tuning</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Minifying critical inline CSS and HTML templates strips superfluous whitespace, indentations, comments, and redundant punctuation. Reducing HTML document byte size directly improves Time to First Byte (TTFB), minimizes TCP packet round-trips over mobile networks, and boosts Google PageSpeed Insights performance scores.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Smaller CSS and HTML on a website</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Removing comments, line breaks and extra spaces makes a file smaller. If your server already uses gzip or Brotli, the extra saving is small, so look at large images first.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Serverless & Edge Worker Bundle Optimization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Modern edge computing runtimes (Cloudflare Workers, AWS Lambda@Edge, Vercel Edge) enforce strict script bundle limits (e.g. 1MB or 5MB compressed). Minifying static HTML error pages and CSS assets before embedding them into edge functions ensures tight adherence to deployment size budgets.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Pages stored inside a script</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Small HTML pages, such as an error page inside a Cloudflare Worker, count toward the size limit of that script. Minify the page before you paste it in.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Email HTML Newsletter 102KB Truncation Prevention</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Desktop and mobile Gmail clients automatically truncate email messages that exceed 102 kilobytes in size, replacing the content with a "[Message clipped] View entire message" link. Minifying HTML email code strips unnecessary bytes, ensuring full newsletter rendering and preserving click tracking pixels.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Long email newsletters</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Gmail cuts off a message that is larger than about 102 KB and shows a "View entire message" link. Minifying the HTML can bring a long newsletter under that limit. Send yourself a test before you send it to everyone.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Minification Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-side AST and regular expression compressor</td>
-                  <td class="p-3">Cloud-based build tool or external API</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Proprietary Code Safety</td>
-                  <td class="p-3 text-workspace-accent font-medium">Source markup never leaves the browser tab</td>
-                  <td class="p-3">Source code transmitted to remote server</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Preservation Controls</td>
-                  <td class="p-3 text-workspace-accent font-medium">Safely preserves CSS calc(), CSS variables, and comments</td>
-                  <td class="p-3">Often strips required vendor prefixes</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Latency</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant local compression (5-20ms)</td>
-                  <td class="p-3">Network upload and download delay</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Cleanliness</td>
-                  <td class="p-3 text-workspace-accent font-medium">Lossless compression preserving DOM structure</td>
-                  <td class="p-3">Risk of aggressive whitespace collapse breaking layout</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the minifier does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste CSS or HTML, then make it smaller or lay it out with clean line breaks. The page shows the size before and after.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Auto-Detect chooses between CSS and HTML. You can also choose yourself.</li>
+            <li>There is no source map, so keep your original file.</li>
+            <li>It works with pasted text, not with files or whole folders.</li>
+            <li>Mistakes in the code are not found or corrected.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Collapsing Significant Whitespace in Preformatted Elements</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Aggressive HTML minification can inadvertently collapse spaces and newlines inside &lt;pre&gt;, &lt;code&gt;, and &lt;textarea&gt; elements where whitespace is semantically critical. TabKit's parser preserves whitespace integrity inside preformatted containers.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Spaces that matter</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">HTML shows the space between two inline elements, such as two links next to each other. The tool removes the space between tags, so the two links can touch on the page. Put the space inside one of the tags instead.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Omission of Semicolons in Cascading Style Sheets</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Omission of Semicolons in Cascading Style Sheets</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">While the final declaration in a CSS block does not require a terminating semicolon according to the CSS specification, omitting it causes parsing syntax errors if styles are later concatenated or dynamically amended via JavaScript.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Breaking CSS Custom Property and calc() Calculations</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">CSS calc() expressions strictly require whitespace around addition (+) and subtraction (-) operators (e.g. calc(100% - 20px)). Minifiers that strip all whitespace indiscriminately turn valid calc statements into invalid CSS, causing layout collapse.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">calc() with a plus sign</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Inside calc(), CSS needs a space on both sides of + and -. The tool keeps the spaces around the minus sign but removes those around the plus sign, so calc(100% + 20px) becomes invalid and the browser ignores the line. Search the result for calc( before you use it.</p>
             </div>
           </div>
         </div>

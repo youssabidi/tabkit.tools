@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Favicon &amp; PWA App Icon Generator | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Generate favicons, Apple touch icons, and Android PWA manifest assets directly in your browser. 100% client-side Canvas rendering. Zero cloud uploads." />
+  <meta name="description" content="Make PNG favicons, an Apple touch icon and Android app icons from one image in your browser. The image is not uploaded." />
   <meta name="keywords" content="favicon generator, pwa icon generator, apple touch icon generator, convert image to favicon, client-side favicon maker" />
   <link rel="canonical" href="https://tabkit.tools/favicon-generator" />
 
   <meta property="og:title" content="Favicon &amp; PWA App Icon Generator | TabKit Tools" />
-  <meta property="og:description" content="Generate high-resolution favicons, Apple touch icons, and Android PWA manifest assets directly in your browser. 100% private." />
+  <meta property="og:description" content="Make PNG favicons, an Apple touch icon and Android app icons from one image. The image is not uploaded." />
   <meta property="og:url" content="https://tabkit.tools/favicon-generator" />
   <meta property="og:type" content="website" />
 
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Generate favicons, Apple touch icons, and Android PWA manifest assets directly in your browser. 100% client-side Canvas rendering. Zero cloud uploads."
+        "description": "Make PNG favicons, an Apple touch icon and Android app icons from one image in your browser. The image is not uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -91,8 +91,8 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Download Sized Icons & Manifest Ready Assets",
-            "text": "Export crisp icon-192.png, icon-512.png, apple-touch-icon, and favicon sizes scaled locally on Canvas."
+            "name": "Download the Icons",
+            "text": "Click Download All Icons to get two favicons (16 and 32 pixels), the Apple touch icon, icon-192 and icon-512."
           }
         ]
       },
@@ -113,7 +113,7 @@
             "name": "Where should I place these generated icons in my website?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Save the generated icons in the root or an /assets/ directory of your project, and paste the generated &lt;head&gt; HTML markup between the &lt;head&gt; and &lt;/head&gt; tags of your website templates."
+              "text": "Save the generated icons in the main folder of your website, and paste the generated &lt;head&gt; HTML markup between the &lt;head&gt; and &lt;/head&gt; tags of your website templates."
             }
           }
         ]
@@ -124,7 +124,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -136,7 +136,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Favicon &amp; PWA App Icon Generator | TabKit Tools" />
-  <meta name="twitter:description" content="Generate high-resolution favicons, Apple touch icons, and Android PWA manifest assets directly in your browser. 100% private." />
+  <meta name="twitter:description" content="Make PNG favicons, an Apple touch icon and Android app icons from one image. The image is not uploaded." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -147,7 +147,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Favicon &amp; PWA App Icon Generator</h1>
-        <p class="sub">Turn any logo or image into multi-resolution favicons, Apple touch icons, and Android PWA manifest assets with custom background padding and 1-click HTML snippets.</p>
+        <p class="sub">Turn a logo into five PNG icons for browser tabs, iPhones and Android, with the HTML lines to copy.</p>
       </div>
     </div>
 
@@ -168,7 +168,7 @@
           Historically, websites only required a single 16x16 <code>favicon.ico</code> placed in the web server root. Today, modern responsive web ecosystems require a matrix of high-DPI assets to look crisp across Apple Retina screens, mobile home screens, Google search result snippets, and standalone Progressive Web Apps (PWAs).
         </p>
         <p class="mt-3">
-          TabKit Tools automates the creation of all required icon sizes using the browser's hardware-accelerated Canvas API. You can choose transparent or colored background fills, apply squircle or circular masks, and copy production-ready <code>&lt;link rel="icon"&gt;</code> HTML tags instantly.
+          TabKit Tools makes five common sizes in your browser. You can choose transparent or colored background fills, apply squircle or circular masks, and copy production-ready <code>&lt;link rel="icon"&gt;</code> HTML tags instantly.
         </p>
       </div>
 
@@ -178,7 +178,7 @@
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop Your Square Logo or SVG Mark:</strong> Upload a high-resolution PNG or SVG mark (ideally 512×512 or larger) onto the transparent checkerboard preview.</li>
           <li><strong class="text-workspace-text">Customize Corner Mask & Backdrop:</strong> Choose Full Square, Rounded Squircle (18% Radius), or Circle Mask over Transparent, White, or Dark Slate fill.</li>
-          <li><strong class="text-workspace-text">Download Sized Icons & Manifest Ready Assets:</strong> Export crisp icon-192.png, icon-512.png, apple-touch-icon, and favicon sizes scaled locally on Canvas.</li>
+          <li><strong class="text-workspace-text">Download the Icons:</strong> Click Download All Icons to get two favicons (16 and 32 pixels), the Apple touch icon, icon-192 and icon-512.</li>
         </ol>
       </div>
 
@@ -202,96 +202,60 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Where should I place these generated icons in my website?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Save the generated icons in the root or an <code>/assets/</code> directory of your project, and paste the generated <code>&lt;head&gt;</code> HTML markup between the <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code> tags of your website templates.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Save the generated icons in the main folder of your website, and paste the generated <code>&lt;head&gt;</code> HTML markup between the <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code> tags of your website templates.</p>
           </div>
         </div>
       </div>
     
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Platform PWA & Web App Manifest Configuration</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Modern web applications require an exhaustive suite of icon assets: 16x16 and 32x32 .ico for desktop browser tabs, 180x180 apple-touch-icon.png for iOS home screens, and 192x192 / 512x512 PNGs declared inside manifest.json for Progressive Web Apps. Packaging these assets together ensures uniform brand presentation across mobile, tablet, and desktop ecosystems.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Icons for a web app</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A web app that people can install needs a 192 and a 512 pixel icon. Both are made here. You still write the manifest.json file yourself and list the two icons in it.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Adaptive Dark Mode Vector Favicon Implementation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Advanced web properties deploy scalable vector SVG favicons utilizing CSS @media (prefers-color-scheme: dark) rules. This technique dynamically alters icon stroke and fill colors to ensure high contrast against both dark-themed browser chrome and light browser tabs, eliminating washed-out tab icons.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Checking a logo at a small size</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Look at the 16 pixel version before you use a logo. Thin lines and small words disappear at that size, so a single letter or a simple shape often works better.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Enterprise Brand Asset Delivery & Release Packaging</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Design systems and agency teams delivering client branding packages must supply complete, production-ready favicon archives with exact HTML link tag snippets, eliminating manual resizing errors in design software.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Handing icons to a developer or client</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Click Download All Icons to save the five files, then copy the HTML lines that go with them. The files come one by one, not as a ZIP.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Output Packaging</td>
-                  <td class="p-3 text-workspace-accent font-medium">Multi-resolution .ICO, Apple Touch Icon, Android PWA manifest icons</td>
-                  <td class="p-3">Single-size ICO or PNG only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Rasterization Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-side HTML5 Canvas 2D with bicubic downsampling</td>
-                  <td class="p-3">Server-side ImageMagick processing</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Brand Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">High-resolution unreleased logos stay 100% in local browser memory</td>
-                  <td class="p-3">Uploaded to third-party conversion servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">HTML Snippet Generation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant copy-ready link and meta tags tailored to generated files</td>
-                  <td class="p-3">Leaves developer to research link syntax</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">< 250ms instant zip archive compilation in browser memory</td>
-                  <td class="p-3">150ms - 500ms server network latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the favicon tool does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Open one image, choose a shape and a background, and download five PNG files.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>PNG, JPG, WebP and SVG images are accepted.</li>
+            <li>There is no favicon.ico file. Modern browsers accept PNG icons.</li>
+            <li>A second icon for dark mode is not made. Check that your logo is easy to see on a dark tab too.</li>
+            <li>You cannot add empty space around the logo here.</li>
+            <li>A small image is enlarged for the 512 pixel icon and looks blurry, so start with at least 512 pixels.</li>
+            <li>The background can be transparent, white, dark slate or green. Other colors are not available.</li>
+            <li>Your browser may ask you to allow several downloads at once.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Aggressive Browser Favicon Caching Frustrations</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Web browsers cache /favicon.ico more aggressively than almost any other asset, frequently ignoring standard Cache-Control headers. When deploying updated icons, developers should append a version query string (e.g. /favicon.ico) or update the file path in HTML to force immediate browser cache invalidation.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The old icon still shows</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Browsers keep a favicon for a long time. After you change it, add a version to the address, such as /favicon-32x32.png?v=2, and open the page in a private window to check.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Non-Square Source Asset Distortion</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Favicons strictly require a 1:1 square aspect ratio. Supplying rectangular logo marks without prior padding causes rasterization engines to stretch or squash the artwork. TabKit automatically centers non-square inputs within a transparent square bounding box.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Logos that are not square</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The picture is stretched to fill a square, so a wide logo looks squashed. Make the image square first, with empty space around the logo.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Missing Apple Touch Icon Precomposed Meta Tags</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Missing Apple Touch Icon Precomposed Meta Tags</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Older iOS Safari versions automatically applied rounded corners and a reflective gloss gradient over touch icons unless explicitly specified. Using standard apple-touch-icon.png declarations ensures iOS displays your precise brand design without artificial glossy overlays.</p>
             </div>
           </div>

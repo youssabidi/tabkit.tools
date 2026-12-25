@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Excel &amp; Sheets Keyboard Shortcuts Studio | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets. Windows and Mac shortcuts with live filtering." />
+  <meta name="description" content="Common keyboard shortcuts for Microsoft Excel and Google Sheets on Windows and Mac, with a search box and four example formulas." />
   <link rel="canonical" href="https://tabkit.tools/excel-shortcuts" />
   <!-- OpenGraph SEO -->
   <meta property="og:title" content="Excel &amp; Sheets Keyboard Shortcuts Studio | TabKit Tools" />
-  <meta property="og:description" content="Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets. Windows and Mac shortcuts with live filtering." />
+  <meta property="og:description" content="Common keyboard shortcuts for Microsoft Excel and Google Sheets on Windows and Mac, with a search box and four example formulas." />
   <meta property="og:url" content="https://tabkit.tools/excel-shortcuts" />
   <meta property="og:type" content="website" />
   <script>
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c258fc61" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Excel &amp; Sheets Keyboard Shortcuts Studio | TabKit Tools" />
-  <meta name="twitter:description" content="Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets. Windows and Mac shortcuts with live filtering." />
+  <meta name="twitter:description" content="Common keyboard shortcuts for Microsoft Excel and Google Sheets on Windows and Mac, with a search box and four example formulas." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 
   <!-- Schema.org Article Structured Data -->
@@ -59,7 +59,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets. Windows and Mac shortcuts with live filtering."
+        "description": "Common keyboard shortcuts for Microsoft Excel and Google Sheets on Windows and Mac, with a search box and four example formulas."
       },
       {
         "@type": "BreadcrumbList",
@@ -100,7 +100,7 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Compare Windows & macOS Keystrokes",
-            "text": "Check exact modifier mappings (Ctrl vs. Cmd, Alt vs. Option) and spreadsheet behavior notes side by side."
+            "text": "Switch between Windows and macOS to see the keys for each, such as Ctrl or Cmd."
           },
           {
             "@type": "HowToStep",
@@ -152,7 +152,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Excel &amp; Google Sheets Shortcuts Studio</h1>
-        <p class="sub">Master essential spreadsheet keyboard shortcuts for Windows and macOS. Includes instant fuzzy search and live sandboxes for modern formulas like XLOOKUP, INDEX/MATCH, and TEXTSPLIT.</p>
+        <p class="sub">Master essential spreadsheet keyboard shortcuts for Windows and macOS. Includes a search box and example formulas for XLOOKUP, INDEX and MATCH, TEXTSPLIT and SUMIFS.</p>
       </div>
     </div>
 
@@ -179,7 +179,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Speed Up Spreadsheet Modeling with Keyboard Shortcuts</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">Why are keyboard shortcuts essential in spreadsheet modeling?</strong>
-          Using keyboard shortcuts in Microsoft Excel and Google Sheets eliminates repetitive mouse navigation, speeding up financial modeling, data wrangling, and formula debugging by over 40%. Critical shortcuts include <code class="text-workspace-accent font-semibold">F4 / Cmd+T</code> to cycle absolute cell references ($A$1), <code class="text-workspace-accent font-semibold">Ctrl+E</code> for Flash Fill, and <code class="text-workspace-accent font-semibold">Alt+= / Cmd+Shift+T</code> for instant AutoSum.
+          Using keyboard shortcuts in Microsoft Excel and Google Sheets saves many small trips to the mouse when you edit, check or clean up a sheet. Critical shortcuts include <code class="text-workspace-accent font-semibold">F4 / Cmd+T</code> to cycle absolute cell references ($A$1), <code class="text-workspace-accent font-semibold">Ctrl+E</code> for Flash Fill, and <code class="text-workspace-accent font-semibold">Alt+= / Cmd+Shift+T</code> for instant AutoSum.
         </div>
         <p>
           Financial analysts, accountants, data scientists, and project managers work within spreadsheets daily. Navigating ribbons, selecting ranges across thousands of rows, and manually formatting decimal places with a mouse introduces friction and wrist fatigue.
@@ -194,7 +194,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Search & Filter Excel and Google Sheets Shortcuts</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Filter by Workflow Category:</strong> Pick Navigation & Selection, Formatting & Data Entry, Formulas & Calculating, or Rows, Columns & Cells.</li>
-          <li><strong class="text-workspace-text">Compare Windows & macOS Keystrokes:</strong> Check exact modifier mappings (Ctrl vs. Cmd, Alt vs. Option) and spreadsheet behavior notes side by side.</li>
+          <li><strong class="text-workspace-text">Compare Windows & macOS Keystrokes:</strong> Switch between Windows and macOS to see the keys for each, such as Ctrl or Cmd.</li>
           <li><strong class="text-workspace-text">Practice High-Impact Combinations:</strong> Adopt navigation jumps (Ctrl+Arrow, Ctrl+Shift+L) to replace repetitive mouse scrolling across wide sheets.</li>
         </ol>
       </div>
@@ -228,91 +228,52 @@
       </div>
 
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Financial Modeling & Investment Banking Speed</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts and investment bankers rely on keyboard shortcuts (such as F2 to edit cells, Ctrl + [ to trace precedent formulas, and Alt + = for instant AutoSum) to build and audit multi-statement models without touching the mouse, doubling modeling velocity.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Working without the mouse</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Keys such as F2 (edit a cell), Alt + = (AutoSum) and Ctrl + Arrow (jump to the end of the data) save many small mouse trips when you check a large sheet.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Platform Operating System Mapping (Windows vs macOS)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Engineers and financial professionals switching between Windows and macOS must navigate substantial keyboard mapping discrepancies (Ctrl vs Cmd, Alt vs Option). Interactive shortcut matrices translate muscle memory smoothly across operating systems.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Moving between Windows and Mac</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Many keys change when you move from Windows to a Mac, such as Ctrl to Cmd. Switch the list to your system to see the right keys.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Large Dataset Navigation & Range Selection</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Large Dataset Navigation & Range Selection</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Navigating multi-thousand row spreadsheets efficiently requires mastering directional jumps (Ctrl + Arrow Keys) and bulk range expansions (Ctrl + Shift + Arrow Keys), eliminating slow, error-prone mouse dragging.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Platform Mapping</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive simultaneous Windows and macOS keyboard mapping</td>
-                  <td class="p-3">Windows-only shortcuts without Mac equivalents</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Categorization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Navigation, Formula Auditing, Cell Formatting, and Table Operations</td>
-                  <td class="p-3">Unorganized plain text list</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Visual Keycaps</td>
-                  <td class="p-3 text-workspace-accent font-medium">Styled high-contrast keyboard key representations</td>
-                  <td class="p-3">Plain text descriptions</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Search & Filtering</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant client-side shortcut search by action or key combination</td>
-                  <td class="p-3">Requires manual scrolling</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Offline Availability</td>
-                  <td class="p-3 text-workspace-accent font-medium">Works offline once you have used it</td>
-                  <td class="p-3">Requires active web connection</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the shortcut list does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Choose Windows or Mac, then search or show one group only.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It is a short list of the most used keys, not every shortcut in Excel.</li>
+            <li>Google Sheets uses many of the same keys, but not all of them.</li>
+            <li>Keys can differ on keyboards that are not English.</li>
+            <li>The four example formulas are there to read and copy by hand. They do not run on your data.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">macOS Global System Shortcut Interception</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">macOS Global System Shortcut Interception</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">macOS reserves key combinations like F3 (Mission Control) and Cmd + Space (Spotlight). In macOS Excel, these global shortcuts take precedence unless users configure the "Use F1, F2, etc. keys as standard function keys" toggle in macOS System Settings.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Windows Alt-Key Ribbon Navigation vs macOS Menu Bars</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">On Windows, pressing the Alt key displays ribbon key tips (e.g. Alt + H + O + I to auto-fit columns). On macOS, the ribbon shortcut system does not exist; equivalent formatting commands require dedicated custom keyboard shortcuts.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Ribbon letters on Windows</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">On Windows, press Alt to see letters on the ribbon, such as Alt + H + O + I to fit the column width. Older versions of Excel for Mac do not have this, so use the menus or set your own keys there.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Compact Laptop Keyboards Lacking Dedicated Number Pads</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Compact Laptop Keyboards Lacking Dedicated Number Pads</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Shortcuts designed for full-size desktop keyboards (such as Ctrl + NumPad Enter) require the Fn key or alternative key combinations on compact laptops (such as MacBooks or Dell XPS) that omit numeric keypads.</p>
             </div>
           </div>

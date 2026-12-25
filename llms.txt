@@ -33,7 +33,7 @@
 - [Days Between Dates Calculator](https://tabkit.tools/date-calculator): Calculate days between dates or add/subtract days from a date.
 - [Empty Rows & Whitespace Stripper](https://tabkit.tools/excel-empty-cleaner): Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
 - [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.
-- [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Search 29 common Excel and Google Sheets formulas and fill in the blanks.
+- [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Search 88 Excel and Google Sheets formulas and fill in the blanks.
 - [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
 - [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
 - [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.

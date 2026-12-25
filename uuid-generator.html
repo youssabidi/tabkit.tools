@@ -79,8 +79,8 @@
           {
             "@type": "HowToStep",
             "position": 1,
-            "name": "Select Batch Quantity (10, 25, or 50)",
-            "text": "Choose how many fresh v4 identifiers you need generated in one batch, and adjust formatting (hyphens, uppercase) if supported."
+            "name": "Select How Many (1, 5, 10, 25 or 50)",
+            "text": "Choose how many you need, and switch hyphens and uppercase on or off."
           },
           {
             "@type": "HowToStep",
@@ -105,7 +105,7 @@
             "name": "What are the odds of a UUID v4 collision?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "UUID v4 provides 122 bits of cryptographic entropy. Generating 1 billion UUIDs per second for 100 years would produce a collision risk of less than one in a billion."
+              "text": "UUID v4 provides 122 bits of cryptographic entropy. You would have to make 1 billion UUIDs every second for about 85 years to reach a 50% chance of a single duplicate."
             }
           },
           {
@@ -113,7 +113,7 @@
             "name": "Can I generate bulk UUIDs at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can generate batches of up to 100 unique UUIDs simultaneously and copy them with one click."
+              "text": "Yes. You can make up to 50 at a time and copy them with one click."
             }
           },
           {
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -176,10 +176,10 @@
           Universally Unique Identifiers (UUID / GUID) uniquely identify database records, API transactions, session cookies, and distributed microservice entities without requiring centralized database sequence coordination.
         </p>
         <p class="mt-3">
-          TabKit UUID Generator utilizes the native <code class="text-workspace-accent font-mono font-semibold">crypto.randomUUID()</code> Web API to generate RFC 4122 and RFC 9562 compliant version-4 UUIDs. Generate single or bulk batches in uppercase or lowercase with zero server uploads and total cryptographic privacy.
+          TabKit UUID Generator utilizes the native <code class="text-workspace-accent font-mono font-semibold">crypto.randomUUID()</code> Web API to generate RFC 4122 and RFC 9562 compliant version-4 UUIDs. Make 1 to 50 at a time, in uppercase or lowercase.
         </p>
         <p class="mt-3">
-          With 122 bits of randomness drawn from operating system kernel entropy, version 4 UUIDs provide astronomical collision resistance suitable for enterprise production databases.
+          With 122 random bits, the chance that two version 4 UUIDs are the same is extremely small.
         </p>
       </div>
 
@@ -189,7 +189,7 @@
           <h3 class="text-base font-semibold text-white mb-2">UUID Versions at a Glance</h3>
           <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">Version 1:</span> Date-time and MAC address based (exposes device hardware).</li>
-            <li><span class="text-workspace-accent font-semibold">Version 4:</span> 100% pseudo-random cryptographic generation (industry gold standard).</li>
+            <li><span class="text-workspace-accent font-semibold">Version 4:</span> Random numbers (the most common kind).</li>
             <li><span class="text-workspace-accent font-semibold">Version 5:</span> SHA-1 namespace and named string hashing.</li>
             <li><span class="text-workspace-accent font-semibold">Version 7:</span> Unix timestamp prefix with random suffix (ideal for B-Tree indexes).</li>
           </ul>
@@ -208,7 +208,7 @@
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Generate Bulk Cryptographic UUID v4 Identifiers</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Select Batch Quantity (10, 25, or 50):</strong> Choose how many fresh v4 identifiers you need generated in one batch, and adjust formatting (hyphens, uppercase) if supported.</li>
+          <li><strong class="text-workspace-text">Select How Many (1, 5, 10, 25 or 50):</strong> Choose how many you need, and switch hyphens and uppercase on or off.</li>
           <li><strong class="text-workspace-text">Click Regenerate:</strong> Mint a fresh batch powered by crypto.randomUUID() / getRandomValues() directly inside your browser.</li>
           <li><strong class="text-workspace-text">Copy All Lines to Clipboard:</strong> Click Copy All to drop the ready-to-paste list of 128-bit identifiers into database seeds, test fixtures, or CSVs.</li>
         </ol>
@@ -219,7 +219,7 @@
         <p>Version 4 UUIDs pack 122 bits of cryptographic randomness alongside 6 fixed version/variant bits into the canonical 8-4-4-4-12 hexadecimal format.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Version & Variant Nibbles:</strong> In xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx, the third group always starts with "4" (version 4) and the fourth group starts with 8, 9, a, or b (RFC 4122 variant).</li>
-          <li><strong class="text-workspace-text">Astronomically Low Collision Risk:</strong> With 2^122 (~5.3×10^36) random states, generating one billion UUIDs every second for 85 years yields negligible collision probability.</li>
+          <li><strong class="text-workspace-text">Astronomically Low Collision Risk:</strong> With 2^122 (~5.3×10^36) possible values, you would have to make one billion UUIDs every second for about 85 years to reach a 50% chance of a single duplicate.</li>
           <li><strong class="text-workspace-text">B-Tree Fragmentation Tip:</strong> Random UUID v4 values make great opaque public IDs, whereas massive append-heavy Postgres/MySQL primary keys often pair internal sequential BIGINT/UUIDv7 keys with public v4 slugs to minimize page splits.</li>
         </ul>
       </div>
@@ -229,11 +229,11 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What are the odds of a UUID v4 collision?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">UUID v4 provides 122 bits of cryptographic entropy. Generating 1 billion UUIDs per second for 100 years would produce a collision risk of less than one in a billion.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">UUID v4 provides 122 bits of cryptographic entropy. You would have to make 1 billion UUIDs every second for about 85 years to reach a 50% chance of a single duplicate.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I generate bulk UUIDs at once?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can generate batches of up to 100 unique UUIDs simultaneously and copy them with one click.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can make up to 50 at a time and copy them with one click.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are generated UUIDs transmitted or saved?</h3>
@@ -242,91 +242,52 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Distributed Database Primary Key Generation</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed Database Primary Key Generation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Software architects generate collision-resistant Universally Unique Identifiers (UUIDv4) for distributed databases (PostgreSQL, MongoDB, CockroachDB) where centralized auto-incrementing integer sequences create high-concurrency write bottlenecks.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Financial Payment Idempotency Key Creation</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Engineers constructing API requests for payment processors (Stripe, Adyen, PayPal) generate unique UUIDs for Idempotency-Key HTTP headers to guarantee that retrying network requests will not cause duplicate customer charges.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Safe retries for payments</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Payment services such as Stripe accept a unique key with each request. If the same request is sent twice with the same key, the customer pays once. A UUID works well as that key.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Distributed Microservice Tracing & Correlation IDs</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed Microservice Tracing & Correlation IDs</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers tag incoming API requests with unique correlation IDs (X-Correlation-ID) across distributed microservice architectures (OpenTelemetry, Zipkin) to trace requests through complex service meshes.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Specification Standard</td>
-                  <td class="p-3 text-workspace-accent font-medium">RFC 4122 & RFC 9562 Version 4 (Random) & Version 7 (Time-Ordered)</td>
-                  <td class="p-3">Non-standard random hex generator</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Entropy Source</td>
-                  <td class="p-3 text-workspace-accent font-medium">Cryptographically secure window.crypto.getRandomValues() CSPRNG</td>
-                  <td class="p-3">Predictable pseudo-random Math.random()</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Collision Probability</td>
-                  <td class="p-3 text-workspace-accent font-medium">122 bits of entropy; collision probability is less than 1 in a billion billion</td>
-                  <td class="p-3">High collision probability in concurrent systems</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Formatting Options</td>
-                  <td class="p-3 text-workspace-accent font-medium">Uppercase, lowercase, hyphenated, and stripped formats with bulk generation</td>
-                  <td class="p-3">Single format output only</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Generated keys never leave local browser memory</td>
-                  <td class="p-3">Keys logged on remote generation servers</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the UUID generator does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Choose how many you need, then copy the list.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>Only version 4 is made. Versions 1, 5 and 7 are not available.</li>
+            <li>The page does not check whether a UUID already exists in your database.</li>
+            <li>The list is not saved.</li>
+            <li>A UUID is not a password. Do not use it alone to protect a private page.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Generating UUIDs with Pseudo-Random Math.random()</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Many online code snippets construct UUIDs using Math.random(). Because Math.random() is deterministic and has limited internal state entropy, generating UUIDs in concurrent serverless or client environments will inevitably cause catastrophic primary key collisions. TabKit strictly uses cryptographic hardware entropy.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Random numbers that are not random enough</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Some code examples build UUIDs with Math.random(), which is not made for this. This page uses the secure random numbers of your browser (crypto.randomUUID).</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Database B-Tree Index Fragmentation with Random UUIDv4</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Database B-Tree Index Fragmentation with Random UUIDv4</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Inserting completely random UUIDv4 keys into relational database B-tree indexes (PostgreSQL, MySQL InnoDB) causes severe page splitting and random disk I/O because new keys are scattered across the entire index. Modern high-write systems recommend time-ordered UUIDv7.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Stripping Hyphens Causing Parser Incompatibilities</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Hyphens Causing Parser Incompatibilities</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">While stripping hyphens produces a compact 32-character hexadecimal string, standard RFC 4122 database drivers and validator libraries strictly expect the canonical 8-4-4-4-12 hyphenated format (e.g. 123e4567-e89b-12d3-a456-426614174000).</p>
             </div>
           </div>

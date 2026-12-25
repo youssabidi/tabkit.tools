@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#0A6B45" />
   <title>Regular Expression (Regex) Live Tester | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
-  <meta name="description" content="Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets. Your text is never uploaded." />
+  <meta name="description" content="Test a regular expression on your own text and see the matches highlighted as you type. With patterns for email, URL and IP. Nothing is uploaded." />
   <meta name="keywords" content="regex tester online, javascript regex tester, regular expression sandbox, offline regex debugger, regex match highlighter" />
   <link rel="canonical" href="https://tabkit.tools/regex-tester" />
 
   <meta property="og:title" content="Regular Expression (Regex) Live Tester | TabKit Tools" />
-  <meta property="og:description" content="Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets. Fast, client-side, no uploads." />
+  <meta property="og:description" content="Test a regular expression on your own text and see the matches highlighted as you type. Fast, client-side, no uploads." />
   <meta property="og:url" content="https://tabkit.tools/regex-tester" />
   <meta property="og:type" content="website" />
 
@@ -45,7 +45,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets. Your text is never uploaded."
+        "description": "Test a regular expression on your own text and see the matches highlighted as you type. With patterns for email, URL and IP. Nothing is uploaded."
       },
       {
         "@type": "BreadcrumbList",
@@ -74,7 +74,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/regex-tester#howto",
-        "name": "How to Debug Regular Expressions & Capture Groups Live",
+        "name": "How to Test a Regular Expression",
         "step": [
           {
             "@type": "HowToStep",
@@ -91,8 +91,8 @@
           {
             "@type": "HowToStep",
             "position": 3,
-            "name": "Inspect Highlighted Matches & Captures",
-            "text": "Examine inline match highlights and numbered/named capture groups immediately to verify edge cases before committing."
+            "name": "Check the Highlighted Matches",
+            "text": "Look at the marked text and the number of matches. What each group caught is not listed, so check that in your code."
           }
         ]
       },
@@ -113,7 +113,7 @@
             "name": "Does the tester protect against infinite loop regex execution?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Regex evaluations are guarded by execution boundaries to prevent catastrophic backtracking from freezing your browser window."
+              "text": "Yes. A pattern that runs for more than one second is stopped, so the page does not freeze."
             }
           },
           {
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -144,7 +144,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Regular Expression (Regex) Live Tester | TabKit Tools" />
-  <meta name="twitter:description" content="Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets. Fast, client-side, no uploads." />
+  <meta name="twitter:description" content="Test a regular expression on your own text and see the matches highlighted as you type. Fast, client-side, no uploads." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 <body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
@@ -155,7 +155,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Regular Expression (Regex) Live Tester</h1>
-        <p class="sub">Test, debug, and highlight regular expressions against sample text with live capture badges and cheatsheets.</p>
+        <p class="sub">Test a regular expression on your own text and see the matches highlighted as you type.</p>
       </div>
     </div>
 
@@ -176,7 +176,7 @@
           Regular expressions (RegEx) are powerful pattern-matching tools used across all programming languages for input validation, text scraping, and string transformations. Writing complex regex without interactive visual feedback often results in catastrophic backtracking or syntax bugs.
         </p>
         <p class="mt-3">
-          TabKit Regex Tester highlights matches, capture groups, and character indexes in real time as you type. It supports global (<code class="text-workspace-accent font-mono">g</code>), case-insensitive (<code class="text-workspace-accent font-mono">i</code>), multiline (<code class="text-workspace-accent font-mono">m</code>), and unicode (<code class="text-workspace-accent font-mono">u</code>) flags without sending your text to a server.
+          TabKit Regex Tester highlights and counts the matches as you type. It supports global (<code class="text-workspace-accent font-mono">g</code>), case-insensitive (<code class="text-workspace-accent font-mono">i</code>), multiline (<code class="text-workspace-accent font-mono">m</code>), and unicode (<code class="text-workspace-accent font-mono">u</code>) flags without sending your text to a server.
         </p>
       </div>
 
@@ -205,11 +205,11 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Debug Regular Expressions & Capture Groups Live</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to Test a Regular Expression</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Pattern & Toggle Flags:</strong> Type your JavaScript regex pattern (or load Email, URL, or IP starter templates) and configure g, i, m, or s flags.</li>
           <li><strong class="text-workspace-text">Paste Multi-Line Test Fixtures:</strong> Drop log lines, HTML fragments, or validation samples into the test string editor.</li>
-          <li><strong class="text-workspace-text">Inspect Highlighted Matches & Captures:</strong> Examine inline match highlights and numbered/named capture groups immediately to verify edge cases before committing.</li>
+          <li><strong class="text-workspace-text">Check the Highlighted Matches:</strong> Look at the marked text and the number of matches. What each group caught is not listed, so check that in your code.</li>
         </ol>
       </div>
 
@@ -232,7 +232,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the tester protect against infinite loop regex execution?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Regex evaluations are guarded by execution boundaries to prevent catastrophic backtracking from freezing your browser window.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. A pattern that runs for more than one second is stopped, so the page does not freeze.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my test data uploaded to external servers?</h3>
@@ -241,91 +241,52 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Production Input Validation & Form Sanitization</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Front-end and full-stack developers validate critical input fields—such as RFC 5322 email addresses, E.164 international telephone numbers, ISO currency strings, and alphanumeric usernames—using regular expressions. Testing patterns interactively with real-time feedback ensures edge cases are covered before shipping to production.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Checking form fields</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Test a pattern for phone numbers, postcodes or user names on good and bad examples before you put it in a form. A pattern for email addresses never catches every case, so send a confirmation message too.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Server Log Parsing & Structured Data Extraction</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers extracting metrics from unstructured Nginx access logs or syslog streams use capturing groups and named groups (?&lt;ip&gt;...) to isolate IP addresses, HTTP status codes, and user-agent strings for automated parsing pipelines.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Finding values in log files</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Paste some lines of a log and build a pattern that marks the IP address or the status code. You can use groups in the pattern, but the page marks the whole match, not each group.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Mass Codebase Refactoring & Search-and-Replace</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Senior software architects executing broad codebase refactorings in modern IDEs rely on regular expressions with numbered backreferences ($1, $2) to safely reorganize function signatures, update import paths, and normalize configuration formats.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Before a search and replace</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Check that a pattern finds the right text before you use it to replace text in your editor. This page only finds. It has no replace box.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Engine</td>
-                  <td class="p-3 text-workspace-accent font-medium">Native Browser V8 Regular Expression Engine</td>
-                  <td class="p-3">Simulated or non-standard server regex parser</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Flag Support</td>
-                  <td class="p-3 text-workspace-accent font-medium">Full support for g, i, m, s, u, and y flags</td>
-                  <td class="p-3">Often restricted to basic global and ignore-case flags</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary logs and test strings remain 100% in browser RAM</td>
-                  <td class="p-3">Test strings uploaded and logged on cloud servers</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">ReDoS Safety</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-side isolated execution protects servers from crashes</td>
-                  <td class="p-3">Vulnerable to server thread starvation on bad patterns</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Capturing Groups</td>
-                  <td class="p-3 text-workspace-accent font-medium">Color-coded visual group highlighting and index extraction</td>
-                  <td class="p-3">Plain text output without visual inspection</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the regex tester does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Type a pattern, set the flags, and paste your text. Matches are marked and counted.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It uses the JavaScript rules of your browser. PHP, Python and .NET differ in some details.</li>
+            <li>Write the pattern without slashes at the start and end.</li>
+            <li>Captured groups and positions are not listed.</li>
+            <li>Your pattern is not explained in words.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Regular Expression Denial of Service (ReDoS)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Patterns containing nested or overlapping quantifiers (such as (a+)+$ or (.*a)+$) suffer from exponential backtracking when evaluated against non-matching strings. An input of just 30 characters can lock a single-threaded Node.js server loop indefinitely. Always test regex patterns against long, failing boundary strings.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Patterns that never finish</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A pattern such as (a+)+$ can take a very long time on text that almost matches. This page stops it after one second. A server may not, so change such a pattern before you use it.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The Greedy vs Lazy Quantifier Trap</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Quantifiers like * and + are greedy by default, consuming the maximum possible number of characters. When attempting to extract content between HTML tags (e.g. <div>.*</div>), a greedy pattern will match from the first opening tag to the final closing tag on the page. Adding a question mark (.*?) enforces lazy matching.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Matches that are too long</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">The signs * and + take as much text as they can. If a line has "one" and "two" in quotes, the pattern ".*" catches everything from the first quote to the last. Add a question mark, as in ".*?", to stop at the first closing quote.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Stateful RegExp Object LastIndex Bugs in JavaScript</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stateful RegExp Object LastIndex Bugs in JavaScript</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a regular expression uses the global (g) or sticky (y) flag in JavaScript, the RegExp instance maintains internal state via the lastIndex property. Reusing the same RegExp instance across multiple test calls causes alternating true/false results on identical inputs.</p>
             </div>
           </div>

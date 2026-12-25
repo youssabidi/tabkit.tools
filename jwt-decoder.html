@@ -86,7 +86,7 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Read Decoded Header, Payload & Timestamps",
-            "text": "Inspect signing algorithm (alg), token type (typ), subject/scope claims, and human-readable exp/iat expiration status."
+            "text": "Inspect signing algorithm (alg), token type (typ), subject/scope claims, and whether the token has expired."
           },
           {
             "@type": "HowToStep",
@@ -105,7 +105,7 @@
             "name": "Does this tool verify the JWT signature?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This utility inspects and decodes the token header and payload claims. Signature verification requires server-side public keys, but local inspection lets you examine tokens without sharing secrets."
+              "text": "No. This page shows what the header and payload say. To check the signature you need the secret or the public key of the service that made the token."
             }
           },
           {
@@ -121,7 +121,7 @@
             "name": "Are authorization tokens sent to any external server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Never. Decoding runs 100% locally in your browser memory. Your authentication tokens remain confidential."
+              "text": "No. The token is decoded in your browser and is not sent anywhere."
             }
           }
         ]
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -207,7 +207,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to Inspect JSON Web Token (JWT) Headers & Claims</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste an Encoded JWT String:</strong> Insert a three-part dot-separated token (eyJhbGci...) into the decoder input box.</li>
-          <li><strong class="text-workspace-text">Read Decoded Header, Payload & Timestamps:</strong> Inspect signing algorithm (alg), token type (typ), subject/scope claims, and human-readable exp/iat expiration status.</li>
+          <li><strong class="text-workspace-text">Read Decoded Header, Payload & Timestamps:</strong> Inspect signing algorithm (alg), token type (typ), subject/scope claims, and whether the token has expired.</li>
           <li><strong class="text-workspace-text">Copy Parsed Claims JSON:</strong> Use Copy to grab decoded JSON claims for debugging OAuth, Cognito, Auth0, or Firebase authentication flows.</li>
         </ol>
       </div>
@@ -227,7 +227,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool verify the JWT signature?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">This utility inspects and decodes the token header and payload claims. Signature verification requires server-side public keys, but local inspection lets you examine tokens without sharing secrets.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. This page shows what the header and payload say. To check the signature you need the secret or the public key of the service that made the token.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the tool calculate expiration time?</h3>
@@ -235,96 +235,57 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are authorization tokens sent to any external server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Never. Decoding runs 100% locally in your browser memory. Your authentication tokens remain confidential.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. The token is decoded in your browser and is not sent anywhere.</p>
           </div>
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">OAuth 2.0 & OpenID Connect (OIDC) Authentication Debugging</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">OAuth 2.0 & OpenID Connect (OIDC) Authentication Debugging</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When developing single-page applications or microservices authenticated via identity providers (Auth0, Okta, Keycloak, Firebase, AWS Cognito), engineers must inspect JSON Web Tokens to verify claims (sub, iss, aud, exp, nbf, and custom scopes) are correctly populated and mapped.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Microservice Role-Based Access Control (RBAC) Audits</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Microservice Role-Based Access Control (RBAC) Audits</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Security architects verify that user roles, organization tenants, and permission arrays embedded in JWT payloads conform to least privilege policies, confirming that administrative privileges are not inadvertently granted to unprivileged callers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Token Expiration & Clock Skew Troubleshooting</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Token Expiration & Clock Skew Troubleshooting</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Diagnosing sporadic HTTP 401 Unauthorized errors in API gateways often reveals expired tokens or clock skew between authentication servers and API verification nodes. Inspecting the exp claim confirms token validity windows.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Token Processing</td>
-                  <td class="p-3 text-workspace-accent font-medium">Client-Side Base64URL parsing in local browser memory</td>
-                  <td class="p-3">Transmitted to third-party cloud debugger server</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Security Guarantee</td>
-                  <td class="p-3 text-workspace-accent font-medium">Live production Bearer tokens are NEVER transmitted over network</td>
-                  <td class="p-3">High risk: Credentials logged in third-party server access logs</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Component Visualization</td>
-                  <td class="p-3 text-workspace-accent font-medium">Color-coded separation of Header, Payload, and Signature</td>
-                  <td class="p-3">Plain unstyled text output</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Time-Claim Analysis</td>
-                  <td class="p-3 text-workspace-accent font-medium">Automated human-readable conversion of exp, iat, and nbf dates</td>
-                  <td class="p-3">Requires manual timestamp conversion</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Offline Availability</td>
-                  <td class="p-3 text-workspace-accent font-medium">Works offline once you have used it</td>
-                  <td class="p-3">Fails without active internet access</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the JWT decoder does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Paste a token to see its header and payload as readable JSON, and whether it has expired.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>The signature is not checked. A false token is shown just like a real one.</li>
+            <li>Encrypted tokens (JWE, with five parts) cannot be read.</li>
+            <li>Expiry is compared with the clock of your device.</li>
+            <li>Times such as iat and nbf stay as numbers. The Unix timestamp converter turns them into dates.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Pasting Production Bearer Tokens into Remote Web Decoders</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Pasting live JSON Web Tokens into remote web services exposes active credentials to third-party server logs, proxy caches, and network sniffers. A compromised JWT allows anyone to impersonate the user until the token expires. TabKit operates 100% locally in browser memory, ensuring complete credential safety.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Pasting a live token into a website</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A token works like a password until it expires, so a site that stores it could use it. This page decodes the token in your browser and does not send it. The safest habit is still to use a test token or one that has expired.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Confusing Token Decoding with Cryptographic Verification</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Confusing Token Decoding with Cryptographic Verification</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Decoding a JWT simply extracts and formats the Base64URL-encoded JSON payload; it does NOT verify that the token was signed by the authentic issuer. Production backends must always verify token signatures against the issuer's public JWKS keys before trusting claims.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The "None" Algorithm Signature Bypass Vulnerability</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The "None" Algorithm Signature Bypass Vulnerability</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Historically, poorly implemented JWT libraries accepted tokens where the header specified "alg": "none", treating unsigned tokens as valid. Modern enterprise identity architectures explicitly reject unsigned tokens and mandate strict RS256, ES256, or EdDSA signatures.</p>
             </div>
           </div>

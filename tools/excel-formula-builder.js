@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['excel-formula-builder'] = Object.assign(window.TOOLS_REGI
     name: 'Excel Formula Builder Cheat Sheet',
     category: 'Text & Data',
     standaloneUrl: '/excel-formula-builder',
-    description: 'Search 29 common Excel and Google Sheets formulas and fill in the blanks.',
+    description: 'Search common Excel and Google Sheets formulas and fill in the blanks.',
     render: (toolId) => `
       <div class="flex flex-col h-[480px] font-sans relative overflow-hidden">
         <div id="${toolId}_view_list" class="flex flex-col h-full space-y-3 transition-transform duration-300">

@@ -259,7 +259,7 @@
 #### Excel Formula Builder Cheat Sheet
 - **URL**: https://tabkit.tools/excel-formula-builder
 - **Category**: Text & Data
-- **Description**: Search 29 common Excel and Google Sheets formulas and fill in the blanks.
+- **Description**: Search 88 Excel and Google Sheets formulas and fill in the blanks.
 - **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 

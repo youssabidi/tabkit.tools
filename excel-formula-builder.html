@@ -7,13 +7,13 @@
   <title>Excel Formula Builder &amp; Generator | TabKit Tools</title>
   <link rel="manifest" href="/manifest.json" />
   
-  <meta name="description" content="Free, 100% private, offline Excel and Google Sheets formula generator. Build XLOOKUP, INDEX/MATCH, SUMIFS, and 90+ formulas with fill-in-the-blank builders." />
+  <meta name="description" content="Free Excel and Google Sheets formula builder. Fill in the blanks for XLOOKUP, SUMIFS, INDEX, MATCH and more than 80 other formulas, then copy the result." />
   <meta name="keywords" content="excel formula builder, google sheets formula generator, xlookup generator, vlookup generator, sumifs generator, excel formulas cheat sheet, offline excel tools" />
   <link rel="canonical" href="https://tabkit.tools/excel-formula-builder" />
 
   <!-- OpenGraph & Twitter Social Cards -->
   <meta property="og:title" content="Excel Formula Builder &amp; Generator Cheat Sheet | TabKit Tools" />
-  <meta property="og:description" content="Build complex Excel and Google Sheets formulas instantly with interactive fill-in-the-blank builders. Runs in your browser." />
+  <meta property="og:description" content="Fill in the blanks to build one of 88 Excel and Google Sheets formulas. Runs in your browser." />
   <meta property="og:url" content="https://tabkit.tools/excel-formula-builder" />
   <meta property="og:type" content="website" />
   
@@ -47,7 +47,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free, 100% private, offline Excel and Google Sheets formula generator. Build XLOOKUP, INDEX/MATCH, SUMIFS, and 90+ formulas with fill-in-the-blank builders."
+        "description": "Free Excel and Google Sheets formula builder. Fill in the blanks for XLOOKUP, SUMIFS, INDEX, MATCH and more than 80 other formulas, then copy the result."
       },
       {
         "@type": "BreadcrumbList",
@@ -136,7 +136,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Excel Formula Builder &amp; Generator Cheat Sheet | TabKit Tools" />
-  <meta name="twitter:description" content="Build complex Excel and Google Sheets formulas instantly with interactive fill-in-the-blank builders. Runs in your browser." />
+  <meta name="twitter:description" content="Fill in the blanks to build one of 88 Excel and Google Sheets formulas. Runs in your browser." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
@@ -152,7 +152,7 @@
     <div class="stripes">
       <div class="in">
         <h1 class="long">Excel &amp; Google Sheets Formula Builder</h1>
-        <p class="sub">Stop memorizing syntax. Search 90+ formulas, fill in your cell references, and copy working Excel code in seconds.</p>
+        <p class="sub">Stop memorizing syntax. Search 88 formulas, fill in your cell references, and copy the result.</p>
       </div>
     </div>
 
@@ -163,7 +163,7 @@
       <!-- List View -->
       <div id="view_list" class="flex flex-col flex-1 space-y-4 transition-transform duration-300">
         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-          <input id="searchInput" type="text" aria-label="Search Excel formulas" placeholder="Search 90+ formulas by name or purpose (e.g. VLOOKUP, Sum, Loan, Average)..." class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" />
+          <input id="searchInput" type="text" aria-label="Search Excel formulas" placeholder="Search 88 formulas by name or purpose (e.g. VLOOKUP, Sum, Loan, Average)..." class="flex-1 bg-workspace-bg border border-workspace-border rounded-xl px-3.5 py-2.5 text-sm font-mono text-workspace-text placeholder-workspace-muted focus:border-workspace-accent focus:outline-none" />
         </div>
         
         <!-- Category Filter Buttons -->
@@ -210,7 +210,7 @@
           Formulas in spreadsheets like Microsoft Excel and Google Sheets can be finicky. Missing a comma, forgetting double quotes around text criteria, or ordering your search arguments incorrectly can lead to frustrating errors like <code class="text-workspace-accent">#N/A</code>, <code class="text-workspace-accent">#VALUE!</code>, or <code class="text-workspace-accent">#REF!</code>. 
         </p>
         <p class="mt-2">
-          This builder provides an instant, interactive cheat sheet where you fill in the blanks without having to remember argument orders or quote placement.
+          This builder provides an instant, interactive cheat sheet where you fill in the blanks without having to remember the order of the parts. Type the quotes around text yourself, as in "Paid".
         </p>
       </div>
 
@@ -263,91 +263,51 @@
         </div>
       </div>
     
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Complex Financial Modeling & Multi-Condition Logic</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts and investment bankers build sophisticated forecasting models requiring nested IFS, XLOOKUP, and INDEX(MATCH()) functions. Synthesizing these formulas with verified syntax prevents calculation breaks in mission-critical cash flow sheets and portfolio models.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Adding up rows that match a condition</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Use SUMIFS or COUNTIFS to add up or count rows, such as all paid orders. The builder has boxes for one condition. To add more, type the next range and condition into the formula after you copy it.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Modern Dynamic Array Automation (FILTER, UNIQUE, SORT)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Microsoft 365 introduced dynamic array formulas that automatically spill results across adjacent cells. Utilizing modern formulas like FILTER and UNIQUE replaces brittle legacy VBA macros, creating self-updating reporting dashboards that perform efficiently across platforms.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Lists that update by themselves</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">FILTER, UNIQUE and SORT return a whole list from one formula, and the list changes when your data does. They work in Microsoft 365, Excel 2021 and later, and Google Sheets.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Cross-Worksheet & Structured Table Referencing</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Enterprise spreadsheets frequently partition data across multiple tabbed worksheets with spaces in names (e.g. 'Q4 Financials'!$A$1). The formula builder ensures correct quotation and table structured syntax (e.g. Table1[@[Unit Price]]), eliminating syntax errors.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data on another sheet</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Type the sheet name in front of the range yourself, such as Sales!A2:A100. If the name has a space, put it in single quotes, as in 'Q4 Sales'!A2:A100. The page does not check this for you.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Formula Compatibility</td>
-                  <td class="p-3 text-workspace-accent font-medium">Supports Microsoft 365 (XLOOKUP, FILTER) and Legacy Excel</td>
-                  <td class="p-3">Restricted to basic arithmetic functions</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Syntax Validation</td>
-                  <td class="p-3 text-workspace-accent font-medium">Interactive paren-matching and argument count verification</td>
-                  <td class="p-3">No syntax error detection before copy</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Data Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Proprietary financial column names and formulas remain local</td>
-                  <td class="p-3">Transmitted over network or saved to database</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Locale Flexibility</td>
-                  <td class="p-3 text-workspace-accent font-medium">Configurable Comma (US/UK) vs Semicolon (EU) parameter separators</td>
-                  <td class="p-3">Hardcoded to US comma syntax</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Execution Speed</td>
-                  <td class="p-3 text-workspace-accent font-medium">Instant client-side syntax tree construction</td>
-                  <td class="p-3">Remote server round-trip latency</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the formula builder does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Pick a formula, fill in the boxes, and copy the line into your sheet.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It builds one function at a time. To put one inside another, type it into a box or join them in Excel.</li>
+            <li>An empty box usually gets an example value, such as A2, so check the formula before you copy it.</li>
+            <li>It does not calculate anything and does not see your data, so it cannot tell you if a range is wrong.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">The European Semicolon vs Comma Parameter Separator Issue</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In European editions of Excel (Germany, France, Spain, Italy), the comma is the official decimal separator (e.g. 10,50 €). Consequently, Excel uses the semicolon (;) to separate formula arguments instead of the comma (,). Entering US-style comma formulas into European Excel causes immediate #ERROR! syntax failures.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Comma or semicolon</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">If your computer uses a comma for decimals, as in Germany, France, Spain or Italy, Excel expects a semicolon (;) between the parts of a formula. This page always writes commas and English function names, so change them after you paste.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">VLOOKUP Column Index Fragility vs Modern XLOOKUP</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Legacy VLOOKUP requires a hardcoded column index integer (e.g. VLOOKUP(A2, B:Z, 4, FALSE)). If any user inserts or deletes a column between B and E, the formula silently returns incorrect data from the wrong column. Modern enterprise models mandate XLOOKUP or INDEX(MATCH()) for resilience.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">VLOOKUP Column Index Fragility vs Modern XLOOKUP</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Legacy VLOOKUP requires a hardcoded column index integer (e.g. VLOOKUP(A2, B:Z, 4, FALSE)). If any user inserts or deletes a column between B and E, the formula silently returns incorrect data from the wrong column. XLOOKUP, or INDEX with MATCH, does not have this problem.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Cascading #N/A and #VALUE! Error Contagion</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Cascading #N/A and #VALUE! Error Contagion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a lookup formula fails to find a match, it returns #N/A. In Excel, any dependent formula referencing an error cell will itself evaluate to an error, cascading across your entire balance sheet. Always wrap lookup functions in IFERROR() or IFNA() with appropriate fallback defaults.</p>
             </div>
           </div>

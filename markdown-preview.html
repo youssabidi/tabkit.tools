@@ -113,7 +113,7 @@
             "name": "Can I export rendered HTML directly to my clipboard?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Use the Copy HTML button to grab clean, minified HTML markup ready to paste into web pages, CMS platforms, or email clients."
+              "text": "Yes. The Copy HTML button copies the HTML, so you can paste it into a web page or CMS. Use the Minify button if you want it smaller."
             }
           },
           {
@@ -132,7 +132,7 @@
 
   <script src="utils.js?v=c258fc61" defer></script>
   <script src="components.js?v=9909df69" defer></script>
-  <script src="registry.js?v=f6a57fd3" defer></script>
+  <script src="registry.js?v=afe45cd9" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -176,10 +176,10 @@
           Markdown provides a lightweight, human-readable formatting syntax that powers developer documentation, GitHub repositories, technical blogs, and team wikis. Having real-time dual-pane visual feedback while drafting notes, formatting tables, and composing code snippets eliminates syntax errors.
         </p>
         <p class="mt-3">
-          TabKit Markdown Preview renders GitHub Flavored Markdown (GFM) in real time using local DOM parsing. It highlights fenced code blocks, task lists, blockquotes, tables, and typography without relying on external cloud preview APIs. Your notes, draft documentation, and private articles stay completely confidential on your machine.
+          TabKit Markdown Preview shows the most used parts of GitHub Flavored Markdown (GFM) as you type: fenced code blocks, task lists, blockquotes and tables. No outside service is used. Your notes, draft documentation, and private articles stay completely confidential on your machine.
         </p>
         <p class="mt-3">
-          With one click, you can copy the generated HTML or download your markdown file directly, streamlining your content authoring workflow with zero latency.
+          You can copy the Markdown or the HTML with one click.
         </p>
       </div>
       
@@ -193,12 +193,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">CommonMark & HTML Sanitization Practices</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Markdown Habits That Avoid Surprises</h2>
         <p>Subtle syntax differences between Markdown parsers frequently cause broken lists or misparsed underscores inside technical docs.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Blank Lines Around Lists & Fences:</strong> Separate paragraphs from bullet lists and ``` code blocks with an empty line so strict CommonMark renderers parse blocks reliably.</li>
           <li><strong class="text-workspace-text">Fenced Language Hints:</strong> Always specify language tags after triple backticks (```js, ```bash, ```json) so GitHub and static site generators apply accurate syntax highlighting.</li>
-          <li><strong class="text-workspace-text">Escaping Literal Asterisks & Underscores:</strong> Precede literal underscores outside code spans with a backslash (\_) to avoid accidental italics in snake_case identifiers.</li>
+          <li><strong class="text-workspace-text">Escaping Literal Asterisks & Underscores:</strong> On GitHub, a backslash in front of an underscore or asterisk stops it from starting italics. This preview does not support the backslash and shows it as text.</li>
           <li><strong class="text-workspace-text">HTML Entity Encoding:</strong> When documenting code samples containing raw HTML tags like &lt;div&gt; or &lt;span&gt;, escape angle brackets as &amp;lt; and &amp;gt; to prevent browsers from parsing them as live DOM nodes.</li>
         </ul>
       </div>
@@ -212,7 +212,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I export rendered HTML directly to my clipboard?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Use the Copy HTML button to grab clean, minified HTML markup ready to paste into web pages, CMS platforms, or email clients.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The Copy HTML button copies the HTML, so you can paste it into a web page or CMS. Use the Minify button if you want it smaller.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my writing transmitted to external servers?</h3>
@@ -221,100 +221,60 @@
         </div>
       </div>
       
-      <!-- Enterprise Technical Architecture & Deep Dive -->
+      <!-- Uses, limits and common problems -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
+        <!-- Uses -->
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Enterprise Technical Architecture & Deep Dive</h2>
-          <p class="text-sm text-workspace-muted leading-relaxed">
-            Engineered for high-throughput production environments, enterprise developer workflows, and compliance-sensitive operations. Below is an exhaustive technical reference covering architecture, execution parameters, and edge-case behaviors.
-          </p>
-        </div>
-
-        <!-- Production Use Cases -->
-        <div>
-          <h3 class="text-base font-semibold text-white mb-4">Enterprise & Production Use Cases</h3>
+          <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">GitHub Flavored Markdown (GFM) Documentation Authoring</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Software engineers and open-source maintainers crafting repository README files, contribution guidelines, and release notes can preview formatting with complete support for tables, task lists, fenced code blocks, and footnotes before pushing commits.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">README files and release notes</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Check headings, tables, task lists and code blocks before you commit a README. Pictures, footnotes and colored code are not shown here, so look at the final page on GitHub too.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Static Site Generator Content Drafting (Astro, Hugo, Next.js)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Content creators drafting blog posts or technical documentation for static site generators can verify typography, header hierarchies, and embedded links in real time without launching local Node.js development servers.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Drafts for a blog or website</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Write a post for a site made with Astro, Hugo or Next.js and check its headings, lists and links. The fonts and layout of your own site are not shown.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h4 class="text-sm font-semibold text-workspace-text mb-2">Architectural Decision Records (ADR) & Sprint Notes</h4>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Architectural Decision Records (ADR) & Sprint Notes</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineering teams documenting architectural decisions and sprint retrospectives use markdown preview to maintain clear, standardized technical documentation across distributed teams.</p>
             </div>
           </div>
         </div>
 
-        <!-- Technical Architecture Comparison -->
+        <!-- What it does -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Architectural Comparison: Client-Side Engine vs Cloud Processing</h3>
-          <div class="overflow-x-auto my-4">
-            <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
-              <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
-                <tr>
-                  <th class="p-3">Evaluation Parameter</th>
-                  <th class="p-3 text-workspace-accent">TabKit In-Browser Engine</th>
-                  <th class="p-3 text-workspace-muted">Traditional Cloud Service</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-workspace-border text-workspace-muted">
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Markdown Specification</td>
-                  <td class="p-3 text-workspace-accent font-medium">CommonMark & GitHub Flavored Markdown (GFM) Compliant</td>
-                  <td class="p-3">Non-standard or partial markdown parsing</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Security Sanitization</td>
-                  <td class="p-3 text-workspace-accent font-medium">DOMPurify client-side HTML sanitization preventing XSS</td>
-                  <td class="p-3">Unsanitized innerHTML rendering; vulnerable to XSS</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">GFM Extensions</td>
-                  <td class="p-3 text-workspace-accent font-medium">Supports tables, task lists (- [x]), autolinks, strikethrough</td>
-                  <td class="p-3">Basic markdown only; missing table support</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Privacy & Confidentiality</td>
-                  <td class="p-3 text-workspace-accent font-medium">Internal design documents stay 100% in local browser memory</td>
-                  <td class="p-3">Uploaded to remote preview API</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-workspace-text">Rendering Latency</td>
-                  <td class="p-3 text-workspace-accent font-medium">Sub-millisecond real-time debounced preview</td>
-                  <td class="p-3">150ms - 400ms server network round-trip</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2 class="text-xl font-semibold text-white mb-3">What the Markdown editor does and does not do</h2>
+          <p class="text-sm text-workspace-muted leading-relaxed">Type on one side and see the result on the other.</p>
+          <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
+            <li>It shows headings, lists, task lists, tables, quotes, code blocks, links, bold, italic and strikethrough.</li>
+            <li>Your text is not saved. Copy it before you close the page.</li>
+            <li>You cannot download a file. Use Copy MD or Copy HTML.</li>
+          </ul>
         </div>
-
-        <!-- Pitfalls & Troubleshooting -->
+        <!-- Common problems -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Pitfalls & Engineering Troubleshooting</h3>
+          <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Cross-Site Scripting (XSS) via Unsanitized Markdown</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Markdown allows raw HTML elements by design. If user-supplied markdown is rendered directly to DOM innerHTML without strict sanitization, malicious actors can inject &lt;script&gt; tags or &lt;img src=x onerror=...&gt; payloads to hijack session tokens. TabKit runs all output through DOMPurify.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">HTML inside Markdown</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">HTML tags in your text are shown as plain text and are not run, so a pasted script does nothing. Other Markdown tools may keep the HTML, so be careful with text from people you do not know.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">GFM Table Header and Delimiter Alignment Breakages</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In GitHub Flavored Markdown, tables strictly require a header row followed by a delimiter row containing at least three hyphens per column (|---|---|). Omitting the delimiter row or having mismatched column counts causes the entire table to render as broken plain text.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Tables that do not show</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A table needs a header row and, right below it, a row of dashes such as |---|---|. Without that second row, the text is not shown as a table.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">CommonMark 4-Space Indentation Rules for Nested Lists</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In CommonMark, nesting code blocks or secondary paragraphs inside a list item requires 4 spaces or a tab of indentation. Using only 2 spaces breaks the list item continuity and renders the child block at the root level.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Lists inside lists</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">This preview shows all points of a list on one level, even if you indent some of them. GitHub does show the levels, so check nested lists there.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">LaTeX Math Delimiter Escaping ($ vs \$)</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">In scientific markdown documents containing KaTeX or MathJax equations, unescaped literal dollar signs in prose (e.g. costs $50 to $100) are misinterpreted as math delimiters, corrupting the formatting of surrounding paragraphs. Always escape literal dollar signs with a backslash (\$).</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Pictures do not show</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A picture line such as ![logo](logo.png) is not turned into a picture here. Only its description is shown.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h4 class="text-sm font-semibold text-workspace-text mb-1">Footnote Reference Identifier Collisions</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Extended markdown engines support academic footnotes using [^1] syntax. When merging multiple document chapters into a single markdown file, duplicate footnote keys overwrite preceding definitions unless unique namespace prefixes are assigned.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Math and footnotes</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Formulas between dollar signs and footnotes such as [^1] stay as plain text. GitHub supports both, so check them there.</p>
             </div>
           </div>
         </div>
