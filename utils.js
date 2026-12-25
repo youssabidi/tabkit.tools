@@ -702,13 +702,22 @@ function formatJsonKeepingBigNumbers(text, minify) {
       if (card) return card.id.slice(5);
       return activePath.replace(/^\//, '').replace(/\.html$/, '') || 'home';
     }
+    // Also runs when the browser restores the page from its back/forward cache (see pageshow in boot).
+    function startPageView(isInitial) {
+      if (engTimer) { clearTimeout(engTimer); engTimer = null; }
+      activePath = cleanPath();
+      pvSent = true;
+      engSent = false;
+      accMs = 0;
+      sentMs = 0;
+      visibleSince = d.visibilityState === 'visible' ? Date.now() : 0;
+      var ref = isInitial ? normRef() : '';
+      send({ e: 'pv', p: activePath, r: ref, u: isInitial ? getUtm() : '', l: 'en', d: getDevice(), ent: isInitial && (!d.referrer || ref !== '') ? 1 : 0 });
+      scheduleEng();
+    }
     function boot() {
       initVitals();
-      pvSent = true;
-      visibleSince = d.visibilityState === 'visible' ? Date.now() : 0;
-      var ref = normRef();
-      send({ e: 'pv', p: activePath, r: ref, u: getUtm(), l: 'en', d: getDevice(), ent: (!d.referrer || ref !== '') ? 1 : 0 });
-      scheduleEng();
+      startPageView(true);
 
       d.addEventListener('visibilitychange', function () {
         if (d.visibilityState === 'visible') { visibleSince = Date.now(); scheduleEng(); }
