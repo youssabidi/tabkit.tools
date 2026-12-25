@@ -7,12 +7,12 @@
   <title>Date to Date Calculator: Days Between Dates | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
   
-  <meta name="description" content="Free date to date calculator: count the exact days, weeks and months between two dates, or add and subtract days from any date. Works offline in your browser." />
+  <meta name="description" content="Free date to date calculator: count the days, weeks and business days between two dates, or add and subtract days from any date. Works offline in your browser." />
   <meta name="keywords" content="calculate between 2 dates, days between dates, date calculator, add days to date, subtract days from date, duration calculator, offline date tool" />
   <link rel="canonical" href="https://tabkit.tools/date-calculator" />
 
   <meta property="og:title" content="Date to Date Calculator: Days Between Dates | TabKit" />
-  <meta property="og:description" content="Free online date calculator to count exact days between two dates or add and subtract days, weeks, and months. Runs in your browser." />
+  <meta property="og:description" content="Free online date calculator to count days and business days between two dates, or add and subtract days. Runs in your browser." />
   <meta property="og:url" content="https://tabkit.tools/date-calculator" />
   <meta property="og:type" content="website" />
 
@@ -25,7 +25,7 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=d456f091" />
+  <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="utils.js?v=c258fc61" defer></script>
@@ -48,7 +48,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free date to date calculator: count the exact days, weeks and months between two dates, or add and subtract days from any date. Works offline in your browser."
+        "description": "Free date to date calculator: count the days, weeks and business days between two dates, or add and subtract days from any date. Works offline in your browser."
       },
       {
         "@type": "BreadcrumbList",
@@ -83,19 +83,19 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "Enter Start Date and End Date",
-            "text": "Select your start and end calendar dates—or switch to Date + Days offset mode to project future or past deadlines."
+            "text": "Select your start and end calendar dates. To find a future or past date instead, use Add / Subtract Days below them."
           },
           {
             "@type": "HowToStep",
             "position": 2,
             "name": "Review Calendar & Business Day Breakdown",
-            "text": "Check exact total days, weeks + remainder days, months/years approximation, and weekday/weekend counts."
+            "text": "Check the total days, the weeks plus remaining days, and how many are business days (Monday to Friday) or weekend days."
           },
           {
             "@type": "HowToStep",
             "position": 3,
             "name": "Adjust for Inclusive Ranges if Needed",
-            "text": "Account for whether your contract, sprint, or billing cycle includes both the start and end calendar day (+1 day)."
+            "text": "The start date is not counted. If your contract, sprint, or billing cycle includes both the start and end day, add 1 day, and 1 business day if the start date is a weekday."
           }
         ]
       },
@@ -116,7 +116,7 @@
             "name": "Can I calculate business days excluding weekends?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can toggle business day calculations to count only Monday through Friday, ideal for legal filing deadlines and sprint scheduling."
+              "text": "Yes. The result also shows business days, Monday to Friday. The start date is not counted, so Excel's NETWORKDAYS, which counts both ends, gives one more when the start date is a weekday. Public holidays are not taken out: subtract them yourself."
             }
           },
           {
@@ -151,7 +151,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Date to Date Calculator: Days Between Dates | TabKit" />
-  <meta name="twitter:description" content="Free online date calculator to count exact days between two dates or add and subtract days, weeks, and months. Runs in your browser." />
+  <meta name="twitter:description" content="Free online date calculator to count days and business days between two dates, or add and subtract days. Runs in your browser." />
   <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
 </head>
 
@@ -193,6 +193,7 @@
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
                   id="d1A_text"
+                  aria-describedby="d1A_hint d1A_err"
                   type="text"
                   inputmode="numeric"
                   placeholder="YYYY-MM-DD"
@@ -218,6 +219,8 @@
                   />
                 </div>
               </div>
+              <p id="d1A_hint" class="mt-1.5 text-xs text-workspace-muted">YYYY-MM-DD or MM/DD/YYYY (month first)</p>
+              <p id="d1A_err" role="status" class="text-xs text-workspace-danger"></p>
             </div>
 
             <!-- End Date -->
@@ -229,6 +232,7 @@
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
                   id="d1B_text"
+                  aria-describedby="d1B_hint d1B_err"
                   type="text"
                   inputmode="numeric"
                   placeholder="YYYY-MM-DD"
@@ -254,6 +258,8 @@
                   />
                 </div>
               </div>
+              <p id="d1B_hint" class="mt-1.5 text-xs text-workspace-muted">YYYY-MM-DD or MM/DD/YYYY (month first)</p>
+              <p id="d1B_err" role="status" class="text-xs text-workspace-danger"></p>
             </div>
           </div>
 
@@ -265,9 +271,11 @@
             </div>
             <div class="text-right">
               <div id="d1R" class="font-semibold text-workspace-accent text-xl sm:text-2xl font-mono">0 days</div>
-              <div id="d1R_sub" class="text-xs text-workspace-muted font-mono">0 weeks</div>
+              <div id="d1R_sub" class="text-xs text-workspace-muted font-mono">0 days total</div>
+              <div id="d1R_biz" class="text-xs text-workspace-muted font-mono">0 business days, 0 weekend days</div>
             </div>
           </div>
+          <p class="text-xs text-workspace-muted">The earlier date is not counted, the later one is. Business days are Monday to Friday; public holidays are not taken out.</p>
         </div>
       </section>
 
@@ -281,7 +289,7 @@
         </div>
 
         <div class="p-4 sm:p-5 bg-workspace-bg border border-workspace-border rounded-xl space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-end">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-start">
             <!-- Start Date -->
             <div class="sm:col-span-6">
               <div class="flex items-center justify-between mb-1.5">
@@ -291,6 +299,7 @@
               <div class="relative flex items-center bg-workspace-surface border border-workspace-border focus-within:border-workspace-accent focus-within:ring-1 focus-within:ring-workspace-accent/30 rounded-lg transition-colors overflow-hidden">
                 <input
                   id="d2A_text"
+                  aria-describedby="d2A_hint d2A_err"
                   type="text"
                   inputmode="numeric"
                   placeholder="YYYY-MM-DD"
@@ -316,11 +325,13 @@
                   />
                 </div>
               </div>
+              <p id="d2A_hint" class="mt-1.5 text-xs text-workspace-muted">YYYY-MM-DD or MM/DD/YYYY (month first)</p>
+              <p id="d2A_err" role="status" class="text-xs text-workspace-danger"></p>
             </div>
 
             <!-- Operation + Number of Days -->
             <div class="sm:col-span-6">
-              <label for="d2B" class="block text-xs font-mono text-workspace-muted font-semibold mb-1.5">Operation &amp; Days</label>
+              <div class="flex items-center mb-1.5 sm:min-h-[44px]"><label for="d2B" class="text-xs font-mono text-workspace-muted font-semibold">Operation &amp; Days</label></div>
               <div class="flex items-center gap-2">
                 <select aria-label="Add or subtract days" id="d2Mode" onchange="calcDateAdd()" class="bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-2.5 text-workspace-text focus:border-workspace-accent focus:outline-none font-semibold text-sm cursor-pointer shrink-0">
                   <option value="add">+ Add</option>
@@ -352,7 +363,7 @@
             <button type="button" onclick="setDaysPreset(30)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+30d</button>
             <button type="button" onclick="setDaysPreset(60)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+60d</button>
             <button type="button" onclick="setDaysPreset(90)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+90d</button>
-            <button type="button" onclick="setDaysPreset(365)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+1 yr</button>
+            <button type="button" onclick="setDaysPreset(365)" class="px-2 py-0.5 rounded text-xs font-mono bg-workspace-surface hover:bg-workspace-accent/15 border border-workspace-border hover:border-workspace-accent text-workspace-text transition">+365d</button>
           </div>
 
           <!-- Resulting Date Banner -->
@@ -380,16 +391,16 @@
           Calculating elapsed calendar days, working business days (excluding weekends), and project milestone deadlines is essential for contract scheduling, project management, and compliance timelines. Manual date arithmetic often fails to account for leap years and irregular month day counts.
         </p>
         <p class="mt-3">
-          TabKit Date Calculator performs calendar math in local memory using native ISO 8601 date logic. Calculate exact time intervals in days, weeks, months, or years between two calendar dates, or add/subtract time offsets to determine exact future deadlines with total privacy.
+          TabKit Date Calculator performs calendar math in local memory using native ISO 8601 date logic. Count the days, weeks and business days between two calendar dates, or add and subtract days to find a future or past date.
         </p>
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">How to Calculate Exact Days & Deadlines Between Dates</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">Enter Start Date and End Date:</strong> Select your start and end calendar dates—or switch to Date + Days offset mode to project future or past deadlines.</li>
-          <li><strong class="text-workspace-text">Review Calendar & Business Day Breakdown:</strong> Check exact total days, weeks + remainder days, months/years approximation, and weekday/weekend counts.</li>
-          <li><strong class="text-workspace-text">Adjust for Inclusive Ranges if Needed:</strong> Account for whether your contract, sprint, or billing cycle includes both the start and end calendar day (+1 day).</li>
+          <li><strong class="text-workspace-text">Enter Start Date and End Date:</strong> Select your start and end calendar dates. To find a future or past date instead, use Add / Subtract Days below them.</li>
+          <li><strong class="text-workspace-text">Review Calendar & Business Day Breakdown:</strong> Check the total days, the weeks plus remaining days, and how many are business days (Monday to Friday) or weekend days.</li>
+          <li><strong class="text-workspace-text">Adjust for Inclusive Ranges if Needed:</strong> The start date is not counted. If your contract, sprint, or billing cycle includes both the start and end day, add 1 day, and 1 business day if the start date is a weekday.</li>
         </ol>
       </div>
 
@@ -399,7 +410,7 @@
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Inclusive vs. Exclusive Counting:</strong> Hotel nights and billing deltas use exclusive intervals (End − Start), while project schedules often include both endpoints.</li>
           <li><strong class="text-workspace-text">Leap Year Rules:</strong> Years divisible by 4 are leap years except century years not divisible by 400 (so 2000 was a leap year, while 1900 and 2100 are not).</li>
-          <li><strong class="text-workspace-text">Business Day Exclusion:</strong> Standard weekday counting excludes Saturdays and Sundays; deduct regional bank holidays manually for legal SLAs.</li>
+          <li><strong class="text-workspace-text">Business Day Exclusion:</strong> Standard weekday counting excludes Saturdays and Sundays; deduct regional public holidays yourself.</li>
         </ul>
       </div>
 
@@ -412,7 +423,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I calculate business days excluding weekends?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. You can toggle business day calculations to count only Monday through Friday, ideal for legal filing deadlines and sprint scheduling.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. The result also shows business days, Monday to Friday. The start date is not counted, so Excel's NETWORKDAYS, which counts both ends, gives one more when the start date is a weekday. Public holidays are not taken out: subtract them yourself.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is this tool available offline?</h3>
@@ -444,11 +455,11 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Legal Contract Windows & Statutory Notice Periods</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days" or "10 business days prior to renewal") for commercial contracts, lease options, and warranty windows.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days") for commercial contracts, lease options, and warranty windows.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">SLA Uptime & Support Resolution Measurement</h4>
-              <p class="text-xs text-workspace-muted leading-relaxed">Operations and customer support teams compute resolution windows and SLA compliance thresholds down to exact days, hours, and minutes for customer incident post-mortems.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Operations and customer support teams compute resolution windows and SLA compliance thresholds in whole days and business days for customer incident post-mortems.</p>
             </div>
           </div>
         </div>
@@ -488,7 +499,7 @@
                 </tr>
                 <tr>
                   <td class="p-3 font-semibold text-workspace-text">Output Granularity</td>
-                  <td class="p-3 text-workspace-accent font-medium">Displays elapsed time in total days, weeks, months, and business days</td>
+                  <td class="p-3 text-workspace-accent font-medium">Displays elapsed time in total days, weeks, and business days</td>
                   <td class="p-3">Single total days integer only</td>
                 </tr>
               </tbody>
@@ -540,81 +551,82 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
-    function parseDateInput(str) {
-      if (!str) return null;
-      str = str.trim();
-      
-      // YYYY-MM-DD or YYYY/MM/DD
-      let m = str.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
-      if (m) {
-        const y = parseInt(m[1], 10);
-        const mo = parseInt(m[2], 10);
-        const d = parseInt(m[3], 10);
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        }
-      }
+    // date-math:start (tested by scripts/test-date-calculator.js)
+    const DAY_MS = 86400000;
 
-      // MM/DD/YYYY or DD/MM/YYYY
-      m = str.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
-      if (m) {
-        let p1 = parseInt(m[1], 10);
-        let p2 = parseInt(m[2], 10);
-        let y = parseInt(m[3], 10);
-        let mo = p1;
-        let d = p2;
-        if (p1 > 12 && p2 <= 12) {
-          mo = p2;
-          d = p1;
-        }
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        }
-      }
-
-      // 8 digits: YYYYMMDD
-      m = str.match(/^(\d{4})(\d{2})(\d{2})$/);
-      if (m) {
-        const y = parseInt(m[1], 10);
-        const mo = parseInt(m[2], 10);
-        const d = parseInt(m[3], 10);
-        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-          return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        }
-      }
-
-      return null;
+    // null when the date does not exist, such as 2026-02-31.
+    function toISODate(y, mo, d) {
+      const t = new Date(Date.UTC(y, mo - 1, d));
+      if (y < 1000 || t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return null;
+      return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     }
 
-    function onDateTextInput(id) {
-      const textVal = document.getElementById(id + '_text').value;
-      const parsed = parseDateInput(textVal);
-      if (parsed) {
-        document.getElementById(id).value = parsed;
-        if (id.startsWith('d1')) calcDateDiff();
-        else calcDateAdd();
+    function isoToUTC(iso) {
+      const [y, mo, d] = iso.split('-').map(Number);
+      return Date.UTC(y, mo - 1, d);
+    }
+
+    function parseDateInput(str) {
+      const s = String(str || '').trim();
+
+      // YYYY-MM-DD, YYYY/MM/DD or YYYYMMDD
+      let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/) || s.match(/^(\d{4})(\d{2})(\d{2})$/);
+      if (m) return toISODate(+m[1], +m[2], +m[3]);
+
+      // Month first, unless the first number can only be a day
+      m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+      if (!m) return null;
+      return +m[1] > 12 ? toISODate(+m[3], +m[2], +m[1]) : toISODate(+m[3], +m[1], +m[2]);
+    }
+
+    // The earlier date is not counted, the later one is, so weekdays + weekend days = days.
+    function dateDiff(a, b) {
+      const start = Math.min(isoToUTC(a), isoToUTC(b));
+      const days = Math.round(Math.abs(isoToUTC(b) - isoToUTC(a)) / DAY_MS);
+      const startDay = new Date(start).getUTCDay();
+      let weekdays = Math.floor(days / 7) * 5;
+      for (let i = 1; i <= days % 7; i++) {
+        const day = (startDay + i) % 7;
+        if (day !== 0 && day !== 6) weekdays++;
       }
+      return { days, weekdays, weekendDays: days - weekdays };
+    }
+    // date-math:end
+
+    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+    function recalc(id) {
+      if (id.startsWith('d1')) calcDateDiff();
+      else calcDateAdd();
+    }
+
+    function setDateError(id, message) {
+      document.getElementById(id + '_err').textContent = message;
+      document.getElementById(id + '_text').setAttribute('aria-invalid', message ? 'true' : 'false');
+    }
+
+    // An unreadable date empties the hidden picker, which clears the result: never show an answer for another date.
+    function onDateTextInput(id) {
+      document.getElementById(id).value = parseDateInput(document.getElementById(id + '_text').value) || '';
+      setDateError(id, '');
+      recalc(id);
     }
 
     function onDateTextBlur(id) {
       const textEl = document.getElementById(id + '_text');
       const parsed = parseDateInput(textEl.value);
-      if (parsed) {
-        textEl.value = parsed;
-        document.getElementById(id).value = parsed;
-      } else {
-        textEl.value = document.getElementById(id).value || getTodayISO();
-      }
-      if (id.startsWith('d1')) calcDateDiff();
-      else calcDateAdd();
+      document.getElementById(id).value = parsed || '';
+      if (parsed) textEl.value = parsed;
+      setDateError(id, parsed ? '' : 'Enter a date that exists, such as 2026-12-31 or 20261231.');
+      recalc(id);
     }
 
     function onDatePickerChange(id) {
       const val = document.getElementById(id).value;
       if (val) {
         document.getElementById(id + '_text').value = val;
-        if (id.startsWith('d1')) calcDateDiff();
-        else calcDateAdd();
+        setDateError(id, '');
+        recalc(id);
       }
     }
 
@@ -622,8 +634,8 @@
       const todayISO = getTodayISO();
       document.getElementById(id).value = todayISO;
       document.getElementById(id + '_text').value = todayISO;
-      if (id.startsWith('d1')) calcDateDiff();
-      else calcDateAdd();
+      setDateError(id, '');
+      recalc(id);
     }
 
     function setDaysPreset(num) {
@@ -634,55 +646,38 @@
     function calcDateDiff() {
       const a = document.getElementById('d1A').value;
       const b = document.getElementById('d1B').value;
-      if (a && b) {
-        const p1 = a.split('-');
-        const p2 = b.split('-');
-        const utc1 = Date.UTC(p1[0], p1[1] - 1, p1[2]);
-        const utc2 = Date.UTC(p2[0], p2[1] - 1, p2[2]);
-        const diffMs = Math.abs(utc2 - utc1);
-        const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
-        
-        document.getElementById('d1R').textContent = diffDays + (diffDays === 1 ? ' day' : ' days');
-        
-        const sub = document.getElementById('d1R_sub');
-        if (sub) {
-          if (diffDays >= 7) {
-            const weeks = Math.floor(diffDays / 7);
-            const days = diffDays % 7;
-            sub.textContent = `${weeks} week${weeks === 1 ? '' : 's'}${days > 0 ? `, ${days} day${days === 1 ? '' : 's'}` : ''}`;
-          } else {
-            sub.textContent = `${diffDays} day${diffDays === 1 ? '' : 's'} total`;
-          }
-        }
+      const result = document.getElementById('d1R');
+      const sub = document.getElementById('d1R_sub');
+      const biz = document.getElementById('d1R_biz');
+      if (!a || !b) {
+        result.textContent = '--';
+        sub.textContent = '';
+        biz.textContent = '';
+        return;
       }
+      const { days, weekdays, weekendDays } = dateDiff(a, b);
+      const weeks = Math.floor(days / 7);
+      const rest = days % 7;
+      result.textContent = plural(days, 'day');
+      sub.textContent = weeks ? plural(weeks, 'week') + (rest ? `, ${plural(rest, 'day')}` : '') : `${plural(days, 'day')} total`;
+      biz.textContent = `${plural(weekdays, 'business day')}, ${plural(weekendDays, 'weekend day')}`;
     }
 
     function calcDateAdd() {
       const a = document.getElementById('d2A').value;
       const mode = document.getElementById('d2Mode').value;
-      let days = parseInt(document.getElementById('d2B').value, 10);
-      if (isNaN(days)) days = 0;
-
-      if (a) {
-        const parts = a.split('-');
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        const signedDays = (mode === 'sub') ? -days : days;
-        d.setDate(d.getDate() + signedDays);
-
-        const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
-        document.getElementById('d2R').textContent = d.toLocaleDateString('en-US', options);
-
-        const rel = document.getElementById('d2R_rel');
-        if (rel) {
-          if (days === 0) {
-            rel.textContent = 'same day';
-          } else if (mode === 'sub') {
-            rel.textContent = `${days} day${days === 1 ? '' : 's'} prior`;
-          } else {
-            rel.textContent = `in ${days} day${days === 1 ? '' : 's'}`;
-          }
-        }
+      const days = parseInt(document.getElementById('d2B').value, 10) || 0;
+      const target = new Date(a ? isoToUTC(a) + (mode === 'sub' ? -days : days) * DAY_MS : NaN);
+      const result = document.getElementById('d2R');
+      const rel = document.getElementById('d2R_rel');
+      if (isNaN(target)) {
+        result.textContent = '--';
+        rel.textContent = '';
+        return;
       }
+      result.textContent = target.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      if (days === 0) rel.textContent = 'same day';
+      else rel.textContent = mode === 'sub' ? `${plural(days, 'day')} prior` : `in ${plural(days, 'day')}`;
     }
 
     // Initialize with today's date

@@ -9,6 +9,8 @@ function calcDateDiff(toolId) {
     const diffTime = Math.abs(db - da);
     const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
     document.getElementById(`${toolId}_d1R`).textContent = `${diffDays} day${diffDays === 1 ? '' : 's'}`;
+  } else {
+    document.getElementById(`${toolId}_d1R`).textContent = '--';
   }
 }
 
@@ -20,6 +22,8 @@ function calcDateAdd(toolId) {
     const d = new Date(parts[0], parts[1] - 1, parts[2]);
     d.setDate(d.getDate() + days);
     document.getElementById(`${toolId}_d2R`).textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  } else {
+    document.getElementById(`${toolId}_d2R`).textContent = '--';
   }
 }
 

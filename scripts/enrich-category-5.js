@@ -86,11 +86,11 @@ const category5Data = {
       },
       {
         heading: 'Legal Contract Windows & Statutory Notice Periods',
-        desc: 'Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days" or "10 business days prior to renewal") for commercial contracts, lease options, and warranty windows.'
+        desc: 'Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days") for commercial contracts, lease options, and warranty windows.'
       },
       {
         heading: 'SLA Uptime & Support Resolution Measurement',
-        desc: 'Operations and customer support teams compute resolution windows and SLA compliance thresholds down to exact days, hours, and minutes for customer incident post-mortems.'
+        desc: 'Operations and customer support teams compute resolution windows and SLA compliance thresholds in whole days and business days for customer incident post-mortems.'
       }
     ],
     tableRows: [
@@ -98,7 +98,7 @@ const category5Data = {
       ['Calendar Standards', 'Gregorian calendar with full astronomical leap year logic', 'Naive 365-day math ignoring leap years'],
       ['Daylight Saving Safety', 'Calculates calendar spans independent of DST clock shifts', 'Vulnerable to 1-hour daylight saving drift'],
       ['Confidentiality', 'Sensitive milestone dates and legal timelines stay in local memory', 'Date queries transmitted to cloud servers'],
-      ['Output Granularity', 'Displays elapsed time in total days, weeks, months, and business days', 'Single total days integer only']
+      ['Output Granularity', 'Displays elapsed time in total days, weeks, and business days', 'Single total days integer only']
     ],
     pitfalls: [
       {
