@@ -121,6 +121,20 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
         pdfBytes = await file.arrayBuffer();
         const doc = await lib.PDFDocument.load(pdfBytes, { ignoreEncryption: true, updateMetadata: false });
 
+        // The details in a protected PDF are encrypted, so saving here would damage the file.
+        if (doc.isEncrypted) {
+          pdfBytes = null;
+          pageMeta.textContent = 'Protected PDF: save an unlocked copy first';
+          [metaTitle, metaAuthor, metaSubject, metaKeywords, metaCreator, metaProducer].forEach(input => {
+            input.value = '';
+            input.disabled = true;
+          });
+          btnStrip.disabled = true;
+          btnSave.disabled = true;
+          if (typeof showToast !== 'undefined') showToast('This PDF is protected. Save an unlocked copy first.', 'error');
+          return;
+        }
+
         clearAll = false;
         pageMeta.textContent = `${doc.getPageCount()} pages • ${(file.size / 1024).toFixed(1)} KB`;
 
