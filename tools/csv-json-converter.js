@@ -53,7 +53,7 @@ function jsonRowsToCsv(arr) {
     const v = String(typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(plain) : plain);
     return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
   };
-  return [keys.map(cell).join(','), ...rows.map(r => keys.map(k => cell(Object.hasOwn(r, k) ? r[k] : '')).join(','))].join('\n');
+  return [keys.map(cell).join(','), ...rows.map(r => keys.map(k => cell(Object.prototype.hasOwnProperty.call(r, k) ? r[k] : '')).join(','))].join('\n');
 }
 
 function convertCsvToJsonTool(toolId) {
