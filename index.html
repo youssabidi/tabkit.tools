@@ -28,6 +28,7 @@
       {
         "@type": "WebSite",
         "@id": "https://tabkit.tools/#website",
+        "publisher": { "@id": "https://tabkit.tools/#organization" },
         "name": "TabKit Tools",
         "url": "https://tabkit.tools/",
         "description": "60 free tools for PDFs, spreadsheets, images, invoices and code that run in your browser. Files are processed on your device, never uploaded."
@@ -35,7 +36,7 @@
       {
         "@type": "WebApplication",
         "@id": "https://tabkit.tools/#webapp",
-        "name": "TabKit Tools Workbench",
+        "name": "TabKit Tools",
         "url": "https://tabkit.tools/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
@@ -48,16 +49,12 @@
         "description": "PDF, spreadsheet, image, finance and developer tools that run in your browser. Files are processed on your device, never uploaded."
       },
       {
-        "@type": "BreadcrumbList",
-        "@id": "https://tabkit.tools/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tabkit.tools/"
-          }
-        ]
+        "@type": "Organization",
+        "@id": "https://tabkit.tools/#organization",
+        "name": "TabKit Tools",
+        "url": "https://tabkit.tools/",
+        "logo": "https://tabkit.tools/apple-touch-icon.png",
+        "email": "contact@tabkit.tools"
       }
     ]
   }
@@ -71,7 +68,7 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
+  <link rel="stylesheet" href="styles.css?v=f0ce2611" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
@@ -299,7 +296,7 @@
             <div class="row in"><a href="/pdf-text-extractor">PDF Text &amp; Markdown Extractor</a><p>Extract plain text from PDF files, with English text recognition for scanned pages.</p><button type="button" data-pin="pdf-text-extractor" aria-label="Save to my tools: PDF Text &amp; Markdown Extractor">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/pdf-to-images">PDF to Images (PNG/JPG)</a><p>Convert every page of a PDF document into high-resolution PNG or JPG images.</p><button type="button" data-pin="pdf-to-images" aria-label="Save to my tools: PDF to Images (PNG/JPG)">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/pdf-to-images">PDF to Images (PNG/JPG)</a><p>Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.</p><button type="button" data-pin="pdf-to-images" aria-label="Save to my tools: PDF to Images (PNG/JPG)">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/pdf-password-protect">PDF Password Protect</a><p>Encrypt and lock sensitive PDF documents with custom passwords.</p><button type="button" data-pin="pdf-password-protect" aria-label="Save to my tools: PDF Password Protect">Save<span class="on-desk"> to my tools</span></button></div>
@@ -337,13 +334,13 @@
             <div class="row in"><a href="/excel-to-json">Excel to JSON Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.</p><button type="button" data-pin="excel-to-json" aria-label="Save to my tools: Excel to JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-deduplicator">Spreadsheet Row Deduplicator</a><p>Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.</p><button type="button" data-pin="excel-deduplicator" aria-label="Save to my tools: Spreadsheet Row Deduplicator">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/excel-deduplicator">Spreadsheet Row Deduplicator</a><p>Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.</p><button type="button" data-pin="excel-deduplicator" aria-label="Save to my tools: Spreadsheet Row Deduplicator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/csv-to-excel">CSV to Excel (.xlsx) Converter</a><p>Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="csv-to-excel" aria-label="Save to my tools: CSV to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/json-to-csv">JSON to CSV &amp; TSV Converter</a><p>Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.</p><button type="button" data-pin="json-to-csv" aria-label="Save to my tools: JSON to CSV &amp; TSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/json-to-csv">JSON to CSV &amp; TSV Converter</a><p>Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.</p><button type="button" data-pin="json-to-csv" aria-label="Save to my tools: JSON to CSV &amp; TSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/json-to-excel">JSON to Excel (.xlsx) Converter</a><p>Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="json-to-excel" aria-label="Save to my tools: JSON to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
@@ -398,7 +395,7 @@
             <div class="row in"><a href="/invoice-generator">Free Invoice Generator &amp; Excel Exporter</a><p>Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.</p><button type="button" data-pin="invoice-generator" aria-label="Save to my tools: Free Invoice Generator &amp; Excel Exporter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-shortcuts">Excel &amp; Google Sheets Shortcuts Studio</a><p>Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.</p><button type="button" data-pin="excel-shortcuts" aria-label="Save to my tools: Excel &amp; Google Sheets Shortcuts Studio">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/excel-shortcuts">Excel &amp; Google Sheets Shortcuts Studio</a><p>Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.</p><button type="button" data-pin="excel-shortcuts" aria-label="Save to my tools: Excel &amp; Google Sheets Shortcuts Studio">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/date-calculator">Days Between Dates Calculator</a><p>Calculate days between dates or add/subtract days from a date.</p><button type="button" data-pin="date-calculator" aria-label="Save to my tools: Days Between Dates Calculator">Save<span class="on-desk"> to my tools</span></button></div>
@@ -413,7 +410,7 @@
             <div class="row in"><a href="/random-name-picker">Random Name Picker &amp; Number Generator</a><p>Pick a random name from a list or generate a random number.</p><button type="button" data-pin="random-name-picker" aria-label="Save to my tools: Random Name Picker &amp; Number Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/time-zone-converter">World Time Zone Converter</a><p>Interactive world clock with 25,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Save to my tools: World Time Zone Converter">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/time-zone-converter">World Time Zone Converter</a><p>Interactive world clock with 7,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Save to my tools: World Time Zone Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/unit-converter">Universal Unit Converter</a><p>Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p><button type="button" data-pin="unit-converter" aria-label="Save to my tools: Universal Unit Converter">Save<span class="on-desk"> to my tools</span></button></div>
@@ -577,7 +574,7 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=c8ff933c" defer></script>
-  <script src="registry.js?v=3f0ee695" defer></script>
+  <script src="registry.js?v=a2012ce9" defer></script>
   <script src="home.js?v=fd630bed" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->

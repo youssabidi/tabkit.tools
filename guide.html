@@ -26,7 +26,7 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
+  <link rel="stylesheet" href="styles.css?v=f0ce2611" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
 
   <!-- Structured JSON-LD Data -->
@@ -36,14 +36,16 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "Modern Web Developer Security: Client-Side Tooling & Upload-Free Architecture",
+        "headline": "Developer Security & Local Computing Guide",
         "description": "Comprehensive engineering best practices for processing sensitive payloads, cryptographic hashes, JSON datasets, and RegEx patterns locally in the browser sandbox.",
         "author": {
           "@type": "Organization",
-          "name": "TabKit Tools Engineering"
+          "@id": "https://tabkit.tools/#organization",
+          "name": "TabKit Tools"
         },
         "publisher": {
           "@type": "Organization",
+          "@id": "https://tabkit.tools/#organization",
           "name": "TabKit Tools",
           "url": "https://tabkit.tools"
         },
@@ -142,7 +144,7 @@
         <ul>
           <li><strong>Native JSON Parsers:</strong> Browser <code>JSON.parse()</code> and <code>JSON.stringify()</code> run in optimized C++ binaries, formatting multi-megabyte payloads in milliseconds with zero lag.</li>
           <li><strong>Web Cryptography API (<code>crypto.subtle</code>):</strong> Enables hardware-accelerated SHA-256, SHA-512, and HMAC calculations locally without importing unverified external libraries.</li>
-          <li><strong>Canvas &amp; Image Processing APIs:</strong> Provide lossless image resizing, compression, and EXIF metadata stripping without uploading graphic assets.</li>
+          <li><strong>Canvas &amp; Image Processing APIs:</strong> Resize and compress images and remove EXIF data without uploading the file.</li>
         </ul>
       </section>
       <section>
@@ -160,7 +162,7 @@
           <div>
             <h3>Verify Cryptographic Checksums Offline</h3>
             <p>
-              Always verify download checksums for binaries, disk images, and dependencies locally using browser SHA-256 hashes rather than pasting file digests into online verification forms.
+              Check downloaded files on your own computer: <code>certutil -hashfile file SHA256</code> on Windows, or <code>shasum -a 256 file</code> on Mac and Linux. Our hash tool takes text, not files.
             </p>
           </div>
           <div>
@@ -188,7 +190,7 @@
         <ol>
           <li><strong>Watch the Network tab.</strong> Open DevTools (F12), switch to the Network panel, clear it, then paste a file or text into any tool. No request will contain what you typed or opened. You will see requests for ads and for our anonymous usage counts, which the privacy policy describes.</li>
           <li><strong>Go offline.</strong> Use a tool once, switch your device to airplane mode and run it again. If the tool still works, your data cannot be going to a server.</li>
-          <li><strong>Read the security headers.</strong> The Content Security Policy sent with every page limits which origins scripts may contact, which blocks a page from quietly posting your input elsewhere.</li>
+          <li><strong>Read the security headers.</strong> The Content Security Policy sent with every page limits which servers scripts can connect to. It is not proof on its own, so check the Network tab too.</li>
           <li><strong>Clear it when you are done.</strong> Saved tools and preferences live in your browser's local storage. Clearing site data for tabkit.tools removes all of it.</li>
         </ol>
       </section>
@@ -197,7 +199,7 @@
         <div>
           <div>
             <h3>Does TabKit store any history of what I paste?</h3>
-            <p>No. Data is kept in transient JavaScript memory only for the duration of your tab session. Closing the tab immediately destroys all input and output buffers from RAM.</p>
+            <p>We never receive what you paste. Most tools forget it when you close the tab. Notes, and text you send from one tool to another, are saved in your own browser.</p>
           </div>
           <div>
             <h3>Can I install TabKit Tools as a desktop application?</h3>

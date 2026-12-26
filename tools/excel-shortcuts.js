@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
   name: 'Excel & Google Sheets Shortcuts Studio',
   category: 'Productivity & Math',
   standaloneUrl: '/excel-shortcuts',
-  description: 'Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets with Windows and Mac support.',
+  description: 'Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try. Windows and Mac keys.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-4 font-sans text-xs">
       <!-- Search & OS Switcher Bar -->
@@ -54,9 +54,9 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       <!-- Interactive Modern Formula Playground -->
       <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-white text-xs flex items-center gap-1.5">
+          <div class="font-semibold text-white text-xs flex items-center gap-1.5">
             Live Modern Formula Sandbox
-          </h3>
+          </div>
           <select id="${toolId}_formulaSelector" aria-label="Formula to try" class="bg-workspace-bg border border-workspace-border rounded-lg px-2 py-1 text-workspace-text text-xs font-mono">
             <option value="xlookup">XLOOKUP (Modern VLOOKUP replacement)</option>
             <option value="indexmatch">INDEX / MATCH (Two-way matrix lookup)</option>

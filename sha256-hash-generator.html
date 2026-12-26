@@ -24,7 +24,7 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
+  <link rel="stylesheet" href="styles.css?v=f0ce2611" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
@@ -235,7 +235,7 @@
         <p>SHA-256 produces a deterministic 256-bit (64-hex-character) fingerprint where changing even a single bit flips roughly half the output bits.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">File Checksum Verification:</strong> Compare the SHA-256 value of a download with the one on the maker's website. This page hashes text only, so use certutil -hashfile on Windows or shasum -a 256 on a Mac for files.</li>
-          <li><strong class="text-workspace-text">Do NOT Use Raw SHA-256 for User Passwords:</strong> Because SHA-256 runs at billions of hashes per second on GPUs, authentication backends should use slow memory-hard KDFs like Argon2id or bcrypt instead of raw SHA-256.</li>
+          <li><strong class="text-workspace-text">Do NOT Use Raw SHA-256 for User Passwords:</strong> Because SHA-256 runs at billions of hashes per second on GPUs, authentication backends should use slow password hashing functions such as Argon2id or bcrypt instead of raw SHA-256.</li>
           <li><strong class="text-workspace-text">UTF-8 Encoding Consistency:</strong> Trailing spaces or CRLF (\r\n) vs. LF (\n) line endings change the text digest completely—verify trailing whitespace when matching signatures.</li>
         </ul>
       </div>
@@ -305,7 +305,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Using Raw SHA-256 for Password Storage</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">SHA-256 is designed to be extremely fast for integrity checking. Because modern GPU clusters can calculate billions of SHA-256 hashes per second, hashing raw passwords with unsalted SHA-256 makes them trivial to crack via precomputed rainbow tables. Passwords must always use memory-hard slow hashing algorithms (Argon2id, bcrypt, PBKDF2).</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">SHA-256 is designed to be extremely fast for integrity checking. Because modern GPU clusters can calculate billions of SHA-256 hashes per second, hashing raw passwords with unsalted SHA-256 makes them trivial to crack via precomputed rainbow tables. Passwords must always use slow password hashing algorithms (Argon2id, bcrypt, PBKDF2).</p>
             </div>
           </div>
         </div>

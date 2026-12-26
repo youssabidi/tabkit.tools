@@ -15,10 +15,10 @@ function run(step, script) {
 }
 
 run(1, 'sync-components-map.js');
-run(2, 'generate-sitemap.js');
-run(3, 'generate-llms.js');
-run(4, 'generate-llms-full.js');
-run(5, 'sync-schemas.js');
+run(2, 'generate-llms.js');
+run(3, 'generate-llms-full.js');
+run(4, 'sync-schemas.js');
+run(5, 'generate-sitemap.js'); // after the schemas: they edit pages
 run(6, 'verify-seo.js');
 
 console.log('Full pipeline synchronized and verified 100% clean!');

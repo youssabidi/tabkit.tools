@@ -20,119 +20,102 @@
 - **URL**: https://tabkit.tools/bank-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Convert Chase Statement to Excel
 - **URL**: https://tabkit.tools/convert-chase-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Extract transaction tables from Chase checking and credit card PDF statements into Excel (.xlsx) and CSV.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Convert Bank of America Statement to Excel
 - **URL**: https://tabkit.tools/convert-bank-of-america-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Convert Wells Fargo Statement to Excel
 - **URL**: https://tabkit.tools/convert-wells-fargo-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Convert Wells Fargo checking, savings, and credit card PDF statements into Excel (.xlsx) and CSV.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Convert Revolut Statement to Excel
 - **URL**: https://tabkit.tools/convert-revolut-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Export Revolut multi-currency statements into structured Excel (.xlsx) and CSV workbooks.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Convert Barclays Statement to Excel
 - **URL**: https://tabkit.tools/convert-barclays-statement-to-excel
 - **Category**: Documents & PDF
 - **Description**: Convert Barclays UK current and business account PDF statements to Excel (.xlsx) and CSV files.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Splitter & Page Remover
 - **URL**: https://tabkit.tools/pdf-splitter
 - **Category**: Documents & PDF
 - **Description**: Extract specific pages or split multi-page PDF documents.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Merger & Combiner
 - **URL**: https://tabkit.tools/pdf-merger
 - **Category**: Documents & PDF
 - **Description**: Combine multiple PDF documents into a single file.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Page Rotator
 - **URL**: https://tabkit.tools/pdf-rotator
 - **Category**: Documents & PDF
 - **Description**: Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Images to PDF Converter
 - **URL**: https://tabkit.tools/images-to-pdf
 - **Category**: Documents & PDF
 - **Description**: Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Watermark & Stamp
 - **URL**: https://tabkit.tools/pdf-watermarker
 - **Category**: Documents & PDF
 - **Description**: Stamp custom text or diagonal watermark overlays onto every page of a PDF document.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Metadata Inspector & Stripper
 - **URL**: https://tabkit.tools/pdf-metadata-editor
 - **Category**: Documents & PDF
 - **Description**: View, edit or clear the title, author, subject, keywords and creator fields of a PDF file.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Page Numberer
 - **URL**: https://tabkit.tools/pdf-page-numberer
 - **Category**: Documents & PDF
 - **Description**: Add page numbers, pagination headers, or footers to PDF documents.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Text & Markdown Extractor
 - **URL**: https://tabkit.tools/pdf-text-extractor
 - **Category**: Documents & PDF
 - **Description**: Extract plain text from PDF files, with English text recognition for scanned pages.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF to Images (PNG/JPG)
 - **URL**: https://tabkit.tools/pdf-to-images
 - **Category**: Documents & PDF
-- **Description**: Convert every page of a PDF document into high-resolution PNG or JPG images.
-- **Tags & Keywords**: 
+- **Description**: Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Password Protect
 - **URL**: https://tabkit.tools/pdf-password-protect
 - **Category**: Documents & PDF
 - **Description**: Encrypt and lock sensitive PDF documents with custom passwords.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### PDF Signature & Stamp
 - **URL**: https://tabkit.tools/pdf-sign-stamp
 - **Category**: Documents & PDF
 - **Description**: Draw your signature and stamp it on the first, last or every page of a PDF.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 
@@ -142,63 +125,54 @@
 - **URL**: https://tabkit.tools/invoice-generator
 - **Category**: Productivity & Math
 - **Description**: Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Excel & Google Sheets Shortcuts Studio
 - **URL**: https://tabkit.tools/excel-shortcuts
 - **Category**: Productivity & Math
-- **Description**: Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.
-- **Tags & Keywords**: 
+- **Description**: Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Days Between Dates Calculator
 - **URL**: https://tabkit.tools/date-calculator
 - **Category**: Productivity & Math
 - **Description**: Calculate days between dates or add/subtract days from a date.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Online Percentage Calculator
 - **URL**: https://tabkit.tools/percentage-calculator
 - **Category**: Productivity & Math
 - **Description**: Everyday percentage calculator for discounts, tips, and fractions.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Pomodoro Timer Online
 - **URL**: https://tabkit.tools/pomodoro-timer
 - **Category**: Productivity & Math
 - **Description**: A simple Pomodoro countdown timer for focused work sessions.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Random Name Picker & Number Generator
 - **URL**: https://tabkit.tools/random-name-picker
 - **Category**: Productivity & Math
 - **Description**: Pick a random name from a list or generate a random number.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### World Time Zone Converter
 - **URL**: https://tabkit.tools/time-zone-converter
 - **Category**: Productivity & Math
-- **Description**: Interactive world clock with 25,000+ searchable cities and synchronized hour slider.
-- **Tags & Keywords**: 
+- **Description**: Interactive world clock with 7,000+ searchable cities and synchronized hour slider.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Universal Unit Converter
 - **URL**: https://tabkit.tools/unit-converter
 - **Category**: Productivity & Math
 - **Description**: Multi-category converter for data, length, mass, temperature, speed, volume, and time.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Bulk UUID / GUID v4 Generator
 - **URL**: https://tabkit.tools/uuid-generator
 - **Category**: Productivity & Math
 - **Description**: Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 
@@ -208,42 +182,36 @@
 - **URL**: https://tabkit.tools/base64-encoder-decoder
 - **Category**: Privacy & Security
 - **Description**: Encode or decode text to Base64 format.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Photo EXIF & GPS Metadata Stripper
 - **URL**: https://tabkit.tools/exif-metadata-stripper
 - **Category**: Privacy & Security
 - **Description**: Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Secure Password Generator
 - **URL**: https://tabkit.tools/secure-password-generator
 - **Category**: Privacy & Security
 - **Description**: Generate cryptographically secure passwords or numeric PIN codes.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### SHA-256 Hash Generator
 - **URL**: https://tabkit.tools/sha256-hash-generator
 - **Category**: Privacy & Security
 - **Description**: Generate SHA-256, SHA-384, and SHA-512 hashes instantly.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### URL Tracking Link Cleaner
 - **URL**: https://tabkit.tools/url-link-cleaner
 - **Category**: Privacy & Security
 - **Description**: Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Password Strength & Entropy Meter
 - **URL**: https://tabkit.tools/password-strength
 - **Category**: Privacy & Security
 - **Description**: Evaluate cryptographic password strength, entropy bits, and brute force crack duration.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 
@@ -253,105 +221,90 @@
 - **URL**: https://tabkit.tools/case-converter
 - **Category**: Text & Data
 - **Description**: Deduplicate lines, toggle cases, and count words and characters.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Excel Formula Builder Cheat Sheet
 - **URL**: https://tabkit.tools/excel-formula-builder
 - **Category**: Text & Data
 - **Description**: Search 88 Excel and Google Sheets formulas and fill in the blanks.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### JSON Formatter & Validator
 - **URL**: https://tabkit.tools/json-formatter
 - **Category**: Text & Data
 - **Description**: Format, validate, and minify JSON strings instantly.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Text Diff Checker & Notepad
 - **URL**: https://tabkit.tools/text-diff-checker
 - **Category**: Text & Data
 - **Description**: Auto-saving local notes and true line-by-line diff comparison.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Markdown Live Editor & HTML Preview
 - **URL**: https://tabkit.tools/markdown-preview
 - **Category**: Text & Data
 - **Description**: Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### CSV ↔ JSON Converter
 - **URL**: https://tabkit.tools/csv-json-converter
 - **Category**: Text & Data
 - **Description**: Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Excel to CSV Converter
 - **URL**: https://tabkit.tools/excel-to-csv
 - **Category**: Text & Data
 - **Description**: Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Excel to JSON Converter
 - **URL**: https://tabkit.tools/excel-to-json
 - **Category**: Text & Data
 - **Description**: Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Spreadsheet Row Deduplicator
 - **URL**: https://tabkit.tools/excel-deduplicator
 - **Category**: Text & Data
-- **Description**: Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.
-- **Tags & Keywords**: 
+- **Description**: Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### CSV to Excel (.xlsx) Converter
 - **URL**: https://tabkit.tools/csv-to-excel
 - **Category**: Text & Data
 - **Description**: Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### JSON to CSV & TSV Converter
 - **URL**: https://tabkit.tools/json-to-csv
 - **Category**: Text & Data
-- **Description**: Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.
-- **Tags & Keywords**: 
+- **Description**: Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### JSON to Excel (.xlsx) Converter
 - **URL**: https://tabkit.tools/json-to-excel
 - **Category**: Text & Data
 - **Description**: Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Excel to Markdown Table Generator
 - **URL**: https://tabkit.tools/excel-to-markdown
 - **Category**: Text & Data
 - **Description**: Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Spreadsheet Row & Column Transposer
 - **URL**: https://tabkit.tools/excel-transpose
 - **Category**: Text & Data
 - **Description**: Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Empty Rows & Whitespace Stripper
 - **URL**: https://tabkit.tools/excel-empty-cleaner
 - **Category**: Text & Data
 - **Description**: Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 
@@ -361,63 +314,54 @@
 - **URL**: https://tabkit.tools/chmod-calculator
 - **Category**: Developer & Code
 - **Description**: Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### cURL to Fetch / Axios / Python Converter
 - **URL**: https://tabkit.tools/curl-converter
 - **Category**: Developer & Code
 - **Description**: Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### CSS & HTML Minifier & Beautifier
 - **URL**: https://tabkit.tools/css-html-minifier
 - **Category**: Developer & Code
 - **Description**: Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### JSON to TypeScript & Zod Schema
 - **URL**: https://tabkit.tools/json-to-typescript
 - **Category**: Developer & Code
 - **Description**: Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Unix Timestamp & Epoch Converter
 - **URL**: https://tabkit.tools/unix-timestamp-converter
 - **Category**: Developer & Code
 - **Description**: Convert between Unix timestamps (seconds & milliseconds), UTC dates, local timezones, and relative time.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Regular Expression (Regex) Live Tester
 - **URL**: https://tabkit.tools/regex-tester
 - **Category**: Developer & Code
 - **Description**: Test regular expressions against sample text with live match highlighting and ready-made patterns.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### JSON Web Token (JWT) Decoder
 - **URL**: https://tabkit.tools/jwt-decoder
 - **Category**: Developer & Code
 - **Description**: Decode and inspect JWT header and payload claims with expiration validation.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### SQL Query Beautifier & Formatter
 - **URL**: https://tabkit.tools/sql-formatter
 - **Category**: Developer & Code
 - **Description**: Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Cron Expression Generator & Explainer
 - **URL**: https://tabkit.tools/cron-expression-generator
 - **Category**: Developer & Code
 - **Description**: Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 
@@ -427,63 +371,54 @@
 - **URL**: https://tabkit.tools/favicon-generator
 - **Category**: Media & Design
 - **Description**: Make PNG favicons, an Apple touch icon and Android app icons from one image.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### WCAG Color Contrast & Palette Studio
 - **URL**: https://tabkit.tools/color-palette-contrast
 - **Category**: Media & Design
 - **Description**: Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### HEX to RGB Color Converter
 - **URL**: https://tabkit.tools/hex-color-converter
 - **Category**: Media & Design
 - **Description**: Convert colors between HEX, RGB, and HSL formats.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Image Compressor & WebP
 - **URL**: https://tabkit.tools/image-compressor
 - **Category**: Media & Design
 - **Description**: Compress PNG, JPEG, and WebP images.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Free QR Code Generator
 - **URL**: https://tabkit.tools/qr-code-generator
 - **Category**: Media & Design
 - **Description**: Generate high-contrast QR codes for links, phone dialer numbers, or plain text.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Social Media & Google SERP Previewer
 - **URL**: https://tabkit.tools/social-seo-previewer
 - **Category**: Media & Design
 - **Description**: Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### SVG Optimizer & React / CSS Exporter
 - **URL**: https://tabkit.tools/svg-optimizer
 - **Category**: Media & Design
 - **Description**: Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Image to Base64 (Data URI) Generator
 - **URL**: https://tabkit.tools/image-to-base64
 - **Category**: Media & Design
 - **Description**: Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### SVG to PNG & WebP Converter
 - **URL**: https://tabkit.tools/svg-to-png
 - **Category**: Media & Design
 - **Description**: Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.
-- **Tags & Keywords**: 
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 

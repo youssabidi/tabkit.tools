@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
   name: 'Spreadsheet Row Deduplicator',
   category: 'Text & Data',
   standaloneUrl: '/excel-deduplicator',
-  description: 'Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.',
+  description: 'Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->

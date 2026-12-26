@@ -21,12 +21,12 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=e7b0f3fc" />
+  <link rel="stylesheet" href="styles.css?v=f0ce2611" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=9909df69" defer></script>
   <script src="utils.js?v=c8ff933c" defer></script>
-  <script src="registry.js?v=3f0ee695" defer></script>
+  <script src="registry.js?v=a2012ce9" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -167,7 +167,7 @@
       <div>
         <h2 class="text-xl font-semibold text-white mb-3">Client-Side Image Compression for Web Performance</h2>
         <p>
-          Unoptimized images are the leading cause of slow page load times, poor Google Core Web Vitals scores, and excessive mobile data consumption. Compressing banners, product photography, and UI screenshots is essential for maintaining high search rankings and responsive user experiences.
+          Large images are a common cause of slow pages and high mobile data use. Compressing banners, product photography, and UI screenshots helps pages load faster.
         </p>
         <p class="mt-3">
           TabKit executes image compression entirely within your browser utilizing hardware-accelerated HTML5 Canvas and native browser image codecs. You can adjust compression quality, convert uncompressed formats to modern WebP or JPEG, and make files smaller without transmitting sensitive graphics, proprietary mockups, or personal photos over the internet.
@@ -186,7 +186,7 @@
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
         <h2 class="text-xl font-semibold text-white mb-3">Choosing WebP vs. JPEG & Target Asset Budgets</h2>
-        <p>Uncompressed hero photos and screenshots routinely account for over 70% of mobile page weight, harming Largest Contentful Paint (LCP).</p>
+        <p>Uncompressed hero photos and screenshots are often the heaviest part of a page, which slows Largest Contentful Paint (LCP).</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">WebP vs. JPEG Compression:</strong> WebP typically trims 25–35% more bytes than JPEG at comparable perceptual quality while supporting optional alpha transparency.</li>
           <li><strong class="text-workspace-text">Resize Before Compressing:</strong> Downscaling a 4000px camera photo to 1600px max width cuts pixel count by more than 80% before lossy encoding even begins.</li>
@@ -241,7 +241,7 @@
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
             <li>Quality goes from 10 to 100 and starts at 80. For PNG, the quality setting changes nothing, so reduce the size instead.</li>
             <li>Images can be kept at 100% or made smaller at 75%, 50% or 25%.</li>
-            <li>If the new file is bigger than your original, the original is kept.</li>
+            <li>At 100% size and in the same format, the original is kept if the new file would be bigger.</li>
             <li>HEIC photos are skipped, and a moving GIF becomes one still picture.</li>
             <li>You cannot aim for an exact file size, and there is no ZIP download.</li>
           </ul>
@@ -260,7 +260,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Animated GIF File Size Explosion on Canvas Export</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Drawing an animated GIF to a standard HTML5 Canvas context extracts only the first static keyframe. To optimize multi-frame animations, modern engineering best practices mandate converting GIFs to WebM or MP4 video files, which achieve 90% size reductions.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Drawing an animated GIF to a standard HTML5 Canvas context extracts only the first static keyframe. To shrink an animation, convert the GIF to a WebM or MP4 video, which is usually much smaller.</p>
             </div>
           </div>
         </div>

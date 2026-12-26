@@ -108,10 +108,10 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
 
       <!-- Checklist & Analysis -->
       <div class="bg-workspace-bg/60 p-3.5 rounded-xl border border-workspace-border space-y-2">
-        <h4 class="text-xs font-semibold text-white font-mono flex items-center justify-between">
+        <div class="text-xs font-semibold text-white font-mono flex items-center justify-between">
           <span>Password checklist:</span>
           <span id="${toolId}_checklistStatus" class="text-xs text-workspace-muted">0 / 4 Met</span>
-        </h4>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
           <div id="${toolId}_checkLen" class="flex items-center gap-1.5 text-workspace-muted">
             <span class="w-3.5 h-3.5 rounded-full border border-workspace-border flex items-center justify-center text-xs">&times;</span>

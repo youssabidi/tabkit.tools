@@ -54,7 +54,7 @@ window.TOOLS_REGISTRY = {
     "name": "Excel & Google Sheets Shortcuts Studio",
     "category": "Productivity & Math",
     "standaloneUrl": "/excel-shortcuts",
-    "description": "Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets."
+    "description": "Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try."
   },
 
   "base64-encoder-decoder": {
@@ -230,7 +230,7 @@ window.TOOLS_REGISTRY = {
     "name": "World Time Zone Converter",
     "category": "Productivity & Math",
     "standaloneUrl": "/time-zone-converter",
-    "description": "Interactive world clock with 25,000+ searchable cities and synchronized hour slider."
+    "description": "Interactive world clock with 7,000+ searchable cities and synchronized hour slider."
   },
   "unit-converter": {
     "id": "unit-converter",
@@ -363,7 +363,7 @@ window.TOOLS_REGISTRY = {
     "name": "Spreadsheet Row Deduplicator",
     "category": "Text & Data",
     "standaloneUrl": "/excel-deduplicator",
-    "description": "Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows."
+    "description": "Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row."
   },
   "pdf-text-extractor": {
     "id": "pdf-text-extractor",
@@ -384,7 +384,7 @@ window.TOOLS_REGISTRY = {
     "name": "JSON to CSV & TSV Converter",
     "category": "Text & Data",
     "standaloneUrl": "/json-to-csv",
-    "description": "Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables."
+    "description": "Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text."
   },
   "json-to-excel": {
     "id": "json-to-excel",
@@ -419,7 +419,7 @@ window.TOOLS_REGISTRY = {
     "name": "PDF to Images (PNG/JPG)",
     "category": "Documents & PDF",
     "standaloneUrl": "/pdf-to-images",
-    "description": "Convert every page of a PDF document into high-resolution PNG or JPG images."
+    "description": "Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages."
   },
   "pdf-password-protect": {
     "id": "pdf-password-protect",

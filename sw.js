@@ -32,6 +32,10 @@ self.addEventListener('activate', (event) => {
 // Only handle hosts this worker may fetch (sw.js CSP connect-src). Any other host (Google Fonts, ads,
 // analytics) goes straight to the browser: a fetch() here would be blocked and answered with our 504.
 const SW_HOSTS = [self.location.hostname, 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
+// A page never opened before cannot load offline. Say so, instead of showing the home page under its address.
+function offlinePage() {
+  return new Response('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You are offline | TabKit Tools</title><body style="font:16px/1.6 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1rem"><h1 style="font-size:1.5rem">You are offline</h1><p>This page has not been opened in this browser yet, so it needs a connection. Tools you have used before still work.</p><p><a href="/">Open the home page</a></p>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
 const NEVER_CACHE = ['/ads.txt', '/robots.txt', '/sitemap.xml'];
 function isCacheable(url) {
   const u = new URL(url);
@@ -60,7 +64,7 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       }).catch(async () => {
-        return (await caches.match(event.request)) || (await caches.match(event.request, { ignoreSearch: true })) || (await caches.match('/')) || (await caches.match('/index.html')) || new Response('Offline', { status: 504 });
+        return (await caches.match(event.request)) || (await caches.match(event.request, { ignoreSearch: true })) || offlinePage();
       })
     );
     return;

@@ -33,10 +33,10 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         <!-- Settings Column -->
         <div class="bg-workspace-bg/60 p-4 rounded-xl border border-workspace-border flex flex-col justify-between space-y-3">
           <div class="space-y-3">
-            <h3 class="text-xs font-semibold text-white font-mono flex items-center justify-between">
+            <div class="text-xs font-semibold text-white font-mono flex items-center justify-between">
               <span>Rasterization Settings</span>
               <span id="${toolId}_dimBadge" class="text-xs text-workspace-accent bg-workspace-accent/10 px-2 py-0.5 rounded">0 x 0 px</span>
-            </h3>
+            </div>
 
             <div class="grid grid-cols-2 gap-2 text-xs font-mono">
               <div>

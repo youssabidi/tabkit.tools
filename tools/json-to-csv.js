@@ -5,7 +5,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
   name: 'JSON to CSV & TSV Converter',
   category: 'Text & Data',
   standaloneUrl: '/json-to-csv',
-  description: 'Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.',
+  description: 'Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->

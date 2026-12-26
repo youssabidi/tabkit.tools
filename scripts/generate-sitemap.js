@@ -23,19 +23,28 @@ const SUPPORT_PAGES = {
   'report-issue.html': { priority: '0.6', freq: 'monthly' }
 };
 
-const today = new Date().toISOString().split('T')[0];
-const { execSync } = require('child_process');
+const today = new Date().toLocaleDateString('en-CA'); // local day, as git's %cs
+const { execFileSync } = require('child_process');
 
-// Real last-change date per page (page + its tool script), so Google sees which pages changed.
-// Uncommitted edits count as today.
+// Day the page's own content (page + its tool script) last changed, so Google sees which pages changed.
+// Uncommitted edits count as today. Lines that differ only in ?v= tags or spacing do not count:
+// every asset build rewrites those tags in all pages.
+const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+const norm = (l) => l.slice(1).replace(/\?v=[\w.-]+/g, '').replace(/\s+/g, '');
+function changed(diff) {
+  const lines = diff.split('\n').filter((l) => /^[-+](?![-+]{2} )/.test(l));
+  const side = (c) => lines.filter((l) => l[0] === c).map(norm).filter(Boolean).join('\n');
+  return side('-') !== side('+');
+}
 function lastmodOf(paths) {
-  const existing = paths.filter(p => fs.existsSync(p));
-  try {
-    if (execSync(`git status --porcelain -- ${existing.join(' ')}`).toString().trim()) return today;
-    return execSync(`git log -1 --format=%cs -- ${existing.join(' ')}`).toString().trim() || today;
-  } catch (e) {
+  const dates = paths.filter((p) => fs.existsSync(p)).map((file) => {
+    if (changed(git('diff', 'HEAD', '-U0', '--', file))) return today;
+    for (const part of git('log', '-p', '-U0', '--format=@@@%cs', '--', file).split('@@@').slice(1)) {
+      if (changed(part.slice(10))) return part.slice(0, 10);
+    }
     return today;
-  }
+  });
+  return dates.sort().pop();
 }
 
 const files = fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== '404.html');

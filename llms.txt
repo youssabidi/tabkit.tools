@@ -32,7 +32,7 @@
 - [cURL to Fetch / Axios / Python Converter](https://tabkit.tools/curl-converter): Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.
 - [Days Between Dates Calculator](https://tabkit.tools/date-calculator): Calculate days between dates or add/subtract days from a date.
 - [Empty Rows & Whitespace Stripper](https://tabkit.tools/excel-empty-cleaner): Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
-- [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Interactive keyboard shortcuts reference and modern formula playground for Microsoft Excel and Google Sheets.
+- [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.
 - [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Search 88 Excel and Google Sheets formulas and fill in the blanks.
 - [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
 - [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
@@ -45,7 +45,7 @@
 - [Image to Base64 (Data URI) Generator](https://tabkit.tools/image-to-base64): Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.
 - [Images to PDF Converter](https://tabkit.tools/images-to-pdf): Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.
 - [JSON Formatter & Validator](https://tabkit.tools/json-formatter): Format, validate, and minify JSON strings instantly.
-- [JSON to CSV & TSV Converter](https://tabkit.tools/json-to-csv): Convert JSON objects and nested arrays directly into clean CSV spreadsheets or TSV tables.
+- [JSON to CSV & TSV Converter](https://tabkit.tools/json-to-csv): Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.
 - [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.
 - [JSON to TypeScript & Zod Schema](https://tabkit.tools/json-to-typescript): Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.
 - [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims with expiration validation.
@@ -61,7 +61,7 @@
 - [PDF Signature & Stamp](https://tabkit.tools/pdf-sign-stamp): Draw your signature and stamp it on the first, last or every page of a PDF.
 - [PDF Splitter & Page Remover](https://tabkit.tools/pdf-splitter): Extract specific pages or split multi-page PDF documents.
 - [PDF Text & Markdown Extractor](https://tabkit.tools/pdf-text-extractor): Extract plain text from PDF files, with English text recognition for scanned pages.
-- [PDF to Images (PNG/JPG)](https://tabkit.tools/pdf-to-images): Convert every page of a PDF document into high-resolution PNG or JPG images.
+- [PDF to Images (PNG/JPG)](https://tabkit.tools/pdf-to-images): Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.
 - [PDF Watermark & Stamp](https://tabkit.tools/pdf-watermarker): Stamp custom text or diagonal watermark overlays onto every page of a PDF document.
 - [Photo EXIF & GPS Metadata Stripper](https://tabkit.tools/exif-metadata-stripper): Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.
 - [Pomodoro Timer Online](https://tabkit.tools/pomodoro-timer): A simple Pomodoro countdown timer for focused work sessions.
@@ -71,7 +71,7 @@
 - [SHA-256 Hash Generator](https://tabkit.tools/sha256-hash-generator): Generate SHA-256, SHA-384, and SHA-512 hashes instantly.
 - [Social Media & Google SERP Previewer](https://tabkit.tools/social-seo-previewer): Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).
 - [Spreadsheet Row & Column Transposer](https://tabkit.tools/excel-transpose): Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.
-- [Spreadsheet Row Deduplicator](https://tabkit.tools/excel-deduplicator): Detect and purge duplicate rows in Excel and CSV files by specific columns or entire rows.
+- [Spreadsheet Row Deduplicator](https://tabkit.tools/excel-deduplicator): Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.
 - [SQL Query Beautifier & Formatter](https://tabkit.tools/sql-formatter): Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.
 - [SVG Optimizer & React / CSS Exporter](https://tabkit.tools/svg-optimizer): Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.
 - [SVG to PNG & WebP Converter](https://tabkit.tools/svg-to-png): Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.
@@ -81,4 +81,4 @@
 - [URL Tracking Link Cleaner](https://tabkit.tools/url-link-cleaner): Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.
 - [Visual chmod Permissions Calculator](https://tabkit.tools/chmod-calculator): Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.
 - [WCAG Color Contrast & Palette Studio](https://tabkit.tools/color-palette-contrast): Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.
-- [World Time Zone Converter](https://tabkit.tools/time-zone-converter): Interactive world clock with 25,000+ searchable cities and synchronized hour slider.
+- [World Time Zone Converter](https://tabkit.tools/time-zone-converter): Interactive world clock with 7,000+ searchable cities and synchronized hour slider.

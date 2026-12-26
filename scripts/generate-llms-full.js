@@ -39,7 +39,6 @@ Object.entries(categories).forEach(([category, tools]) => {
 - **URL**: https://tabkit.tools/${tool.id}
 - **Category**: ${category}
 - **Description**: ${tool.description}
-- **Tags & Keywords**: ${(tool.tags || []).join(', ')}
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 \n`;
   });
