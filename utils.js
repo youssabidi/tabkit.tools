@@ -623,43 +623,66 @@ function formatJsonKeepingBigNumbers(text, minify) {
   return big.length ? out.replace(/"__tabkit_big_(\d+)__"/g, (_, i) => big[Number(i)]) : out;
 }
 
-// First-party cookieless Pulse telemetry + automatic tool usage counters (zero cookies, zero file/input data).
+// First-party cookieless visit statistics, shared by the 5 sites.
+/* PULSE:START generated, do not edit here (traffic-worker/client/pulse.js) */
+/* Pulse collector. Source: traffic-worker/client/pulse.js. Edit it there, then run `node scripts/sync-client.mjs`. */
 (function () {
   'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.__pulseLoaded) return;
   window.__pulseLoaded = 1;
+  // Site code can always call window.__pulse, also when counting is off.
+  window.__pulse = function () {};
   try {
     var w = window, d = document, n = navigator, l = location;
+    var OFF_KEY = 'pulse_off';
+    var HUB = 'https://traffic.brutosab.workers.dev';
+
+    function isOff() { try { return w.localStorage.getItem(OFF_KEY) === '1'; } catch (_) { return false; } }
+    function notice(text) {
+      var show = function () {
+        var el = d.createElement('div');
+        el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;padding:14px 16px;border-radius:10px;background:#111827;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center';
+        el.textContent = text;
+        d.body.appendChild(el);
+        setTimeout(function () { el.remove(); }, 8000);
+      };
+      if (d.body) show(); else d.addEventListener('DOMContentLoaded', show);
+    }
+    // ?pulse=off stops counting this browser on this site, ?pulse=on starts it again.
+    var sw = (/[?&]pulse=(off|on)(?:&|$)/.exec(l.search) || [])[1];
+    if (sw && d.prerendering) { d.addEventListener('prerenderingchange', function () { l.reload(); }); return; }
+    if (sw) {
+      var saved = false;
+      try {
+        if (sw === 'off') w.localStorage.setItem(OFF_KEY, '1'); else w.localStorage.removeItem(OFF_KEY);
+        saved = isOff() === (sw === 'off');
+      } catch (_) {}
+      if (saved && /[?&]pulse_next=1(?:&|$)/.test(l.search)) {
+        l.replace(HUB + '/skip?mode=' + sw + '&ok=' + encodeURIComponent(l.hostname));
+        return;
+      }
+      notice(!saved ? 'This browser blocks saved settings, so its visits are still counted.' : sw === 'off' ? 'Visits from this browser are no longer counted on this site.' : 'Visits from this browser are counted again on this site.');
+    }
+    if (isOff()) return;
+
     if (n.webdriver) return;
     var ua = n.userAgent || '';
     if (/bot|crawl|spider|headless|phantom|slurp|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|curl|wget|python/i.test(ua)) return;
-
     var site = l.hostname.replace(/^www\./i, '').toLowerCase();
-    var endpoint = 'https://traffic.brutosab.workers.dev/p';
-    if (!site || l.hostname === 'localhost' || l.hostname === '127.0.0.1' || /\.pages\.dev$/i.test(l.hostname)) {
-      w.__pulse = function () {};
-      return;
-    }
+    if (!site || site === 'localhost' || site === '127.0.0.1' || /\.pages\.dev$/i.test(site)) return;
 
-    var AI_REFS = {
-      'chatgpt.com': 'chatgpt.com', 'chat.openai.com': 'chatgpt.com',
-      'perplexity.ai': 'perplexity.ai', 'www.perplexity.ai': 'perplexity.ai',
-      'claude.ai': 'claude.ai', 'gemini.google.com': 'gemini.google.com',
-      'copilot.microsoft.com': 'copilot.microsoft.com', 'you.com': 'you.com',
-      'phind.com': 'phind.com', 'kagi.com': 'kagi.com',
-      'l.instagram.com': 'instagram.com', 'lm.facebook.com': 'facebook.com',
-      'm.facebook.com': 'facebook.com', 'l.facebook.com': 'facebook.com',
-      't.co': 'x.com', 'out.reddit.com': 'reddit.com'
+    var REFS = {
+      'chat.openai.com': 'chatgpt.com', 'l.instagram.com': 'instagram.com', 'lm.facebook.com': 'facebook.com',
+      'm.facebook.com': 'facebook.com', 'l.facebook.com': 'facebook.com', 't.co': 'x.com', 'out.reddit.com': 'reddit.com'
     };
-
     function normRef() {
       try {
         if (!d.referrer) return '';
-        var u = new URL(d.referrer);
-        var h = u.hostname.replace(/^www\./i, '').toLowerCase();
-        var cur = l.hostname.replace(/^www\./i, '').toLowerCase();
-        if (!h || h === site || h === cur) return '';
-        return (AI_REFS[h] || h).slice(0, 64);
+        var h = new URL(d.referrer).hostname.replace(/^www\./i, '').toLowerCase();
+        if (!h || h === site) return '';
+        return (REFS[h] || h).slice(0, 64);
       } catch (_) { return ''; }
     }
     function getUtm() {
@@ -668,29 +691,45 @@ function formatJsonKeepingBigNumbers(text, minify) {
         return (sp.get('utm_source') || sp.get('ref') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32).toLowerCase();
       } catch (_) { return ''; }
     }
+    function getLang() {
+      var raw = (d.documentElement && d.documentElement.lang) || n.language || 'en';
+      return String(raw).split('-')[0].toLowerCase().replace(/[^a-z]/g, '').slice(0, 8) || 'en';
+    }
     function getDevice() {
       var vw = w.innerWidth || (d.documentElement && d.documentElement.clientWidth) || 1024;
       return vw < 768 ? 'm' : (vw < 1024 ? 't' : 'd');
     }
-    function cleanPath(p) { return String(p || l.pathname || '/').replace(/\/{2,}/g, '/').slice(0, 120) || '/'; }
+    // Map addresses hold coordinates: only "/map/" is ever sent.
+    function cleanPath() {
+      var p = String(l.pathname || '/').replace(/\/{2,}/g, '/');
+      return /^\/map(\/|$)/.test(p) ? '/map/' : p.slice(0, 120) || '/';
+    }
     function cleanProp(v) {
       if (v == null) return '';
-      return String(v).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted]').trim().slice(0, 64);
+      return String(v)
+        .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted]')
+        .replace(/\+?\d[\d\s\-()]{6,}\d/g, '[num]')
+        .trim().slice(0, 64);
     }
     function send(payload) {
       try {
         payload.s = site;
+        payload.cv = 2;
         var body = JSON.stringify(payload);
-        if (n.sendBeacon && n.sendBeacon(endpoint, new Blob([body], { type: 'text/plain' }))) return;
-        if (w.fetch) w.fetch(endpoint, { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors' }).catch(function () {});
+        if (n.sendBeacon && n.sendBeacon(HUB + '/p', new Blob([body], { type: 'text/plain' }))) return;
+        if (w.fetch) w.fetch(HUB + '/p', { method: 'POST', body: body, headers: { 'Content-Type': 'text/plain' }, keepalive: true, mode: 'cors' }).catch(function () {});
       } catch (_) {}
     }
 
     var activePath = cleanPath();
-    var pvSent = false, engSent = false, visibleSince = 0, accMs = 0, sentMs = 0, engTimer = null, errCount = 0;
-    var lcpVal = 0, clsVal = 0, inpVal = 0, vitalsSent = false;
+    var pvSent = false, engSent = false, visibleSince = 0, accMs = 0, sentMs = 0, engTimer = null, errCount = 0, convSent = {};
+    var vitalsSent = false, lcpVal = 0, lcpOpen = d.visibilityState === 'visible' || !!d.prerendering;
+    // Safari and Firefox cannot measure layout shift: send nothing, not a perfect 0.
+    var clsOk = false;
+    try { clsOk = PerformanceObserver.supportedEntryTypes.indexOf('layout-shift') > -1; } catch (_) {}
+    var clsVal = 0, clsWin = 0, clsFirst = 0, clsLast = 0, inter = {};
 
-    function currentActiveMs() { return accMs + (visibleSince ? (Date.now() - visibleSince) : 0); }
+    function currentActiveMs() { return accMs + (visibleSince ? Date.now() - visibleSince : 0); }
     function fireEng() {
       if (engSent || !pvSent) return;
       engSent = true;
@@ -703,82 +742,129 @@ function formatJsonKeepingBigNumbers(text, minify) {
       if (rem <= 0) { fireEng(); return; }
       engTimer = setTimeout(function () { engTimer = null; if (d.visibilityState === 'visible') fireEng(); }, rem);
     }
+
+    function activationStart() {
+      try { return w.performance.getEntriesByType('navigation')[0].activationStart || 0; } catch (_) { return 0; }
+    }
+    function navType() {
+      try { return w.performance.getEntriesByType('navigation')[0].type || ''; } catch (_) { return ''; }
+    }
+    function observe(type, fn, extra) {
+      try {
+        var o = { type: type, buffered: true };
+        for (var k in extra || {}) o[k] = extra[k];
+        new PerformanceObserver(function (list) { list.getEntries().forEach(fn); }).observe(o);
+      } catch (_) {}
+    }
     function initVitals() {
       if (typeof PerformanceObserver === 'undefined') return;
-      try { new PerformanceObserver(function (list) { var e = list.getEntries(); if (e.length) lcpVal = Math.min(60000, Math.round(e[e.length - 1].startTime)); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (_) {}
-      try { new PerformanceObserver(function (list) { var e = list.getEntries(); for (var i = 0; i < e.length; i++) if (!e[i].hadRecentInput) clsVal += e[i].value || 0; }).observe({ type: 'layout-shift', buffered: true }); } catch (_) {}
-      try { new PerformanceObserver(function (list) { var e = list.getEntries(); for (var i = 0; i < e.length; i++) if (e[i].duration > inpVal) inpVal = Math.min(10000, Math.round(e[i].duration)); }).observe({ type: 'event', buffered: true, durationThreshold: 40 }); } catch (_) {}
+      // Time from when the visitor opened the page, not from a background prerender.
+      observe('largest-contentful-paint', function (e) {
+        if (lcpOpen) lcpVal = Math.min(60000, Math.max(1, Math.round(e.startTime - activationStart())));
+      });
+      // Worst burst of shifts: gaps under 1 s, at most 5 s long (Google's definition).
+      observe('layout-shift', function (e) {
+        if (e.hadRecentInput) return;
+        if (clsWin && e.startTime - clsLast < 1000 && e.startTime - clsFirst < 5000) clsWin += e.value;
+        else { clsWin = e.value; clsFirst = e.startTime; }
+        clsLast = e.startTime;
+        if (clsWin > clsVal) clsVal = clsWin;
+      });
+      var onInter = function (e) {
+        if (!e.interactionId) return;
+        if (!(inter[e.interactionId] >= e.duration)) inter[e.interactionId] = e.duration;
+      };
+      observe('event', onInter, { durationThreshold: 40 });
+      observe('first-input', onInter);
     }
+    // Slowest interaction, skipping one per 50 interactions (Google's definition).
+    function inpNow() {
+      var v = Object.keys(inter).map(function (k) { return inter[k]; }).sort(function (a, b) { return b - a; });
+      if (!v.length) return 0;
+      var total = (w.performance && w.performance.interactionCount) || v.length;
+      return Math.min(10000, Math.max(1, Math.round(v[Math.min(v.length - 1, Math.floor(total / 50))])));
+    }
+
     function flushDur(isFinal) {
       if (!pvSent) return;
-      if (visibleSince) { accMs += Date.now() - visibleSince; visibleSince = d.visibilityState === 'visible' ? Date.now() : 0; }
-      var delta = Math.min(1800000, accMs) - sentMs;
-      var payload = null;
+      if (visibleSince) {
+        accMs += Date.now() - visibleSince;
+        visibleSince = d.visibilityState === 'visible' ? Date.now() : 0;
+      }
+      var delta = Math.min(1800000, accMs) - sentMs, payload = null;
       if (delta >= 500) { sentMs += delta; payload = { e: 'dur', p: activePath, v: Math.round(delta) }; }
-      if (!vitalsSent && (isFinal || sentMs >= 1000) && (lcpVal > 0 || clsVal > 0 || inpVal > 0)) {
+      var inp = inpNow();
+      if (!vitalsSent && (isFinal || sentMs >= 1000) && (lcpVal > 0 || clsVal > 0 || inp > 0)) {
         vitalsSent = true;
         payload = payload || { e: 'vitals', p: activePath };
         if (lcpVal > 0) payload.lcp = lcpVal;
-        payload.cls = Math.round(clsVal * 1000) / 1000;
-        if (inpVal > 0) payload.inp = inpVal;
+        if (clsOk) payload.cls = Math.round(clsVal * 1000) / 1000;
+        if (inp > 0) payload.inp = inp;
       }
       if (payload) send(payload);
     }
-    function detectToolSlug(el) {
-      var card = el && el.closest ? el.closest('[id^="card_"]') : null;
-      if (card) return card.id.slice(5);
-      return activePath.replace(/^\//, '').replace(/\.html$/, '') || 'home';
-    }
+
     // Also runs when the browser restores the page from its back/forward cache (see pageshow in boot).
     function startPageView(isInitial) {
       if (engTimer) { clearTimeout(engTimer); engTimer = null; }
       activePath = cleanPath();
       pvSent = true;
       engSent = false;
+      convSent = {};
       accMs = 0;
       sentMs = 0;
       visibleSince = d.visibilityState === 'visible' ? Date.now() : 0;
-      var ref = isInitial ? normRef() : '';
-      send({ e: 'pv', p: activePath, r: ref, u: isInitial ? getUtm() : '', l: 'en', d: getDevice(), ent: isInitial && (!d.referrer || ref !== '') ? 1 : 0 });
+      // A reload or a Back/Forward is a page view, not a new visit.
+      var nt = isInitial ? navType() : '';
+      var fresh = isInitial && nt !== 'reload' && nt !== 'back_forward';
+      var ref = fresh ? normRef() : '';
+      send({ e: 'pv', p: activePath, r: ref, u: fresh ? getUtm() : '', l: getLang(), d: getDevice(), ent: fresh && (!d.referrer || ref !== '') ? 1 : 0 });
       scheduleEng();
     }
+    function onRoute() {
+      var next = cleanPath();
+      // Moving the map or opening a station changes the address, not the page.
+      if (next === activePath || next === '/map/') return;
+      flushDur(false);
+      startPageView(false);
+    }
+
     function boot() {
       initVitals();
       startPageView(true);
-
       d.addEventListener('visibilitychange', function () {
         if (d.visibilityState === 'visible') { visibleSince = Date.now(); scheduleEng(); }
-        else { if (engTimer) { clearTimeout(engTimer); engTimer = null; } flushDur(false); }
+        else { if (engTimer) { clearTimeout(engTimer); engTimer = null; } flushDur(false); lcpOpen = false; }
       });
       w.addEventListener('pagehide', function () { flushDur(true); });
-
       w.addEventListener('pageshow', function (ev) {
         if (ev && ev.persisted && pvSent && d.visibilityState === 'visible') startPageView(false);
       });
+      var onInteract = function () { if (pvSent && !engSent && currentActiveMs() >= 1200) fireEng(); };
+      d.addEventListener('pointerdown', onInteract, { passive: true });
+      d.addEventListener('keydown', onInteract, { passive: true });
       w.addEventListener('scroll', function () {
         if (!pvSent || engSent) return;
         var docH = Math.max(d.documentElement.scrollHeight || 0, d.body ? d.body.scrollHeight : 0) - (w.innerHeight || 0);
         if (docH > 0 && (w.scrollY / docH) >= 0.35 && currentActiveMs() >= 1000) fireEng();
       }, { passive: true });
-
       d.addEventListener('click', function (ev) {
-        var el = ev.target && ev.target.closest ? ev.target.closest('button, a[download]') : null;
+        var el = ev.target && ev.target.closest ? ev.target.closest('[data-pulse]') : null;
         if (!el) return;
-        if (el.tagName === 'A' && el.hasAttribute('download')) {
-          w.__pulse('tool_export', 'dl:' + detectToolSlug(el), 1, true);
-          return;
-        }
-        var id = (el.id || '').toLowerCase();
-        var txt = (el.textContent || '').trim().toLowerCase();
-        if (!id && !txt) return;
-        if (/clear|reset|close|theme|menu|toggle|pin|cancel/i.test(id + ' ' + txt)) return;
-        var slug = detectToolSlug(el);
-        if (/download|export|save/i.test(id + ' ' + txt)) {
-          w.__pulse('tool_export', slug, 1, true);
-        } else if (/btn(merge|split|convert|format|minify|compress|generate|calc|parse|extract|encrypt|decrypt|rotate|watermark|hash|sign|stamp|test|diff|clean|dedup|transpose|opt)/i.test(id) || el.className.indexOf('bg-workspace-accent') !== -1) {
-          w.__pulse('tool_run', slug, 1, true);
-        }
+        var spec = el.getAttribute('data-pulse') || '', idx = spec.indexOf(':');
+        var conv = el.hasAttribute('data-pulse-conv') && el.getAttribute('data-pulse-conv') !== '0';
+        w.__pulse(idx > -1 ? spec.slice(0, idx) : spec, idx > -1 ? spec.slice(idx + 1) : '', 1, conv);
       }, { passive: true });
+
+      var origPush = history.pushState;
+      if (origPush) {
+        history.pushState = function () {
+          var res = origPush.apply(this, arguments);
+          onRoute();
+          return res;
+        };
+      }
+      w.addEventListener('popstate', onRoute);
 
       // Privacy: send only the error type (never the message, which can quote user input).
       function errType(o, fallback) {
@@ -803,22 +889,41 @@ function formatJsonKeepingBigNumbers(text, minify) {
         if (!name) return;
         var payload = { e: name, p: activePath, pr: cleanProp(prop) };
         if (typeof val === 'number' && isFinite(val)) payload.v = val;
-        if (isConv) payload.c = 1;
+        // At most one conversion per action and page view; every use is still counted as an action.
+        if (isConv && !convSent[name]) { convSent[name] = 1; payload.c = 1; }
         send(payload);
         if (pvSent && !engSent) fireEng();
       } catch (_) {}
     };
 
-    if (d.prerendering) {
-      d.addEventListener('prerenderingchange', function () { if (d.visibilityState === 'visible') boot(); }, { once: true });
-    } else if (d.visibilityState === 'hidden') {
-      var onV = function () { if (d.visibilityState === 'visible') { d.removeEventListener('visibilitychange', onV); boot(); } };
-      d.addEventListener('visibilitychange', onV);
-    } else {
-      boot();
-    }
+    var whenVisible = function () {
+      if (d.visibilityState === 'visible') { boot(); return; }
+      var onVis = function () {
+        if (d.visibilityState !== 'visible') return;
+        d.removeEventListener('visibilitychange', onVis);
+        boot();
+      };
+      d.addEventListener('visibilitychange', onVis);
+    };
+    if (d.prerendering) d.addEventListener('prerenderingchange', whenVisible, { once: true });
+    else whenVisible();
   } catch (_) {}
 })();
+/* PULSE:END */
+
+// Counts tool use by button (the tool name only, never files or text).
+document.addEventListener('click', (ev) => {
+  const el = ev.target && ev.target.closest ? ev.target.closest('button, a[download]') : null;
+  if (!el || !window.__pulse) return;
+  const card = el.closest('[id^="card_"]');
+  const slug = card ? card.id.slice(5) : location.pathname.replace(/^\//, '').replace(/\.html$/, '') || 'home';
+  if (el.tagName === 'A') { window.__pulse('tool_export', 'dl:' + slug, 1, true); return; }
+  const id = (el.id || '').toLowerCase();
+  const label = id + ' ' + (el.textContent || '').trim().toLowerCase();
+  if (!label.trim() || /clear|reset|close|theme|menu|toggle|pin|cancel/i.test(label)) return;
+  if (/download|export|save/i.test(label)) window.__pulse('tool_export', slug, 1, true);
+  else if (/btn(merge|split|convert|format|minify|compress|generate|calc|parse|extract|encrypt|decrypt|rotate|watermark|hash|sign|stamp|test|diff|clean|dedup|transpose|opt)/i.test(id) || el.className.indexOf('bg-workspace-accent') !== -1) window.__pulse('tool_run', slug, 1, true);
+}, { passive: true });
 
 // Shared self-hosted pdf.js 4.x loader (T1)
 window.ensurePdfJs = window.ensurePdfJs || async function ensurePdfJs() {
