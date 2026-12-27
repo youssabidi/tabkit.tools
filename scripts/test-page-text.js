@@ -12,6 +12,9 @@ for (const f of texts) {
   for (const g of GONE) assert(!s.includes(g), `${f}: "${g}" is not true or not wanted`);
 }
 
+// The claim is about files and inputs: the site also loads ads and counts page views.
+for (const f of pages) assert(!/100% (client-side|in-browser)/i.test(fs.readFileSync(f, 'utf8')), `${f}: say "your files and inputs never leave your browser"`);
+
 const cities = JSON.parse(fs.readFileSync('cities.min.json', 'utf8'));
 const count = Array.isArray(cities) ? cities.length : Object.keys(cities).length;
 assert(count >= 7000, `the pages say 7,000+ cities, the file has ${count}`);
