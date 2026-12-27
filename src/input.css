@@ -305,3 +305,12 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 /* Icon-only buttons (e.g. the row "x") must not collapse to a sliver. */
 button { min-width: 1.75rem; }
 @media (max-width: 767px), (pointer: coarse) { button { min-width: 2.5rem; } }
+
+/* Phones: sliders get a 44px tall area to drag; the bar itself stays thin. */
+@media (max-width: 767px) {
+  input[type="range"] {
+    height: 2.75rem;
+    padding-block: 1.125rem;
+    background-clip: content-box;
+  }
+}
