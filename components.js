@@ -404,7 +404,7 @@ function copyCitation(toolName) {
   const name = toolName || document.title.split('|')[0].trim() || 'TabKit Tool';
   const url = window.location.href.split('?')[0].split('#')[0];
   const mdCitation = `[${name}](${url}) — Free in-browser developer utility (files and inputs are not uploaded).`;
-  const badgeMarkdown = `[![Privacy: 100% Client-Side](https://tabkit.tools/badges/tabkit-private.svg)](${url})`;
+  const badgeMarkdown = `[![Privacy: no file uploads](https://tabkit.tools/badges/tabkit-private.svg?v=2)](${url})`;
 
   let modal = document.getElementById('citeModal');
   if (!modal) {
@@ -431,7 +431,7 @@ function copyCitation(toolName) {
       <div class="space-y-2">
         <label for="citeBadgeInput" class="block text-xs font-semibold text-workspace-muted">1. GitHub README Badge</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
-          <img src="/badges/tabkit-private.svg" alt="TabKit Privacy Badge" width="120" height="20" class="h-5 shrink-0" />
+          <img src="/badges/tabkit-private.svg?v=2" alt="TabKit Privacy Badge" width="120" height="20" class="h-5 shrink-0" />
           <input id="citeBadgeInput" readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
           <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
@@ -446,7 +446,7 @@ function copyCitation(toolName) {
       </div>
 
       <div class="pt-2 text-xs text-workspace-muted flex items-center justify-between">
-        <span>100% Client-Side &bull; Zero Uploads</span>
+        <span>Your files and inputs are never uploaded</span>
         <span class="text-emerald-400">Permissive Open Citation</span>
       </div>
   `;
