@@ -117,4 +117,74 @@ assert.equal(rows(['01/12 CREDIT CARD PAYMENT 500.00 2,734.60'])[0].check, true)
 // A printed minus is clear, also when the newest payment comes first.
 assert.ok(rows(['03/12 Shop -4.50 90.00', '02/12 Bus -5.50 94.50', '01/12 Pay -1.00 100.00']).every(r => r.debit && !r.check));
 
-console.log('statement parser: 15 cases OK');
+// Statements with a debit and a credit column, 0.00 in the unused one, no balance and text centred over several lines.
+const { parseColumns } = sandbox.window.TOOLS_REGISTRY['bank-statement-to-excel'];
+const columns = (pages) => JSON.parse(JSON.stringify(parseColumns(pages)));
+const at = (str, middle, y, perWord) => { // text centred on a position, as one piece or as one piece per word
+  const words = perWord ? str.split(' ') : [str];
+  let x = middle - str.length * 2.5;
+  return words.map(w => { const piece = { str: w, x, y, width: w.length * 5, height: 10 }; x += (w.length + 1) * 5; return piece; });
+};
+// Each payment: [date, description lines, debit, credit]. Returns the pieces of one page.
+const sheet = (payments, { pitch = 12, pad = 6, heading = ['Date', 'Description', 'Debit', 'Credit'], footer = 40, top = false, perWord = false } = {}) => {
+  let y = 800;
+  const out = [];
+  const row = (cells, ys) => cells.forEach((c, i) => c && out.push(...at(c, [50, 220, 400, 500][i], ys, perWord)));
+  if (heading) { row(heading, y); y -= 30; }
+  payments.forEach(([date, lines, debit, credit]) => {
+    const first = y;
+    lines.forEach((l, i) => out.push(...at(l, 220, first - i * pitch, perWord)));
+    row([date, '', debit, credit], top ? first : first - (lines.length - 1) * pitch / 2);
+    y = first - (lines.length - 1) * pitch - pitch - pad;
+  });
+  if (footer) out.push(...at('This is a sample statement', 220, y + pitch + pad - footer, perWord), ...at('Page 1 of 1', 220, y + pitch + pad - footer - 12, perWord));
+  return out;
+};
+const texts = { 1: ['MONTHLY FEE'], 2: ['010126-3.94QAR', 'SAMPLE SHOP'], 3: ['CARD PAYMENT', '010126-11.98EUR', 'SAMPLE CAFE'] };
+const wanted = (payments) => payments.filter(p => p[0]).map(([date, lines, debit, credit]) => {
+  const n = (v) => Number(v.replace(/,/g, '')) || '';
+  return { date, description: lines.join(' '), debit: n(debit), credit: n(credit), balance: '' };
+});
+// Every order of one, two and three lines, for four payments on a page, in several styles of page.
+const styles = [{}, { top: true }, { perWord: true }, { pitch: 10, pad: 2 }, { pitch: 16, pad: 10 }, { footer: 14 + 10 }, { footer: 12 }, { heading: null }];
+for (const style of styles) {
+  for (let n = 0; n < 81; n++) {
+    if (style.top && n >= 27 && n % 27 === 0) continue; // only the last payment has more lines: could be a footer, read as centred
+    const payments = [0, 1, 2, 3].map(i => ['0' + (i + 1) + '/01/2026', texts[1 + Math.floor(n / 3 ** i) % 3], i % 2 ? '0.00' : '1,250.40', i % 2 ? '30.10' : '0.00']);
+    const read = columns([sheet(payments, style), sheet(payments, style)]);
+    assert.deepEqual(read.rows, [...wanted(payments), ...wanted(payments)], JSON.stringify([style, n]));
+    assert.deepEqual([read.total, read.matches], [null, false]);
+  }
+}
+// Amounts and dates inside a description stay there, also when they stand alone.
+const mixed = [['01/01/2026', ['EUR 11.98 rate 4.00', 'SAMPLE HOTEL'], '47.92', '0.00'], ['02/01/2026', ['TRANSFER', 'VALUE DATE 03/01/2026', 'RENT'], '0.00', '2,000.00'], ['03/01/2026', ['MONTHLY FEE'], '5.00', '0.00'], ['04/01/2026', ['SAMPLE SHOP'], '5.00', '0.00']];
+for (const perWord of [false, true]) {
+  const withTotal = (debit) => columns([sheet([...mixed, ['', ['Total'], debit, '2,000.00']], { perWord })]);
+  assert.deepEqual(withTotal('57.92').rows, wanted(mixed));
+  assert.equal(withTotal('57.92').matches, true);
+  assert.deepEqual([withTotal('67.92').matches, withTotal('67.92').total, withTotal('67.92').sums], [false, [67.92, 2000], [57.92, 2000]]);
+}
+// Credit printed before debit. A payment with two amounts is kept and marked.
+const swapped = columns([sheet(mixed.map(([d, l, a, b]) => [d, l, b, a]), { heading: ['Date', 'Description', 'Credit', 'Debit'] })]);
+assert.deepEqual(swapped.rows, wanted(mixed));
+const odd = [...Array(12)].map((_, i) => ['0' + (1 + i % 9) + '/01/2026', ['SAMPLE SHOP'], '5.00', i === 5 ? '7.00' : '0.00']);
+assert.deepEqual(columns([sheet(odd)]).rows.map(r => !!r.check), odd.map((_, i) => i === 5));
+// A summary above the table does not decide the columns, also when it is dated or the table has no heading.
+const box = [['Opening balance', 'Total debit', 'Total credit', 'Closing balance'], ['0.00', '57.92', '2,000.00', '1,942.08']]
+  .flatMap((cells, i) => cells.flatMap((c, k) => at(c, 80 + k * 140, 860 - i * 14)));
+const dates = [...at('31/01/2026', 50, 830), ...at('0.00', 300, 830), ...at('5,000.00', 560, 830)];
+for (const heading of [['Date', 'Description', 'Debit', 'Credit'], ['Date', 'Description', 'Paid out', 'Paid in'], ['التاريخ', 'البيان', 'مدين', 'دائن'], null]) {
+  const many = [...mixed, ...mixed];
+  for (const above of [box, dates, [...box, ...dates]]) assert.deepEqual(columns([[...above, ...sheet(many, { heading })]]).rows, wanted(many));
+}
+assert.deepEqual(columns([sheet(mixed.map(([d, l, a, b]) => [d, l, b, a]), { heading: ['التاريخ', 'البيان', 'دائن', 'مدين'] })]).rows, wanted(mixed));
+// Arabic glyphs are written with normal letters, so a search in Excel finds them.
+assert.equal(columns([sheet([...mixed, ['05/01/2026', ['\uFE91\uFBFF\uFE96'], '5.00', '0.00']])]).rows[4].description, 'بيت');
+// A layout with a balance is left to the reader above.
+const three = ['20.00 0.00 60.00', '20.00 0.00 80.00', '15.00 0.00 100.00', '0.00 40.00 115.00'].map((t, i) => [...at('0' + (i + 1) + '/12/2026', 50, 700 - i * 20), ...at('SAMPLE SHOP', 200, 700 - i * 20), ...t.split(' ').flatMap((a, k) => at(a, 350 + k * 80, 700 - i * 20))]).flat();
+assert.equal(parseColumns([three]), null);
+assert.equal(parseColumns([[...three, ...at('Debit', 350, 730), ...at('Credit', 430, 730), ...at('Balance', 510, 730)]]), null);
+assert.equal(parseColumns([sheet([['01/12/2026', ['SAMPLE SHOP'], '20.00', '60.00'], ['02/12/2026', ['SAMPLE SHOP'], '20.00', '40.00']])]), null);
+assert.equal(parseColumns([[]]), null);
+
+console.log('statement parser: 24 cases OK');

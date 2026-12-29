@@ -6,14 +6,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
   category: 'Documents & PDF',
   standaloneUrl: '/bank-statement-to-excel',
   description: 'Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.',
-  // Turns statement text lines into rows. Shared by the digital-text and OCR paths; tested in scripts/test-statement-parser.js.
-  parseLines: (lines) => {
+  dateRegex: (() => {
     // Dot dates need a year, so an amount like "12.50" is never read as a date.
     // Full month names only, so "12 Marks & Spencer" is not a date. A year must not be the start of an amount ("2 Mar 2000.00").
     const month = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\b\\.?';
     const day = '(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?';
     const year = "(?:,?\\s+(?:19|20)\\d{2}(?![.,']?\\d))?";
-    const dateRegex = new RegExp('\\b(?:' + [
+    return new RegExp('\\b(?:' + [
       '\\d{4}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{1,2}',
       '\\d{1,2}[\\/\\-]\\d{1,2}(?:[\\/\\-]\\d{2,4})?',
       '\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}',
@@ -21,14 +20,198 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       day + '\\s+' + month + year,
       month + '\\s+' + day + '\\b' + year
     ].join('|') + ')(?!\\w)', 'i');
+  })(),
+  toNumber: (tok) => {
+    const neg = /[(-]/.test(tok);
+    const digits = tok.replace(/[^\d.,']/g, '');
+    const value = Number(digits.slice(0, -3).replace(/[.,']/g, '') + '.' + digits.slice(-2));
+    return neg ? -value : value;
+  },
+  // Reads a statement with a money-out and a money-in column, 0.00 in the unused one, and no balance.
+  // Works from the position of each text piece, because an amount inside a description looks the same as a paid one
+  // once a line is plain text. Returns null for any other layout, which parseLines then reads.
+  // pages: one array per page of { str, x, y, width, height }, y counted from the bottom.
+  parseColumns: (pages) => {
+    const { dateRegex, toNumber } = window.TOOLS_REGISTRY['bank-statement-to-excel'];
+    const wholeDate = new RegExp('^(?:' + dateRegex.source + ')$', 'i');
+    const wholeAmount = /^\(?-?[$€£]?\s?-?(?:\d{1,3}(?:[,.']\d{3})+|\d+)[.,]\d{2}\)?-?$/;
+    const arabic = /[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+    const right = (w) => w.x + w.width;
+    const cents = (n) => Math.round(Math.abs(n) * 100);
+
+    // Pieces on one line, with pieces that touch joined into one word.
+    const toLines = (items) => {
+      const lines = [];
+      items.filter(i => i.str.trim()).sort((a, b) => b.y - a.y).forEach(i => {
+        const line = lines[lines.length - 1];
+        if (line && line.y - i.y <= Math.min(3, i.height * 0.3)) line.words.push({ ...i });
+        else lines.push({ y: i.y, words: [{ ...i }] });
+      });
+      lines.forEach(line => {
+        line.words = line.words.sort((a, b) => a.x - b.x).reduce((words, w) => {
+          const last = words[words.length - 1];
+          if (last && w.x - right(last) < w.height * 0.15) {
+            // Arabic is placed from right to left, so the next piece comes first in reading order.
+            last.str = arabic.test(last.str) && arabic.test(w.str) ? w.str + last.str : last.str + w.str;
+            last.width = right(w) - last.x;
+          } else words.push(w);
+          return words;
+        }, []);
+        line.words.forEach(w => { w.str = (arabic.test(w.str) ? w.str.replace(/[\uFBFE\uFBFF]/g, 'ي').normalize('NFKC') : w.str).trim(); });
+      });
+      return lines;
+    };
+    const textOf = (words) => {
+      const parts = [];
+      words.forEach((w, i) => {
+        const before = words[i - 1];
+        const run = before && arabic.test(w.str) && arabic.test(before.str) && w.x - right(before) < w.height;
+        if (run) parts[parts.length - 1] = w.str + ' ' + parts[parts.length - 1];
+        else parts.push(w.str);
+      });
+      return parts.join(' ').replace(/\s+/g, ' ').trim();
+    };
+
+    const sheets = pages.map(toLines);
+    const all = sheets.flat();
+    const dated = [];
+    all.forEach(line => {
+      for (let n = Math.min(4, line.words.length); n > 0 && !line.date; n--) {
+        const text = line.words.slice(0, n).map(w => w.str).join(' ');
+        if (wholeDate.test(text)) { line.date = text; line.dateEnd = right(line.words[n - 1]); }
+      }
+      line.amounts = line.words.filter(w => wholeAmount.test(w.str));
+      if (line.date && line.amounts.length) dated.push(line);
+    });
+    const oneZero = (line) => line.amounts.length > 1 && line.amounts.slice(-2).filter(w => toNumber(w.str) === 0).length === 1;
+    let sure = dated.filter(oneZero);
+    if (!sure.length || sure.length < dated.length * 0.8) return null;
+    if (dated.filter(l => l.amounts.length > 2).length > dated.length / 2) return null; // three columns: the last is a balance
+    // A summary line can look like a payment. Only lines whose amounts stand under each other show where the columns are.
+    const usual = [2, 1].map(back => sure.map(l => l.amounts[l.amounts.length - back]).sort((a, b) => a.x + right(a) - b.x - right(b))[Math.floor(sure.length / 2)]);
+    sure = sure.filter(l => l.amounts.slice(-2).every((w, i) => right(w) > usual[i].x && w.x < right(usual[i])));
+    if (!sure.length) return null;
+    const columns = [2, 1].map(back => {
+      const cells = sure.map(l => l.amounts[l.amounts.length - back]);
+      return { left: Math.min(...cells.map(w => w.x)), right: Math.max(...cells.map(right)), zeros: cells.filter(w => toNumber(w.str) === 0).length };
+    });
+    if (columns[0].right >= columns[1].left) return null;
+
+    // The nearest line above the payments with a debit word over one column and a credit word over the other.
+    const debitWord = /debit|withdraw|(?:paid|money)\s+out|مد[يی]ن/i;
+    const creditWord = /credit|deposit|(?:paid|money)\s+in\b|دائن/i;
+    const split = (columns[0].right + columns[1].left) / 2;
+    const over = (words, from, to) => textOf(words.filter(w => { const c = w.x + w.width / 2; return c > from && c <= to; }));
+    let debitFirst = null;
+    let hasBalance = false;
+    all.slice(0, all.indexOf(sure[0])).reverse().some(({ words }) => {
+      const [first, second] = [over(words, columns[0].left - 40, split), over(words, split, columns[1].right + 40)];
+      if (debitWord.test(first) && creditWord.test(second)) debitFirst = true;
+      else if (creditWord.test(first) && debitWord.test(second)) debitFirst = false;
+      else return false;
+      hasBalance = /balance|الرص[يی]د/i.test(textOf(words));
+      return true;
+    });
+    if (hasBalance) return null;
+    if (debitFirst === null) {
+      if (sure.length < 3 || columns.some(c => !c.zeros)) return null;
+      debitFirst = true;
+    }
+
+    // The space between the date and the first amount column holds the description.
+    const dateEnd = Math.max(...sure.map(l => l.dateEnd));
+    const inside = (w) => w.x >= dateEnd - 1 && right(w) <= columns[0].left + 1;
+    const cellIn = (line, c) => line.amounts.slice(-2).find(w => right(w) > c.left && w.x < c.right);
+    all.forEach(line => {
+      const cells = columns.map(c => cellIn(line, c));
+      if (cells[0] && cells[1] && cells[0] !== cells[1]) {
+        line.cells = cells;
+        line.text = textOf(line.words.filter(w => !cells.includes(w) && w.x >= (line.date ? line.dateEnd - 1 : 0)));
+      } else if (line.words.every(inside)) line.text = textOf(line.words);
+      else line.stop = true; // headings, page footers: never part of a description
+    });
+
+    // The same words at the same height below the payments on most pages are a page footer.
+    const place = (l) => l.text.replace(/\d+/g, '#') + '|' + Math.round(l.y);
+    const endings = sheets.map(lines => lines.slice(lines.map(l => !!l.cells).lastIndexOf(true) + 1).filter(l => l.text));
+    const seen = {};
+    endings.flat().forEach(l => { seen[place(l)] = (seen[place(l)] || 0) + 1; });
+    if (pages.length > 2) endings.flat().forEach(l => { if (seen[place(l)] > pages.length / 2) l.stop = true; });
+
+    // Description lines lie above, on and below the line with the date. Split the lines between two payments so that
+    // every payment's text is centred on its date (or starts at it, whichever fits the whole statement better).
+    const groups = [];
+    sheets.forEach(lines => {
+      let group = [];
+      lines.forEach(l => { if (l.stop) { groups.push(group); group = []; } else group.push(l); });
+      groups.push(group);
+    });
+    const useful = groups.filter(g => g.some(l => l.cells));
+    const size = sure[0].words[0].height || 10;
+    // Line spacing, measured between payments: a page footer can have tighter lines.
+    const gapsIn = (g) => { const t = g.filter(l => l.text); return t.slice(1).map((l, i) => t[i].y - l.y); };
+    const between = useful.flatMap(g => { const cells = g.map(l => !!l.cells); return gapsIn(g.slice(cells.indexOf(true), cells.lastIndexOf(true) + 1)); });
+    const steps = (between.length ? between : useful.flatMap(gapsIn)).sort((a, b) => a - b);
+    const pitch = Math.min(steps.length ? steps[Math.floor(steps.length / 10)] : size * 1.2, size * 1.8);
+    const assign = (group, middle) => {
+      const at = group.map((l, i) => i).filter(i => group[i].cells);
+      const blockCost = (from, to, i) => {
+        const text = group.slice(from, to + 1).filter(l => l.text);
+        if (!text.length) return pitch / 2;
+        const top = text[0].y, bottom = text[text.length - 1].y;
+        const wide = text.slice(1).reduce((sum, l, k) => { const gap = text[k].y - l.y; return sum + (gap > pitch * 1.25 ? gap - pitch : 0); }, 0);
+        return Math.abs((middle ? (top + bottom) / 2 : top) - group[i].y) + wide;
+      };
+      // Text before the first or after the last payment may belong to the page instead, so it can be left out.
+      const reach = (i, step) => {
+        const ends = [i];
+        let last = group[i].text ? group[i].y : null;
+        for (let k = i + step; group[k] && !group[k].cells; k += step) {
+          if (Math.abs(group[k].y - (last ?? group[i].y)) > pitch * 1.4) break;
+          last = group[k].y;
+          ends.push(k);
+        }
+        return ends.map((k, n) => ({ k, cost: (ends.length - 1 - n) * pitch * 0.3 }));
+      };
+      let states = reach(at[0], -1).map(e => ({ from: e.k, cost: e.cost, blocks: [] }));
+      at.forEach((i, n) => {
+        const next = at[n + 1];
+        const ends = next === undefined ? reach(i, 1) : Array.from({ length: next - i }, (_, d) => ({ k: i + d, cost: 0 }));
+        states = ends.map(e => states.map(s => ({ from: e.k + 1, cost: s.cost + e.cost + blockCost(s.from, e.k, i), blocks: [...s.blocks, [s.from, e.k]] }))
+          .reduce((a, b) => (b.cost < a.cost ? b : a)));
+      });
+      const best = states.reduce((a, b) => (b.cost < a.cost ? b : a));
+      return { cost: best.cost, found: at.map((i, n) => ({ line: group[i], text: group.slice(best.blocks[n][0], best.blocks[n][1] + 1).map(l => l.text).filter(Boolean).join(' ') })) };
+    };
+    // Text after the last payment can be a footer, so starting at the date must fit better both with and without it.
+    const costOf = (list, middle) => list.reduce((sum, g) => sum + assign(g, middle).cost, 0);
+    const cut = useful.map(g => g.slice(0, g.map(l => !!l.cells).lastIndexOf(true) + 1));
+    const middle = [useful, cut].some(list => costOf(list, true) <= costOf(list, false) + 0.01);
+    const found = useful.flatMap(g => assign(g, middle).found);
+
+    const lastDated = found.map(e => !!e.line.date).lastIndexOf(true);
+    const valuesOf = (line) => { const v = line.cells.map(w => Math.abs(toNumber(w.str))); return debitFirst ? v : v.reverse(); };
+    const rows = [];
+    let date = '';
+    found.slice(0, lastDated + 1).forEach(({ line, text }) => {
+      const [debit, credit] = valuesOf(line);
+      const single = !debit !== !credit;
+      // A line without a date is a page total, or a payment under the date above it.
+      if (!line.date && (!single || !date || /total|المجموع|إجمالي|balance|forward/i.test(text))) return;
+      date = line.date || date;
+      rows.push({ date, description: text, debit: debit || '', credit: credit || '', balance: '', ...((!single || !line.date) && { check: true }) });
+    });
+    const sums = ['debit', 'credit'].map(k => rows.reduce((sum, row) => sum + cents(row[k] || 0), 0));
+    const totals = found.slice(lastDated + 1).map(e => valuesOf(e.line));
+    const same = totals.find(t => t.every((v, i) => cents(v) === sums[i]));
+    const total = same || totals[totals.length - 1];
+    return { rows, sums: sums.map(c => c / 100), total: total || null, matches: !!same };
+  },
+  // Turns statement text lines into rows. Shared by the digital-text and OCR paths; tested in scripts/test-statement-parser.js.
+  parseLines: (lines) => {
+    const { dateRegex, toNumber } = window.TOOLS_REGISTRY['bank-statement-to-excel'];
     // 1,234.56 / 1.234,56 / 1'234.56 / 12,50, with optional currency, minus or (parentheses).
     const amountRegex = /\(?-?[$€£]?\s?-?(?:\d{1,3}(?:[,.']\d{3})+|\d+)[.,]\d{2}\)?-?(?!\d)/g;
-    const toNumber = (tok) => {
-      const neg = /[(-]/.test(tok);
-      const digits = tok.replace(/[^\d.,']/g, '');
-      const value = Number(digits.slice(0, -3).replace(/[.,']/g, '') + '.' + digits.slice(-2));
-      return neg ? -value : value;
-    };
     const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
     const balanceWords = /\b(opening|closing|previous|start|starting|beginning|end|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
     const rows = [];
@@ -258,7 +441,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     let currentTransactions = [];
     let originalBaseName = 'statement';
     let loadedPdfDoc = null;
-    const parseLines = window.TOOLS_REGISTRY['bank-statement-to-excel'].parseLines;
+    const { parseLines, parseColumns } = window.TOOLS_REGISTRY['bank-statement-to-excel'];
     const ensurePdfJs = () => window.ensurePdfJs();
 
     function ensureXlsx() {
@@ -361,14 +544,19 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         fileInfo.textContent = `${pdf.numPages} ${pdf.numPages === 1 ? 'page' : 'pages'}, ${(file.size / 1024).toFixed(1)} KB`;
 
         let parsedRows = [];
+        let columns = null;
 
         // Check if user forced OCR or if we should try digital text first
         if (!chkOcr.checked) {
           status.innerHTML = `<span class="inline-block animate-spin mr-2">⟳</span> Reading your statement...`;
           const allLines = [];
+          const pages = [];
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
             const textContent = await page.getTextContent();
+            pages.push(textContent.items.filter(i => i.str).map(i => ({
+              str: i.str, x: i.transform[4], y: i.transform[5], width: i.width, height: i.height || Math.hypot(i.transform[2], i.transform[3])
+            })));
             const items = textContent.items.map(item => ({
               str: item.str.trim(),
               x: Math.round(item.transform[4]),
@@ -388,7 +576,8 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             const sortedY = Object.keys(lines).map(Number).sort((a, b) => b - a);
             sortedY.forEach(y => allLines.push(lines[y].sort((a, b) => a.x - b.x).map(i => i.str).join(' ')));
           }
-          parsedRows = parseLines(allLines).map(r => ({ ...r, description: r.description || 'Transaction' }));
+          columns = parseColumns(pages);
+          parsedRows = (columns ? columns.rows : parseLines(allLines)).map(r => ({ ...r, description: r.description || 'Transaction' }));
         }
 
         // Auto-fallback to WebAssembly OCR if digital text yielded 0 rows or if OCR was checked
@@ -401,14 +590,24 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         }
 
         currentTransactions = parsedRows;
-        renderResults(parsedRows);
+        renderResults(parsedRows, columns);
       } catch (err) {
         console.error('PDF parsing error:', err);
         status.innerHTML = `<span class="text-red-400 font-semibold">Error parsing PDF:</span> ${escapeHtml(err.message || 'Could not parse text table.')}`;
       }
     }
 
-    function renderResults(rows) {
+    // A statement without a running balance can still be checked against the totals it prints at the end.
+    function totalNote({ sums, total, matches }) {
+      const show = (pair) => pair.map(n => n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      const [out, into] = show(sums);
+      if (!total) return 'This statement prints no balance and no totals line was found. Compare the rows with your PDF.';
+      if (matches) return `Debits (${out}) and credits (${into}) match the totals line on your statement.`;
+      const [totalOut, totalIn] = show(total);
+      return `The sums do not match the totals line on your statement. Debits: ${out} here, ${totalOut} on the statement. Credits: ${into} here, ${totalIn} on the statement. Compare the rows with your PDF.`;
+    }
+
+    function renderResults(rows, columns) {
       status.classList.add('hidden');
       resultsContainer.classList.remove('hidden');
 
@@ -430,7 +629,8 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       const names = unsure.slice(0, 5).map(r => `${r.date} ${r.description}`).join('; ') + (unsure.length > 5 ? ` and ${unsure.length - 5} more` : '');
       document.getElementById(`${toolId}_shown`).textContent = [
         rows.length > 100 ? `First 100 of ${rows.length}. The download has them all.` : '',
-        unsure.length ? `Please check ${unsure.length === 1 ? 'this row' : `these ${unsure.length} rows`} against the PDF, the balance does not confirm money in or out: ${names}.` : ''
+        unsure.length ? `Please check ${unsure.length === 1 ? 'this row' : `these ${unsure.length} rows`} against the PDF, ${columns ? 'the date or the amounts are not clear' : 'the balance does not confirm money in or out'}: ${names}.` : '',
+        columns ? totalNote(columns) : ''
       ].filter(Boolean).join(' ');
       document.getElementById(`${toolId}_actions`).classList.toggle('hidden', rows.length === 0);
       tableBody.replaceChildren();
