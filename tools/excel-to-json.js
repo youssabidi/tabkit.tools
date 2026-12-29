@@ -111,8 +111,9 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        currentWorkbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        currentWorkbook = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellDates: true });
         currentWorkbook.SheetNames.forEach(n => excelDatesToText(currentWorkbook.Sheets[n]));
+        if (currentWorkbook.csvDelimiter) typeCsvSheet(XLSX, currentWorkbook.Sheets[currentWorkbook.SheetNames[0]], currentWorkbook.csvDelimiter);
 
         sheetSelect.replaceChildren();
         currentWorkbook.SheetNames.forEach((name, idx) => {

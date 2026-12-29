@@ -190,7 +190,7 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
 
         for (let i = 0; i < count; i++) {
           const page = doc.getPage(i);
-          const { width, height } = page.getSize();
+          const { width, height, angle, at } = pdfVisiblePage(page);
           
           // Adaptive font size based on page width
           const fontSize = Math.min(width, height) / 8;
@@ -209,22 +209,21 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
             const y = centerY - (textWidth / 2) * Math.sin(angleRad) - (textHeight / 2) * Math.cos(angleRad);
 
             page.drawText(stampText, {
-              x: x,
-              y: y,
+              ...at(x, y),
               size: fontSize,
               font: font,
               color: chosenColor,
               opacity: opacity,
-              rotate: lib.degrees(angleDeg)
+              rotate: lib.degrees(angleDeg + angle)
             });
           } else {
             page.drawText(stampText, {
-              x: (width - textWidth) / 2,
-              y: (height - textHeight) / 2,
+              ...at((width - textWidth) / 2, (height - textHeight) / 2),
               size: fontSize,
               font: font,
               color: chosenColor,
-              opacity: opacity
+              opacity: opacity,
+              rotate: lib.degrees(angle)
             });
           }
         }

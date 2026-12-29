@@ -97,4 +97,24 @@ assert.deepEqual(rows([
   '2 Mar Opening balance 100.00', '2 Mar Shop 10.00 90.00', '31 March 2026', '1 Mar - 31 Mar statement', 'Bakery 5.00 85.00', '4 Mar', 'Taxi 8.00 77.00'
 ]).map(r => [r.date, r.description]), [['2 Mar', 'Opening balance'], ['2 Mar', 'Shop'], ['2 Mar', 'Bakery'], ['4 Mar', 'Taxi']]);
 
-console.log('statement parser: 12 cases OK');
+// A payment abroad prints its own amount and rate: the balance shows which amount was paid. Both ways, money in and out.
+assert.deepEqual(rows([
+  '01/12/2026 Opening balance 5,000.00', '02/12/2026 Hotel EUR 100.00 @ 4.00 400.00 4,600.00', '03/12/2026 Refund USD 50.00 @ 3.64 182.00 4,782.00'
+]).slice(1), [
+  { date: '02/12/2026', description: 'Hotel EUR 100.00 @ 4.00', debit: 400, credit: '', balance: 4600 },
+  { date: '03/12/2026', description: 'Refund USD 50.00 @ 3.64', debit: '', credit: 182, balance: 4782 }
+]);
+
+// Debit, credit and balance columns stay as they are, also newest first with equal amounts.
+assert.deepEqual(rows(['03/12 Shop 20.00 0.00 60.00', '02/12 Shop 20.00 0.00 80.00', '01/12 Pay 0.00 100.00 100.00']).map(r => [r.debit, r.credit, !!r.check]),
+  [[20, '', false], [20, '', false], ['', 100, false]]);
+
+// Rows the balance cannot confirm are marked: a guessed first row, an amount that does not add up, a rate line with no balance before it.
+assert.deepEqual(rows(['01/12 Transfer in 77 3,000.00 5,000.00', '02/12 Rent 1,000.00 4,000.00', '03/12 Shop 10.00 3,900.00', '04/12 Rent 900.00 3,000.00']).map(r => [r.debit, !!r.check]),
+  [[3000, true], [1000, false], [10, true], [900, false]]);
+assert.equal(rows(['01/12 Hotel EUR 100.00 @ 4.00 400.00 4,600.00'])[0].check, true);
+assert.equal(rows(['01/12 CREDIT CARD PAYMENT 500.00 2,734.60'])[0].check, true);
+// A printed minus is clear, also when the newest payment comes first.
+assert.ok(rows(['03/12 Shop -4.50 90.00', '02/12 Bus -5.50 94.50', '01/12 Pay -1.00 100.00']).every(r => r.debit && !r.check));
+
+console.log('statement parser: 15 cases OK');

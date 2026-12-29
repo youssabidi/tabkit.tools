@@ -167,7 +167,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
           if (skipCover && i === 0) continue;
 
           const page = doc.getPage(i);
-          const { width, height } = page.getSize();
+          const { width, height, angle, at } = pdfVisiblePage(page);
           const fontSize = 10;
 
           let label = '';
@@ -198,8 +198,8 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
           }
 
           page.drawText(label, {
-            x: x,
-            y: y,
+            ...at(x, y),
+            rotate: lib.degrees(angle),
             size: fontSize,
             font: font,
             color: lib.rgb(0.35, 0.4, 0.45)

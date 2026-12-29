@@ -98,7 +98,21 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (!dateMatch) return;
         row.debit = Math.abs(amounts[0]) || '';
         row.credit = Math.abs(amounts[1]) || '';
-        row.balance = prevBalance = amounts[amounts.length - 1];
+        row.balance = amounts[amounts.length - 1];
+        // One payment is never money in and money out at once: "Hotel EUR 100.00 @ 4.00 400.00 4,600.00".
+        // The step from the last balance shows which amount was paid. If it matches none, the row is marked.
+        if (row.debit && row.credit) {
+          const step = prevBalance === null || pending.length ? null : cents(row.balance) - cents(prevBalance);
+          if (step === null || step !== cents(row.credit) - cents(row.debit)) {
+            const paid = amounts.slice(0, -1).map((a, i) => i).filter(i => step && cents(Math.abs(amounts[i])) === Math.abs(step));
+            if (paid.length === 1) {
+              row.debit = step < 0 ? Math.abs(amounts[paid[0]]) : '';
+              row.credit = step > 0 ? Math.abs(amounts[paid[0]]) : '';
+              row.description = rest.replace(tokens[tokens.length - 1], ' ').replace(tokens[paid[0]], ' ').replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
+            } else row.check = true;
+          }
+        }
+        prevBalance = row.balance;
         pending = [];
         spare = null;
         rows.push(row);
@@ -119,12 +133,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           // The rows before it do not add up, but this one may still follow directly from the last balance.
           const step = cents(row.balance) - cents(prevBalance);
           if (!row.signed && Math.abs(step) === cents(row.amount)) file(row, step < 0);
-        }
+          if (!row.signed && Math.abs(step) !== cents(row.amount)) row.check = true;
+        } else if (!settled && dateMatch && !row.signed) row.check = true; // first row, no opening balance: judged by its wording
         if (settled || dateMatch) { prevBalance = row.balance; pending = []; spare = null; }
         else { pending.pop(); spare = { balance: row.balance, from: pending.length }; }
       }
     });
-    return rows.filter(r => !r.undated).map(({ date, description, debit, credit, balance }) => ({ date, description, debit, credit, balance }));
+    return rows.filter(r => !r.undated).map(({ date, description, debit, credit, balance, check }) => ({ date, description, debit, credit, balance, ...(check && { check }) }));
   },
   render: (toolId) => `
     <div class="tk-flush flex flex-col h-full justify-between space-y-4 font-sans text-xs">
@@ -410,7 +425,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       statDebits.textContent = `${totalDebits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       statCredits.textContent = `${totalCredits.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-      document.getElementById(`${toolId}_shown`).textContent = rows.length > 100 ? `First 100 of ${rows.length}. The download has them all.` : '';
+      // Rows whose direction the balance could not confirm: named here, so the reader can compare them with the PDF.
+      const unsure = rows.filter(r => r.check);
+      const names = unsure.slice(0, 5).map(r => `${r.date} ${r.description}`).join('; ') + (unsure.length > 5 ? ` and ${unsure.length - 5} more` : '');
+      document.getElementById(`${toolId}_shown`).textContent = [
+        rows.length > 100 ? `First 100 of ${rows.length}. The download has them all.` : '',
+        unsure.length ? `Please check ${unsure.length === 1 ? 'this row' : `these ${unsure.length} rows`} against the PDF, the balance does not confirm money in or out: ${names}.` : ''
+      ].filter(Boolean).join(' ');
       document.getElementById(`${toolId}_actions`).classList.toggle('hidden', rows.length === 0);
       tableBody.replaceChildren();
       if (rows.length === 0) {

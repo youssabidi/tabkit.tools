@@ -103,7 +103,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        const wb = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellDates: true });
         wb.SheetNames.forEach(n => excelDatesToText(wb.Sheets[n]));
         const sheet = wb.Sheets[wb.SheetNames[0]];
 

@@ -94,6 +94,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
     let rawData = [];
     let headers = [];
     let cleanedData = [];
+    let csvDelim = '';
     let originalBaseName = 'cleaned_spreadsheet';
 
     function ensureXlsx() {
@@ -131,7 +132,8 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        const wb = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellDates: true });
+        csvDelim = wb.csvDelimiter || '';
         const firstSheetName = wb.SheetNames[0];
         const sheet = wb.Sheets[firstSheetName];
 
@@ -177,7 +179,10 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
           key = normalizeVal(row[colIdx], doTrim, doIgnoreCase);
         }
 
-        if (seenKeys.has(key)) {
+        // An empty cell says nothing about who the row belongs to, so it never makes a row a duplicate.
+        if (selectedCol !== '__ALL__' && key.trim() === '') {
+          cleanedData.push(row);
+        } else if (seenKeys.has(key)) {
           removedCount++;
         } else {
           seenKeys.add(key);
@@ -233,8 +238,8 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
 
     btnDownloadCsv.addEventListener('click', () => {
       if (cleanedData.length === 0) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows([headers, ...cleanedData], false));
-      const csv = window.XLSX.utils.sheet_to_csv(ws);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows([headers, ...cleanedData], false, !!csvDelim));
+      const csv = sheetToCsvText(window.XLSX, ws, {}, true);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -248,7 +253,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (cleanedData.length === 0) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows([headers, ...cleanedData], true));
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(csvDelim ? typeCsvRows([headers, ...cleanedData], csvDelim, true) : [headers, ...cleanedData], true, !!csvDelim));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "CleanedData");
       window.XLSX.writeFile(wb, `${originalBaseName}_deduped.xlsx`);

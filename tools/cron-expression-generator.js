@@ -91,13 +91,25 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
 
     if (!elMin || !elDisplay) return;
 
+    // "1,3-5" -> "Monday and Wednesday through Friday"; "1-5/2" -> "every 2 from Monday through Friday".
+    function explainValues(expr, name) {
+      const parts = expr.split(',').map(p => p.trim()).filter(Boolean).map((part) => {
+        const [range, step] = part.split('/');
+        const ends = range.split('-');
+        const text = range === '*' ? '' : ends.map(name).join(' through ');
+        if (!step) return text;
+        return `every ${step}${text ? (ends.length > 1 ? ' from ' : ' starting at ') + text : ''}`;
+      });
+      return parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0] || expr;
+    }
+
     function explainCron(m, h, dom, mon, dow) {
       let parts = [];
       
       // Minute
       if (m === '*') parts.push('Every minute');
       else if (m.startsWith('*/')) parts.push(`Every ${m.slice(2)} minutes`);
-      else parts.push(`At minute ${m}`);
+      else parts.push(`At minute ${explainValues(m, v => v)}`);
 
       // Hour
       if (h === '*') {
@@ -105,19 +117,18 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       } else if (h.startsWith('*/')) {
         parts.push(`every ${h.slice(2)} hours`);
       } else {
-        parts.push(`past hour ${h}:00`);
+        parts.push(`past hour ${explainValues(h, v => v + ':00')}`);
       }
 
       // Day of month
       if (dom !== '*') {
-        parts.push(`on day ${dom} of the month`);
+        parts.push(`on day ${explainValues(dom, v => v)} of the month`);
       }
 
       // Month
       const months = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       if (mon !== '*') {
-        const monNum = parseInt(mon, 10);
-        parts.push(`in ${months[monNum] || mon}`);
+        parts.push(`in ${explainValues(mon, v => months[parseInt(v, 10)] || v)}`);
       }
 
       // Day of week
@@ -125,7 +136,7 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       if (dow === '1-5') {
         parts.push('Monday through Friday');
       } else if (dow !== '*') {
-        parts.push(`on ${dows[parseInt(dow, 10)] || dow}`);
+        parts.push(`on ${explainValues(dow, v => dows[parseInt(v, 10)] || v)}`);
       }
 
       return parts.join(', ');

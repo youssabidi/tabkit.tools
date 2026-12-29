@@ -71,6 +71,8 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
 
     let currentPdf = null;
     let renderedImages = [];
+    let latestLoad = 0;
+    let latestRun = 0;
     let originalBaseName = 'page';
     const ensurePdfJs = () => window.ensurePdfJs();
 
@@ -91,6 +93,10 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, ['pdf']);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
+      const load = ++latestLoad;
+      latestRun++; // stop drawing pages of the previous file
+      currentPdf = null;
+      btnDownloadAll.disabled = true;
       status.textContent = 'Rendering PDF pages...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
@@ -99,26 +105,31 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
         const pdfjs = await ensurePdfJs();
         const arrayBuffer = await file.arrayBuffer();
         const loadingTask = pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false });
-        currentPdf = await loadingTask.promise;
+        const pdf = await loadingTask.promise;
+        if (load !== latestLoad) return;
+        currentPdf = pdf;
 
         await renderPages();
-        status.textContent = 'All pages rendered!';
-        btnDownloadAll.disabled = false;
       } catch (err) {
-        status.textContent = 'Error: ' + err.message;
+        if (load === latestLoad) status.textContent = 'Error: ' + err.message;
       }
     }
 
     async function renderPages() {
       if (!currentPdf) return;
+      // A changed setting starts a new run; an older run stops as soon as it notices.
+      const run = ++latestRun;
+      const pdf = currentPdf;
+      const baseName = originalBaseName;
       pagesGrid.replaceChildren();
       renderedImages = [];
+      btnDownloadAll.disabled = true;
 
       const scale = parseFloat(scaleSelect.value) || 1.5;
       const format = formatSelect.value;
       const ext = format === 'image/jpeg' ? 'jpg' : 'png';
 
-      const totalPages = currentPdf.numPages;
+      const totalPages = pdf.numPages;
       const MAX_PAGES = 50;
       const pagesToRender = Math.min(totalPages, MAX_PAGES);
 
@@ -128,7 +139,8 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
 
       for (let i = 1; i <= pagesToRender; i++) {
         status.textContent = `Rendering page ${i} of ${pagesToRender}...`;
-        const page = await currentPdf.getPage(i);
+        const page = await pdf.getPage(i);
+        if (run !== latestRun) return;
         const viewport = page.getViewport({ scale });
 
         const canvas = document.createElement('canvas');
@@ -137,6 +149,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
         const ctx = canvas.getContext('2d');
 
         await page.render({ canvasContext: ctx, viewport }).promise;
+        if (run !== latestRun) return;
 
         const dataUrl = canvas.toDataURL(format, 0.92);
         renderedImages.push({ pageNum: i, dataUrl, ext });
@@ -154,7 +167,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
           </div>
         `;
         card.addEventListener('click', () => {
-          downloadImage(dataUrl, `${originalBaseName}_page_${i}.${ext}`);
+          downloadImage(dataUrl, `${baseName}_page_${i}.${ext}`);
         });
         pagesGrid.appendChild(card);
       }
@@ -162,6 +175,8 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       stats.textContent = totalPages > MAX_PAGES
         ? `Rendered ${renderedImages.length} of ${totalPages} pages (Capped to prevent memory crash)`
         : `Rendered Pages (${renderedImages.length})`;
+      status.textContent = 'All pages rendered!';
+      btnDownloadAll.disabled = false;
     }
 
     function downloadImage(dataUrl, name) {
@@ -173,8 +188,9 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       document.body.removeChild(a);
     }
 
-    formatSelect.addEventListener('change', () => { if (currentPdf) renderPages(); });
-    scaleSelect.addEventListener('change', () => { if (currentPdf) renderPages(); });
+    const redraw = () => renderPages().catch((err) => { status.textContent = 'Error: ' + err.message; });
+    formatSelect.addEventListener('change', redraw);
+    scaleSelect.addEventListener('change', redraw);
 
     btnDownloadAll.addEventListener('click', () => {
       renderedImages.forEach((img, idx) => {

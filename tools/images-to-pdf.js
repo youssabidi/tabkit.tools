@@ -57,6 +57,8 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
     const emptyHint = document.getElementById(`${toolId}_emptyHint`);
 
     let loadedImages = [];
+    let loading = Promise.resolve();
+    let listVersion = 0;
 
     function ensurePdfLib() {
       return new Promise((resolve, reject) => {
@@ -87,6 +89,7 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
     };
 
     btnClear.onclick = () => {
+      listVersion++;
       loadedImages = [];
       renderImages();
     };
@@ -103,20 +106,27 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
         return;
       }
 
-      valid.forEach(file => {
+      // Small files finish loading first, so each batch waits for all its files and keeps the chosen order.
+      const reads = valid.map(file => new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onload = (e) => {
-          loadedImages.push({
-            id: 'img_' + Math.random().toString(36).substr(2, 9),
-            name: file.name,
-            size: (file.size / 1024).toFixed(1) + ' KB',
-            type: file.type,
-            dataUrl: e.target.result,
-            file: file
-          });
-          renderImages();
-        };
+        reader.onload = (e) => resolve({
+          id: 'img_' + Math.random().toString(36).substr(2, 9),
+          name: file.name,
+          size: (file.size / 1024).toFixed(1) + ' KB',
+          type: file.type,
+          dataUrl: e.target.result,
+          file: file
+        });
+        reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
+      }));
+      const mine = listVersion;
+      loading = loading.then(() => Promise.all(reads)).then((images) => {
+        if (mine !== listVersion) return; // cleared while loading
+        const ok = images.filter(Boolean);
+        if (ok.length < images.length && typeof showToast !== 'undefined') showToast(`${images.length - ok.length} image(s) could not be read.`, 'error');
+        loadedImages.push(...ok);
+        renderImages();
       });
     }
 

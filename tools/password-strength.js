@@ -293,8 +293,11 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       if (log10Seconds < 4.93) return Math.round(Math.pow(10, log10Seconds) / 3600) + ' hours';
       if (log10Seconds < 7.50) return Math.round(Math.pow(10, log10Seconds) / 86400) + ' days';
       if (log10Seconds < 9.50) return Math.round(Math.pow(10, log10Seconds) / 31536000) + ' years';
-      if (log10Seconds < 12.0) return Math.round(Math.pow(10, log10Seconds) / 3.1536e7) + ' centuries';
-      return 'Trillions of Years';
+      const log10Years = log10Seconds - Math.log10(31536000);
+      if (log10Years >= 12) return 'Trillions of years';
+      // Two figures are enough: "210,000 years", "17 million years".
+      const [size, word] = log10Years >= 9 ? [9, ' billion'] : log10Years >= 6 ? [6, ' million'] : [0, ''];
+      return Number(Math.pow(10, log10Years - size).toPrecision(2)).toLocaleString('en-US') + word + ' years';
     }
   }
 });

@@ -103,7 +103,7 @@ window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['exc
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        currentWorkbook = XLSX.read(arrayBuffer, { type: 'array' });
+        currentWorkbook = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellNF: true });
 
         sheetSelect.replaceChildren();
         currentWorkbook.SheetNames.forEach((name, idx) => {
@@ -128,7 +128,7 @@ window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['exc
       if (!sheet) return;
 
       const delimiter = delimiterSelect.value;
-      const csv = window.XLSX.utils.sheet_to_csv(sheet, { FS: delimiter });
+      const csv = sheetToCsvText(window.XLSX, sheet, { FS: delimiter });
       output.value = csv;
 
       const lineCount = csv.split('\n').filter(l => l.trim()).length;

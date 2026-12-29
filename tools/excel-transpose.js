@@ -62,6 +62,8 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
     const status = document.getElementById(`${toolId}_status`);
 
     let transposedData = [];
+    let excelData = [];
+    let fromCsv = false;
     let originalBaseName = 'transposed';
 
     function ensureXlsx() {
@@ -99,7 +101,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        const wb = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellDates: true });
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
         const json2d = excelRows(sheet);
@@ -109,14 +111,11 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         const origCols = Math.max(...json2d.map(r => r.length));
 
         // Perform 2D Array Matrix Transposition: matrix[col][row]
-        transposedData = [];
-        for (let c = 0; c < origCols; c++) {
-          const newRow = [];
-          for (let r = 0; r < origRows; r++) {
-            newRow.push(json2d[r] && json2d[r][c] !== undefined ? json2d[r][c] : '');
-          }
-          transposedData.push(newRow);
-        }
+        const transpose = (rows) => Array.from({ length: origCols }, (_, c) => rows.map(row => row && row[c] !== undefined ? row[c] : ''));
+        fromCsv = !!wb.csvDelimiter;
+        transposedData = transpose(json2d);
+        // Numbers are recognised per column, so before turning the table.
+        excelData = fromCsv ? transpose(typeCsvRows(json2d, wb.csvDelimiter, true)) : transposedData;
 
         statBefore.textContent = `${origRows} rows × ${origCols} cols`;
         statAfter.textContent = `${transposedData.length} rows × ${origRows} cols`;
@@ -152,8 +151,8 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
 
     btnDownloadCsv.addEventListener('click', () => {
       if (!transposedData.length) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(transposedData, false));
-      const csv = window.XLSX.utils.sheet_to_csv(ws);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(transposedData, false, fromCsv));
+      const csv = sheetToCsvText(window.XLSX, ws, {}, true);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -167,7 +166,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (!transposedData.length) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(transposedData, true));
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(excelData, true, fromCsv));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "Transposed");
       window.XLSX.writeFile(wb, `${originalBaseName}_transposed.xlsx`);

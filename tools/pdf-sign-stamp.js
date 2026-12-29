@@ -214,7 +214,7 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
         const sigHeight = (sigCanvas.height / sigCanvas.width) * sigWidth;
 
         targetPages.forEach(p => {
-          const { width, height } = p.getSize();
+          const { width, height, angle, at } = pdfVisiblePage(p);
           let x = width - sigWidth - 40;
           let y = 40;
 
@@ -230,8 +230,8 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
           }
 
           p.drawImage(sigImage, {
-            x,
-            y,
+            ...at(x, y),
+            rotate: PDFLib.degrees(angle),
             width: sigWidth,
             height: sigHeight
           });

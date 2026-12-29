@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
   <script src="components.js?v=6c162a4e" defer></script>
-  <script src="utils.js?v=c8ff933c" defer></script>
-  <script src="registry.js?v=a2012ce9" defer></script>
+  <script src="utils.js?v=c9ea3d4f" defer></script>
+  <script src="registry.js?v=7b3c2741" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -186,7 +186,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Deduplication Strategy for CRM & Billing Exports</h2>
         <p>Duplicate customer leads, double-imported bank batches, and repeated SKU rows skew revenue sums and waste outreach quotas.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">First-Row-Wins Retention:</strong> Deduplicating by Email keeps the first record encountered; sort newest-first in advance if you want the latest update preserved.</li>
+          <li><strong class="text-workspace-text">First-Row-Wins Retention:</strong> Deduplicating by Email keeps the first record encountered; sort newest-first in advance if you want the latest update preserved. Rows where the chosen column is empty are all kept.</li>
           <li><strong class="text-workspace-text">Full Row vs. Primary Key Match:</strong> Matching all columns misses near-duplicates where only a timestamp or status column changed—select the unique ID column to catch those.</li>
           <li><strong class="text-workspace-text">Trimming Whitespace First:</strong> Trailing spaces (e.g., "alice@co.com ") treat strings as distinct values; clean whitespace before merging datasets if keys appear duplicated.</li>
           <li><strong class="text-workspace-text">Case Sensitivity Selection:</strong> Customer email addresses should be deduplicated case-insensitively (e.g. User@domain.com equals user@domain.com), whereas SKU codes or tracking IDs may require exact case matching.</li>
@@ -241,7 +241,7 @@
             <li>You see how many rows were removed and a preview of the first five rows.</li>
             <li>Trim spaces is on and ignore case is off when you start. Change them to suit your data.</li>
             <li>The new file holds values only. Colors, formulas, column widths and other sheets are not kept.</li>
-            <li>Cells that start with =, +, - or @ get an apostrophe in front as a guard against harmful formulas. This also affects negative numbers saved as text.</li>
+            <li>Cells that start with =, +, - or @ get an apostrophe in front as a guard against harmful formulas. This also affects negative numbers saved as text in an Excel file. Plain numbers in a CSV file, such as -5, stay as written.</li>
             <li>Similar spellings, such as "Jon" and "John", are not matched.</li>
           </ul>
         </div>

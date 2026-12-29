@@ -62,6 +62,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
 
     let fileQueue = [];
     let processedResults = [];
+    let latestRun = 0;
 
     function formatBytes(bytes) {
       if (bytes < 1024) return bytes + ' B';
@@ -71,7 +72,11 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
 
     async function processQueue() {
       if (fileQueue.length === 0) return;
+      // Moving the slider starts a new run; an older run stops as soon as it notices.
+      const run = ++latestRun;
+      const results = [];
       processedResults = [];
+      btnDownload.disabled = true;
       const qVal = parseInt(quality.value, 10) / 100;
       const fmt = format.value;
       const scaleVal = parseFloat(scale.value || '1');
@@ -95,6 +100,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
           image.onerror = () => { URL.revokeObjectURL(objUrl); resolve(null); };
           image.src = objUrl;
         });
+        if (run !== latestRun) return;
         if (!img) { unreadable++; continue; }
 
         const canvas = document.createElement('canvas');
@@ -109,6 +115,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
         let blob = await new Promise(resolve => canvas.toBlob(resolve, fmt, qVal));
+        if (run !== latestRun) return;
         if (!blob) continue;
 
         const baseName = file.name.replace(/\.[^/.]+$/, "");
@@ -121,9 +128,10 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         }
         totalOrig += file.size;
         totalComp += blob.size;
-        processedResults.push({ name, blob, origSize: file.size, compSize: blob.size, kept: blob === file });
+        results.push({ name, blob, origSize: file.size, compSize: blob.size, kept: blob === file });
       }
 
+      processedResults = results;
       // Render batch list preview
       if (batchList) {
         batchList.innerHTML = processedResults.map((r, idx) => `

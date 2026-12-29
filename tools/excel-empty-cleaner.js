@@ -76,6 +76,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
     let rawRows = [];
     let cleanRows = [];
+    let csvDelim = '';
     let originalBaseName = 'sanitized';
 
     function ensureXlsx() {
@@ -113,7 +114,8 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
       try {
         const XLSX = await ensureXlsx();
         const arrayBuffer = await file.arrayBuffer();
-        const wb = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+        const wb = readSpreadsheet(XLSX, arrayBuffer, file.name, { cellDates: true });
+        csvDelim = wb.csvDelimiter || '';
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
         rawRows = excelRows(sheet);
@@ -178,8 +180,8 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
     btnDownloadCsv.addEventListener('click', () => {
       if (!cleanRows.length) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(cleanRows, false));
-      const csv = window.XLSX.utils.sheet_to_csv(ws);
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(cleanRows, false, !!csvDelim));
+      const csv = sheetToCsvText(window.XLSX, ws, {}, true);
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -193,7 +195,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
 
     btnDownloadXlsx.addEventListener('click', () => {
       if (!cleanRows.length) return;
-      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(cleanRows, true));
+      const ws = window.XLSX.utils.aoa_to_sheet(excelExportRows(csvDelim ? typeCsvRows(cleanRows, csvDelim, true) : cleanRows, true, !!csvDelim));
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, "CleanedData");
       window.XLSX.writeFile(wb, `${originalBaseName}_cleaned.xlsx`);

@@ -136,6 +136,21 @@ function computeLCSDiff(linesA, linesB) {
   return head.concat(mid.reverse(), tail);
 }
 
+// Where to draw on a PDF page as the reader sees it: turned pages (/Rotate) and cropped pages included.
+// width and height are the visible size; at(x, y) turns a visible position into page coordinates; add angle to the drawing.
+function pdfVisiblePage(page) {
+  const box = page.getCropBox();
+  const angle = ((Math.round(page.getRotation().angle / 90) * 90) % 360 + 360) % 360;
+  const sideways = angle === 90 || angle === 270;
+  const at = {
+    0: (x, y) => ({ x: box.x + x, y: box.y + y }),
+    90: (x, y) => ({ x: box.x + box.width - y, y: box.y + x }),
+    180: (x, y) => ({ x: box.x + box.width - x, y: box.y + box.height - y }),
+    270: (x, y) => ({ x: box.x + y, y: box.y + box.height - x })
+  }[angle];
+  return { width: sideways ? box.height : box.width, height: sideways ? box.width : box.height, angle, at };
+}
+
 // Cities Database Loader
 function sanitizeSpreadsheetCell(val) {
   if (val === null || val === undefined) return '';
@@ -518,8 +533,10 @@ function excelCellText(val) {
 }
 
 // Safe rows for a download: real dates in Excel files, 2026-12-31 text in CSV files.
-function excelExportRows(rows, keepDates) {
+// fromCsv: "-5", "-12%" and "+97455512345" are text read from a CSV; a signed number is no formula, so it stays as written.
+function excelExportRows(rows, keepDates, fromCsv) {
   return rows.map(row => row.map(val => {
+    if (fromCsv && typeof val === 'string' && /^[+-][$€£]?\d+(?:[.,]\d+)*(?:%|E[+-]?\d+)?$/i.test(val)) return val;
     if (!(val instanceof Date) || isNaN(val)) return sanitizeSpreadsheetCell(val);
     if (!keepDates) return excelDateText(val);
     let seconds = Math.round((val.getTime() - Date.UTC(1899, 11, 30)) / 1000);
@@ -528,6 +545,125 @@ function excelExportRows(rows, keepDates) {
     const format = seconds < 86400 ? time : seconds % 86400 === 0 ? 'yyyy-mm-dd' : `yyyy-mm-dd ${time}`;
     return { t: 'n', v: seconds / 86400, z: format };
   }));
+}
+
+// CSV files hold text only. Letting SheetJS guess the types drops leading zeros (00501), rounds long IDs,
+// reads 1/2 as a date and breaks accents, so a CSV is read as plain text and typed only for Excel and JSON output.
+function decodeCsvBytes(bytes) {
+  if (bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0] === 0xFE && bytes[1] === 0xFF) return new TextDecoder('utf-16be').decode(bytes);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch (e) { return new TextDecoder('windows-1252').decode(bytes); } // older Excel, Western languages
+}
+
+function csvDelimiter(text) {
+  const count = { ',': 0, ';': 0, '\t': 0, '|': 0 };
+  let quoted = false;
+  for (const ch of text) {
+    if (ch === '"') quoted = !quoted;
+    else if (quoted) continue;
+    else if (ch === '\n' && Object.values(count).some(n => n)) break;
+    else if (ch in count) count[ch]++;
+  }
+  return Object.keys(count).reduce((best, d) => count[d] > count[best] ? d : best, ',');
+}
+
+// Workbook of any accepted file. For a CSV, workbook.csvDelimiter is set and every cell is text as written.
+function readSpreadsheet(XLSX, buffer, fileName, options) {
+  const bytes = new Uint8Array(buffer);
+  // An Excel file renamed to .csv still starts with the zip or old Excel signature.
+  const isExcel = (bytes[0] === 0x50 && bytes[1] === 0x4B) || (bytes[0] === 0xD0 && bytes[1] === 0xCF);
+  if (isExcel || !/\.csv$/i.test(fileName)) return XLSX.read(buffer, { type: 'array', ...options });
+  let text = decodeCsvBytes(bytes);
+  const sep = /^sep=(.)\r?\n/i.exec(text); // Excel's own first-line hint
+  if (sep) text = text.slice(sep[0].length);
+  const delimiter = sep ? sep[1] : csvDelimiter(text);
+  const wb = XLSX.read(text, { type: 'string', raw: true, FS: delimiter });
+  const sheet = wb.Sheets[wb.SheetNames[0]];
+  Object.keys(sheet).forEach((addr) => {
+    const cell = sheet[addr];
+    if (addr[0] === '!' || typeof cell.v !== 'string') return;
+    const kept = /^="((?:[^"]|"")*)"$/.exec(cell.v); // ="00501" is how some exports protect zeros
+    if (kept) sheet[addr] = { t: 's', v: kept[1].replace(/""/g, '"') };
+  });
+  wb.csvDelimiter = delimiter;
+  return wb;
+}
+
+// Types one CSV column for Excel or JSON. A column holding codes (00501, or more than 15 digits) stays text;
+// the first row is a heading and has no say in that. $1,200.00, 12%, (5.00) and 1.5E-05 are numbers too.
+// In ;-files "1.234" can be 1234 or 1.234: it becomes a number only when another value in the column shows which.
+function typeCsvColumn(values, delimiter, withDates) {
+  const text = values.map(v => typeof v === 'string' ? v.trim() : '');
+  const isCode = (s) => /^[+-]?0\d+$/.test(s) || (/^[+-]?\d+$/.test(s) && s.replace(/\D/g, '').length > 15);
+  const keepText = text.slice(1).some(isCode);
+  let decimal = '.';
+  if (delimiter === ';') {
+    const shows = (mark) => text.some(s => new RegExp('^-?\\d+\\' + mark + '(\\d{1,2}|\\d{4,})$|^-?0\\' + mark + '\\d+$|^-?\\d{1,3}(\\' + (mark === ',' ? '.' : ',') + '\\d{3})+\\' + mark + '\\d+$').test(s));
+    decimal = shows(',') === shows('.') ? '' : shows(',') ? ',' : '.';
+  }
+  const group = decimal === ',' ? '.' : ',';
+  const plain = decimal
+    ? new RegExp('^-?(?:0|[1-9]\\d*|[1-9]\\d{0,2}(?:\\' + group + '\\d{3})+)(?:\\' + decimal + '\\d+)?$')
+    : /^-?(?:0|[1-9]\d*)$/;
+  return values.map((value, i) => {
+    const s = text[i];
+    if (!s) return value;
+    if (!keepText && !isCode(s)) {
+      if (/^-?\d(\.\d+E[+-]?|E-)\d+$/i.test(s)) return Number(s); // 1E5 can be a code, so it stays text
+      const [, open, sign, core, percent, close] = /^(\()?(-?)\$?(-?[\d.,]+)(%)?(\))?$/.exec(s) || [];
+      if (core && !open === !close && plain.test(core) && !(sign && core[0] === '-')) {
+        const size = decimal ? core.split(group).join('').replace(decimal, '.') : core;
+        if (size.split('.')[0].replace('-', '').length <= 15) {
+          const n = Number(size) * (sign || open ? -1 : 1);
+          return percent ? Number((n / 100).toPrecision(15)) : n || 0;
+        }
+      }
+    }
+    if (s === 'TRUE' || s === 'FALSE') return s === 'TRUE';
+    if (withDates && /^(19|20)\d{2}-\d{2}-\d{2}$/.test(s)) {
+      const day = new Date(s + 'T00:00:00Z');
+      if (!isNaN(day) && day.toISOString().slice(0, 10) === s) return day;
+    }
+    return value;
+  });
+}
+
+function typeCsvRows(rows, delimiter, withDates) {
+  const width = rows.reduce((max, r) => Math.max(max, r.length), 0);
+  const typed = rows.map(r => Array.from(r));
+  for (let c = 0; c < width; c++) {
+    const column = typeCsvColumn(rows.map(r => r[c]), delimiter, withDates);
+    typed.forEach((r, i) => { if (c < r.length) r[c] = column[i]; });
+  }
+  return typed;
+}
+
+function typeCsvSheet(XLSX, sheet, delimiter) {
+  if (!sheet || !sheet['!ref']) return;
+  const range = XLSX.utils.decode_range(sheet['!ref']);
+  for (let c = range.s.c; c <= range.e.c; c++) {
+    const addrs = [];
+    for (let r = range.s.r; r <= range.e.r; r++) addrs.push(XLSX.utils.encode_cell({ r, c }));
+    typeCsvColumn(addrs.map(a => sheet[a] && sheet[a].v), delimiter, false).forEach((v, i) => {
+      // w keeps the text as written: JSON uses it for the heading names ("10%", "2.50").
+      const w = sheet[addrs[i]] && sheet[addrs[i]].v;
+      if (typeof v === 'number') sheet[addrs[i]] = { t: 'n', v, w };
+      else if (typeof v === 'boolean') sheet[addrs[i]] = { t: 'b', v, w };
+    });
+  }
+}
+
+// CSV text of a sheet. SheetJS follows Excel's General format, which cuts 4006381333931 to 4.00638E+12.
+// Numbers in a General cell are written in full; cells with a chosen format keep it.
+function sheetToCsvText(XLSX, sheet, options, fullDecimals) {
+  Object.keys(sheet).forEach((addr) => {
+    const cell = sheet[addr];
+    if (addr[0] === '!' || !cell || cell.t !== 'n' || (cell.z && cell.z !== 'General')) return;
+    const size = Math.abs(cell.v);
+    if (Number.isInteger(cell.v) ? size >= 1e11 && size < 1e21 : fullDecimals) cell.w = String(Number(cell.v.toPrecision(15)));
+  });
+  return XLSX.utils.sheet_to_csv(sheet, options);
 }
 
 function excelDatesToText(sheet) {
