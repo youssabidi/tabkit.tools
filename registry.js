@@ -468,7 +468,7 @@ const _toolAliases = {
   'convert-barclays-statement-to-excel': 'bank-statement-to-excel'
 };
 
-// Version suffix (?v=<hash>) of this script's own URL; reused for lazily loaded tool scripts so a deploy busts the CDN cache.
+// Version suffix (?v=<hash>) of this script's own URL; reused for lazily loaded tool scripts so a deploy busts the CDN cache. Release 2026-12-29b.
 const _assetVersion = (function () { try { return document.currentScript ? new URL(document.currentScript.src).search : ''; } catch (e) { return ''; } })();
 
 window.loadTool = function(toolId) {
