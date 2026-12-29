@@ -760,7 +760,7 @@ function isTrackingParam(key) {
 // strings during parse/stringify and put back as the original digits afterwards.
 function formatJsonKeepingBigNumbers(text, minify) {
   const big = [];
-  const guarded = text.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (tok) => {
+  const guarded = text.replace(/"[^"\\]*(?:\\.[^"\\]*)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (tok) => {
     if (tok[0] === '"' || String(Number(tok)) === tok || tok.replace(/[-.]|[eE].*$/g, '').length < 16) return tok;
     big.push(tok);
     return `"__tabkit_big_${big.length - 1}__"`;

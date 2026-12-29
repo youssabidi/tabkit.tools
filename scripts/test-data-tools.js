@@ -148,6 +148,11 @@ bookmarkTest().then(() => {
   const big = keep(`[{"id":12345678901234567890,"img":"${image}"}]`)[0];
   assert.ok(big.id === '12345678901234567890' && big.img === image);
 
+  // formatJsonKeepingBigNumbers handles a 20 MB string without regex stack overflow and keeps big numbers intact.
+  const formatBig = cut('utils.js', 'function formatJsonKeepingBigNumbers', '// First-party cookieless visit statistics', 'formatJsonKeepingBigNumbers');
+  const formattedBig = formatBig(`[{"id":12345678901234567890,"img":"${image}"}]`, true);
+  assert.ok(formattedBig === `[{"id":12345678901234567890,"img":"${image}"}]`);
+
   // 1 US gallon is 128 fl oz, 16 cups and 8 pints, in the page and on the homepage.
   ['unit-converter.html', 'tools/unit-converter.js'].forEach((file) => {
     const code = toolSource(file);
