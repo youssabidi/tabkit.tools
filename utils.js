@@ -790,7 +790,7 @@ function formatJsonKeepingBigNumbers(text, minify) {
       var show = function () {
         var el = d.createElement('div');
         el.setAttribute('role', 'status');
-        el.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;padding:14px 16px;border-radius:10px;background:#111827;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center';
+        el.style.cssText = 'position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483647;padding:14px 16px;border-radius:10px;background:#111827;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center';
         el.textContent = text;
         d.body.appendChild(el);
         setTimeout(function () { el.remove(); }, 8000);
@@ -810,7 +810,8 @@ function formatJsonKeepingBigNumbers(text, minify) {
         l.replace(HUB + '/skip?mode=' + sw + '&ok=' + encodeURIComponent(l.hostname));
         return;
       }
-      notice(!saved ? 'This browser blocks saved settings, so its visits are still counted.' : sw === 'off' ? 'Visits from this browser are no longer counted on this site.' : 'Visits from this browser are counted again on this site.');
+      var ar = (d.documentElement.lang || '').slice(0, 2).toLowerCase() === 'ar';
+      notice(!saved ? (ar ? 'هذا المتصفح يمنع حفظ الإعدادات، لذلك ما زالت زياراته تُحتسب.' : 'This browser blocks saved settings, so its visits are still counted.') : sw === 'off' ? (ar ? 'لم تعد زيارات هذا المتصفح تُحتسب في هذا الموقع.' : 'Visits from this browser are no longer counted on this site.') : (ar ? 'عادت زيارات هذا المتصفح تُحتسب في هذا الموقع.' : 'Visits from this browser are counted again on this site.'));
     }
     if (isOff()) return;
 
