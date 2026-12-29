@@ -104,7 +104,15 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
               colorLight: '#FFFFFF',
               correctLevel: 2
             });
-          } catch (e) {}
+          } catch (e) { // the library leaves an empty picture behind
+            container.replaceChildren();
+            const note = document.createElement('p');
+            note.className = 'text-xs text-center';
+            note.style.cssText = 'color:#0F1117;max-width:140px';
+            note.setAttribute('role', 'status');
+            note.textContent = 'This text is too long for a QR code. Please shorten it.';
+            container.append(note);
+          }
         }
       }
 

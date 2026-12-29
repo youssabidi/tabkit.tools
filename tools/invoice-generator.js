@@ -196,8 +196,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       calculateTotals();
     }
 
-    function calculateTotals() {
-      const curr = currency.value;
+    // Used by the page and the Excel file, so both show the same amounts.
+    function invoiceTotals() {
       let sub = 0;
       items.forEach(i => {
         sub += (Number(i.qty) || 0) * (Number(i.rate) || 0);
@@ -208,6 +208,12 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       const discAmt = Math.min(Number(discount.value) || 0, sub);
       const taxAmt = ((sub - discAmt) * tRate) / 100;
       const total = Math.max(0, sub - discAmt + taxAmt);
+      return { sub, tRate, discAmt, taxAmt, total };
+    }
+
+    function calculateTotals() {
+      const curr = currency.value;
+      const { sub, discAmt, taxAmt, total } = invoiceTotals();
 
       subtotalEl.textContent = `${curr}${sub.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       taxAmountEl.textContent = `${curr}${taxAmt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -270,16 +276,17 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
             item.desc,
             item.qty,
             item.rate,
-            { f: `C${rowNum}*D${rowNum}` } // Active Excel formula!
+            { t: 'n', f: `C${rowNum}*D${rowNum}`, v: (Number(item.qty) || 0) * (Number(item.rate) || 0) } // Active Excel formula!
           ]);
         });
 
         const endRow = startRow + items.length - 1;
+        const { sub, tRate, discAmt, taxAmt, total } = invoiceTotals();
         aoa.push(['']);
-        aoa.push(['', '', '', 'Subtotal:', { f: `SUM(E${startRow}:E${endRow})` }]);
-        aoa.push(['', '', '', 'Discount:', Number(discount.value) || 0]);
-        aoa.push(['', '', '', `Tax (${Number(taxRate.value) || 0}%):`, { f: `(E${endRow + 2}-E${endRow + 3})*${(Number(taxRate.value) || 0) / 100}` }]);
-        aoa.push(['', '', '', 'TOTAL DUE:', { f: `E${endRow + 2}-E${endRow + 3}+E${endRow + 4}` }]);
+        aoa.push(['', '', '', 'Subtotal:', { t: 'n', f: `SUM(E${startRow}:E${endRow})`, v: sub }]);
+        aoa.push(['', '', '', 'Discount:', discAmt]);
+        aoa.push(['', '', '', `Tax (${tRate}%):`, { t: 'n', f: `(E${endRow + 2}-E${endRow + 3})*${tRate / 100}`, v: taxAmt }]);
+        aoa.push(['', '', '', 'TOTAL DUE:', { t: 'n', f: `E${endRow + 2}-E${endRow + 3}+E${endRow + 4}`, v: total }]);
         aoa.push(['']);
         aoa.push(['Notes & Terms:']);
         aoa.push([notes.value]);

@@ -492,6 +492,17 @@ if (typeof document !== 'undefined') {
 // instead of raw serial numbers in JSON, Markdown, CSV and previews.
 // API responses usually wrap the rows: {"data":[...]}, {"results":[...], "count": 3}. Use the
 // wrapped array of objects as the rows instead of writing the whole response into one cell.
+// JSON.parse rounds whole numbers above 15 digits (12345678901234567890 -> ...567000), so they are read as text.
+function parseJsonKeepingLongNumbers(text) {
+  const plain = JSON.parse(text); // first the original, so an error names the right place
+  if (!/\d{16}/.test(text)) return plain;
+  return JSON.parse(text.replace(/"[^"\\]*(?:\\.[^"\\]*)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (token) => isLongNumberText(token) ? `"${token}"` : token));
+}
+
+function isLongNumberText(value) {
+  return typeof value === 'string' && /^-?\d{16,}$/.test(value);
+}
+
 function findJsonRecords(parsed) {
   if (Array.isArray(parsed)) return parsed;
   if (!parsed || typeof parsed !== 'object') return [parsed];

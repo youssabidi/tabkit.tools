@@ -192,8 +192,12 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
           const page = doc.getPage(i);
           const { width, height, angle, at } = pdfVisiblePage(page);
           
-          // Adaptive font size based on page width
-          const fontSize = Math.min(width, height) / 8;
+          // Adaptive font size based on page width; longer text gets smaller letters so that all of it fits.
+          const side = Math.min(width, height);
+          const fullSize = side / 8;
+          const fullWidth = font.widthOfTextAtSize(stampText, fullSize);
+          const needed = isDiagonal ? (fullWidth + font.heightAtSize(fullSize)) / Math.SQRT2 / side : fullWidth / width;
+          const fontSize = fullSize * Math.min(1, 0.95 / needed);
           const textWidth = font.widthOfTextAtSize(stampText, fontSize);
           const textHeight = font.heightAtSize(fontSize);
 

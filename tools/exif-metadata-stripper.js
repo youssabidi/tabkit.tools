@@ -47,6 +47,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
     const btnDownload = document.getElementById(`${toolId}_btnDownload`);
 
     let cleanedBlob = null;
+    let latestPhoto = 0;
     let cleanedExt = 'jpg';
     let originalName = 'sanitized-photo';
 
@@ -59,6 +60,10 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
       fileName.textContent = file.name;
       originalName = file.name.replace(/\.[^/.]+$/, "");
       status.textContent = 'Sanitizing pixels...';
+      // The previous photo must not be offered under this name; a slower earlier photo is ignored.
+      const photo = ++latestPhoto;
+      cleanedBlob = null;
+      btnDownload.disabled = true;
 
       // Keep a format that can hold transparency: PNG/GIF -> PNG, WebP -> WebP, everything else -> JPEG.
       const keepsAlpha = file.type === 'image/png' || file.type === 'image/gif';
@@ -70,6 +75,7 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
       reader.onload = (e) => {
         const img = new Image();
         img.onerror = () => {
+          if (photo !== latestPhoto) return;
           status.textContent = 'Could not read this image';
           if (typeof showToast !== 'undefined') showToast('Your browser cannot read this image (damaged file, or a format like HEIC). Save it as JPG or PNG first.', 'error');
         };
@@ -87,6 +93,8 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
           ctx.drawImage(img, 0, 0);
 
           canvas.toBlob((blob) => {
+            if (photo !== latestPhoto) return;
+            if (!blob) { status.textContent = 'Could not read this image'; return; }
             cleanedBlob = blob;
             status.textContent = 'Sanitized & Ready';
             btnDownload.disabled = false;

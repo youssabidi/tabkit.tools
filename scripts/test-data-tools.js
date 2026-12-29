@@ -129,5 +129,57 @@ const bookmarkTest = async () => {
 });
 
 bookmarkTest().then(() => {
-  console.log(`Data tools: ${css.length + html.length} minifier, ${csv.length} JSON to CSV, Excel date and PDF bookmark cases passed.`);
+  // --- Small faults of the 2026-12-29 audit ---
+{
+  const toolSource = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8').replace(/\r\n/g, '\n');
+  const cut = (file, from, to, result) => {
+    const code = toolSource(file);
+    const start = code.indexOf(from);
+    assert.ok(start >= 0 && code.indexOf(to, start) > start, file);
+    return new Function(`${code.slice(start, code.indexOf(to, start))}\nreturn ${result};`)();
+  };
+
+  // Whole numbers above 15 digits survive as text; decimals, exponents and text in quotes are left alone.
+  const keep = cut('utils.js', 'function parseJsonKeepingLongNumbers', 'function findJsonRecords', 'parseJsonKeepingLongNumbers');
+  assert.deepEqual(keep('[{"a":12345678901234567890,"b":-1234567890123456789,"c":123456789012345,"d":0.1234567890123456,"e":1e20,"f":"x 12345678901234567890 \\"1"}]'),
+    [{ a: '12345678901234567890', b: '-1234567890123456789', c: 123456789012345, d: 0.1234567890123456, e: 1e20, f: 'x 12345678901234567890 "1' }]);
+  assert.throws(() => keep('{"a":}'), SyntaxError);
+  const image = 'A'.repeat(20e6); // a picture saved as text
+  const big = keep(`[{"id":12345678901234567890,"img":"${image}"}]`)[0];
+  assert.ok(big.id === '12345678901234567890' && big.img === image);
+
+  // 1 US gallon is 128 fl oz, 16 cups and 8 pints, in the page and on the homepage.
+  ['unit-converter.html', 'tools/unit-converter.js'].forEach((file) => {
+    const code = toolSource(file);
+    const ratio = (unit) => Number(new RegExp(unit + ': \\{ label: \'US [^}]*ratio: ([\\d.]+)').exec(code)[1]);
+    [['floz', 128], ['cup', 16], ['pt', 8]].forEach(([unit, n]) => assert.equal(Number((ratio('gal') / ratio(unit)).toFixed(9)), n, file + ' ' + unit));
+  });
+
+  // Every shortcut splits into named keys, also the ones with + itself.
+  const keys = [...toolSource('tools/excel-shortcuts.js').matchAll(/(?:win|mac): '([^']+)'/g)].map(m => m[1].split(' + '));
+  assert.ok(keys.length > 40 && keys.every(k => k.every(Boolean)));
+  assert.deepEqual(keys.find(k => k.join() === 'Ctrl,Shift,+'), ['Ctrl', 'Shift', '+']);
+
+  // curl: attached values, grouped letters, --name=value, and options that are named because they are not converted.
+  const curl = cut('tools/curl-converter.js', '    function shellSplit', '    // JSON value -> Python', 'parseCurl');
+  const got = (cmd) => { const p = curl(cmd); return [p.method, p.url, p.headers, p.body, p.skipped.join()]; };
+  assert.deepEqual(got("curl -d'a=1' -H'X-A: b' https://x.test"), ['POST', 'https://x.test', { 'X-A': 'b' }, 'a=1', '']);
+  assert.deepEqual(got('curl --data=a=1 --request=PUT https://x.test'), ['PUT', 'https://x.test', {}, 'a=1', '']);
+  assert.deepEqual(got('curl -sSLI https://x.test'), ['HEAD', 'https://x.test', {}, null, '']);
+  assert.deepEqual(got('curl -sXPOST -k --cacert ca.pem -F file=@a.png https://x.test -o out.txt'), ['POST', 'https://x.test', {}, null, '--insecure,--cacert,--form']);
+  assert.deepEqual(got("curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs"), ['GET', 'https://sh.rustup.rs', {}, null, '--proto,--tlsv1.2']);
+  assert.deepEqual(got('curl --unknown thing https://x.test')[1], 'https://x.test');
+  assert.equal(got('curl example.test/a')[1], 'http://example.test/a');
+  assert.deepEqual(got('curl -G -d q=1 https://x.test'), ['GET', 'https://x.test?q=1', {}, null, '']);
+  assert.deepEqual(got('curl -X POST https://x.test -H "A: b" -u me:pw --compressed'), ['POST', 'https://x.test', { A: 'b', Authorization: 'Basic bWU6cHc=' }, null, '']);
+
+  // An empty first heading in tab-separated text stays a column.
+  ['tools/csv-to-excel.js', 'tools/csv-json-converter.js'].forEach((file) => {
+    const chain = /input\.value(\.replace\(.*?\)\.trimEnd\(\))/.exec(toolSource(file));
+    assert.ok(chain, file);
+    assert.equal(new Function('text', 'return text' + chain[1])('\uFEFF\n\tQ1\tQ2\nNorth\t1\t2\n'), '\tQ1\tQ2\nNorth\t1\t2');
+  });
+}
+
+console.log(`Data tools: ${css.length + html.length} minifier, ${csv.length} JSON to CSV, Excel date and PDF bookmark, and 6 groups of small-fault cases passed.`);
 }).catch((err) => { console.error(err); process.exit(1); });

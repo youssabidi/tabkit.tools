@@ -140,7 +140,8 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     });
 
     btnDownload.addEventListener('click', async () => {
-      const rawText = input.value.trim();
+      // A tab at the start is an empty first heading, so only blank lines and spaces are cut there.
+      const rawText = input.value.replace(/^[ \uFEFF\r\n]+/, '').trimEnd();
       if (!rawText) {
         status.textContent = 'Paste CSV text or choose a CSV file first';
         showToast('Paste CSV text or choose a CSV file first.', 'error');

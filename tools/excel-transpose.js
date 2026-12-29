@@ -35,7 +35,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         <div class="text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           Transposed Table Preview (Sample)
         </div>
-        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-xs text-workspace-text">
+        <div id="${toolId}_previewTable" tabindex="0" role="region" aria-label="Preview table" class="flex-1 overflow-auto text-xs text-workspace-text">
           <p class="text-workspace-muted text-center py-4">No data loaded yet</p>
         </div>
       </div>

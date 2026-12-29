@@ -61,7 +61,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
         <div class="text-xs text-workspace-muted mb-1 pb-1 border-b border-workspace-border">
           Cleaned Data Sample (First 5 Rows)
         </div>
-        <div id="${toolId}_previewTable" class="flex-1 overflow-auto text-xs text-workspace-text">
+        <div id="${toolId}_previewTable" tabindex="0" role="region" aria-label="Preview table" class="flex-1 overflow-auto text-xs text-workspace-text">
           <p class="text-workspace-muted text-center py-4">No data loaded yet</p>
         </div>
       </div>

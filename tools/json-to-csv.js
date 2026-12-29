@@ -107,7 +107,7 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
 
       let parsed;
       try {
-        parsed = JSON.parse(raw);
+        parsed = parseJsonKeepingLongNumbers(raw);
       } catch (e) {
         throw new Error('Invalid JSON format: ' + e.message, { cause: e });
       }

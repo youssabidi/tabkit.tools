@@ -205,7 +205,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             <span class="font-semibold text-workspace-text">Your transactions</span>
             <span id="${toolId}_shown" class="text-workspace-muted font-mono text-xs"></span>
           </div>
-          <div class="flex-1 overflow-auto">
+          <div class="flex-1 overflow-auto" tabindex="0" role="region" aria-label="Transactions table">
             <table class="tk-rows w-full text-left border-collapse text-xs">
               <thead class="sticky top-0 bg-workspace-surface text-workspace-muted font-mono border-b border-workspace-border text-xs">
                 <tr>
@@ -481,7 +481,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         currentTransactions.forEach(t => {
           const d = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.date) : t.date;
           const desc = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.description) : t.description;
-          aoa.push([d, desc, t.debit || '', t.credit || '', t.balance || '']);
+          aoa.push([d, desc, t.debit || '', t.credit || '', typeof t.balance === 'number' ? t.balance : '']);
         });
 
         const ws = XLSX.utils.aoa_to_sheet(aoa);
@@ -505,11 +505,11 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
           `"${desc}"`,
           t.debit || '',
           t.credit || '',
-          t.balance || ''
+          typeof t.balance === 'number' ? t.balance : ''
         ];
       });
       const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;

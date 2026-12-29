@@ -573,8 +573,8 @@
 
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
-  <script src="utils.js?v=c9ea3d4f" defer></script>
-  <script src="registry.js?v=7b3c2741" defer></script>
+  <script src="utils.js?v=3588c36e" defer></script>
+  <script src="registry.js?v=470a4124" defer></script>
   <script src="home.js?v=fd630bed" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
@@ -1059,6 +1059,7 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
+          let restored = 0;
           if (parsed.workspaces && Array.isArray(parsed.workspaces.list)) {
             const validList = parsed.workspaces.list
               .filter(w => w && typeof w.id === 'string' && /^[a-z0-9_-]+$/i.test(w.id))
@@ -1071,12 +1072,17 @@
               const safeActiveId = validList.some(w => w.id === parsed.workspaces.activeId) ? parsed.workspaces.activeId : validList[0].id;
               workspacesData = { activeId: safeActiveId, list: validList };
               localStorage.setItem('tabkit_workspaces', JSON.stringify(workspacesData));
+              restored++;
             }
           }
           if (parsed.data && typeof parsed.data === 'object') {
             Object.entries(parsed.data).forEach(([k, v]) => {
-              if (k.startsWith('tabkit_') && !k.includes('__proto__')) localStorage.setItem(k, String(v));
+              if (k.startsWith('tabkit_') && !k.includes('__proto__')) { localStorage.setItem(k, String(v)); restored++; }
             });
+          }
+          if (!restored) {
+            if (typeof showToast !== 'undefined') showToast('This file holds no TabKit backup. Nothing was changed.', 'error');
+            return;
           }
           activeWorkspace = workspacesData.list.find(w => w.id === workspacesData.activeId) || workspacesData.list[0];
           activePinnedTools = activeWorkspace.tools;

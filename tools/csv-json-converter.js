@@ -50,7 +50,7 @@ function jsonRowsToCsv(arr) {
   const cell = (raw) => {
     if (raw === null || raw === undefined) return '';
     const plain = typeof raw === 'object' ? JSON.stringify(raw) : raw;
-    const v = String(typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(plain) : plain);
+    const v = String(typeof sanitizeSpreadsheetCell === 'function' && !isLongNumberText(plain) ? sanitizeSpreadsheetCell(plain) : plain);
     return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
   };
   return [keys.map(cell).join(','), ...rows.map(r => keys.map(k => cell(Object.prototype.hasOwnProperty.call(r, k) ? r[k] : '')).join(','))].join('\n');
@@ -65,7 +65,7 @@ function convertCsvToJsonTool(toolId) {
     const raw = input.value.trim();
     // Check if input is JSON
     if (raw.startsWith('[') || raw.startsWith('{')) {
-      const parsed = JSON.parse(raw);
+      const parsed = parseJsonKeepingLongNumbers(raw);
       const arr = Array.isArray(parsed) ? parsed : [parsed];
       if (arr.length === 0) return;
 
@@ -75,8 +75,10 @@ function convertCsvToJsonTool(toolId) {
     }
 
     // CSV to JSON
-    const delimiter = detectCsvDelimiter(raw);
-    const rows = parseCsvRows(raw, delimiter).filter(r => r.some(c => c.trim() !== ''));
+    // A tab at the start is an empty first heading, so only blank lines and spaces are cut there.
+    const csv = input.value.replace(/^[ \uFEFF\r\n]+/, '').trimEnd();
+    const delimiter = detectCsvDelimiter(csv);
+    const rows = parseCsvRows(csv, delimiter).filter(r => r.some(c => c.trim() !== ''));
     if (rows.length < 2) {
       if (typeof showToast !== 'undefined') showToast('Please enter at least header + 1 row', 'error');
       return;

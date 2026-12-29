@@ -144,7 +144,7 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
 
       let parsed;
       try {
-        parsed = JSON.parse(raw);
+        parsed = parseJsonKeepingLongNumbers(raw);
       } catch (err) {
         status.textContent = 'This is not valid JSON: ' + err.message;
         showToast('This is not valid JSON: ' + err.message, 'error');
@@ -158,12 +158,12 @@ window.TOOLS_REGISTRY['json-to-excel'] = Object.assign(window.TOOLS_REGISTRY['js
 
         // Flatten nested objects if present and sanitize cells
         records = records.map(item => {
-          if (typeof item !== 'object' || item === null) return { value: sanitizeSpreadsheetCell(item) };
+          if (typeof item !== 'object' || item === null) return { value: isLongNumberText(item) ? item : sanitizeSpreadsheetCell(item) };
           const flat = {};
           for (let [k, v] of Object.entries(item)) {
             if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
             const strVal = (typeof v === 'object' && v !== null) ? JSON.stringify(v) : v;
-            flat[k] = sanitizeSpreadsheetCell(strVal);
+            flat[k] = isLongNumberText(strVal) ? strVal : sanitizeSpreadsheetCell(strVal);
           }
           return flat;
         });

@@ -18,7 +18,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
         </select>
         <div class="flex items-center gap-1.5 bg-workspace-bg border border-workspace-border px-2 py-1 rounded-lg">
           <span class="text-workspace-muted font-mono text-xs">Octal:</span>
-          <input id="${toolId}_octal" type="text" maxlength="3" value="755" class="w-10 bg-transparent text-center font-mono font-semibold text-workspace-accent focus:outline-none" aria-label="octal" />
+          <input id="${toolId}_octal" type="text" maxlength="4" value="755" class="w-10 bg-transparent text-center font-mono font-semibold text-workspace-accent focus:outline-none" aria-label="octal" />
         </div>
       </div>
 
@@ -72,7 +72,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
           <span>Linux Command</span>
         </div>
         <div class="flex items-center gap-2">
-          <input id="${toolId}_cmd" type="text" readonly value="chmod 755 filename.sh" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-accent focus:outline-none" aria-label="cmd" />
+          <input id="${toolId}_cmd" type="text" readonly value="chmod 755 filename.sh" placeholder="Type three digits, each from 0 to 7" class="flex-1 bg-workspace-bg border border-workspace-border rounded-lg px-2.5 py-1.5 font-mono text-xs text-workspace-accent focus:outline-none" aria-label="cmd" />
           <button id="${toolId}_btnCopy" class="px-3 py-1.5 bg-workspace-surface hover:bg-workspace-borderLight border border-workspace-border text-xs font-mono text-workspace-text rounded-lg transition-colors">Copy</button>
         </div>
       </div>
@@ -104,6 +104,8 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
       const oct = `${u}${g}${o}`;
       
       octalInput.value = oct;
+      octalInput.classList.remove('text-rose-400');
+      octalInput.setAttribute('aria-invalid', 'false');
       symbolic.textContent = '-' + 
         (boxes.ur.checked ? 'r' : '-') + (boxes.uw.checked ? 'w' : '-') + (boxes.ux.checked ? 'x' : '-') +
         (boxes.gr.checked ? 'r' : '-') + (boxes.gw.checked ? 'w' : '-') + (boxes.gx.checked ? 'x' : '-') +
@@ -116,7 +118,7 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
       const valid = /^[0-7]{3}$/.test(val);
       octalInput.classList.toggle('text-rose-400', !valid && val.length > 0);
       octalInput.setAttribute('aria-invalid', String(!valid));
-      if (!valid) return;
+      if (!valid) { cmd.value = ''; symbolic.textContent = '-'; return; } // no old result next to a new number
       const digits = val.split('').map(Number);
       boxes.ur.checked = (digits[0] & 4) !== 0;
       boxes.uw.checked = (digits[0] & 2) !== 0;
@@ -146,7 +148,9 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
 
     if (btnCopy) {
       btnCopy.onclick = () => {
-        if (cmd) {
+        if (cmd && !cmd.value) {
+          if (typeof showToast !== 'undefined') showToast('Type three digits, each from 0 to 7.', 'error');
+        } else if (cmd) {
           navigator.clipboard.writeText(cmd.value);
           if (typeof showToast !== 'undefined') showToast('Copied chmod command!');
         }

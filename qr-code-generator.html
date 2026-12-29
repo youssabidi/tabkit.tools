@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="styles.css?v=5933dc54" />
   <link rel="stylesheet" href="home.css?v=2fb3f037" />
   <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
-  <script src="utils.js?v=c9ea3d4f" defer></script>
+  <script src="utils.js?v=3588c36e" defer></script>
   <script src="components.js?v=6c162a4e" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -348,14 +348,23 @@
       count.textContent = `${rawVal.length} character${rawVal.length === 1 ? '' : 's'}${isPhone && telToggle.checked ? ' (Dialer format)' : ''}`;
 
       if (typeof QRCode !== 'undefined') {
-        new QRCode(container, {
+        try { new QRCode(container, {
           text: textToEncode,
           width: 200,
           height: 200,
           colorDark: '#000000',
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.H
-        }); const updateAlt = () => { const img = container.querySelector('img'); if (img) img.alt = 'Generated QR Code preview'; }; updateAlt(); setTimeout(updateAlt, 50);
+        }); } catch (e) { // the library leaves an empty picture behind
+            container.replaceChildren();
+            const note = document.createElement('p');
+            note.className = 'text-xs text-center';
+            note.style.cssText = 'color:#0F1117;max-width:200px';
+            note.setAttribute('role', 'status');
+            note.textContent = 'This text is too long for a QR code. Please shorten it.';
+            container.append(note);
+        }
+        const updateAlt = () => { const img = container.querySelector('img'); if (img) img.alt = 'Generated QR Code preview'; }; updateAlt(); setTimeout(updateAlt, 50);
       }
     }
 

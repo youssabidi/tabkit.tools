@@ -98,8 +98,8 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       { cat: 'formatting', action: 'Format cells as Percentage (0%)', win: 'Ctrl + Shift + %', mac: 'Ctrl + Shift + %' },
       { cat: 'formatting', action: 'Format cells as Date (DD-MMM-YY)', win: 'Ctrl + Shift + #', mac: 'Ctrl + Shift + #' },
       { cat: 'formatting', action: 'Open Format Cells dialog box', win: 'Ctrl + 1', mac: 'Cmd + 1' },
-      { cat: 'formatting', action: 'Insert Current Date', win: 'Ctrl + ;', mac: 'Cmd + ;' },
-      { cat: 'formatting', action: 'Insert Current Time', win: 'Ctrl + Shift + :', mac: 'Cmd + Shift + :' },
+      { cat: 'formatting', action: 'Insert Current Date', win: 'Ctrl + ;', mac: 'Ctrl + ;' },
+      { cat: 'formatting', action: 'Insert Current Time', win: 'Ctrl + Shift + :', mac: 'Cmd + ;' },
       { cat: 'formatting', action: 'Fill Down (Duplicate value from above)', win: 'Ctrl + D', mac: 'Ctrl + D' },
       { cat: 'formatting', action: 'Fill Right (Duplicate value from left)', win: 'Ctrl + R', mac: 'Ctrl + R' },
 
@@ -166,7 +166,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       filtered.forEach(item => {
         const div = document.createElement('div');
         div.className = 'p-2.5 rounded-xl border border-workspace-border bg-workspace-surface/50 hover:border-workspace-accent/40 transition flex items-center justify-between gap-2';
-        const keyParts = item[currentOs].split('+').map(k => k.trim());
+        const keyParts = item[currentOs].split(' + ');
         const keyBadges = keyParts.map(k => `<kbd class="px-2 py-1 rounded bg-workspace-bg border border-workspace-border text-workspace-accent font-semibold font-mono text-xs shadow-xs">${k}</kbd>`).join('<span class="text-workspace-muted text-xs">+</span>');
 
         div.innerHTML = `

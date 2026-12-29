@@ -107,6 +107,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
   init: (toolId) => {
     let currentSvgText = '';
     let currentBlob = null;
+    let currentCanvas = null;
     let baseFileName = 'vector-export';
 
     const dropzone = document.getElementById(`${toolId}_dropzone`);
@@ -264,6 +265,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
           canvas.toBlob((outBlob) => {
             if (!outBlob) return;
             currentBlob = outBlob;
+            currentCanvas = canvas;
             if (previewImg.dataset.objUrl) URL.revokeObjectURL(previewImg.dataset.objUrl);
             const previewUrl = URL.createObjectURL(outBlob);
             previewImg.dataset.objUrl = previewUrl;
@@ -308,7 +310,8 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
             if (window.showToast) window.showToast('Switching to PNG for clipboard copy...', 'info');
           }
           await navigator.clipboard.write([
-            new ClipboardItem({ 'image/png': currentBlob })
+            // Not awaited here: Safari only allows the copy right after the click.
+            new ClipboardItem({ 'image/png': currentBlob.type === 'image/png' ? currentBlob : new Promise((resolve, reject) => currentCanvas.toBlob(b => b ? resolve(b) : reject(new Error('No PNG')), 'image/png')) })
           ]);
           if (window.showToast) window.showToast('PNG image copied to clipboard!', 'success');
         } else {

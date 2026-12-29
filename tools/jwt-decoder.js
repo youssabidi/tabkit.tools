@@ -20,7 +20,12 @@ function decodeJwtTool(toolId) {
 
   if (!input || !headerOut || !payloadOut || !statusBadge) return;
   const token = input.value.trim();
-  if (!token) return;
+  headerOut.textContent = payloadOut.textContent = ''; // never the previous token's content
+  if (!token) {
+    statusBadge.textContent = 'Paste a token to inspect';
+    statusBadge.className = 'text-workspace-muted text-xs';
+    return;
+  }
 
   const parts = token.split('.');
   if (parts.length < 2) {
