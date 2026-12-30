@@ -13,14 +13,14 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         <!-- From -->
         <div class="space-y-1.5">
           <label for="${toolId}_fromName" class="text-xs font-mono text-workspace-muted font-semibold">From (Your Business)</label>
-          <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Acme Studio" aria-label="Business or Freelancer Name" />
-          <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="billing@acme.example.com" aria-label="Email & Address" />
+          <input type="text" id="${toolId}_fromName" placeholder="Business or Freelancer Name" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" aria-label="Business or Freelancer Name" />
+          <input type="text" id="${toolId}_fromEmail" placeholder="Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" aria-label="Email & Address" />
         </div>
         <!-- To -->
         <div class="space-y-1.5">
           <label for="${toolId}_toName" class="text-xs font-mono text-workspace-muted font-semibold">Billed To (Client)</label>
-          <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="Global Client LLC" aria-label="Client Name or Company" />
-          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" value="accounts@client.example.com" aria-label="Client Email & Address" />
+          <input type="text" id="${toolId}_toName" placeholder="Client Name or Company" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" aria-label="Client Name or Company" />
+          <input type="text" id="${toolId}_toEmail" placeholder="Client Email & Address" class="w-full bg-workspace-surface border border-workspace-border rounded-lg px-2.5 py-1.5 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" aria-label="Client Email & Address" />
         </div>
       </div>
 
@@ -83,7 +83,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       <div class="flex flex-col sm:flex-row justify-between items-start gap-3 p-3.5 rounded-xl border border-workspace-border bg-workspace-bg">
         <div class="w-full sm:w-1/2 space-y-1">
           <label for="${toolId}_notes" class="text-xs font-mono text-workspace-muted">Notes / Payment Terms</label>
-          <textarea id="${toolId}_notes" rows="2" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" placeholder="Payment due within 14 days via Wire Transfer or Stripe. Thank you for your business!">Payment due within 14 days via Bank Transfer. Thank you for your business!</textarea>
+          <textarea id="${toolId}_notes" rows="2" class="w-full bg-workspace-surface border border-workspace-border rounded-lg p-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden" placeholder="Payment due within 14 days via Wire Transfer or Stripe. Thank you for your business!"></textarea>
         </div>
         <div class="w-full sm:w-1/2 space-y-1.5 font-mono text-xs">
           <div class="flex justify-between text-workspace-muted">
@@ -91,7 +91,7 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
             <span id="${toolId}_subtotal">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
-            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="10" min="0" max="100" aria-label="Tax or VAT, percent" /></span>
+            <span class="flex items-center gap-1">Tax / VAT (%): <input type="number" id="${toolId}_taxRate" class="w-12 bg-workspace-surface border border-workspace-border rounded px-1 text-center text-workspace-text text-xs" value="0" min="0" max="100" aria-label="Tax or VAT, percent" /></span>
             <span id="${toolId}_taxAmount">$0.00</span>
           </div>
           <div class="flex justify-between items-center text-workspace-muted">
@@ -152,8 +152,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
     dueDate.value = localIso(due);
 
     let items = [
-      { desc: 'Service or product', qty: 1, rate: 100 },
-      { desc: 'Delivery', qty: 1, rate: 20 }
+      { desc: '', qty: 1, rate: null },
+      { desc: '', qty: 1, rate: null }
     ];
 
     function ensureXlsx() {
@@ -175,13 +175,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         const lineTotal = (item.qty * item.rate).toFixed(2);
         tr.innerHTML = `
           <td class="py-1.5 px-2" data-label="Description">
-            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" aria-label="Item ${index + 1} description" />
+            <input type="text" class="w-full bg-workspace-surface border border-workspace-border rounded px-2 py-1 text-workspace-text text-xs item-desc" data-index="${index}" value="${escapeHtml(item.desc)}" placeholder="Item description" aria-label="Item ${index + 1} description" />
           </td>
           <td class="py-1.5 px-1" data-label="Qty">
             <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-center text-workspace-text text-xs item-qty font-mono tabular-nums" data-index="${index}" value="${Number(item.qty) || 0}" aria-label="Item ${index + 1} quantity" />
           </td>
           <td class="py-1.5 px-1" data-label="Unit rate">
-            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${Number(item.rate) || 0}" aria-label="Item ${index + 1} unit rate" />
+            <input type="number" min="0" step="any" class="w-full bg-workspace-surface border border-workspace-border rounded px-1.5 py-1 text-right text-workspace-text text-xs item-rate font-mono tabular-nums" data-index="${index}" value="${item.rate === null ? '' : Number(item.rate) || 0}" placeholder="0.00" aria-label="Item ${index + 1} unit rate" />
           </td>
           <td data-label="Total" class="line-total py-1.5 px-3 text-right font-mono tabular-nums font-semibold text-workspace-accent">
             ${escapeHtml(curr)}${Number(lineTotal).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -240,13 +240,13 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       if (e.target.classList.contains('btn-del')) {
         const idx = parseInt(e.target.dataset.index);
         items.splice(idx, 1);
-        if (items.length === 0) items.push({ desc: 'Consulting Service', qty: 1, rate: 100 });
+        if (items.length === 0) items.push({ desc: '', qty: 1, rate: null });
         renderItems();
       }
     });
 
     btnAddItem.addEventListener('click', () => {
-      items.push({ desc: 'New item', qty: 1, rate: 100 });
+      items.push({ desc: '', qty: 1, rate: null });
       renderItems();
     });
 
