@@ -27,6 +27,40 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     const value = Number(digits.slice(0, -3).replace(/[.,']/g, '') + '.' + digits.slice(-2));
     return neg ? -value : value;
   },
+  // Excel day numbers for the statement's dates, so the column sorts and filters as dates. null keeps the
+  // text as printed: a wrong date is worse than a text one. That covers no year, a year before 1990 or after next year,
+  // a two-digit year in an all-number date (26-10-14 can start with the year), and an unknown day and month order.
+  excelDates: (texts) => {
+    const numeric = /^(\d{1,2})([\/\-.])(\d{1,2})\2(\d{4})$/;
+    const parts = texts.map(t => numeric.exec(String(t).trim()));
+    const lastYear = new Date().getFullYear() + 1;
+    // Only a date that could be real says which part is the day, so a code like 12-34-2026 proves nothing.
+    const proves = (day, other) => parts.some(p => p && Number(p[4]) >= 1990 && Number(p[4]) <= lastYear &&
+      Number(p[day]) > 12 && Number(p[day]) <= 31 && Number(p[other]) >= 1 && Number(p[other]) <= 12);
+    const days = proves(1, 3), months = proves(3, 1);
+    const dayFirst = days !== months ? days : null;
+    const full = /^(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|oct(ober)?|nov(ember)?|dec(ember)?)$/i;
+    const month = (name) => full.test(name) ? 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(name.slice(0, 3).toLowerCase()) / 3 + 1 : 0;
+    return texts.map((t, i) => {
+      const text = String(t).trim();
+      let y, m, d, x;
+      if ((x = /^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/.exec(text))) [, y, m, d] = x;
+      else if ((x = /^(\d{1,2})(?:st|nd|rd|th)?[\s\-\/]+([a-z]{3,})\.?,?[\s\-\/]+(\d{4}|\d{2})$/i.exec(text))) [, d, m, y] = [x[0], x[1], month(x[2]), x[3]];
+      else if ((x = /^([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/i.exec(text))) [, m, d, y] = [x[0], month(x[1]), x[2], x[3]];
+      else if (parts[i]) {
+        const [, a, sep, b, year] = parts[i];
+        // With no proof either way, dot dates are read day first.
+        if (dayFirst === true || (sep === '.' && !days && !months)) [d, m, y] = [a, b, year];
+        else if (dayFirst === false) [m, d, y] = [a, b, year];
+      }
+      if (!y || !Number(m)) return null;
+      y = String(y).length === 2 ? 2000 + Number(y) : Number(y);
+      if (y < 1990 || y > lastYear) return null;
+      const date = new Date(Date.UTC(y, m - 1, d));
+      if (date.getUTCMonth() !== m - 1 || date.getUTCDate() !== Number(d)) return null;
+      return date.getTime() / 86400000 + 25569;
+    });
+  },
   // Reads a statement with a money-out and a money-in column, 0.00 in the unused one, and no balance.
   // Works from the position of each text piece, because an amount inside a description looks the same as a paid one
   // once a line is plain text. Returns null for any other layout, which parseLines then reads.
@@ -678,8 +712,10 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         const aoa = [
           ['Date', 'Description', 'Withdrawals (Debit)', 'Deposits (Credit)', 'Balance']
         ];
-        currentTransactions.forEach(t => {
-          const d = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.date) : t.date;
+        const serials = window.TOOLS_REGISTRY['bank-statement-to-excel'].excelDates(currentTransactions.map(t => t.date));
+        currentTransactions.forEach((t, i) => {
+          const text = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.date) : t.date;
+          const d = serials[i] === null ? text : { t: 'n', v: serials[i], z: 'yyyy-mm-dd' };
           const desc = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.description) : t.description;
           aoa.push([d, desc, t.debit || '', t.credit || '', typeof t.balance === 'number' ? t.balance : '']);
         });

@@ -118,6 +118,21 @@ assert.equal(rows(['01/12 CREDIT CARD PAYMENT 500.00 2,734.60'])[0].check, true)
 assert.ok(rows(['03/12 Shop -4.50 90.00', '02/12 Bus -5.50 94.50', '01/12 Pay -1.00 100.00']).every(r => r.debit && !r.check));
 
 // Statements with a debit and a credit column, 0.00 in the unused one, no balance and text centred over several lines.
+const { excelDates } = sandbox.window.TOOLS_REGISTRY['bank-statement-to-excel'];
+const serials = (list) => JSON.parse(JSON.stringify(excelDates(list)));
+// 46327 is 1 November 2026.
+for (const text of ['1 Nov 2026', '1st November 2026', '01-Nov-26', 'Nov 1, 2026', '2026-11-01', '01.11.2026']) assert.deepEqual(serials([text]), [46327], text);
+assert.deepEqual(serials(['01/11/2026', '13/11/2026']), [46327, 46339]);
+assert.deepEqual(serials(['11/01/2026', '11/13/2026']), [46327, 46339]);
+assert.deepEqual(serials(['01/11/2026', '02/11/2026']), [null, null]); // order unknown
+assert.deepEqual(serials(['13/11/2026', '11/14/2026']), [null, null]); // the dates disagree
+assert.deepEqual(serials(['26-10-14', '26/10/01', '26.10.01', '31/10/26']), [null, null, null, null]); // may start with the year
+assert.deepEqual(serials(['10.05.2026', '10.26.2026']), [46300, 46321]); // the second shows the month comes first
+assert.deepEqual(serials(['12-34-2026', '01/02/2026']), [null, null]); // an impossible date proves nothing
+assert.deepEqual(serials(['71/02/2026', '01/02/2026']), [null, null]);
+assert.deepEqual(serials(['1 Nov 0206', '15 Jun 98', '2098-06-15', '15/06/1989']), [null, null, null, null]);
+assert.deepEqual(serials(['1 Nov', '11/13', '31 Feb 2026', '1 Marks 2026', '']), [null, null, null, null, null]);
+
 const { parseColumns } = sandbox.window.TOOLS_REGISTRY['bank-statement-to-excel'];
 const columns = (pages) => JSON.parse(JSON.stringify(parseColumns(pages)));
 const at = (str, middle, y, perWord) => { // text centred on a position, as one piece or as one piece per word
