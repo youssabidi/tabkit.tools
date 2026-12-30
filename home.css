@@ -112,6 +112,7 @@ html.theme-light body.ledger {
   color: var(--ink) !important;
 }
 html.theme-light body.ledger :is(h1, h2, h3, h4) { color: inherit; }
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 /* The tools' old palette classes, printed in ledger inks that stay readable on paper and on the bars */
 body.ledger :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-green-400) { color: var(--green-ink); }
 body.ledger :is(.text-red-400, .text-rose-400, .text-rose-500, .text-workspace-danger) { color: var(--note) !important; }
@@ -365,6 +366,8 @@ body.ledger .info-form :is(input, select, textarea):focus { outline: 2px solid v
   .ledger .row .gives, .ledger details > ul a .gives, .ledger .dir .row p { display: none; }
   .ledger .dir .row { grid-template-columns: minmax(0, 1fr) auto; }
   .ledger.has-deck h1 { font-size: 30px; line-height: 48px; }
+  .ledger #workspaceTabsBar { flex-wrap: wrap; row-gap: 8px; }
+  .ledger #workspaceTabsList { min-width: 0; max-width: 100%; flex: 1 1 100%; }
   .ledger .panel-body { padding: 14px; }
   .ledger .faq summary { font-size: 17px; }
   .ledger.info-page h1 { font-size: clamp(27px, 8.6vw, 40px); }

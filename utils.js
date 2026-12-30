@@ -25,9 +25,13 @@ function updateThemeUI() {
 }
 
 function toggleTheme() {
-  const isLight = document.documentElement.classList.toggle('theme-light');
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  const isLight = root.classList.toggle('theme-light');
   localStorage.setItem('tabkit_theme', isLight ? 'light' : 'dark');
   updateThemeUI();
+  void root.offsetHeight;
+  requestAnimationFrame(() => root.classList.remove('theme-switching'));
 }
 
 if (typeof window !== 'undefined') {
