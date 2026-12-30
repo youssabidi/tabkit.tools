@@ -202,4 +202,21 @@ assert.equal(parseColumns([[...three, ...at('Debit', 350, 730), ...at('Credit', 
 assert.equal(parseColumns([sheet([['01/12/2026', ['SAMPLE SHOP'], '20.00', '60.00'], ['02/12/2026', ['SAMPLE SHOP'], '20.00', '40.00']])]), null);
 assert.equal(parseColumns([[]]), null);
 
-console.log('statement parser: 24 cases OK');
+// The downloaded Excel file itself: written with the site's library, then read back.
+const XLSX = require('../xlsx.full.min.js');
+const utils = fs.readFileSync(path.join(__dirname, '../utils.js'), 'utf8');
+// The last definition in utils.js is the one the browser uses.
+vm.runInNewContext(utils.match(/function sanitizeSpreadsheetCell\(val\) \{[\s\S]*?\n\}/g).pop(), sandbox);
+const { excelSheet } = sandbox.window.TOOLS_REGISTRY['bank-statement-to-excel'];
+const book = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(book, excelSheet(XLSX, [
+  { date: '1 Nov 2026', description: 'SAMPLE SHOP', debit: 20, credit: '', balance: 0 },
+  { date: '2 Nov', description: '=SAMPLE()', debit: '', credit: 5.5, balance: '' }
+]), 'Transactions');
+const saved = XLSX.read(XLSX.write(book, { type: 'buffer', bookType: 'xlsx' }), { cellNF: true }).Sheets.Transactions;
+const cell = (at) => saved[at] && [saved[at].t, saved[at].v];
+assert.deepEqual(['A2', 'B2', 'C2', 'E2'].map(cell), [['n', 46327], ['s', 'SAMPLE SHOP'], ['n', 20], ['n', 0]]);
+assert.equal(saved.A2.z, 'yyyy-mm-dd');
+assert.deepEqual(['A3', 'B3', 'D3'].map(cell), [['s', '2 Nov'], ['s', "'=SAMPLE()"], ['n', 5.5]]); // no year; formula defused
+
+console.log('statement parser: 24 cases and Excel download OK');

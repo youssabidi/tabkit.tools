@@ -61,6 +61,19 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       return date.getTime() / 86400000 + 25569;
     });
   },
+  // The downloaded sheet. Kept apart from the button so scripts/test-statement-parser.js can check its cell types.
+  excelSheet: (XLSX, transactions) => {
+    const safe = (v) => typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(v) : v;
+    const serials = window.TOOLS_REGISTRY['bank-statement-to-excel'].excelDates(transactions.map(t => t.date));
+    const aoa = [['Date', 'Description', 'Withdrawals (Debit)', 'Deposits (Credit)', 'Balance']];
+    transactions.forEach((t, i) => {
+      const date = serials[i] === null ? safe(t.date) : { t: 'n', v: serials[i], z: 'yyyy-mm-dd' };
+      aoa.push([date, safe(t.description), t.debit || '', t.credit || '', typeof t.balance === 'number' ? t.balance : '']);
+    });
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 14 }, { wch: 40 }, { wch: 18 }, { wch: 18 }, { wch: 16 }];
+    return ws;
+  },
   // Reads a statement with a money-out and a money-in column, 0.00 in the unused one, and no balance.
   // Works from the position of each text piece, because an amount inside a description looks the same as a paid one
   // once a line is plain text. Returns null for any other layout, which parseLines then reads.
@@ -709,19 +722,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       if (currentTransactions.length === 0) return;
       try {
         const XLSX = await ensureXlsx();
-        const aoa = [
-          ['Date', 'Description', 'Withdrawals (Debit)', 'Deposits (Credit)', 'Balance']
-        ];
-        const serials = window.TOOLS_REGISTRY['bank-statement-to-excel'].excelDates(currentTransactions.map(t => t.date));
-        currentTransactions.forEach((t, i) => {
-          const text = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.date) : t.date;
-          const d = serials[i] === null ? text : { t: 'n', v: serials[i], z: 'yyyy-mm-dd' };
-          const desc = typeof sanitizeSpreadsheetCell === 'function' ? sanitizeSpreadsheetCell(t.description) : t.description;
-          aoa.push([d, desc, t.debit || '', t.credit || '', typeof t.balance === 'number' ? t.balance : '']);
-        });
-
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
-        ws['!cols'] = [{ wch: 14 }, { wch: 40 }, { wch: 18 }, { wch: 18 }, { wch: 16 }];
+        const ws = window.TOOLS_REGISTRY['bank-statement-to-excel'].excelSheet(XLSX, currentTransactions);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Transactions');
         XLSX.writeFile(wb, `${originalBaseName}_converted.xlsx`);
