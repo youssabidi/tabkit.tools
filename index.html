@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A6B45" />
+  <meta name="theme-color" content="#0B6E75" />
   <title>Free PDF, Excel &amp; Image Tools, No Upload | TabKit</title>
   <link rel="manifest" href="/manifest.json" />
   <meta name="description" content="60 free tools for PDFs, spreadsheets and images. Merge PDFs, turn bank statements into Excel, convert CSV. Files are processed on your device, never uploaded." />
@@ -69,9 +69,8 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=fd2049d4" />
+  <link rel="stylesheet" href="home.css?v=4d2050ff" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -103,16 +102,16 @@
       ]
     }
   </script>
+<noscript><style>body .group-block .rows>li{display:block!important}body .x{display:none!important}body .banks{display:block!important}</style></noscript>
 </head>
 
 <body class="ledger font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
 
-  <div class="stripes">
+  <div>
     <header class="top in">
       <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
       <nav aria-label="Main">
-        <a href="#workHours">Work hours</a>
         <a href="#allTools">All 63 tools</a>
         <a href="/guide">Guides</a>
         <a href="/about">About</a>
@@ -169,39 +168,23 @@
   </div>
 
   <main id="main-content">
-    <div class="stripes">
-      <div class="in">
-        <h1>Drop a file.<br> Pick what it becomes.</h1>
+    <div class="opening in">
+      <div>
+        <h1>Drop a file. See what it can become.</h1>
         <p class="sub">63 free tools for PDFs, spreadsheets and images. Your file is processed on this device, never uploaded.</p>
+        <div class="finder"><label for="catalogSearchInput">Find a tool</label><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="merge, invoice, json" /><span id="catalogCountLabel" class="mono" role="status"></span></div>
       </div>
-    </div>
-    <div class="in band-wrap">
+      <div class="band-wrap">
       <div class="band drop">
-        <div><strong><span class="on-desk">Drop your file anywhere on this page</span><span class="on-phone">Start with your file</span></strong><p>PDF, Excel, CSV, JSON or image, up to 50 MB</p></div>
+        <div class="files" aria-hidden="true"><span>PDF</span><span>XLS</span><span>IMG</span></div>
+        <div><strong><span class="on-desk">Drop your file anywhere on this page</span><span class="on-phone">Start with your file</span></strong><p>PDF, Excel, CSV, JSON or image, up to 50 MB. Read on this device.</p></div>
         <button id="btnChooseFile" type="button">Choose a file</button>
         <input type="file" id="homeFileInput" class="hidden" multiple tabindex="-1" aria-label="Choose a file" accept=".pdf,.xlsx,.xls,.csv,.tsv,.txt,.json,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg" />
+      </div>
       </div>
     </div>
     <p id="homeStatus" class="sr-only" role="status"></p>
     <section id="results" aria-label="Tools for your file" hidden></section>
-    <!-- Work hours calculators. Self-contained: its styles are the .work-hours block in home.css -->
-    <section id="workHours" class="work-hours in" aria-labelledby="workHoursTitle">
-      <h2 id="workHoursTitle">Work hours and overtime</h2>
-      <ul>
-        <li><a href="/timesheet-calculator"><strong>Timesheet calculator</strong><span>Add up your week or two weeks, with lunch breaks and overtime</span></a></li>
-        <li><a href="/overtime-calculator"><strong>Overtime calculator</strong><span>See time and a half, double time and your gross pay</span></a></li>
-        <li><a href="/blended-overtime-calculator"><strong>Blended overtime calculator</strong><span>Worked at two pay rates in one week? Get the right overtime</span></a></li>
-      </ul>
-    </section>
-    <div id="example" class="rows">
-      <div class="row in"><span class="mono filename"><span class="note">Example</span> statement-march.pdf</span><span class="gives">You get</span></div>
-      <a class="row in" href="/bank-statement-to-excel"><span class="name">Turn a bank statement into a spreadsheet</span><span class="gives">.xlsx or .csv</span><span class="go">Open</span></a>
-      <a class="row in" href="/pdf-text-extractor"><span class="name">Pull out the text</span><span class="gives">.txt or .md</span><span class="go">Open</span></a>
-      <a class="row in" href="/pdf-splitter"><span class="name">Keep only some pages</span><span class="gives">.pdf</span><span class="go">Open</span></a>
-      <a class="row in" href="/pdf-password-protect"><span class="name">Lock it with a password</span><span class="gives">protected .pdf</span><span class="go">Open</span></a>
-      <a class="row in" href="/pdf-sign-stamp"><span class="name">Sign or stamp it</span><span class="gives">signed .pdf</span><span class="go">Open</span></a>
-    </div>
-
     <section id="deck" class="deck in" aria-label="My tools" hidden>
       <div id="workspaceTabsBar" class="flex items-center justify-between gap-3 mb-6 pb-2 border-b border-workspace-border">
         <div id="workspaceTabsList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
@@ -214,287 +197,250 @@
       <p id="emptyWorkspaceState" class="hidden">This set is empty. Add a tool to start it.</p>
     </section>
 
-    <section id="startFrom">
-      <div class="stripes"><h2 class="in">No file yet? Start from what you have</h2></div>
-      <ul class="rows">
-        <li><details>
-          <summary class="row in"><span class="name">A PDF</span><span class="gives">split, merge, sign, convert</span><span class="go">11 tools</span></summary>
-          <ul>
-            <li><a class="in" href="/bank-statement-to-excel"><span>Turn a bank statement into a spreadsheet</span><span class="gives mono">.xlsx or .csv</span></a></li>
-            <li><a class="in" href="/pdf-text-extractor"><span>Pull out the text</span><span class="gives mono">.txt or .md</span></a></li>
-            <li><a class="in" href="/pdf-splitter"><span>Keep only some pages</span><span class="gives mono">.pdf</span></a></li>
-            <li><a class="in" href="/pdf-merger"><span>Join PDFs together</span><span class="gives mono">one .pdf</span></a></li>
-            <li><a class="in" href="/pdf-password-protect"><span>Lock it with a password</span><span class="gives mono">protected .pdf</span></a></li>
-            <li><a class="in" href="/pdf-sign-stamp"><span>Sign or stamp it</span><span class="gives mono">signed .pdf</span></a></li>
-            <li><a class="in" href="/pdf-to-images"><span>Save the pages as images</span><span class="gives mono">.png or .jpg</span></a></li>
-            <li><a class="in" href="/pdf-rotator"><span>Turn pages the right way up</span><span class="gives mono">.pdf</span></a></li>
-            <li><a class="in" href="/pdf-page-numberer"><span>Add page numbers</span><span class="gives mono">.pdf</span></a></li>
-            <li><a class="in" href="/pdf-watermarker"><span>Add a watermark</span><span class="gives mono">.pdf</span></a></li>
-            <li><a class="in" href="/pdf-metadata-editor"><span>See or remove its hidden details</span><span class="gives mono">.pdf</span></a></li>
-          </ul>
-        </details></li>
-        <li><details>
-          <summary class="row in"><span class="name">A spreadsheet</span><span class="gives">clean, remove duplicates, convert</span><span class="go">7 tools</span></summary>
-          <ul>
-            <li><a class="in" href="/excel-to-csv"><span>Save a sheet as CSV</span><span class="gives mono">.csv</span></a></li>
-            <li><a class="in" href="/excel-deduplicator"><span>Remove duplicate rows</span><span class="gives mono">.xlsx or .csv</span></a></li>
-            <li><a class="in" href="/excel-empty-cleaner"><span>Clear empty rows and stray spaces</span><span class="gives mono">.xlsx or .csv</span></a></li>
-            <li><a class="in" href="/excel-transpose"><span>Swap rows and columns</span><span class="gives mono">.xlsx or .csv</span></a></li>
-            <li><a class="in" href="/excel-to-json"><span>Turn it into JSON</span><span class="gives mono">.json</span></a></li>
-            <li><a class="in" href="/excel-to-markdown"><span>Turn it into a Markdown table</span><span class="gives mono">.md</span></a></li>
-            <li><a class="in" href="/csv-to-excel"><span>Turn a CSV into an Excel file</span><span class="gives mono">.xlsx</span></a></li>
-          </ul>
-        </details></li>
-        <li><details>
-          <summary class="row in"><span class="name">An image</span><span class="gives">compress, remove location, convert</span><span class="go">6 tools</span></summary>
-          <ul>
-            <li><a class="in" href="/image-compressor"><span>Make the file smaller</span><span class="gives mono">smaller image</span></a></li>
-            <li><a class="in" href="/exif-metadata-stripper"><span>Remove location and camera details</span><span class="gives mono">clean image</span></a></li>
-            <li><a class="in" href="/images-to-pdf"><span>Put images in a PDF</span><span class="gives mono">one .pdf</span></a></li>
-            <li><a class="in" href="/favicon-generator"><span>Make website icons</span><span class="gives mono">icon set</span></a></li>
-            <li><a class="in" href="/image-to-base64"><span>Turn it into Base64 code</span><span class="gives mono">text to copy</span></a></li>
-            <li><a class="in" href="/svg-to-png"><span>Turn an SVG into a PNG</span><span class="gives mono">.png or .webp</span></a></li>
-          </ul>
-        </details></li>
-        <li><details>
-          <summary class="row in"><span class="name">A JSON file</span><span class="gives">convert to Excel or CSV</span><span class="go">2 tools</span></summary>
-          <ul>
-            <li><a class="in" href="/json-to-excel"><span>Turn it into a spreadsheet</span><span class="gives mono">.xlsx</span></a></li>
-            <li><a class="in" href="/json-to-csv"><span>Turn it into CSV</span><span class="gives mono">.csv or .tsv</span></a></li>
-          </ul>
-        </details></li>
+    <section id="allTools" class="dir in" aria-labelledby="allToolsTitle">
+      <h2 id="allToolsTitle" class="sr-only">All 63 tools</h2>
+      <p id="noMatch" class="finder" hidden>No tool matches that. Try a shorter word, or <button type="button" class="tool-btn">show all 63 tools</button></p>
+      <div class="cols">
+      <div class="group-block" data-cat="pdf">
+        <span class="anchor" id="documents-pdf"></span>
+        <h3 class="cat"><span>PDF</span><span class="mono">12</span><button type="button" class="x" aria-expanded="false" aria-label="Show all PDF tools"></button></h3>
+        <ul class="rows">
+          <li>
+            <div class="row in"><a href="/bank-statement-to-excel" title="PDF Bank Statement to Excel Converter">Bank statement to Excel</a><p>Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.</p><button type="button" data-pin="bank-statement-to-excel" aria-label="Save to my tools: PDF Bank Statement to Excel Converter">Save<span class="on-desk"> to my tools</span></button></div>
+            <p class="banks in">By bank: <a href="/convert-chase-statement-to-excel">Chase</a> <a href="/convert-bank-of-america-statement-to-excel">Bank of America</a> <a href="/convert-wells-fargo-statement-to-excel">Wells Fargo</a> <a href="/convert-revolut-statement-to-excel">Revolut</a> <a href="/convert-barclays-statement-to-excel">Barclays</a></p>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-merger" title="PDF Merger &amp; Combiner">Merge PDFs</a><p>Combine multiple PDF documents into a single file.</p><button type="button" data-pin="pdf-merger" aria-label="Save to my tools: PDF Merger &amp; Combiner">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-splitter" title="PDF Splitter &amp; Page Remover">Split PDF</a><p>Extract specific pages or split multi-page PDF documents.</p><button type="button" data-pin="pdf-splitter" aria-label="Save to my tools: PDF Splitter &amp; Page Remover">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-sign-stamp" title="PDF Signature &amp; Stamp">Sign or stamp</a><p>Draw your signature and stamp it on the first, last or every page of a PDF.</p><button type="button" data-pin="pdf-sign-stamp" aria-label="Save to my tools: PDF Signature &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-password-protect" title="PDF Password Protect">Password protect</a><p>Encrypt and lock sensitive PDF documents with custom passwords.</p><button type="button" data-pin="pdf-password-protect" aria-label="Save to my tools: PDF Password Protect">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-to-images" title="PDF to Images (PNG/JPG)">PDF to images</a><p>Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.</p><button type="button" data-pin="pdf-to-images" aria-label="Save to my tools: PDF to Images (PNG/JPG)">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/images-to-pdf" title="Images to PDF Converter">Images to PDF</a><p>Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.</p><button type="button" data-pin="images-to-pdf" aria-label="Save to my tools: Images to PDF Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-text-extractor" title="PDF Text &amp; Markdown Extractor">Extract text</a><p>Extract plain text from PDF files, with English text recognition for scanned pages.</p><button type="button" data-pin="pdf-text-extractor" aria-label="Save to my tools: PDF Text &amp; Markdown Extractor">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-rotator" title="PDF Page Rotator">Rotate pages</a><p>Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.</p><button type="button" data-pin="pdf-rotator" aria-label="Save to my tools: PDF Page Rotator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-page-numberer" title="PDF Page Numberer">Add page numbers</a><p>Add page numbers, pagination headers, or footers to PDF documents.</p><button type="button" data-pin="pdf-page-numberer" aria-label="Save to my tools: PDF Page Numberer">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-watermarker" title="PDF Watermark &amp; Stamp">Watermark</a><p>Stamp custom text or diagonal watermark overlays onto every page of a PDF document.</p><button type="button" data-pin="pdf-watermarker" aria-label="Save to my tools: PDF Watermark &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pdf-metadata-editor" title="PDF Metadata Inspector &amp; Stripper">PDF metadata</a><p>View, edit or clear the title, author, subject, keywords and creator fields of a PDF file.</p><button type="button" data-pin="pdf-metadata-editor" aria-label="Save to my tools: PDF Metadata Inspector &amp; Stripper">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="group-block" data-cat="sheet">
+        <span class="anchor" id="text-data"></span>
+        <h3 class="cat"><span>Spreadsheets</span><span class="mono">12</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Spreadsheets tools"></button></h3>
+        <ul class="rows">
+          <li>
+            <div class="row in"><a href="/excel-to-csv" title="Excel to CSV Converter">Excel to CSV</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.</p><button type="button" data-pin="excel-to-csv" aria-label="Save to my tools: Excel to CSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/csv-to-excel" title="CSV to Excel (.xlsx) Converter">CSV to Excel</a><p>Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="csv-to-excel" aria-label="Save to my tools: CSV to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-deduplicator" title="Spreadsheet Row Deduplicator">Remove duplicate rows</a><p>Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.</p><button type="button" data-pin="excel-deduplicator" aria-label="Save to my tools: Spreadsheet Row Deduplicator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-empty-cleaner" title="Empty Rows &amp; Whitespace Stripper">Remove empty rows</a><p>Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p><button type="button" data-pin="excel-empty-cleaner" aria-label="Save to my tools: Empty Rows &amp; Whitespace Stripper">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-transpose" title="Spreadsheet Row &amp; Column Transposer">Transpose rows</a><p>Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.</p><button type="button" data-pin="excel-transpose" aria-label="Save to my tools: Spreadsheet Row &amp; Column Transposer">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-to-json" title="Excel to JSON Converter">Excel to JSON</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.</p><button type="button" data-pin="excel-to-json" aria-label="Save to my tools: Excel to JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/json-to-excel" title="JSON to Excel (.xlsx) Converter">JSON to Excel</a><p>Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="json-to-excel" aria-label="Save to my tools: JSON to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/json-to-csv" title="JSON to CSV &amp; TSV Converter">JSON to CSV</a><p>Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.</p><button type="button" data-pin="json-to-csv" aria-label="Save to my tools: JSON to CSV &amp; TSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/csv-json-converter" title="CSV ↔ JSON Converter">CSV and JSON</a><p>Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.</p><button type="button" data-pin="csv-json-converter" aria-label="Save to my tools: CSV ↔ JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-to-markdown" title="Excel to Markdown Table Generator">Excel to Markdown</a><p>Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Save to my tools: Excel to Markdown Table Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-formula-builder" title="Excel Formula Builder Cheat Sheet">Formula builder</a><p>Search 88 Excel and Google Sheets formulas and fill in the blanks.</p><button type="button" data-pin="excel-formula-builder" aria-label="Save to my tools: Excel Formula Builder Cheat Sheet">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/excel-shortcuts" title="Excel &amp; Google Sheets Shortcuts Studio">Excel shortcuts</a><p>Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.</p><button type="button" data-pin="excel-shortcuts" aria-label="Save to my tools: Excel &amp; Google Sheets Shortcuts Studio">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="group-block" data-cat="image">
+        <span class="anchor" id="media-design"></span>
+        <h3 class="cat"><span>Images</span><span class="mono">10</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Images tools"></button></h3>
+        <ul class="rows">
+          <li>
+            <div class="row in"><a href="/image-compressor" title="Image Compressor &amp; WebP">Compress image</a><p>Compress PNG, JPEG, and WebP images.</p><button type="button" data-pin="image-compressor" aria-label="Save to my tools: Image Compressor &amp; WebP">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/exif-metadata-stripper" title="Photo EXIF &amp; GPS Metadata Stripper">Remove photo location</a><p>Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p><button type="button" data-pin="exif-metadata-stripper" aria-label="Save to my tools: Photo EXIF &amp; GPS Metadata Stripper">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/svg-to-png" title="SVG to PNG &amp; WebP Converter">SVG to PNG</a><p>Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.</p><button type="button" data-pin="svg-to-png" aria-label="Save to my tools: SVG to PNG &amp; WebP Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/svg-optimizer" title="SVG Optimizer &amp; React / CSS Exporter">Optimize SVG</a><p>Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p><button type="button" data-pin="svg-optimizer" aria-label="Save to my tools: SVG Optimizer &amp; React / CSS Exporter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/image-to-base64" title="Image to Base64 (Data URI) Generator">Image to Base64</a><p>Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p><button type="button" data-pin="image-to-base64" aria-label="Save to my tools: Image to Base64 (Data URI) Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/favicon-generator" title="Favicon &amp; PWA App Icon Generator">Favicon generator</a><p>Make PNG favicons, an Apple touch icon and Android app icons from one image.</p><button type="button" data-pin="favicon-generator" aria-label="Save to my tools: Favicon &amp; PWA App Icon Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/qr-code-generator" title="Free QR Code Generator">QR code generator</a><p>Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p><button type="button" data-pin="qr-code-generator" aria-label="Save to my tools: Free QR Code Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/color-palette-contrast" title="WCAG Color Contrast &amp; Palette Studio">Colour contrast</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Save to my tools: WCAG Color Contrast &amp; Palette Studio">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/hex-color-converter" title="HEX to RGB Color Converter">HEX to RGB</a><p>Convert colors between HEX, RGB, and HSL formats.</p><button type="button" data-pin="hex-color-converter" aria-label="Save to my tools: HEX to RGB Color Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/social-seo-previewer" title="Social Media &amp; Google SERP Previewer">Social preview</a><p>Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p><button type="button" data-pin="social-seo-previewer" aria-label="Save to my tools: Social Media &amp; Google SERP Previewer">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="group-block" data-cat="work">
+        <span class="anchor" id="productivity-math"></span>
+        <h3 class="cat"><span>Work and money</span><span class="mono">10</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Work and money tools"></button></h3>
+        <ul class="rows">
+          <li>
+            <div class="row in"><a href="/timesheet-calculator" title="Timesheet Calculator with Lunch &amp; Overtime">Timesheet</a><p>Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.</p><button type="button" data-pin="timesheet-calculator" aria-label="Save to my tools: Timesheet Calculator with Lunch &amp; Overtime">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/overtime-calculator" title="Overtime &amp; Time and a Half Calculator">Overtime</a><p>Work out time and a half, double time and gross pay from an hourly rate and hours worked.</p><button type="button" data-pin="overtime-calculator" aria-label="Save to my tools: Overtime &amp; Time and a Half Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/blended-overtime-calculator" title="Blended Overtime Rate Calculator">Blended overtime</a><p>Work out overtime for a week worked at two or more hourly rates, using the weighted average.</p><button type="button" data-pin="blended-overtime-calculator" aria-label="Save to my tools: Blended Overtime Rate Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/invoice-generator" title="Free Invoice Generator &amp; Excel Exporter">Invoice generator</a><p>Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.</p><button type="button" data-pin="invoice-generator" aria-label="Save to my tools: Free Invoice Generator &amp; Excel Exporter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/percentage-calculator" title="Online Percentage Calculator">Percentage</a><p>Everyday percentage calculator for discounts, tips, and fractions.</p><button type="button" data-pin="percentage-calculator" aria-label="Save to my tools: Online Percentage Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/date-calculator" title="Days Between Dates Calculator">Days between dates</a><p>Calculate days between dates or add/subtract days from a date.</p><button type="button" data-pin="date-calculator" aria-label="Save to my tools: Days Between Dates Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/time-zone-converter" title="World Time Zone Converter">Time zones</a><p>Interactive world clock with 7,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Save to my tools: World Time Zone Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/unit-converter" title="Universal Unit Converter">Unit converter</a><p>Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p><button type="button" data-pin="unit-converter" aria-label="Save to my tools: Universal Unit Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/pomodoro-timer" title="Pomodoro Timer Online">Pomodoro timer</a><p>A simple Pomodoro countdown timer for focused work sessions.</p><button type="button" data-pin="pomodoro-timer" aria-label="Save to my tools: Pomodoro Timer Online">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/random-name-picker" title="Random Name Picker &amp; Number Generator">Random name picker</a><p>Pick a random name from a list or generate a random number.</p><button type="button" data-pin="random-name-picker" aria-label="Save to my tools: Random Name Picker &amp; Number Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="group-block" data-cat="text">
+        <span class="anchor" id="developer-code"></span>
+        <span class="anchor" id="privacy-security"></span>
+        <h3 class="cat"><span>Text and code</span><span class="mono">19</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Text and code tools"></button></h3>
+        <ul class="rows">
+          <li>
+            <div class="row in"><a href="/json-formatter" title="JSON Formatter &amp; Validator">JSON formatter</a><p>Format, validate, and minify JSON strings instantly.</p><button type="button" data-pin="json-formatter" aria-label="Save to my tools: JSON Formatter &amp; Validator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/text-diff-checker" title="Text Diff Checker &amp; Notepad">Compare text</a><p>Auto-saving local notes and true line-by-line diff comparison.</p><button type="button" data-pin="text-diff-checker" aria-label="Save to my tools: Text Diff Checker &amp; Notepad">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/case-converter" title="Case Converter &amp; Word Counter">Case and word count</a><p>Deduplicate lines, toggle cases, and count words and characters.</p><button type="button" data-pin="case-converter" aria-label="Save to my tools: Case Converter &amp; Word Counter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/markdown-preview" title="Markdown Live Editor &amp; HTML Preview">Markdown preview</a><p>Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Save to my tools: Markdown Live Editor &amp; HTML Preview">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/sql-formatter" title="SQL Query Beautifier &amp; Formatter">SQL formatter</a><p>Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p><button type="button" data-pin="sql-formatter" aria-label="Save to my tools: SQL Query Beautifier &amp; Formatter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/regex-tester" title="Regular Expression (Regex) Live Tester">Regex tester</a><p>Test regular expressions against sample text with live match highlighting and ready-made patterns.</p><button type="button" data-pin="regex-tester" aria-label="Save to my tools: Regular Expression (Regex) Live Tester">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/secure-password-generator" title="Secure Password Generator">Password generator</a><p>Generate cryptographically secure passwords or numeric PIN codes.</p><button type="button" data-pin="secure-password-generator" aria-label="Save to my tools: Secure Password Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/password-strength" title="Password Strength &amp; Entropy Meter">Password strength</a><p>Evaluate cryptographic password strength, entropy bits, and brute force crack duration.</p><button type="button" data-pin="password-strength" aria-label="Save to my tools: Password Strength &amp; Entropy Meter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/url-link-cleaner" title="URL Tracking Link Cleaner">Clean tracking links</a><p>Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p><button type="button" data-pin="url-link-cleaner" aria-label="Save to my tools: URL Tracking Link Cleaner">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/base64-encoder-decoder" title="Base64 Encoder / Decoder">Base64</a><p>Encode or decode text to Base64 format.</p><button type="button" data-pin="base64-encoder-decoder" aria-label="Save to my tools: Base64 Encoder / Decoder">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/sha256-hash-generator" title="SHA-256 Hash Generator">SHA-256 hash</a><p>Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p><button type="button" data-pin="sha256-hash-generator" aria-label="Save to my tools: SHA-256 Hash Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/jwt-decoder" title="JSON Web Token (JWT) Decoder">JWT decoder</a><p>Decode and inspect JWT header and payload claims with expiration validation.</p><button type="button" data-pin="jwt-decoder" aria-label="Save to my tools: JSON Web Token (JWT) Decoder">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/uuid-generator" title="Bulk UUID / GUID v4 Generator">UUID generator</a><p>Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.</p><button type="button" data-pin="uuid-generator" aria-label="Save to my tools: Bulk UUID / GUID v4 Generator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/unix-timestamp-converter" title="Unix Timestamp &amp; Epoch Converter">Unix timestamp</a><p>Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p><button type="button" data-pin="unix-timestamp-converter" aria-label="Save to my tools: Unix Timestamp &amp; Epoch Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/cron-expression-generator" title="Cron Expression Generator &amp; Explainer">Cron expression</a><p>Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p><button type="button" data-pin="cron-expression-generator" aria-label="Save to my tools: Cron Expression Generator &amp; Explainer">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/css-html-minifier" title="CSS &amp; HTML Minifier &amp; Beautifier">CSS and HTML minify</a><p>Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p><button type="button" data-pin="css-html-minifier" aria-label="Save to my tools: CSS &amp; HTML Minifier &amp; Beautifier">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/curl-converter" title="cURL to Fetch / Axios / Python Converter">cURL converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p><button type="button" data-pin="curl-converter" aria-label="Save to my tools: cURL to Fetch / Axios / Python Converter">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/json-to-typescript" title="JSON to TypeScript &amp; Zod Schema">JSON to TypeScript</a><p>Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p><button type="button" data-pin="json-to-typescript" aria-label="Save to my tools: JSON to TypeScript &amp; Zod Schema">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/chmod-calculator" title="Visual chmod Permissions Calculator">chmod calculator</a><p>Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p><button type="button" data-pin="chmod-calculator" aria-label="Save to my tools: Visual chmod Permissions Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- Work hours calculators. Self-contained: its styles are the .work-hours block in home.css -->
+    <section id="workHours" class="work-hours in" aria-labelledby="workHoursTitle">
+      <h2 id="workHoursTitle">Work hours and overtime</h2>
+      <ul>
+        <li><a href="/timesheet-calculator"><strong>Timesheet calculator</strong><span>Add up your week or two weeks, with lunch breaks and overtime</span></a></li>
+        <li><a href="/overtime-calculator"><strong>Overtime calculator</strong><span>See time and a half, double time and your gross pay</span></a></li>
+        <li><a href="/blended-overtime-calculator"><strong>Blended overtime calculator</strong><span>Worked at two pay rates in one week? Get the right overtime</span></a></li>
       </ul>
+    </section>
+    <section id="startFrom">
+      <div><h2 class="in">No file yet? Start with a ready-made set</h2></div>
       <div class="kits in"><span>Or open a ready-made set</span>
         <button id="btnLoadFinanceDeck" type="button" class="tool-btn">Spreadsheets and finance</button>
         <button id="btnLoadPdfDeck" type="button" class="tool-btn">PDF</button>
         <button id="btnLoadEverydayDeck" type="button" class="tool-btn">Everyday</button>
         <button id="btnLoadStarterDeck" type="button" class="tool-btn">Developer</button>
-      </div>
-    </section>
-
-    <section id="allTools" class="dir">
-      <div class="stripes"><h2 class="in">All 63 tools</h2></div>
-      <div class="finder in"><label for="catalogSearchInput">Find a tool</label><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="merge, invoice, json" /><span id="catalogCountLabel" class="mono" role="status"></span></div>
-      <p id="noMatch" class="finder in" hidden>No tool matches that. Try a shorter word, or <button type="button" class="tool-btn">show all 63 tools</button></p>
-      <div class="group-block" id="documents-pdf">
-        <h3 class="cat in"><span>Documents &amp; PDF</span><span class="mono">12</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/bank-statement-to-excel">PDF Bank Statement to Excel Converter</a><p>Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.</p><button type="button" data-pin="bank-statement-to-excel" aria-label="Save to my tools: PDF Bank Statement to Excel Converter">Save<span class="on-desk"> to my tools</span></button></div>
-            <p class="banks in">By bank: <a href="/convert-chase-statement-to-excel">Chase</a> <a href="/convert-bank-of-america-statement-to-excel">Bank of America</a> <a href="/convert-wells-fargo-statement-to-excel">Wells Fargo</a> <a href="/convert-revolut-statement-to-excel">Revolut</a> <a href="/convert-barclays-statement-to-excel">Barclays</a></p>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-splitter">PDF Splitter &amp; Page Remover</a><p>Extract specific pages or split multi-page PDF documents.</p><button type="button" data-pin="pdf-splitter" aria-label="Save to my tools: PDF Splitter &amp; Page Remover">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-merger">PDF Merger &amp; Combiner</a><p>Combine multiple PDF documents into a single file.</p><button type="button" data-pin="pdf-merger" aria-label="Save to my tools: PDF Merger &amp; Combiner">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-rotator">PDF Page Rotator</a><p>Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.</p><button type="button" data-pin="pdf-rotator" aria-label="Save to my tools: PDF Page Rotator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/images-to-pdf">Images to PDF Converter</a><p>Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.</p><button type="button" data-pin="images-to-pdf" aria-label="Save to my tools: Images to PDF Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-watermarker">PDF Watermark &amp; Stamp</a><p>Stamp custom text or diagonal watermark overlays onto every page of a PDF document.</p><button type="button" data-pin="pdf-watermarker" aria-label="Save to my tools: PDF Watermark &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-metadata-editor">PDF Metadata Inspector &amp; Stripper</a><p>View, edit or clear the title, author, subject, keywords and creator fields of a PDF file.</p><button type="button" data-pin="pdf-metadata-editor" aria-label="Save to my tools: PDF Metadata Inspector &amp; Stripper">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-page-numberer">PDF Page Numberer</a><p>Add page numbers, pagination headers, or footers to PDF documents.</p><button type="button" data-pin="pdf-page-numberer" aria-label="Save to my tools: PDF Page Numberer">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-text-extractor">PDF Text &amp; Markdown Extractor</a><p>Extract plain text from PDF files, with English text recognition for scanned pages.</p><button type="button" data-pin="pdf-text-extractor" aria-label="Save to my tools: PDF Text &amp; Markdown Extractor">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-to-images">PDF to Images (PNG/JPG)</a><p>Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.</p><button type="button" data-pin="pdf-to-images" aria-label="Save to my tools: PDF to Images (PNG/JPG)">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-password-protect">PDF Password Protect</a><p>Encrypt and lock sensitive PDF documents with custom passwords.</p><button type="button" data-pin="pdf-password-protect" aria-label="Save to my tools: PDF Password Protect">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pdf-sign-stamp">PDF Signature &amp; Stamp</a><p>Draw your signature and stamp it on the first, last or every page of a PDF.</p><button type="button" data-pin="pdf-sign-stamp" aria-label="Save to my tools: PDF Signature &amp; Stamp">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
-      </div>
-      <div class="group-block" id="text-data">
-        <h3 class="cat in"><span>Text &amp; Data</span><span class="mono">15</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/case-converter">Case Converter &amp; Word Counter</a><p>Deduplicate lines, toggle cases, and count words and characters.</p><button type="button" data-pin="case-converter" aria-label="Save to my tools: Case Converter &amp; Word Counter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-formula-builder">Excel Formula Builder Cheat Sheet</a><p>Search 88 Excel and Google Sheets formulas and fill in the blanks.</p><button type="button" data-pin="excel-formula-builder" aria-label="Save to my tools: Excel Formula Builder Cheat Sheet">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/json-formatter">JSON Formatter &amp; Validator</a><p>Format, validate, and minify JSON strings instantly.</p><button type="button" data-pin="json-formatter" aria-label="Save to my tools: JSON Formatter &amp; Validator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/text-diff-checker">Text Diff Checker &amp; Notepad</a><p>Auto-saving local notes and true line-by-line diff comparison.</p><button type="button" data-pin="text-diff-checker" aria-label="Save to my tools: Text Diff Checker &amp; Notepad">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/markdown-preview">Markdown Live Editor &amp; HTML Preview</a><p>Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Save to my tools: Markdown Live Editor &amp; HTML Preview">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/csv-json-converter">CSV ↔ JSON Converter</a><p>Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.</p><button type="button" data-pin="csv-json-converter" aria-label="Save to my tools: CSV ↔ JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-to-csv">Excel to CSV Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.</p><button type="button" data-pin="excel-to-csv" aria-label="Save to my tools: Excel to CSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-to-json">Excel to JSON Converter</a><p>Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.</p><button type="button" data-pin="excel-to-json" aria-label="Save to my tools: Excel to JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-deduplicator">Spreadsheet Row Deduplicator</a><p>Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.</p><button type="button" data-pin="excel-deduplicator" aria-label="Save to my tools: Spreadsheet Row Deduplicator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/csv-to-excel">CSV to Excel (.xlsx) Converter</a><p>Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="csv-to-excel" aria-label="Save to my tools: CSV to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/json-to-csv">JSON to CSV &amp; TSV Converter</a><p>Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.</p><button type="button" data-pin="json-to-csv" aria-label="Save to my tools: JSON to CSV &amp; TSV Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/json-to-excel">JSON to Excel (.xlsx) Converter</a><p>Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.</p><button type="button" data-pin="json-to-excel" aria-label="Save to my tools: JSON to Excel (.xlsx) Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-to-markdown">Excel to Markdown Table Generator</a><p>Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Save to my tools: Excel to Markdown Table Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-transpose">Spreadsheet Row &amp; Column Transposer</a><p>Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.</p><button type="button" data-pin="excel-transpose" aria-label="Save to my tools: Spreadsheet Row &amp; Column Transposer">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-empty-cleaner">Empty Rows &amp; Whitespace Stripper</a><p>Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel &amp; CSV files.</p><button type="button" data-pin="excel-empty-cleaner" aria-label="Save to my tools: Empty Rows &amp; Whitespace Stripper">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
-      </div>
-      <div class="group-block" id="media-design">
-        <h3 class="cat in"><span>Media &amp; Design</span><span class="mono">9</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/favicon-generator">Favicon &amp; PWA App Icon Generator</a><p>Make PNG favicons, an Apple touch icon and Android app icons from one image.</p><button type="button" data-pin="favicon-generator" aria-label="Save to my tools: Favicon &amp; PWA App Icon Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/color-palette-contrast">WCAG Color Contrast &amp; Palette Studio</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Save to my tools: WCAG Color Contrast &amp; Palette Studio">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/hex-color-converter">HEX to RGB Color Converter</a><p>Convert colors between HEX, RGB, and HSL formats.</p><button type="button" data-pin="hex-color-converter" aria-label="Save to my tools: HEX to RGB Color Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/image-compressor">Image Compressor &amp; WebP</a><p>Compress PNG, JPEG, and WebP images.</p><button type="button" data-pin="image-compressor" aria-label="Save to my tools: Image Compressor &amp; WebP">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/qr-code-generator">Free QR Code Generator</a><p>Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p><button type="button" data-pin="qr-code-generator" aria-label="Save to my tools: Free QR Code Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/social-seo-previewer">Social Media &amp; Google SERP Previewer</a><p>Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p><button type="button" data-pin="social-seo-previewer" aria-label="Save to my tools: Social Media &amp; Google SERP Previewer">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/svg-optimizer">SVG Optimizer &amp; React / CSS Exporter</a><p>Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p><button type="button" data-pin="svg-optimizer" aria-label="Save to my tools: SVG Optimizer &amp; React / CSS Exporter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/image-to-base64">Image to Base64 (Data URI) Generator</a><p>Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p><button type="button" data-pin="image-to-base64" aria-label="Save to my tools: Image to Base64 (Data URI) Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/svg-to-png">SVG to PNG &amp; WebP Converter</a><p>Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.</p><button type="button" data-pin="svg-to-png" aria-label="Save to my tools: SVG to PNG &amp; WebP Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
-      </div>
-      <div class="group-block" id="productivity-math">
-        <h3 class="cat in"><span>Productivity &amp; Math</span><span class="mono">12</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/timesheet-calculator">Timesheet Calculator with Lunch &amp; Overtime</a><p>Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.</p><button type="button" data-pin="timesheet-calculator" aria-label="Save to my tools: Timesheet Calculator with Lunch &amp; Overtime">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/overtime-calculator">Overtime &amp; Time and a Half Calculator</a><p>Work out time and a half, double time and gross pay from an hourly rate and hours worked.</p><button type="button" data-pin="overtime-calculator" aria-label="Save to my tools: Overtime &amp; Time and a Half Calculator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/blended-overtime-calculator">Blended Overtime Rate Calculator</a><p>Work out overtime for a week worked at two or more hourly rates, using the weighted average.</p><button type="button" data-pin="blended-overtime-calculator" aria-label="Save to my tools: Blended Overtime Rate Calculator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/invoice-generator">Free Invoice Generator &amp; Excel Exporter</a><p>Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.</p><button type="button" data-pin="invoice-generator" aria-label="Save to my tools: Free Invoice Generator &amp; Excel Exporter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/excel-shortcuts">Excel &amp; Google Sheets Shortcuts Studio</a><p>Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.</p><button type="button" data-pin="excel-shortcuts" aria-label="Save to my tools: Excel &amp; Google Sheets Shortcuts Studio">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/date-calculator">Days Between Dates Calculator</a><p>Calculate days between dates or add/subtract days from a date.</p><button type="button" data-pin="date-calculator" aria-label="Save to my tools: Days Between Dates Calculator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/percentage-calculator">Online Percentage Calculator</a><p>Everyday percentage calculator for discounts, tips, and fractions.</p><button type="button" data-pin="percentage-calculator" aria-label="Save to my tools: Online Percentage Calculator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/pomodoro-timer">Pomodoro Timer Online</a><p>A simple Pomodoro countdown timer for focused work sessions.</p><button type="button" data-pin="pomodoro-timer" aria-label="Save to my tools: Pomodoro Timer Online">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/random-name-picker">Random Name Picker &amp; Number Generator</a><p>Pick a random name from a list or generate a random number.</p><button type="button" data-pin="random-name-picker" aria-label="Save to my tools: Random Name Picker &amp; Number Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/time-zone-converter">World Time Zone Converter</a><p>Interactive world clock with 7,000+ searchable cities and synchronized hour slider.</p><button type="button" data-pin="time-zone-converter" aria-label="Save to my tools: World Time Zone Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/unit-converter">Universal Unit Converter</a><p>Multi-category converter for data, length, mass, temperature, speed, volume, and time.</p><button type="button" data-pin="unit-converter" aria-label="Save to my tools: Universal Unit Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/uuid-generator">Bulk UUID / GUID v4 Generator</a><p>Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.</p><button type="button" data-pin="uuid-generator" aria-label="Save to my tools: Bulk UUID / GUID v4 Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
-      </div>
-      <div class="group-block" id="privacy-security">
-        <h3 class="cat in"><span>Privacy &amp; Security</span><span class="mono">6</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a><p>Encode or decode text to Base64 format.</p><button type="button" data-pin="base64-encoder-decoder" aria-label="Save to my tools: Base64 Encoder / Decoder">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/exif-metadata-stripper">Photo EXIF &amp; GPS Metadata Stripper</a><p>Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p><button type="button" data-pin="exif-metadata-stripper" aria-label="Save to my tools: Photo EXIF &amp; GPS Metadata Stripper">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/secure-password-generator">Secure Password Generator</a><p>Generate cryptographically secure passwords or numeric PIN codes.</p><button type="button" data-pin="secure-password-generator" aria-label="Save to my tools: Secure Password Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/sha256-hash-generator">SHA-256 Hash Generator</a><p>Generate SHA-256, SHA-384, and SHA-512 hashes instantly.</p><button type="button" data-pin="sha256-hash-generator" aria-label="Save to my tools: SHA-256 Hash Generator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/url-link-cleaner">URL Tracking Link Cleaner</a><p>Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.</p><button type="button" data-pin="url-link-cleaner" aria-label="Save to my tools: URL Tracking Link Cleaner">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/password-strength">Password Strength &amp; Entropy Meter</a><p>Evaluate cryptographic password strength, entropy bits, and brute force crack duration.</p><button type="button" data-pin="password-strength" aria-label="Save to my tools: Password Strength &amp; Entropy Meter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
-      </div>
-      <div class="group-block" id="developer-code">
-        <h3 class="cat in"><span>Developer &amp; Code</span><span class="mono">9</span></h3>
-        <ul class="rows">
-          <li>
-            <div class="row in"><a href="/chmod-calculator">Visual chmod Permissions Calculator</a><p>Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.</p><button type="button" data-pin="chmod-calculator" aria-label="Save to my tools: Visual chmod Permissions Calculator">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/curl-converter">cURL to Fetch / Axios / Python Converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p><button type="button" data-pin="curl-converter" aria-label="Save to my tools: cURL to Fetch / Axios / Python Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/css-html-minifier">CSS &amp; HTML Minifier &amp; Beautifier</a><p>Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p><button type="button" data-pin="css-html-minifier" aria-label="Save to my tools: CSS &amp; HTML Minifier &amp; Beautifier">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/json-to-typescript">JSON to TypeScript &amp; Zod Schema</a><p>Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p><button type="button" data-pin="json-to-typescript" aria-label="Save to my tools: JSON to TypeScript &amp; Zod Schema">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/unix-timestamp-converter">Unix Timestamp &amp; Epoch Converter</a><p>Convert between Unix timestamps (seconds &amp; milliseconds), UTC dates, local timezones, and relative time.</p><button type="button" data-pin="unix-timestamp-converter" aria-label="Save to my tools: Unix Timestamp &amp; Epoch Converter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/regex-tester">Regular Expression (Regex) Live Tester</a><p>Test regular expressions against sample text with live match highlighting and ready-made patterns.</p><button type="button" data-pin="regex-tester" aria-label="Save to my tools: Regular Expression (Regex) Live Tester">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/jwt-decoder">JSON Web Token (JWT) Decoder</a><p>Decode and inspect JWT header and payload claims with expiration validation.</p><button type="button" data-pin="jwt-decoder" aria-label="Save to my tools: JSON Web Token (JWT) Decoder">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/sql-formatter">SQL Query Beautifier &amp; Formatter</a><p>Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p><button type="button" data-pin="sql-formatter" aria-label="Save to my tools: SQL Query Beautifier &amp; Formatter">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-          <li>
-            <div class="row in"><a href="/cron-expression-generator">Cron Expression Generator &amp; Explainer</a><p>Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.</p><button type="button" data-pin="cron-expression-generator" aria-label="Save to my tools: Cron Expression Generator &amp; Explainer">Save<span class="on-desk"> to my tools</span></button></div>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -596,7 +542,7 @@
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=c0a672f8" defer></script>
   <script src="registry.js?v=f66e6df9" defer></script>
-  <script src="home.js?v=fd630bed" defer></script>
+  <script src="home.js?v=ab22335a" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>

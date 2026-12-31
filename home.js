@@ -75,7 +75,6 @@
 
   const $ = (id) => document.getElementById(id);
   const results = $('results');
-  const example = $('example');
   const fileInput = $('homeFileInput');
   let currentFiles = [];
   let turn = 0;
@@ -102,10 +101,23 @@
     return { kind: match[0], file: file.type === match[1] ? file : new File([file], file.name, { type: match[1], lastModified: file.lastModified }) };
   }
 
+  // In the columns below, the tools that take this file move to the top and the rest dim.
+  const rows = Array.from(document.querySelectorAll('#allTools .group-block li'));
+  const homes = rows.map((li) => li.parentNode);
+  function markDirectory(ids) {
+    rows.forEach((li, i) => homes[i].append(li));
+    rows.forEach((li) => {
+      const hit = !!ids && ids.includes(li.querySelector('[data-pin]').dataset.pin);
+      li.classList.toggle('match', hit);
+      li.classList.toggle('dim', !!ids && !hit);
+    });
+    if (ids) homes.forEach((ul) => ul.prepend(...ul.querySelectorAll(':scope > li.match')));
+  }
+
   function showProblem(problem, help) {
     currentFiles = [];
+    markDirectory(null);
     $('startFrom').hidden = false;
-    example.hidden = true;
     results.innerHTML = '<div class="message in" role="alert"><strong>' + escapeHtml(problem) + '.</strong><p>' + escapeHtml(help) + '</p></div>';
     reveal();
   }
@@ -138,8 +150,8 @@
       extra = 'Tools that take several files';
     }
     currentFiles = found.map((f) => f.file);
+    markDirectory(tools.map((t) => t[0]));
     $('startFrom').hidden = true;
-    example.hidden = true;
     results.innerHTML =
       '<div class="rows printing">' +
       '<div class="row in" id="resultsHead" tabindex="-1" style="--i:0"><span class="mono filename" title="' + escapeHtml(label) + '">' + escapeHtml(label) + '</span><span class="gives">' + escapeHtml(extra) + '</span><button type="button" class="go linkish" data-clear>Clear</button></div>' +
@@ -153,9 +165,9 @@
   function clearFiles() {
     turn++;
     currentFiles = [];
+    markDirectory(null);
     results.hidden = true;
     results.replaceChildren();
-    example.hidden = false;
     $('startFrom').hidden = false;
     $('btnChooseFile').focus();
   }
@@ -278,7 +290,7 @@
       let inBlock = 0;
       const category = block.querySelector('h3').textContent.toLowerCase();
       block.querySelectorAll('li').forEach((li) => {
-        const text = li.textContent.toLowerCase() + ' ' + category;
+        const text = (li.textContent + ' ' + li.querySelector('a').title).toLowerCase() + ' ' + category;
         li.hidden = !words.every((w) => text.includes(w));
         if (!li.hidden) inBlock++;
       });
@@ -287,10 +299,18 @@
     });
     $('catalogCountLabel').textContent = words.length ? shown + (shown === 1 ? ' tool' : ' tools') : '';
     $('noMatch').hidden = shown > 0;
+    document.body.classList.toggle('searching', words.length > 0);
   }
   search.addEventListener('input', filterDirectory);
   $('noMatch').querySelector('button').addEventListener('click', () => { search.value = ''; filterDirectory(); search.focus(); });
   $('allTools').addEventListener('click', (e) => {
+    const more = e.target.closest('.x');
+    if (more) {
+      const block = more.closest('.group-block');
+      const open = block.classList.toggle('open');
+      more.setAttribute('aria-expanded', open);
+      more.setAttribute('aria-label', (open ? 'Show fewer ' : 'Show all ') + block.querySelector('h3 span').textContent + ' tools');
+    }
     const add = e.target.closest('[data-pin]');
     if (add) addQuietly(add.dataset.pin);
   });
