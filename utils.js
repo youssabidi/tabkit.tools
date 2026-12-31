@@ -1088,7 +1088,7 @@ function parseShiftClock(text) {
 // One day. A finish earlier than the start means the shift ended the next day.
 function shiftMinutes(start, finish, breakText) {
   const breakTyped = String(breakText ?? '').trim() !== '';
-  if (!start && !finish) return breakTyped ? { minutes: 0, error: 'Add the times, or clear the break' } : { minutes: 0, empty: true };
+  if (!start && !finish) return breakTyped && Number(breakText) !== 0 ? { minutes: 0, error: 'Add the times, or clear the break' } : { minutes: 0, empty: true };
   const a = parseShiftClock(start), b = parseShiftClock(finish);
   if (a === null) return { minutes: 0, error: 'Add a start time' };
   if (b === null) return { minutes: 0, error: 'Add a finish time' };
@@ -1196,7 +1196,9 @@ function timesheetCells({ days, weeks, rule, rate, note }) {
     if (ca) row.push(f(`MIN(SUM(F${a}:F${b}),40)`, w.regular / 60), f(`SUM(G${a}:G${b})+MAX(SUM(F${a}:F${b})-40,0)`, w.overtime / 60), f(`SUM(H${a}:H${b})`, w.double / 60));
     else if (rule === 'federal') row.push(f(`MIN(B${r},40)`, w.regular / 60), f(`MAX(B${r}-40,0)`, w.overtime / 60));
     else row.push(f(`B${r}`, w.regular / 60), { t: 'n', v: 0, z: '0.00' });
-    if (pay) row.push(f(`ROUND(C${r}*${rateCell},2)+ROUND(D${r}*${rateCell}*1.5,2)` + (ca ? `+ROUND(E${r}*${rateCell}*2,2)` : ''), w.pay.total));
+    // Back to whole minutes first: fractions of an hour can lose a cent
+    const part = (col, times) => `ROUND(ROUND(${col}${r}*60,0)*${rateCell}*${times}/60,2)`;
+    if (pay) row.push(f(part('C', 1) + '+' + part('D', 1.5) + (ca ? '+' + part('E', 2) : ''), w.pay.total));
     cells.push(row);
   });
   if (weeks.length > 1) {

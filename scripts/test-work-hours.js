@@ -91,6 +91,16 @@ for (const rule of ['federal', 'california', 'none']) {
     if (key !== 'regular') assert.ok(cells.slice(1, 8).reduce((n, r) => n + r[col].v, 0) <= w[0][key] / 60 + 1e-9);
 }
 assert.ok(!sheetFor('federal', week, 0).cells.flat().includes('Hourly pay ($)'));
+// 40:50 at $10.10 has a half cent of overtime pay: the formula must not lose it to a fraction of an hour
+const cent = sheetFor('federal', [...Array(5).fill(['09:00', '17:10', '']), ['', '', ''], ['', '', '']], 10.1).cells;
+const centLine = cent.find((r) => r[0] === 'Week 1');
+const excelHours = Array(5).fill(490 / 60).reduce((n, h) => n + h, 0);
+const excelPay = centLine.at(-1).f.replace(/B\d+/g, '10.1').replace(/C\d+/g, 'Math.min(' + excelHours + ', 40)').replace(/D\d+/g, '(' + excelHours + ' - 40)');
+const ROUND = (n, places) => Number(Math.round(Number(n.toPrecision(15) + 'e' + places)) + 'e-' + places);
+assert.equal(Number(new Function('ROUND', 'return ' + excelPay)(ROUND).toFixed(2)), 416.63);
+assert.equal(centLine.at(-1).v, 416.63);
+assert.ok(box.shiftMinutes('', '', '0').empty); // a day off with a 0 break
+assert.ok(box.shiftMinutes('', '', '30').error);
 
 // Saved timesheet: comes back as typed, broken or foreign data is refused or emptied
 const rows14 = Array.from({ length: 14 }, () => ({ start: '09:00', finish: '17:00', rest: '30' }));
