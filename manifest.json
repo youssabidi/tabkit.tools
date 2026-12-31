@@ -1,7 +1,7 @@
 {
   "name": "TabKit Tools",
   "short_name": "TabKit",
-  "description": "60 PDF, spreadsheet, image and developer tools that run in your browser",
+  "description": "63 PDF, spreadsheet, image and developer tools that run in your browser",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0F1117",
