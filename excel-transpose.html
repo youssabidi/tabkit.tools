@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -71,8 +71,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Spreadsheets",
+            "item": "https://tabkit.tools/#spreadsheets"
           },
           {
             "@type": "ListItem",
@@ -85,7 +85,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/excel-transpose#howto",
-        "name": "How to Flip Rows and Columns (Transpose) in Excel & CSV",
+        "name": "How to flip rows and columns (transpose) in Excel & CSV",
         "step": [
           {
             "@type": "HowToStep",
@@ -113,7 +113,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the difference between Transposing and Sorting?",
+            "name": "What is the difference between transposing and sorting?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Sorting rearranges the chronological or numerical sequence of rows within existing columns. Transposing changes the underlying structure of the table by rotating axes 90 degrees so that horizontal records become vertical columns."
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Excel Transpose &mdash; Flip Rows &amp; Columns</h1>
+        <h1 class="long">Excel transpose &mdash; flip rows &amp; columns</h1>
         <p class="sub">Rotate spreadsheet orientation by 90°. Convert vertical column records into horizontal rows or flip wide tables into vertical datasets with instant preview.</p>
       </div>
     </div>
@@ -164,7 +164,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Transpose Excel Rows and Columns Instantly</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Transpose Excel rows and columns instantly</h2>
         <p>
           Transposing is a fundamental data restructuring operation that switches the orientation of a spreadsheet table: rows become columns, and columns become rows. This rotation is crucial when preparing time-series metrics, analyzing survey question matrices, or converting horizontal financial ledgers into normalized SQL database tables.
         </p>
@@ -175,7 +175,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Flip Rows and Columns (Transpose) in Excel & CSV</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to flip rows and columns (transpose) in Excel & CSV</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your Workbook:</strong> Select an .xlsx or .csv file whose horizontal headers need to become vertical rows (or vice versa).</li>
           <li><strong class="text-workspace-text">Preview the Rotated Grid:</strong> Verify how Row 1 headers map cleanly into Column A and column entries pivot into horizontal records.</li>
@@ -184,7 +184,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">When to Transpose Wide vs. Tall Datasets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">When to transpose wide vs. tall datasets</h2>
         <p>Reports exported for human reading often span dozens of monthly date columns horizontally, whereas BI dashboards and SQL tables expect tall normalized rows.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">The Excel Column Limit:</strong> A sheet can hold 16,384 columns at most. If your table has more rows than that, it will not fit in Excel after you flip it.</li>
@@ -194,10 +194,10 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between Transposing and Sorting?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between transposing and sorting?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">Sorting rearranges the chronological or numerical sequence of rows within existing columns. Transposing changes the underlying structure of the table by rotating axes 90 degrees so that horizontal records become vertical columns.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
@@ -219,15 +219,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial Model & Time-Series Realignment</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial model & time-series realignment</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Financial analysts transforming quarterly models where financial line items are organized vertically and dates horizontally can transpose the matrix 90 degrees to orient dates vertically, preparing the dataset for relational database loading or BI dashboards.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Survey Response & Questionnaire Restructuring</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Survey response & questionnaire restructuring</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Research teams transposing survey exports where questions are arranged in rows can restructure data into standard database records where columns represent survey questions and rows represent individual respondents.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data Visualization & Charting Library Feed Preparation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data visualization & charting library feed preparation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reshaping tabular matrices to conform to the input data expectations of charting frameworks (Chart.js, D3.js, Highcharts) allows analysts to generate multi-series bar and line charts without writing complex transformation scripts.</p>
             </div>
           </div>
@@ -250,7 +250,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Exceeding Excel's Maximum 16,384 Column Limit</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Exceeding Excel's maximum 16,384 column limit</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Microsoft Excel enforces a strict maximum boundary of 16,384 columns (column XFD) versus 1,048,576 rows. Transposing a dataset containing more than 16,384 rows horizontally will exceed Excel's maximum column capacity, causing catastrophic data truncation.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -258,7 +258,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Turning a formula on its side would make it point to the wrong cells. This tool copies the results only, so the new sheet has numbers and text but no working formulas.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Header and Data Type Inversion</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Header and data type inversion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In standard tables, each column represents a single data type (e.g. Column A is dates, Column B is currency). Transposing the matrix causes rows to contain mixed data types. Verify your target schema handles heterogeneous rows.</p>
             </div>
           </div>
@@ -266,10 +266,10 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related spreadsheet utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean Empty Rows &rarr;</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator &rarr;</a>
+          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove empty rows &rarr;</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove duplicate rows &rarr;</a>
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
           <a href="/excel-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to CSV &rarr;</a>
         </div>

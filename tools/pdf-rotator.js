@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-rotator'] || {}, {
   id: 'pdf-rotator',
   name: 'PDF Page Rotator',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-rotator',
   description: 'Rotate upside-down or sideways PDF pages by 90°, 180°, or 270°.',
   render: (toolId) => `
@@ -24,7 +24,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
         <div>
           <label class="text-xs font-mono text-workspace-muted block mb-1">Rotation Angle:</label>
           <div class="grid grid-cols-3 gap-1.5" id="${toolId}_angleGroup">
-            <button type="button" data-angle="90" class="angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold">90° CW ↻</button>
+            <button type="button" data-angle="90" class="angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/10 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold">90° CW ↻</button>
             <button type="button" data-angle="180" class="angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center">180° ⇅</button>
             <button type="button" data-angle="270" class="angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center">90° CCW ↺</button>
           </div>
@@ -34,7 +34,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
         <div>
           <label class="text-xs font-mono text-workspace-muted block mb-1">Apply To Pages:</label>
           <div class="grid grid-cols-3 gap-1.5 mb-1.5" id="${toolId}_scopeGroup">
-            <button type="button" data-scope="all" class="scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs">All Pages</button>
+            <button type="button" data-scope="all" class="scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/10 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs">All Pages</button>
             <button type="button" data-scope="odd" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Odd Pages</button>
             <button type="button" data-scope="even" class="scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs">Even Pages</button>
           </div>
@@ -99,7 +99,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
         angleGroup.querySelectorAll('button').forEach(b => {
           b.className = 'angle-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs';
         });
-        btn.className = 'angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs';
+        btn.className = 'angle-btn active py-1 px-2 rounded-lg bg-workspace-accent/10 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs';
         selectedAngle = parseInt(btn.dataset.angle, 10);
       };
     });
@@ -110,7 +110,7 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
         scopeGroup.querySelectorAll('button').forEach(b => {
           b.className = 'scope-btn py-1 px-2 rounded-lg bg-workspace-surface border border-workspace-border text-workspace-muted hover:text-workspace-text font-mono text-center text-xs';
         });
-        btn.className = 'scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/15 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs';
+        btn.className = 'scope-btn active py-1 px-2 rounded-lg bg-workspace-accent/10 border border-workspace-accent text-workspace-accent font-mono text-center font-semibold text-xs';
         selectedScope = btn.dataset.scope;
       };
     });

@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-to-png'] || {}, {
   id: 'svg-to-png',
   name: 'SVG to PNG & WebP Converter',
-  category: 'Media & Design',
+  category: 'Images',
   standaloneUrl: '/svg-to-png',
   description: 'Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.',
   render: (toolId) => `

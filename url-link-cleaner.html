@@ -23,11 +23,11 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -38,7 +38,7 @@
         "@id": "https://tabkit.tools/url-link-cleaner#app",
         "name": "URL Tracking Link Cleaner",
         "url": "https://tabkit.tools/url-link-cleaner",
-        "applicationCategory": "SecurityApplication",
+        "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -61,8 +61,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Privacy & Security",
-            "item": "https://tabkit.tools/#privacy-security"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -75,7 +75,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/url-link-cleaner#howto",
-        "name": "How to Strip Tracking Parameters from Shared URLs",
+        "name": "How to strip tracking parameters from shared URLs",
         "step": [
           {
             "@type": "HowToStep",
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>URL Tracking Link Cleaner</h1>
+        <h1>URL tracking link cleaner</h1>
         <p class="sub">Paste a messy block of text or a giant tracking link. We will extract the URLs and strip out the known tracking tags.</p>
       </div>
     </div>
@@ -190,17 +190,17 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Sanitize URLs and Remove Tracking Parameters Privately</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Sanitize URLs and remove tracking parameters privately</h2>
         <p>
           When copying links from social media platforms, newsletters, and search engines, URLs are routinely cluttered with tracking parameters (such as UTM campaign tags, Facebook Click IDs, and Google Click IDs). These query strings monitor user browsing habits and inflate link lengths.
         </p>
         <p class="mt-3">
-          TabKit URL Cleaner strips tracking parameters and marketing telemetry in local browser memory. Paste any text or list of links, and the tool automatically extracts valid URLs, strips over 30 common tracking keys, removes duplicate links, and shows the clean links. Nothing is uploaded.
+          TabKit URL Cleaner strips tracking parameters and marketing telemetry in local browser memory. Paste any text or list of links, and the tool automatically extracts valid URLs, strips every utm_* tag and about 50 other known tracking keys, removes duplicate links, and shows the clean links. Nothing is uploaded.
         </p>
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Strip Tracking Parameters from Shared URLs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to strip tracking parameters from shared URLs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste One or More Cluttered URLs:</strong> Paste links with ?utm_source=, fbclid=, gclid= or mc_cid=, or a whole text that contains them.</li>
           <li><strong class="text-workspace-text">Click Sanitize &amp; Extract:</strong> Automatically strip known analytics and ad-attribution parameters while leaving required destination IDs (?v=, ?id=, ?page=) intact.</li>
@@ -209,7 +209,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Preserving Functional Query Params While Cleaning Trackers</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Preserving functional query params while cleaning trackers</h2>
         <p>Blindly deleting everything after the "?" breaks YouTube video IDs, search queries, and pagination—accurate cleaning targets only known tracking keys.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Common Attribution Bloat Removed:</strong> Strips Google Analytics tags (utm_source/medium/campaign/term/content), Meta click IDs (fbclid), and Google Ads (gclid). The ref tag on Amazon links is kept.</li>
@@ -219,7 +219,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Which tracking parameters are removed?</h3>
@@ -243,7 +243,7 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Privacy-Conscious Internal Link Distribution</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Privacy-conscious internal link distribution</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When sharing links across corporate Slack channels, Discord communities, or customer support tickets, raw copied URLs frequently contain personal click identifiers (fbclid, gclid, msclkid) that associate the link with the sharer's private account profile. Sanitizing URLs strips intrusive marketing telemetry while maintaining direct access to destination content.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -273,7 +273,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Required Functional Parameters</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping required functional parameters</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Not all query parameters are marketing trackers. For example, YouTube videos require the "v" parameter (?v=dQw4w9WgXcQ), and e-commerce stores require product IDs (?id=1024). Naively stripping all query strings breaks application navigation. TabKit removes every utm_*, pk_* and mtm_* tag plus about 50 known click IDs and campaign keys (Google, Meta, Microsoft, TikTok, X, LinkedIn, HubSpot, Mailchimp and others) while safely preserving functional routing query parameters.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -289,12 +289,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Privacy Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related privacy utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/qr-code-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">QR Code Generator &rarr;</a>
-          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social Previewer &rarr;</a>
-          <a href="/exif-metadata-stripper" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Strip EXIF Data &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
+          <a href="/qr-code-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">QR code generator &rarr;</a>
+          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social preview &rarr;</a>
+          <a href="/exif-metadata-stripper" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove photo location &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 &rarr;</a>
         </div>
       </div>
     </article>

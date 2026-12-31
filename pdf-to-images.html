@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -71,7 +71,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -85,7 +85,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/pdf-to-images#howto",
-        "name": "How to Render PDF Pages as High-DPI PNG or JPEG Images",
+        "name": "How to render PDF pages as high-DPI PNG or JPEG images",
         "step": [
           {
             "@type": "HowToStep",
@@ -132,7 +132,7 @@
             "name": "Are my confidential PDF documents uploaded to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All PDF page parsing, rasterization, and image encoding occur 100% locally on your computer. Nothing is transmitted across the internet."
+              "text": "No. All PDF page parsing, rasterization, and image encoding happen in your browser. Nothing is uploaded."
             }
           }
         ]
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>PDF to Images Converter</h1>
+        <h1>PDF to images converter</h1>
         <p class="sub">Turn the pages of a PDF into PNG or JPG images. Save one page or all of them, up to the first 50. Nothing is uploaded.</p>
       </div>
     </div>
@@ -164,7 +164,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Extract PDF Pages as High-Quality Images (PNG & JPEG)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Extract PDF pages as high-quality images (PNG & JPEG)</h2>
         <p>
           Extracting high-resolution visuals, slide decks, diagrams, and pages from PDF documents into separate standalone image files is essential for presentations, blog posts, and web publishing. Using screenshot tools often results in blurry text, clipped margins, and inconsistent resolutions.
         </p>
@@ -175,7 +175,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Render PDF Pages as High-DPI PNG or JPEG Images</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to render PDF pages as high-DPI PNG or JPEG images</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your PDF Document:</strong> Select a presentation deck, brochure, or single-page graphic PDF for rasterization.</li>
           <li><strong class="text-workspace-text">Choose Format & DPI Scale:</strong> Select PNG (lossless graphics & text) or JPG (smaller photos), plus scale factor 1.0x Web, 1.5x Standard, 2.0x High-Res (144 DPI), or 4.17x Print (300 DPI).</li>
@@ -184,7 +184,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Picking Resolution & PNG vs. JPEG Compression</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Picking resolution & PNG vs. JPEG compression</h2>
         <p>Rendering PDF pages to client-side raster bitmaps lets you embed crisp slide previews or social thumbnails without opening desktop Illustrator or Acrobat.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">PNG for Diagrams & Small Typography:</strong> Use lossless PNG whenever PDF pages contain tables, UI wireframes, or fine serif text so JPEG blocking artifacts do not fuzz letters.</li>
@@ -194,7 +194,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What image formats and resolutions are supported for export?</h3>
@@ -206,7 +206,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF documents uploaded to external servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All PDF page parsing, rasterization, and image encoding occur 100% locally on your computer. Nothing is transmitted across the internet.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All PDF page parsing, rasterization, and image encoding happen in your browser. Nothing is uploaded.</p>
           </div>
         </div>
       </div>
@@ -219,15 +219,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Interactive Document Preview & Thumbnail Generation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Interactive document preview & thumbnail generation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Web developers and SaaS platforms convert PDF pages into high-resolution PNG or JPEG images to display interactive document previews inside web applications without requiring PDF viewer plugins.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Slide Deck & Social Media Carousel Publishing</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Slide deck & social media carousel publishing</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Marketers convert PDF slide decks into crisp raster images for sharing in LinkedIn document carousels, Twitter image threads, and marketing presentations.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Universal Compatibility for Legacy Digital Displays</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Universal compatibility for legacy digital displays</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Rendering PDF pages into standalone image files allows content to be displayed on digital signage, mobile devices, and kiosks lacking native PDF rendering engines.</p>
             </div>
           </div>
@@ -249,7 +249,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Low Default 72 DPI Resolution Causing Text Blurriness</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Low default 72 DPI resolution causing text blurriness</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Rendering PDF pages at standard 72 DPI screen resolution causes small body text (8pt to 10pt) to appear blurry and pixelated when viewed on high-density Retina displays. TabKit renders at up to 4.17x scale (300 DPI) for crisp text.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -257,7 +257,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">The tool stops after page 50 to keep the tab from running out of memory. Cut a long PDF into parts of 50 pages with the PDF splitter, then convert each part.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Flattening Interactive Hyperlinks and Text Selection</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Flattening interactive hyperlinks and text selection</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting PDF pages to raster images permanently flattens selectable text, hyperlinks, and form fields into static pixels. Keep original PDF files alongside image previews.</p>
             </div>
           </div>
@@ -265,12 +265,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="/images-to-pdf" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Images to PDF &rarr;</a>
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
-          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Splitter &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Merge PDFs &rarr;</a>
+          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Split PDF &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
         </div>
       </div>
     </article>

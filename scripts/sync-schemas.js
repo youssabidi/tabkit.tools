@@ -8,21 +8,19 @@ vm.runInNewContext(fs.readFileSync('registry.js', 'utf8'), sandbox);
 const registry = sandbox.window.TOOLS_REGISTRY;
 
 const CATEGORY_SLUGS = {
-  'Documents & PDF': 'documents-pdf',
-  'Text & Data': 'text-data',
-  'Developer & Code': 'developer-code',
-  'Privacy & Security': 'privacy-security',
-  'Media & Design': 'media-design',
-  'Productivity & Math': 'productivity-math'
+  'PDF': 'documents-pdf',
+  'Spreadsheets': 'spreadsheets',
+  'Images': 'images',
+  'Work and money': 'work-money',
+  'Text and code': 'text-code'
 };
 
 const APP_CATEGORIES = {
-  'Documents & PDF': 'UtilitiesApplication',
-  'Text & Data': 'BusinessApplication',
-  'Developer & Code': 'DeveloperApplication',
-  'Privacy & Security': 'SecurityApplication',
-  'Media & Design': 'DesignApplication',
-  'Productivity & Math': 'UtilitiesApplication'
+  'PDF': 'UtilitiesApplication',
+  'Spreadsheets': 'BusinessApplication',
+  'Images': 'DesignApplication',
+  'Work and money': 'BusinessApplication',
+  'Text and code': 'DeveloperApplication'
 };
 
 // The data holds plain text, the page holds HTML.
@@ -30,7 +28,7 @@ const plain = (t) => t.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&g
 
 function extractFaq(html) {
   const faqs = [];
-  const faqIdx = html.indexOf('Frequently Asked Questions');
+  const faqIdx = html.search(/frequently asked questions/i);
   if (faqIdx === -1) return faqs;
   // Only this section: later headings (Related, How to, limits) are not questions.
   const rest = html.slice(faqIdx);

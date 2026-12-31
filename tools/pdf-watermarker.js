@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['pdf-watermarker'] || {}, {
   id: 'pdf-watermarker',
   name: 'PDF Watermark & Stamp',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-watermarker',
   description: 'Stamp custom text or diagonal watermark overlays onto every page of a PDF document.',
   render: (toolId) => `

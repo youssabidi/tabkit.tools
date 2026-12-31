@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['pdf-sign-stamp'] || {}, {
   id: 'pdf-sign-stamp',
   name: 'PDF Signature & Stamp',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-sign-stamp',
   description: 'Draw your signature and stamp it on the first, last or every page of a PDF.',
   render: (toolId) => `

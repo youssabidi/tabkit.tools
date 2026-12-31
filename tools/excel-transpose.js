@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['excel-transpose'] || {}, {
   id: 'excel-transpose',
   name: 'Spreadsheet Row & Column Transposer',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-transpose',
   description: 'Flip spreadsheet rows to columns and columns to rows in Excel and CSV files.',
   render: (toolId) => `

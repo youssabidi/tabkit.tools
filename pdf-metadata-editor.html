@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -59,7 +59,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/pdf-metadata-editor#howto",
-        "name": "How to Inspect, Edit & Wipe Hidden PDF Metadata",
+        "name": "How to inspect, edit & wipe hidden PDF metadata",
         "step": [
           {
             "@type": "HowToStep",
@@ -120,7 +120,7 @@
             "name": "Are my confidential PDF documents uploaded to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All reading and writing of PDF binary streams execute 100% locally on your computer."
+              "text": "No. All reading and writing of PDF binary streams happen in your browser."
             }
           }
         ]
@@ -149,7 +149,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">PDF Metadata Inspector &amp; Stripper</h1>
+        <h1 class="long">PDF metadata inspector &amp; stripper</h1>
         <p class="sub">See, change or clear the property fields of a PDF, such as author and title. The second hidden copy that some files have (XMP) is removed too.</p>
       </div>
     </div>
@@ -165,7 +165,7 @@
     <!-- SEO & Explainer Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">View and Edit PDF Document Properties & Metadata</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">View and edit PDF document properties & metadata</h2>
         <p>
           PDF documents contain embedded metadata properties including Title, Author, Subject, Keywords, Creator application, and Producer tool. Before publishing research papers or legal filings, it is worth checking what these fields say.
         </p>
@@ -178,7 +178,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Inspect, Edit & Wipe Hidden PDF Metadata</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to inspect, edit & wipe hidden PDF metadata</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop a PDF Document:</strong> Load any PDF locally to expose embedded Info dictionary fields including Title, Author, Subject, Keywords, Creator, and Producer.</li>
           <li><strong class="text-workspace-text">Edit Fields or Click Clear all fields:</strong> Empty all six fields, or type a clean title and author. Clearing removes the dates stored in the file as well.</li>
@@ -187,7 +187,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Hidden Privacy Leaks Inside PDF Info Dictionaries</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Hidden privacy leaks inside PDF info dictionaries</h2>
         <p>Word processors and design suites routinely write employee usernames, file server paths, and software build numbers into hidden PDF metadata tags.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Why Creator & Author Matter for Privacy:</strong> Exporting from desktop Word or Acrobat often embeds your full OS login name and internal draft title, visible to anyone inspecting Document Properties.</li>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What metadata fields can I edit in my PDF?</h3>
@@ -210,7 +210,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF documents uploaded to external servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All reading and writing of PDF binary streams execute 100% locally on your computer.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All reading and writing of PDF binary streams happen in your browser.</p>
           </div>
         </div>
       </div>
@@ -222,7 +222,7 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Document Title & Search Engine Optimization Normalization</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Document title & search engine optimization normalization</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Content managers update internal PDF Title, Author, Subject, and Keywords attributes so search engines and browser tabs display professional document names rather than internal file paths (e.g. Doc_v2_final_final.pdf).</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -257,11 +257,11 @@
               <p class="text-xs text-workspace-muted leading-relaxed">A PDF can hold its details in the Info fields and again in an XMP block. Tools that change only the Info fields leave the old author in the XMP copy. This one removes the XMP copy when you save.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Leaking Internal Workstation Paths in Producer Strings</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Leaking internal workstation paths in producer strings</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">PDF creation engines (like Word or InDesign) frequently embed host machine file paths (e.g. C:\Users\jsmith\Projects\...) in metadata, inadvertently exposing internal network naming conventions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Invalidating Cryptographic Digital Signatures</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Invalidating cryptographic digital signatures</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Modifying any byte in a cryptographically signed PDF—even non-visual metadata—breaks the cryptographic document hash and invalidates digital signatures. Always edit metadata before applying signatures.</p>
             </div>
           </div>
@@ -269,12 +269,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
-          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Page Numberer &rarr;</a>
-          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Protect PDF &rarr;</a>
-          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Splitter &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Merge PDFs &rarr;</a>
+          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Add page numbers &rarr;</a>
+          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password protect &rarr;</a>
+          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Split PDF &rarr;</a>
         </div>
       </div>
     </article>

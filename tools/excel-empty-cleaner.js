@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGISTRY['excel-empty-cleaner'] || {}, {
   id: 'excel-empty-cleaner',
   name: 'Empty Rows & Whitespace Stripper',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-empty-cleaner',
   description: 'Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.',
   render: (toolId) => `

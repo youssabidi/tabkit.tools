@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -71,8 +71,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Spreadsheets",
+            "item": "https://tabkit.tools/#spreadsheets"
           },
           {
             "@type": "ListItem",
@@ -85,7 +85,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/excel-deduplicator#howto",
-        "name": "How to Remove Duplicate Rows from Excel & CSV Files",
+        "name": "How to remove duplicate rows from Excel & CSV files",
         "step": [
           {
             "@type": "HowToStep",
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Remove Duplicate Rows in Excel &amp; CSV</h1>
+        <h1 class="long">Remove duplicate rows in Excel &amp; CSV</h1>
         <p class="sub">Purge duplicate records from customer lists, mailing databases, and transaction logs. Compare one column (e.g. Email, Phone or ID) or entire rows, with optional whitespace trimming.</p>
       </div>
     </div>
@@ -163,7 +163,7 @@
 
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Remove Duplicate Rows from Excel Spreadsheets Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Remove duplicate rows from Excel spreadsheets locally</h2>
         <p>
           Duplicate records in customer email lists, sales rosters, and financial datasets cause skewed analytics, redundant billing, and wasted marketing spend. Manually reviewing thousands of spreadsheet rows to identify duplicates is slow and vulnerable to human oversight.
         </p>
@@ -173,7 +173,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Remove Duplicate Rows from Excel & CSV Files</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to remove duplicate rows from Excel & CSV files</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Upload Workbook or Delimited Text:</strong> Load a .xlsx, .xls, or .csv sheet locally to inspect row headers and record counts.</li>
           <li><strong class="text-workspace-text">Select Key Columns to Match:</strong> Choose All Columns for exact row matches, or pick a specific identifier column (like Email or Order ID) to deduplicate on that field alone.</li>
@@ -182,7 +182,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Deduplication Strategy for CRM & Billing Exports</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Deduplication strategy for CRM & billing exports</h2>
         <p>Duplicate customer leads, double-imported bank batches, and repeated SKU rows skew revenue sums and waste outreach quotas.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">First-Row-Wins Retention:</strong> Deduplicating by Email keeps the first record encountered; sort newest-first in advance if you want the latest update preserved. Rows where the chosen column is empty are all kept.</li>
@@ -193,7 +193,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does deduplication distinguish between uppercase and lowercase text?</h3>
@@ -217,15 +217,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">CRM Lead List & Marketing Contact Deduplication</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">CRM lead list & marketing contact deduplication</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Sales operations teams scrub raw conference attendee lists and marketing leads before importing into Salesforce or HubSpot, preventing duplicate prospect records, conflicting sales ownership, and wasted marketing spend.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">E-Commerce Inventory SKU & Catalog Reconciliation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">E-commerce inventory SKU & catalog reconciliation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Catalog managers merging multi-vendor inventory feeds deduplicate items by unique identifiers (SKU, UPC, ISBN, or barcode) to prevent duplicate product listings and consolidate stock level counts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial Audit & Double-Billing Elimination</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Financial audit & double-billing elimination</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Corporate accounting teams review vendor invoice exports and expense reports to identify duplicate invoice numbers, repeated transactions, and accidental double payments prior to monthly financial closes.</p>
             </div>
           </div>
@@ -249,11 +249,11 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Case-Sensitivity and Invisible Whitespace Mismatches</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Case-sensitivity and invisible whitespace mismatches</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Deduplicating contact records by email where some entries have uppercase letters ("User@Example.com") and others have trailing spaces ("user@example.com ") allows duplicates to evade naive checks. TabKit provides normalization toggles before hashing keys.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Accidental Loss of Newer Record Data</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Accidental loss of newer record data</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Blindly keeping the first occurrence can discard more recent updates (such as a corrected address or phone number) present in later duplicate entries. Always verify your dataset's chronological sort order before deduplication.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -265,12 +265,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related spreadsheet utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean Empty Rows &rarr;</a>
-          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose Excel &rarr;</a>
+          <a href="/excel-empty-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove empty rows &rarr;</a>
+          <a href="/excel-transpose" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Transpose rows &rarr;</a>
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
-          <a href="/excel-formula-builder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Formula Builder &rarr;</a>
+          <a href="/excel-formula-builder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Formula builder &rarr;</a>
         </div>
       </div>
     </article>

@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['excel-shortcuts'] || {}, {
   id: 'excel-shortcuts',
   name: 'Excel & Google Sheets Shortcuts Studio',
-  category: 'Productivity & Math',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-shortcuts',
   description: 'Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try. Windows and Mac keys.',
   render: (toolId) => `

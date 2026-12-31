@@ -22,9 +22,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Media & Design",
-            "item": "https://tabkit.tools/#media-design"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/image-to-base64#howto",
-        "name": "How to Convert Images into Base64 Data URIs",
+        "name": "How to convert images into Base64 data URIs",
         "step": [
           {
             "@type": "HowToStep",
@@ -120,7 +120,7 @@
             "name": "Are my images uploaded to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Conversion occurs 100% locally in your web browser memory using FileReader. Your image is never uploaded."
+              "text": "No. Conversion happens in your browser using FileReader. Your image is never uploaded."
             }
           }
         ]
@@ -130,8 +130,8 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Image to Base64 (Data URI) Generator</h1>
+        <h1 class="long">Image to Base64 (data URI) generator</h1>
         <p class="sub">Convert PNG, JPG, or SVG images into copy-pasteable Base64 Data URIs, HTML tags, and CSS snippets.</p>
       </div>
     </div>
@@ -170,7 +170,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Convert Images to Base64 Data URIs In-Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert images to Base64 data URIs in-browser</h2>
         <p>
           Embedding images directly into HTML, CSS, or JSON payloads as <strong>Base64 Data URIs</strong> eliminates separate HTTP image requests, which is useful for small icons, email templates, and offline HTML documents.
         </p>
@@ -180,7 +180,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Images into Base64 Data URIs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert images into Base64 data URIs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop an Image or SVG Icon:</strong> Select a lightweight PNG, WebP, JPEG, or SVG asset into the encoder box.</li>
           <li><strong class="text-workspace-text">Pick Output Wrapper Format:</strong> Switch between Raw Data URI, ready-to-paste HTML &lt;img&gt; Tag, or CSS background-image url(...) syntax.</li>
@@ -189,7 +189,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">When to Inline Data URIs vs. Serving External Files</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">When to inline data URIs vs. serving external files</h2>
         <p>Data URIs eliminate extra HTTP round trips for tiny UI icons and single-file HTML emails, at the cost of ~33% Base64 size overhead.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Best for Small Assets (< 4–10 KB):</strong> Keep Base64 inlining for micro-icons or critical spinner SVGs; large photos bloat HTML/CSS payloads and block parser caching.</li>
@@ -201,7 +201,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">When should I use Base64 images instead of image files?</h3>
@@ -213,7 +213,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my images uploaded to external servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Conversion occurs 100% locally in your web browser memory using FileReader. Your image is never uploaded.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. Conversion happens in your browser using FileReader. Your image is never uploaded.</p>
           </div>
         </div>
       </div>
@@ -225,15 +225,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Above-the-Fold Critical CSS Asset Inlining</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Above-the-fold critical CSS asset inlining</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Performance engineers inline small vector icons, logo marks, and WebP thumbnails directly into critical CSS files as Base64 data URIs (data:image/webp;base64,...), eliminating extra HTTP round-trips and accelerating First Contentful Paint.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Self-Contained HTML Email & Offline Documentation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Self-contained HTML email & offline documentation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Developers authoring automated email reports, PDF exports, and offline documentation bundle images directly into HTML documents as Base64 strings, ensuring all visual assets render even when external image hosting is firewalled.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">LocalStorage & IndexedDB Client-Side Image Caching</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">LocalStorage & IndexedDB client-side image caching</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Web applications storing user avatars or cached UI icons offline serialize image blobs into Base64 strings for persistence in browser LocalStorage or IndexedDB without maintaining file system handles.</p>
             </div>
           </div>
@@ -256,15 +256,15 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">The 33% Base64 Data Expansion Overhead</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The 33% Base64 data expansion overhead</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Base64 encoding expands raw binary data by approximately 33% because 3 binary bytes are represented by 4 ASCII characters. Inlining large imagery (>50KB) inside HTML documents artificially inflates page payload size, delays DOM parsing, and degrades Core Web Vitals.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Loss of Independent Browser Asset Caching</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Loss of independent browser asset caching</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When an image is embedded inside an HTML or CSS file, any minor update to the code invalidates the entire cached document, forcing the client to re-download the embedded image bytes. Standalone image files leverage separate HTTP caching.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Malformed MIME Type Prefix Corruption</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Malformed MIME type prefix corruption</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Failing to include the precise MIME type prefix (e.g. data:image/png;base64,) before the Base64 payload prevents web browsers and CSS parsers from determining how to decode the binary stream, resulting in broken image icons.</p>
             </div>
           </div>
@@ -272,14 +272,14 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Media Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related media utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
-          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG Optimizer &rarr;</a>
-          <a href="/exif-metadata-stripper" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Strip EXIF Data &rarr;</a>
-          <a href="/favicon-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Favicon Generator &rarr;</a>
-          <a href="/svg-to-png" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG to PNG Converter &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
+          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Optimize SVG &rarr;</a>
+          <a href="/exif-metadata-stripper" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove photo location &rarr;</a>
+          <a href="/favicon-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Favicon generator &rarr;</a>
+          <a href="/svg-to-png" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG to PNG &rarr;</a>
         </div>
       </div>
     </article>

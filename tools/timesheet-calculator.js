@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGISTRY['timesheet-calculator'] || {}, {
   id: 'timesheet-calculator',
   name: 'Timesheet Calculator with Lunch & Overtime',
-  category: 'Productivity & Math',
+  category: 'Work and money',
   standaloneUrl: '/timesheet-calculator',
   description: 'Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.',
   render: (toolId) => `

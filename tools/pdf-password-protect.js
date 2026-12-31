@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGISTRY['pdf-password-protect'] || {}, {
   id: 'pdf-password-protect',
   name: 'PDF Password Protect',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-password-protect',
   description: 'Encrypt and lock sensitive PDF documents with custom passwords.',
   render: (toolId) => `

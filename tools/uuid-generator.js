@@ -29,7 +29,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['uuid-generator'] = Object.assign(window.TOOLS_REGISTRY['uuid-generator'] || {}, {
   id: 'uuid-generator',
   name: 'Bulk UUID / GUID v4 Generator',
-  category: 'Productivity & Math',
+  category: 'Text and code',
   standaloneUrl: '/uuid-generator',
   description: 'Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.',
   render: (toolId) => `
@@ -48,11 +48,11 @@ window.TOOLS_REGISTRY['uuid-generator'] = Object.assign(window.TOOLS_REGISTRY['u
 
         <div class="flex items-center gap-3">
           <label class="flex items-center gap-1 cursor-pointer text-workspace-muted hover:text-workspace-text">
-            <input type="checkbox" id="${toolId}_uppercase" onchange="generateUuidsTool('${toolId}')" class="accent-[#10B981] rounded" />
+            <input type="checkbox" id="${toolId}_uppercase" onchange="generateUuidsTool('${toolId}')" class="accent-workspace-accent rounded" />
             <span>Uppercase</span>
           </label>
           <label class="flex items-center gap-1 cursor-pointer text-workspace-muted hover:text-workspace-text">
-            <input type="checkbox" id="${toolId}_hyphens" checked onchange="generateUuidsTool('${toolId}')" class="accent-[#10B981] rounded" />
+            <input type="checkbox" id="${toolId}_hyphens" checked onchange="generateUuidsTool('${toolId}')" class="accent-workspace-accent rounded" />
             <span>Hyphens</span>
           </label>
         </div>

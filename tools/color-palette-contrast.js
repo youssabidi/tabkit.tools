@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REGISTRY['color-palette-contrast'] || {}, {
   id: 'color-palette-contrast',
   name: 'WCAG Color Contrast & Palette Studio',
-  category: 'Media & Design',
+  category: 'Images',
   standaloneUrl: '/color-palette-contrast',
   description: 'Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.',
   render: (toolId) => `
@@ -63,7 +63,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
           </div>
         </div>
         <div class="text-right">
-          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5">
+          <span id="${toolId}_verdictBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-workspace-accent/10 text-emerald-400 border border-workspace-accent/20 inline-block mb-0.5">
             Excellent (AAA)
           </span>
           <span id="${toolId}_verdictSub" class="text-xs text-workspace-muted block">Passes all WCAG standards</span>
@@ -75,22 +75,22 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
           <span class="text-xs font-semibold text-workspace-muted block">Normal Text AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 4.5:1</span>
-          <div id="${toolId}_badgeNormalAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <div id="${toolId}_badgeNormalAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-workspace-accent/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
           <span class="text-xs font-semibold text-workspace-muted block">Normal Text AAA</span>
           <span class="text-xs text-workspace-muted block">&ge; 7.0:1</span>
-          <div id="${toolId}_badgeNormalAAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <div id="${toolId}_badgeNormalAAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-workspace-accent/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
           <span class="text-xs font-semibold text-workspace-muted block">Large Text AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
-          <div id="${toolId}_badgeLargeAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <div id="${toolId}_badgeLargeAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-workspace-accent/10 text-emerald-400 mt-1">PASS</div>
         </div>
         <div class="p-2 rounded-lg bg-workspace-bg border border-workspace-border">
           <span class="text-xs font-semibold text-workspace-muted block">UI Elements AA</span>
           <span class="text-xs text-workspace-muted block">&ge; 3.0:1</span>
-          <div id="${toolId}_badgeUiAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 mt-1">PASS</div>
+          <div id="${toolId}_badgeUiAA" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-workspace-accent/10 text-emerald-400 mt-1">PASS</div>
         </div>
       </div>
 
@@ -178,7 +178,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       const el = document.getElementById(id);
       if (!el) return;
       if (isPass) {
-        el.className = 'inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-emerald-400 mt-1';
+        el.className = 'inline-block px-2 py-0.5 rounded text-xs font-semibold bg-workspace-accent/10 text-emerald-400 mt-1';
         el.textContent = 'PASS';
       } else {
         el.className = 'inline-block px-2 py-0.5 rounded text-xs font-semibold bg-rose-500/10 text-rose-400 mt-1';
@@ -202,7 +202,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
       if (verdictBadge && verdictSub) {
         if (normalAAA) {
-          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 inline-block mb-0.5';
+          verdictBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-workspace-accent/10 text-emerald-400 border border-workspace-accent/20 inline-block mb-0.5';
           verdictBadge.textContent = 'Excellent (AAA)';
           verdictSub.textContent = 'Passes all WCAG standards';
         } else if (normalAA) {

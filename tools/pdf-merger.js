@@ -103,7 +103,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-merger'] = Object.assign(window.TOOLS_REGISTRY['pdf-merger'] || {}, {
   id: 'pdf-merger',
   name: 'PDF Merger & Combiner',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-merger',
   description: 'Combine multiple PDF documents into a single file.',
   render: (toolId) => `

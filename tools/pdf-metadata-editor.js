@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGISTRY['pdf-metadata-editor'] || {}, {
   id: 'pdf-metadata-editor',
   name: 'PDF Metadata Inspector & Stripper',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-metadata-editor',
   description: 'View, edit or clear the title, author, subject, keywords and creator fields of a PDF file.',
   render: (toolId) => `

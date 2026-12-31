@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -59,7 +59,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/pdf-rotator#howto",
-        "name": "How to Permanently Fix Sideways or Upside-Down PDF Pages",
+        "name": "How to permanently fix sideways or upside-down PDF pages",
         "step": [
           {
             "@type": "HowToStep",
@@ -120,7 +120,7 @@
             "name": "Are my confidential PDF documents safe?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Everything executes strictly on your device CPU. No files are uploaded to external servers."
+              "text": "Yes. Everything runs in your browser. No files are uploaded."
             }
           }
         ]
@@ -149,8 +149,8 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>PDF Page Rotator</h1>
-        <p class="sub">Quickly fix upside-down or sideways scanned documents. Permanently rotate all pages, odd/even pages, or specific page numbers with zero server latency.</p>
+        <h1>PDF page rotator</h1>
+        <p class="sub">Quickly fix upside-down or sideways scanned documents. Permanently rotate all pages, odd/even pages, or specific page numbers without waiting for an upload.</p>
       </div>
     </div>
 
@@ -165,12 +165,12 @@
     <!-- SEO & Explainer Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Rotate PDF Pages Permanently (90, 180, 270 Degrees)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Rotate PDF pages permanently (90, 180, 270 degrees)</h2>
         <p>
           Document scanners and mobile camera apps frequently produce upside-down or sideways pages. Rotating pages to proper reading orientation is essential before emailing contracts, sharing architectural drawings, or archiving corporate records.
         </p>
         <p class="mt-3">
-          TabKit PDF Rotator rotates individual pages or entire documents permanently. Adjust page orientation clockwise or counterclockwise and save your re-oriented document locally with zero server uploads and total privacy.
+          TabKit PDF Rotator rotates individual pages or entire documents permanently. Adjust page orientation clockwise or counterclockwise and save your rotated document. It all happens in your browser, and nothing is uploaded.
         </p>
         <p class="mt-3">
           Unlike online PDF services that convert your document to raster images during rotation, TabKit modifies the native rotation flag within the PDF dictionary, preserving 100% of the original text searchability and vector fidelity.
@@ -178,7 +178,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Permanently Fix Sideways or Upside-Down PDF Pages</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to permanently fix sideways or upside-down PDF pages</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop Your Misoriented PDF:</strong> Upload scanned PDFs containing sideways landscape tables or upside-down sheets.</li>
           <li><strong class="text-workspace-text">Pick Angle & Target Page Scope:</strong> Choose 90° CW, 180°, or 90° CCW rotation and apply across All Pages, Odd Pages, Even Pages, or specific comma-separated pages.</li>
@@ -187,7 +187,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Permanent Rotation Flags vs. Temporary Viewer Rotation</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Permanent rotation flags vs. temporary viewer rotation</h2>
         <p>Clicking "Rotate View" inside Chrome or Acrobat only spins the current tab without altering the saved PDF file itself.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Non-Destructive Metadata Rotation:</strong> Updating the PDF page dictionary /Rotate attribute adds modulo-90° rotation cleanly with zero lossy re-compression of scanned graphics.</li>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is page rotation permanent when downloaded?</h3>
@@ -210,7 +210,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my confidential PDF documents safe?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Everything executes strictly on your device CPU. No files are uploaded to external servers.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Everything runs in your browser. No files are uploaded.</p>
           </div>
         </div>
       </div>
@@ -222,15 +222,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Batch Scanned Document ADF Feed Correction</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Batch scanned document ADF feed correction</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Office administrators correct upside-down or sideways pages resulting from inverted feeds in automatic document feeder (ADF) scanners.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Mixed Orientation Document Standardization</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Mixed orientation document standardization</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reorienting landscape financial spreadsheets and architectural diagrams within an otherwise portrait business proposal ensures comfortable reading.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Smartphone Document Scan Orientation Repair</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Smartphone document scan orientation repair</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Smartphone document scanner apps frequently record incorrect orientation tags. Rotating pages permanently ensures consistent display across all PDF viewers.</p>
             </div>
           </div>
@@ -254,15 +254,15 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Viewer-Level Rotation vs Permanent PDF Dictionary Updates</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Viewer-level rotation vs permanent PDF dictionary updates</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Some basic PDF viewers apply temporary rotation in the viewport without updating the PDF object catalog's /Rotate attribute. When the file is emailed to a client, it opens in its original sideways orientation. TabKit writes permanent dictionary updates.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">MediaBox and CropBox Coordinate Asymmetries</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">MediaBox and CropBox coordinate asymmetries</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">PDFs specify /MediaBox (physical page dimensions) and /CropBox (visible region). Rotating page dimensions without properly transforming the bounding box coordinates can cause page content to be clipped in print outputs.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Annotation and Signature Coordinate Drift</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Annotation and signature coordinate drift</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Form fields, digital signatures, and comments have explicit bounding coordinates. Rotating page dimensions requires transforming annotation coordinates to prevent signatures from floating off into margins.</p>
             </div>
           </div>
@@ -270,12 +270,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Splitter &rarr;</a>
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
-          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Page Numberer &rarr;</a>
-          <a href="/pdf-watermarker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Watermarker &rarr;</a>
+          <a href="/pdf-splitter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Split PDF &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Merge PDFs &rarr;</a>
+          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Add page numbers &rarr;</a>
+          <a href="/pdf-watermarker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Watermark &rarr;</a>
         </div>
       </div>
     </article>

@@ -22,9 +22,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Developer & Code",
-            "item": "https://tabkit.tools/#developer-code"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/regex-tester#howto",
-        "name": "How to Test a Regular Expression",
+        "name": "How to test a regular expression",
         "step": [
           {
             "@type": "HowToStep",
@@ -120,7 +120,7 @@
             "name": "Is my test data uploaded to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All pattern evaluation runs strictly in client-side JavaScript memory on your computer."
+              "text": "No. All pattern evaluation runs in your browser."
             }
           }
         ]
@@ -130,8 +130,8 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Regular Expression (Regex) Live Tester</h1>
+        <h1 class="long">Regular expression (regex) live tester</h1>
         <p class="sub">Test a regular expression on your own text and see the matches highlighted as you type.</p>
       </div>
     </div>
@@ -170,7 +170,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Test &amp; Debug Regular Expressions with Real-Time Matches</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Test &amp; debug regular expressions with real-time matches</h2>
         <p>
           Regular expressions (RegEx) are powerful pattern-matching tools used across all programming languages for input validation, text scraping, and string transformations. Writing complex regex without interactive visual feedback often results in catastrophic backtracking or syntax bugs.
         </p>
@@ -182,7 +182,7 @@
       <!-- Regex Cheatsheet Reference -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">Common Regex Tokens &amp; Classes</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Common regex tokens &amp; classes</h3>
           <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">\d</span> — Any digit (equivalent to [0-9])</li>
             <li><span class="text-workspace-accent font-semibold">\w</span> — Any word character (alphanumeric + underscore)</li>
@@ -193,7 +193,7 @@
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">Common Regex Patterns</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Common regex patterns</h3>
           <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><strong>Email:</strong> <span class="text-sky-400">^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$</span></li>
             <li><strong>UUID v4:</strong> <span class="text-sky-400">^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$</span></li>
@@ -204,7 +204,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Test a Regular Expression</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to test a regular expression</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Pattern & Toggle Flags:</strong> Type your JavaScript regex pattern (or load Email, URL, or IP starter templates) and configure g, i, m, or s flags.</li>
           <li><strong class="text-workspace-text">Paste Multi-Line Test Fixtures:</strong> Drop log lines, HTML fragments, or validation samples into the test string editor.</li>
@@ -213,7 +213,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">JS Regex Engine Traps & ReDoS Safety</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">JS regex engine traps & ReDoS safety</h2>
         <p>Testing edge cases locally catches greedy quantifier surprises and catastrophic backtracking bugs before bad patterns ship to production servers.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Beware Catastrophic Backtracking (ReDoS):</strong> Nested quantifiers like (a+)+ or ([a-zA-Z]+)* can freeze single-threaded Node/browser tabs exponentially on non-matching input strings.</li>
@@ -223,7 +223,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Which regex engine powers this tool?</h3>
@@ -235,7 +235,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my test data uploaded to external servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All pattern evaluation runs strictly in client-side JavaScript memory on your computer.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All pattern evaluation runs in your browser.</p>
           </div>
         </div>
       </div>
@@ -285,7 +285,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">The signs * and + take as much text as they can. If a line has "one" and "two" in quotes, the pattern ".*" catches everything from the first quote to the last. Add a question mark, as in ".*?", to stop at the first closing quote.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stateful RegExp Object LastIndex Bugs in JavaScript</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stateful RegExp object lastIndex bugs in JavaScript</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a regular expression uses the global (g) or sticky (y) flag in JavaScript, the RegExp instance maintains internal state via the lastIndex property. Reusing the same RegExp instance across multiple test calls causes alternating true/false results on identical inputs.</p>
             </div>
           </div>
@@ -293,12 +293,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related developer utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case Converter &rarr;</a>
-          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Text Diff Checker &rarr;</a>
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
+          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case and word count &rarr;</a>
+          <a href="/text-diff-checker" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compare text &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON formatter &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL converter &rarr;</a>
         </div>
       </div>
     </article>

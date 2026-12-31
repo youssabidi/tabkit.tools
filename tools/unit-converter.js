@@ -18,7 +18,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['unit-converter'] || {}, {
     id: 'unit-converter',
     name: 'Universal Unit Converter',
-    category: 'Productivity & Math',
+    category: 'Work and money',
     standaloneUrl: '/unit-converter',
     description: 'Multi-category converter for data, length, mass, temperature, speed, volume, and time.',
     render: (toolId) => `

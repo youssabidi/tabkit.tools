@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Media & Design",
-            "item": "https://tabkit.tools/#media-design"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/svg-optimizer#howto",
-        "name": "How to Optimize SVGs & Export React JSX / CSS URIs",
+        "name": "How to optimize SVGs & export React JSX / CSS URIs",
         "step": [
           {
             "@type": "HowToStep",
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">SVG Optimizer & React / CSS Exporter</h1>
+        <h1 class="long">SVG optimizer & React / CSS exporter</h1>
         <p class="sub">Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.</p>
       </div>
     </div>
@@ -163,7 +163,7 @@
 
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Optimize and Minify SVG Vector Graphics Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Optimize and minify SVG vector graphics locally</h2>
         <p>
           Scalable Vector Graphics (SVG) exported from graphic design applications like Figma, Adobe Illustrator, or Inkscape contain substantial metadata bloat, including editor tags, unused namespaces, redundant group wrappers, and excessive decimal coordinates.
         </p>
@@ -176,7 +176,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Optimize SVGs & Export React JSX / CSS URIs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to optimize SVGs & export React JSX / CSS URIs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Raw SVG Markup or Load Sample:</strong> Drop exported SVG code straight from Figma, Illustrator, or Sketch into the input editor.</li>
           <li><strong class="text-workspace-text">Pick Output Target Mode:</strong> Switch between Minified SVG, URL-encoded CSS Data URI (data:image/svg+xml), or React JSX component syntax.</li>
@@ -185,7 +185,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Figma/Illustrator SVG Bloat & React Attribute Differences</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Figma/Illustrator SVG bloat & React attribute differences</h2>
         <p>Vector editors leave hidden Inkscape/Adobe XML namespaces, redundant decimal precision, and empty <g> wrappers inside exported icons.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion maps them to strokeWidth, fillRule, and className. Others, such as stop-color, need a change by hand.</li>
@@ -196,7 +196,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does optimizing an SVG cause visual quality loss?</h3>
@@ -250,11 +250,11 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Over-Aggressive Decimal Precision Truncation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Over-aggressive decimal precision truncation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Reducing path coordinate precision from 3 decimal places down to 1 rounds curve control points aggressively, causing subtle geometric vectors and smooth curves to develop visible polygon jaggedness. Always visually inspect optimized vectors at high zoom levels.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Critical viewBox Attributes</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping critical viewBox attributes</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Naive vector minifiers often strip the viewBox attribute in favor of fixed width and height dimensions. Removing viewBox destroys the SVG's ability to scale responsively with CSS (e.g. width: 100%), causing vector assets to clip or overflow on responsive viewports.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -266,13 +266,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Design Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related design utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
-          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Converter &rarr;</a>
-          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS & HTML Minifier &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
+          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HEX to RGB &rarr;</a>
+          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS and HTML minify &rarr;</a>
           <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
-          <a href="/svg-to-png" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG to PNG Converter &rarr;</a>
+          <a href="/svg-to-png" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG to PNG &rarr;</a>
         </div>
       </div>
     </article>

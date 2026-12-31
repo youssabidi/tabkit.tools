@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY['invoice-generator'] || {}, {
   id: 'invoice-generator',
   name: 'Free Invoice Generator & Excel Exporter',
-  category: 'Productivity & Math',
+  category: 'Work and money',
   standaloneUrl: '/invoice-generator',
   description: 'Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.',
   render: (toolId) => `

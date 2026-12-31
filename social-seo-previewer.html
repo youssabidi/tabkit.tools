@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Media & Design",
-            "item": "https://tabkit.tools/#media-design"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/social-seo-previewer#howto",
-        "name": "How to Preview Google SERP & Social OpenGraph Cards",
+        "name": "How to preview Google SERP & social OpenGraph cards",
         "step": [
           {
             "@type": "HowToStep",
@@ -145,7 +145,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Social Media & Google SERP Previewer</h1>
+        <h1 class="long">Social media & Google SERP previewer</h1>
         <p class="sub">Simulate how your meta tags, title, and description will look on Google Search and X (Twitter).</p>
       </div>
     </div>
@@ -161,7 +161,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Test and Optimize Open Graph & Twitter Social Cards</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Test and optimize Open Graph & Twitter social cards</h2>
         <p>
           When links are shared on social media platforms like X (Twitter), Facebook, LinkedIn, Slack, and Discord, web crawlers scan the page's HTML head for <strong>Open Graph</strong> (<code class="text-workspace-accent font-mono font-semibold">og:title</code>, <code class="text-workspace-accent font-mono font-semibold">og:image</code>, <code class="text-workspace-accent font-mono font-semibold">og:description</code>) and <strong>Twitter Card</strong> meta tags. If tags are missing, misconfigured, or improperly sized, links appear as plain text or broken cards, drastically reducing click-through rates.
         </p>
@@ -172,7 +172,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Preview Google SERP & Social OpenGraph Cards</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to preview Google SERP & social OpenGraph cards</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter the Title and Description:</strong> Type the title and the description you plan to use.</li>
           <li><strong class="text-workspace-text">Toggle Between Google SERP & X/Twitter Cards:</strong> Compare how copy truncates on Google Search results versus social share cards before shipping HTML changes.</li>
@@ -181,7 +181,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">SERP Pixel Truncation & OpenGraph Tag Rules</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">SERP pixel truncation & OpenGraph tag rules</h2>
         <p>Search engines measure snippet width in pixels rather than raw character count—wide uppercase letters ("W", "M") truncate sooner than narrow ones ("i", "l").</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Safe Title & Description Budgets:</strong> Keep &lt;title&gt; tags around 50–60 characters (~580px) and meta descriptions within 140–155 characters so Google rarely cuts off your core pitch.</li>
@@ -191,7 +191,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What are the recommended dimensions for Open Graph images?</h3>
@@ -251,11 +251,11 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Facebook, LinkedIn and X keep a copy of your title and picture. After a change, ask them to read the page again with the Facebook Sharing Debugger or the LinkedIn Post Inspector.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Social Image File Size Exceeding Platform Limits</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Social image file size exceeding platform limits</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Facebook and Twitter automatically ignore og:image declarations if the linked image file exceeds 5MB or 8MB, falling back to a plain text link card without imagery. Keep social preview cards under 1MB for reliable worldwide delivery.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Relative URL Paths Breaking Social Crawlers</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Relative URL paths breaking social crawlers</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Social scrapers do not execute client-side JavaScript and cannot resolve relative image paths (e.g. content="/og-image.png"). All Open Graph image, URL, and audio tags strictly require absolute HTTPS URLs (e.g. content="https://example.com/og-image.png").</p>
             </div>
           </div>
@@ -263,13 +263,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related developer utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HTML & CSS Minifier &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Preview &rarr;</a>
-          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">URL Link Cleaner &rarr;</a>
-          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Converter &rarr;</a>
-          <a href="/color-palette-contrast" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Contrast Checker &rarr;</a>
+          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS and HTML minify &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown preview &rarr;</a>
+          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean tracking links &rarr;</a>
+          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HEX to RGB &rarr;</a>
+          <a href="/color-palette-contrast" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color contrast &rarr;</a>
         </div>
       </div>
     </article>

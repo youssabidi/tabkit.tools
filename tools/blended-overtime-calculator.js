@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['blended-overtime-calculator'] = Object.assign(window.TOOLS_REGISTRY['blended-overtime-calculator'] || {}, {
   id: 'blended-overtime-calculator',
   name: 'Blended Overtime Rate Calculator',
-  category: 'Productivity & Math',
+  category: 'Work and money',
   standaloneUrl: '/blended-overtime-calculator',
   description: 'Work out overtime for a week worked at two or more hourly rates, using the weighted average.',
   render: (toolId) => `

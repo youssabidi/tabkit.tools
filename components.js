@@ -2,285 +2,285 @@
 const TABKIT_TOOLS_MAP = {
   "bank-statement-to-excel": {
     "n": "PDF Bank Statement to Excel Converter",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "convert-chase-statement-to-excel": {
     "n": "Convert Chase Statement to Excel",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "convert-bank-of-america-statement-to-excel": {
     "n": "Convert Bank of America Statement to Excel",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "convert-wells-fargo-statement-to-excel": {
     "n": "Convert Wells Fargo Statement to Excel",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "convert-revolut-statement-to-excel": {
     "n": "Convert Revolut Statement to Excel",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "convert-barclays-statement-to-excel": {
     "n": "Convert Barclays Statement to Excel",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "invoice-generator": {
     "n": "Free Invoice Generator & Excel Exporter",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "excel-shortcuts": {
     "n": "Excel & Google Sheets Shortcuts Studio",
-    "c": "Productivity & Math"
+    "c": "Spreadsheets"
   },
   "base64-encoder-decoder": {
     "n": "Base64 Encoder / Decoder",
-    "c": "Privacy & Security"
+    "c": "Text and code"
   },
   "case-converter": {
     "n": "Case Converter & Word Counter",
-    "c": "Text & Data"
+    "c": "Text and code"
   },
   "chmod-calculator": {
     "n": "Visual chmod Permissions Calculator",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "curl-converter": {
-    "n": "cURL to Fetch / Axios / Python Converter",
-    "c": "Developer & Code"
+    "n": "cURL to Fetch / Axios / Python / Go Converter",
+    "c": "Text and code"
   },
   "css-html-minifier": {
     "n": "CSS & HTML Minifier & Beautifier",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "date-calculator": {
     "n": "Days Between Dates Calculator",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "excel-formula-builder": {
     "n": "Excel Formula Builder Cheat Sheet",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "exif-metadata-stripper": {
     "n": "Photo EXIF & GPS Metadata Stripper",
-    "c": "Privacy & Security"
+    "c": "Images"
   },
   "favicon-generator": {
     "n": "Favicon & PWA App Icon Generator",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "color-palette-contrast": {
     "n": "WCAG Color Contrast & Palette Studio",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "hex-color-converter": {
     "n": "HEX to RGB Color Converter",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "image-compressor": {
     "n": "Image Compressor & WebP",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "json-formatter": {
     "n": "JSON Formatter & Validator",
-    "c": "Text & Data"
+    "c": "Text and code"
   },
   "json-to-typescript": {
     "n": "JSON to TypeScript & Zod Schema",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "pdf-splitter": {
     "n": "PDF Splitter & Page Remover",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "timesheet-calculator": {
     "n": "Timesheet Calculator with Lunch & Overtime",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "overtime-calculator": {
     "n": "Overtime & Time and a Half Calculator",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "blended-overtime-calculator": {
     "n": "Blended Overtime Rate Calculator",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "percentage-calculator": {
     "n": "Online Percentage Calculator",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "pomodoro-timer": {
     "n": "Pomodoro Timer Online",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "qr-code-generator": {
     "n": "Free QR Code Generator",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "random-name-picker": {
     "n": "Random Name Picker & Number Generator",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "secure-password-generator": {
     "n": "Secure Password Generator",
-    "c": "Privacy & Security"
+    "c": "Text and code"
   },
   "sha256-hash-generator": {
     "n": "SHA-256 Hash Generator",
-    "c": "Privacy & Security"
+    "c": "Text and code"
   },
   "social-seo-previewer": {
     "n": "Social Media & Google SERP Previewer",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "svg-optimizer": {
     "n": "SVG Optimizer & React / CSS Exporter",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "text-diff-checker": {
     "n": "Text Diff Checker & Notepad",
-    "c": "Text & Data"
+    "c": "Text and code"
   },
   "time-zone-converter": {
     "n": "World Time Zone Converter",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "unit-converter": {
     "n": "Universal Unit Converter",
-    "c": "Productivity & Math"
+    "c": "Work and money"
   },
   "unix-timestamp-converter": {
     "n": "Unix Timestamp & Epoch Converter",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "url-link-cleaner": {
     "n": "URL Tracking Link Cleaner",
-    "c": "Privacy & Security"
+    "c": "Text and code"
   },
   "markdown-preview": {
     "n": "Markdown Live Editor & HTML Preview",
-    "c": "Text & Data"
+    "c": "Text and code"
   },
   "csv-json-converter": {
     "n": "CSV ↔ JSON Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "regex-tester": {
     "n": "Regular Expression (Regex) Live Tester",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "jwt-decoder": {
     "n": "JSON Web Token (JWT) Decoder",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "image-to-base64": {
     "n": "Image to Base64 (Data URI) Generator",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "uuid-generator": {
     "n": "Bulk UUID / GUID v4 Generator",
-    "c": "Productivity & Math"
+    "c": "Text and code"
   },
   "sql-formatter": {
     "n": "SQL Query Beautifier & Formatter",
-    "c": "Developer & Code"
+    "c": "Text and code"
   },
   "pdf-merger": {
     "n": "PDF Merger & Combiner",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-rotator": {
     "n": "PDF Page Rotator",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "images-to-pdf": {
     "n": "Images to PDF Converter",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-watermarker": {
     "n": "PDF Watermark & Stamp",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-metadata-editor": {
     "n": "PDF Metadata Inspector & Stripper",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-page-numberer": {
     "n": "PDF Page Numberer",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "excel-to-csv": {
     "n": "Excel to CSV Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "excel-to-json": {
     "n": "Excel to JSON Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "excel-deduplicator": {
     "n": "Spreadsheet Row Deduplicator",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "pdf-text-extractor": {
     "n": "PDF Text & Markdown Extractor",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "csv-to-excel": {
     "n": "CSV to Excel (.xlsx) Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "json-to-csv": {
     "n": "JSON to CSV & TSV Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "json-to-excel": {
     "n": "JSON to Excel (.xlsx) Converter",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "excel-to-markdown": {
     "n": "Excel to Markdown Table Generator",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "excel-transpose": {
     "n": "Spreadsheet Row & Column Transposer",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "excel-empty-cleaner": {
     "n": "Empty Rows & Whitespace Stripper",
-    "c": "Text & Data"
+    "c": "Spreadsheets"
   },
   "pdf-to-images": {
     "n": "PDF to Images (PNG/JPG)",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-password-protect": {
     "n": "PDF Password Protect",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "pdf-sign-stamp": {
     "n": "PDF Signature & Stamp",
-    "c": "Documents & PDF"
+    "c": "PDF"
   },
   "svg-to-png": {
     "n": "SVG to PNG & WebP Converter",
-    "c": "Media & Design"
+    "c": "Images"
   },
   "password-strength": {
     "n": "Password Strength & Entropy Meter",
-    "c": "Privacy & Security"
+    "c": "Text and code"
   },
   "cron-expression-generator": {
     "n": "Cron Expression Generator & Explainer",
-    "c": "Developer & Code"
+    "c": "Text and code"
   }
 };
 
+// The homepage's five groups and the anchors its blocks already carry.
 const CATEGORY_SLUGS_MAP = {
-  "Documents & PDF": "documents-pdf",
-  "Developer & Code": "developer-code",
-  "Privacy & Security": "privacy-security",
-  "Text & Data": "text-data",
-  "Media & Design": "media-design",
-  "Productivity & Math": "productivity-math"
+  "PDF": "documents-pdf",
+  "Spreadsheets": "text-data",
+  "Images": "media-design",
+  "Work and money": "productivity-math",
+  "Text and code": "developer-code"
 };
 
 function hydrateDeferredLinks(root) {
@@ -358,7 +358,7 @@ class TabkitFooter extends HTMLElement {
     const related = currentTool ? (this._relatedIds || []) : [];
     this.innerHTML = `
       ${related.length ? `
-        <div class="stripes"><h2 class="in">More ${currentTool.c} tools</h2></div>
+        <div class="stripes"><h2 class="in">More in ${currentTool.c}</h2></div>
         <ul class="rows">
           ${related.map(id => `<li><a class="row in" data-tk-href="/${id}"><span class="name">${TABKIT_TOOLS_MAP[id].n}</span><span class="gives"></span><span class="go">Open</span></a></li>`).join('')}
         </ul>` : ''}
@@ -398,6 +398,10 @@ class ToolHeader extends HTMLElement {
             ${categorySlug ? `<a data-tk-href="/#${categorySlug}">${categoryName}</a>` : ''}
             <a data-tk-href="/guide">Guides</a>
           </nav>
+          <a class="tool-btn bare search-link" href="/#catalogSearchInput" aria-label="Search tools" title="Search tools">
+            <svg aria-hidden="true" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span class="long">Search</span>
+          </a>
           ${toolMeta ? `<button type="button" class="tool-btn deck-btn" onclick="pinCurrentToolToWorkbench('${currentId}')" aria-label="Save to my tools" title="Save to my tools">
             <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
             <span class="long">Save to my tools</span>
@@ -405,9 +409,23 @@ class ToolHeader extends HTMLElement {
           <button type="button" class="tool-btn bare" onclick="toggleTheme()" aria-label="Switch between light and dark" title="Switch between light and dark">
             <svg aria-hidden="true" class="w-5 h-5 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25"></svg>
           </button>
+          <details class="top-menu">
+            <summary class="tool-btn bare" aria-label="More" title="More"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
+            <nav class="menu" aria-label="More">
+              <a data-tk-href="/#allTools">All 63 tools</a>
+              ${categorySlug ? `<a data-tk-href="/#${categorySlug}">${categoryName} tools</a>` : ''}
+              <a data-tk-href="/guide">Guides</a>
+              <a data-tk-href="/about">About</a>
+              <a data-tk-href="/faq">FAQ</a>
+              <a data-tk-href="/contact">Contact</a>
+            </nav>
+          </details>
         </header>
       </div>`;
     hydrateDeferredLinks(this);
+    const menu = this.querySelector('.top-menu');
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    this.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
     if (typeof updateThemeUI === 'function') updateThemeUI();
   }
 }

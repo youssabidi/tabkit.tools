@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -59,7 +59,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/pdf-watermarker#howto",
-        "name": "How to Stamp Diagonal Text Watermarks Across PDFs",
+        "name": "How to stamp diagonal text watermarks across PDFs",
         "step": [
           {
             "@type": "HowToStep",
@@ -149,8 +149,8 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">PDF Watermark &amp; Stamp Tool</h1>
-        <p class="sub">Stamp confidential notices, draft markers, or client identifiers across your documents before sharing. Fast, fully client-side, and customizable.</p>
+        <h1 class="long">PDF watermark &amp; stamp tool</h1>
+        <p class="sub">Stamp confidential notices, draft markers, or client identifiers across your documents before sharing. Fast and customizable, and it runs in your browser.</p>
       </div>
     </div>
 
@@ -165,7 +165,7 @@
     <!-- SEO & Explainer Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Stamp Watermarks (Confidential, Draft, Copy) on PDF Files</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Stamp watermarks (confidential, draft, copy) on PDF files</h2>
         <p>
           Protecting intellectual property, preventing unauthorized document redistribution, and marking review status requires conspicuous visual watermarks across all document pages before distribution.
         </p>
@@ -178,7 +178,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Stamp Diagonal Text Watermarks Across PDFs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to stamp diagonal text watermarks across PDFs</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop the Target PDF Document:</strong> Load draft contracts, pitch decks, or client proofs into the local watermarker workspace.</li>
           <li><strong class="text-workspace-text">Pick Stamp Text, Color & Opacity:</strong> Choose presets (CONFIDENTIAL, DRAFT, COPY, FOR REVIEW) or custom text, then pick a color (red, gray, blue or emerald) and the opacity.</li>
@@ -187,19 +187,19 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Watermark Placement & Readability Trade-Offs</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Watermark placement & readability trade-offs</h2>
         <p>Effective document watermarks deter unauthorized sharing while leaving underlying contract clauses and numbers legible for reviewers.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Balancing Opacity (15%–30%):</strong> Keep watermark opacity low enough so dark body copy stays readable underneath, especially when contracts will be printed in grayscale.</li>
           <li><strong class="text-workspace-text">Include Recipient or Date Context:</strong> A short text of your own, such as "ACME REVIEW", says more than a general mark. Keep it short, because long text is made smaller to fit the page.</li>
           <li><strong class="text-workspace-text">Visual Overlay Warning:</strong> Text watermarks discourage casual redistribution cleanly, though determined users with full PDF editors can still strip overlay vector objects unless paired with flattened scans.</li>
-          <li><strong class="text-workspace-text">Greyscale & Monochrome Printing:</strong> Test watermarked PDFs on standard monochrome office printers; red or bright accent stamps convert to light gray halftones that remain legible without obscuring underlying black text.</li>
+          <li><strong class="text-workspace-text">Grayscale & Monochrome Printing:</strong> Test watermarked PDFs on standard monochrome office printers; red or bright accent stamps convert to light gray halftones that remain legible without obscuring underlying black text.</li>
           <li><strong class="text-workspace-text">High-Resolution Vector Text:</strong> Watermark text is embedded as vector glyphs rather than raster bitmaps, ensuring stamps remain sharp at any display zoom level.</li>
         </ul>
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I customize the opacity and rotation of the watermark?</h3>
@@ -223,11 +223,11 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Confidentiality & Embargo Enforcement</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Confidentiality & embargo enforcement</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Investment bankers and corporate executives apply prominent diagonal "CONFIDENTIAL", "DRAFT", or "DO NOT DISTRIBUTE" watermarks across unannounced pitch decks and financial forecasts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Intellectual Property & Copyright Stamping</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Intellectual property & copyright stamping</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Photographers, architects, and publishers embed ownership identifiers and copyright notices across preview documents before public client distribution.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -254,15 +254,15 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Excessive Opacity Obscuring Underlying Text</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Excessive opacity obscuring underlying text</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Setting watermark opacity too high (above 40%) renders underlying body text illegible when printed or read on low-brightness displays. Ideal watermarks use 15% to 25% opacity with high-contrast neutral colors.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Background Watermarks Hidden by Opaque Page Fills</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Background watermarks hidden by opaque page fills</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Many PDFs feature solid white vector rectangles as page backgrounds. Placing a watermark behind page content renders it completely invisible beneath the opaque white fill. Stamping over content with transparency ensures visibility.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Easily Stripped Vector Watermark Objects</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Easily stripped vector watermark objects</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Vector text watermarks added as distinct PDF content stream objects can be selected and deleted by users with basic PDF editing tools. For non-repudiable protection, flatten pages.</p>
             </div>
           </div>
@@ -270,12 +270,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Protect PDF &rarr;</a>
-          <a href="/pdf-sign-stamp" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Sign & Stamp PDF &rarr;</a>
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
-          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Page Numberer &rarr;</a>
+          <a href="/pdf-password-protect" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password protect &rarr;</a>
+          <a href="/pdf-sign-stamp" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Sign or stamp &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Merge PDFs &rarr;</a>
+          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Add page numbers &rarr;</a>
         </div>
       </div>
     </article>

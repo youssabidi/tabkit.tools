@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf-splitter'] || {}, {
   id: 'pdf-splitter',
   name: 'PDF Splitter & Page Remover',
-  category: 'Privacy & Security',
+  category: 'PDF',
   standaloneUrl: '/pdf-splitter',
   description: 'Extract specific pages or split multi-page PDF documents with visual page chips.',
   render: (toolId) => `
@@ -22,7 +22,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
           <span class="text-workspace-muted">Pages to Keep / Extract:</span>
           <div class="flex items-center gap-2">
             <button id="${toolId}_btnSelectAll" disabled class="text-workspace-accent hover:underline">All</button>
-            <span class="text-workspace-borderLight">|</span>
+            <span class="text-workspace-muted" aria-hidden="true">|</span>
             <button id="${toolId}_btnInvert" disabled class="text-workspace-muted hover:text-workspace-text">Invert</button>
           </div>
         </div>

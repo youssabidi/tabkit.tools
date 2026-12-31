@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY['pdf-page-numberer'] || {}, {
   id: 'pdf-page-numberer',
   name: 'PDF Page Numberer',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-page-numberer',
   description: 'Add page numbers, pagination headers, or footers to PDF documents.',
   render: (toolId) => `

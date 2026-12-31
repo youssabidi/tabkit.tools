@@ -24,11 +24,11 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -39,7 +39,7 @@
         "@id": "https://tabkit.tools/date-calculator#app",
         "name": "Days Between Dates Calculator",
         "url": "https://tabkit.tools/date-calculator",
-        "applicationCategory": "UtilitiesApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -62,8 +62,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Productivity & Math",
-            "item": "https://tabkit.tools/#productivity-math"
+            "name": "Work and money",
+            "item": "https://tabkit.tools/#work-money"
           },
           {
             "@type": "ListItem",
@@ -76,7 +76,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/date-calculator#howto",
-        "name": "How to Calculate Exact Days & Deadlines Between Dates",
+        "name": "How to calculate exact days & deadlines between dates",
         "step": [
           {
             "@type": "HowToStep",
@@ -131,7 +131,7 @@
             "name": "How do I calculate a date and time interval between two calendar dates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pick a start date and end date in the calendar between dates tool above (or enter YYYY-MM-DD) to compute the exact date and time interval in days and weeks, or add and subtract days from any date."
+              "text": "Pick a start date and end date in the date calculator above (or enter YYYY-MM-DD) to compute the exact date and time interval in days and weeks, or add and subtract days from any date."
             }
           }
         ]
@@ -162,7 +162,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Date to Date Calculator &mdash; Days Between Dates</h1>
+        <h1 class="long">Date to date calculator &mdash; days between dates</h1>
         <p class="sub">Instantly calculate the duration between two dates, or find a future/past date by adding or subtracting days.</p>
       </div>
     </div>
@@ -176,7 +176,7 @@
       <section aria-labelledby="heading-diff">
         <div class="flex items-center justify-between mb-4">
           <h2 id="heading-diff" class="text-xs sm:text-sm font-semibold text-workspace-text font-mono flex items-center gap-2">
-            <span class="w-4 h-px bg-workspace-accent"></span> Calculate Difference
+            <span class="w-4 h-px bg-workspace-accent"></span> Calculate difference
           </h2>
           <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Type a date or use the picker</span>
         </div>
@@ -282,7 +282,7 @@
       <section aria-labelledby="heading-addsub">
         <div class="flex items-center justify-between mb-4">
           <h2 id="heading-addsub" class="text-xs sm:text-sm font-semibold text-workspace-text font-mono flex items-center gap-2">
-            <span class="w-4 h-px bg-workspace-accent"></span> Add / Subtract Days
+            <span class="w-4 h-px bg-workspace-accent"></span> Add / subtract days
           </h2>
           <span class="text-xs font-mono text-workspace-muted hidden xs:inline">Calculates target date</span>
         </div>
@@ -385,7 +385,7 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Calculate Date Differences, Business Days, & Deadlines</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Calculate date differences, business days, & deadlines</h2>
         <p>
           Calculating elapsed calendar days, working business days (excluding weekends), and project milestone deadlines is essential for contract scheduling, project management, and compliance timelines. Manual date arithmetic often fails to account for leap years and irregular month day counts.
         </p>
@@ -395,7 +395,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Calculate Exact Days & Deadlines Between Dates</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to calculate exact days & deadlines between dates</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Start Date and End Date:</strong> Select your start and end calendar dates. To find a future or past date instead, use Add / Subtract Days below them.</li>
           <li><strong class="text-workspace-text">Review Calendar & Business Day Breakdown:</strong> Check the total days, the weeks plus remaining days, and how many are business days (Monday to Friday) or weekend days.</li>
@@ -404,7 +404,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Calendar Math, Leap Years & Business Days</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Calendar math, leap years & business days</h2>
         <p>Date duration math is error-prone when crossing 28-, 30-, and 31-day months or February 29 leap years.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Inclusive vs. Exclusive Counting:</strong> Hotel nights and billing deltas use exclusive intervals (End − Start), while project schedules often include both endpoints.</li>
@@ -414,7 +414,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the calculator handle leap years and February?</h3>
@@ -430,7 +430,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How do I calculate a date and time interval between two calendar dates?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Pick a start date and end date in the calendar between dates tool above (or enter YYYY-MM-DD) to compute the exact date and time interval in days and weeks, or add and subtract days from any date.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Pick a start date and end date in the date calculator above (or enter YYYY-MM-DD) to compute the exact date and time interval in days and weeks, or add and subtract days from any date.</p>
           </div>
         </div>
       </div>
@@ -442,15 +442,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Project Management Sprint & Milestone Scheduling</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Project management sprint & milestone scheduling</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Technical program managers and scrum masters calculate exact calendar durations and business workdays (excluding weekends) between milestone kickoffs and release targets to plan realistic sprint capacities.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Legal Contract Windows & Statutory Notice Periods</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Legal contract windows & statutory notice periods</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel and contract managers determine precise notice deadlines (such as "within 90 calendar days") for commercial contracts, lease options, and warranty windows.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">SLA Uptime & Support Resolution Measurement</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">SLA uptime & support resolution measurement</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Operations and customer support teams compute resolution windows and SLA compliance thresholds in whole days and business days for customer incident post-mortems.</p>
             </div>
           </div>
@@ -471,15 +471,15 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Daylight Saving Time (DST) 23-Hour and 25-Hour Day Calculations</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Daylight saving time (DST) 23-hour and 25-hour day calculations</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Calculating date differences by dividing millisecond timestamps by 86,400,000 (24 hours) produces fractional results (e.g. 1.04 or 0.96 days) on dates when clocks shift for Daylight Saving Time. TabKit operates on calendar date components directly to ensure whole integer day counts.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">The Astronomical Gregorian Leap Year Century Exception</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The astronomical Gregorian leap year century exception</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">While years divisible by 4 are leap years, years divisible by 100 are NOT leap years UNLESS they are also divisible by 400 (for example, the year 2000 was a leap year, but 1900 was not, and 2100 will not be). TabKit incorporates complete Gregorian astronomical leap rules.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Inclusive vs Exclusive Boundary Counting Discrepancies</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Inclusive vs exclusive boundary counting discrepancies</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">In legal and project management contexts, whether both the start date and end date are counted (inclusive, +1 day) or only the elapsed time between them (exclusive) is a frequent source of dispute. Always specify your counting methodology.</p>
             </div>
           </div>
@@ -487,13 +487,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Time Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related time utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
-          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Time Zone Converter &rarr;</a>
-          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro Timer &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
-          <a href="/unit-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unit Conversion Calculator &rarr;</a>
+          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix timestamp &rarr;</a>
+          <a href="/time-zone-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Time zones &rarr;</a>
+          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro timer &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage &rarr;</a>
+          <a href="/unit-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unit converter &rarr;</a>
         </div>
       </div>
     </article>

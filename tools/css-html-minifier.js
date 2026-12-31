@@ -175,7 +175,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['css-html-minifier'] = Object.assign(window.TOOLS_REGISTRY['css-html-minifier'] || {}, {
   id: 'css-html-minifier',
   name: 'CSS & HTML Minifier & Beautifier',
-  category: 'Developer & Code',
+  category: 'Text and code',
   standaloneUrl: '/css-html-minifier',
   description: 'Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.',
   render: (toolId) => `

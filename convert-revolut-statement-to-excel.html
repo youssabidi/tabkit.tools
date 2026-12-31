@@ -21,12 +21,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -74,7 +74,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -88,7 +88,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/convert-revolut-statement-to-excel#howto",
-        "name": "How to Convert Revolut PDF Statements to Excel",
+        "name": "How to convert Revolut PDF statements to Excel",
         "step": [
           {
             "@type": "HowToStep",
@@ -151,7 +151,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>Convert Revolut Bank Statement to Excel</h1>
+        <h1>Convert Revolut Bank statement to Excel</h1>
         <p class="sub">Get the transactions out of Revolut personal and business PDFs and into Excel (.xlsx) or CSV.</p>
       </div>
     </div>
@@ -174,13 +174,13 @@
 
     <article class="in">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Convert Revolut PDF Statements into Clean Spreadsheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert Revolut PDF statements into clean spreadsheets</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do I convert a Revolut statement to Excel without compromising data privacy?</strong>
           You can convert your Revolut statements in your web browser using TabKit Tools. The converter finds the lines with a date and an amount and puts the date, description, money out, money in and balance into an <code class="text-workspace-accent font-mono">.xlsx</code> spreadsheet, without uploading the statement.
         </div>
         <p>
-          Revolut generates sleek PDF account statements that summarize multi-currency balances, FX conversions, card spend, and ATM withdrawals. While these PDFs look great on mobile screens, importing them into accounting software or budgeting spreadsheets often requires manual data entry.
+          Revolut PDF account statements that summarize multi-currency balances, FX conversions, card spend, and ATM withdrawals. These PDFs are easy to read on a phone, but getting them into accounting software or a budgeting spreadsheet often means typing the data in by hand.
         </p>
         <p class="mt-3">
           TabKit Tools does most of that typing for you. Dates, descriptions, money out and money in go into separate columns, which you can use for pivot tables, tax records, and expense reports.
@@ -189,7 +189,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Revolut PDF Statements to Excel</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert Revolut PDF statements to Excel</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your Revolut Statement PDF:</strong> Open a Personal or Revolut Business multi-currency PDF statement locally in the converter.</li>
           <li><strong class="text-workspace-text">Review Multi-Currency Amounts:</strong> Check the Debit, Credit and Balance columns against the statement, especially on currency exchange lines.</li>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Revolut Multi-Currency & Vault Notes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Revolut multi-currency & Vault notes</h2>
         <p>Revolut statements frequently mix base-currency balances, card FX rates, and Pocket/Vault internal transfers inside a single chronological ledger.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Internal Vault Transfers:</strong> Filter out "To Pocket" or "From Vault" entries if calculating true external revenue or deductible business expenses.</li>
@@ -208,7 +208,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the parser handle currency conversions and FX fees?</h3>
@@ -229,7 +229,7 @@
       <!-- What the Converter Does, in Detail -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">What the converter does, in detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds a date and an amount. A payment line without its own date is added only when the running balance confirms it.
           </p>
@@ -237,7 +237,7 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-4">Common Uses</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Common uses</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Business & Personal Account Records</h4>
@@ -256,7 +256,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">What to Expect from Each Statement</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What to expect from each statement</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -301,7 +301,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Problems and What to Check</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common problems and what to check</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Several Currencies in One Statement</h4>
@@ -320,13 +320,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other Bank Statement Presets & Financial Utilities</h2>
+        <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other bank statement presets & financial utilities</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser</a>
-          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank</a>
-          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank</a>
-          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice Generator</a>
-          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Shortcuts</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank statement to Excel</a>
+          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase</a>
+          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays</a>
+          <a href="/invoice-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Invoice generator</a>
+          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel shortcuts</a>
         </div>
       </div>
     </article>

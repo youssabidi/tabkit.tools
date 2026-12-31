@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pdf-to-images'] || {}, {
   id: 'pdf-to-images',
   name: 'PDF to Images (PNG/JPG)',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-to-images',
   description: 'Convert PDF pages into high-resolution PNG or JPG images, up to the first 50 pages.',
   render: (toolId) => `

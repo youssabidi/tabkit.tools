@@ -24,11 +24,11 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -39,7 +39,7 @@
         "@id": "https://tabkit.tools/unit-converter#app",
         "name": "Universal Unit Converter",
         "url": "https://tabkit.tools/unit-converter",
-        "applicationCategory": "UtilitiesApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -62,8 +62,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Productivity & Math",
-            "item": "https://tabkit.tools/#productivity-math"
+            "name": "Work and money",
+            "item": "https://tabkit.tools/#work-money"
           },
           {
             "@type": "ListItem",
@@ -76,7 +76,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/unit-converter#howto",
-        "name": "How to Convert Digital Storage, Length, Weight & Temperature",
+        "name": "How to convert digital storage, length, weight & temperature",
         "step": [
           {
             "@type": "HowToStep",
@@ -154,7 +154,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Unit Converter &amp; Conversion Calculator</h1>
+        <h1 class="long">Unit converter &amp; conversion calculator</h1>
         <p class="sub">Convert everyday metrics and digital units offline. Adjust either side to instantly calculate the corresponding value.</p>
       </div>
     </div>
@@ -225,7 +225,7 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Universal Scientific & Everyday Unit Conversion</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Universal scientific & everyday unit conversion</h2>
         <p>
           Converting measurements across Metric, Imperial, and US customary units is essential for engineering, cooking, construction, and travel. Manual conversion formulas introduce calculation errors.
         </p>
@@ -235,7 +235,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Digital Storage, Length, Weight & Temperature</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert digital storage, length, weight & temperature</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Choose Measurement Category:</strong> Select Digital Storage (B/KB/MB/GB/TB), Length, Weight, Temperature (°C/°F/K), Speed, or Volume.</li>
           <li><strong class="text-workspace-text">Pick Source & Target Units:</strong> Set From and To dropdowns and enter any integer or decimal input value.</li>
@@ -244,7 +244,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Decimal SI Units (MB) vs. Binary IEC (MiB) Storage</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Decimal SI units (MB) vs. binary IEC (MiB) storage</h2>
         <p>Storage manufacturers and cloud billing dashboards frequently mix base-10 metric prefixes with base-2 OS reporting, causing apparent 7–10% capacity discrepancies.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">1000 vs. 1024 Digital Storage Gap:</strong> Disk drives advertise 1 TB = 1,000^4 bytes (10^12), whereas Windows reports TiB multiples of 1024^4—roughly 931 GiB shown for a 1 TB drive.</li>
@@ -255,7 +255,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What measurement categories are included?</h3>
@@ -275,7 +275,7 @@
       <!-- Common unit conversions reference -->
       <div class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">Common Unit Conversions</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">Common unit conversions</h2>
           <p>The conversions people look up most, with exact factors where the definition is exact (the inch, pound and mile are defined in metric units). Use the converter above for any other value.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -386,12 +386,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Calculation Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related calculation utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
-          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Date Calculator &rarr;</a>
-          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Converter &rarr;</a>
-          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro Timer &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage &rarr;</a>
+          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Days between dates &rarr;</a>
+          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HEX to RGB &rarr;</a>
+          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro timer &rarr;</a>
         </div>
       </div>
     </article>

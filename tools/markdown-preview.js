@@ -129,9 +129,9 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['markdown-preview'] = Object.assign(window.TOOLS_REGISTRY['markdown-preview'] || {}, {
   id: 'markdown-preview',
   name: 'Markdown Live Editor & HTML Preview',
-  category: 'Text & Data',
+  category: 'Text and code',
   standaloneUrl: '/markdown-preview',
-  description: 'Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.',
+  description: 'Write, preview, and convert GitHub Flavored Markdown into clean HTML with live dual-view rendering.',
   render: (toolId) => `
     <div class="flex flex-col h-full space-y-2 font-sans text-xs">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-h-[180px]">

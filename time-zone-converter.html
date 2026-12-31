@@ -23,9 +23,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +35,7 @@
         "@id": "https://tabkit.tools/time-zone-converter#app",
         "name": "World Time Zone Converter",
         "url": "https://tabkit.tools/time-zone-converter",
-        "applicationCategory": "UtilitiesApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -58,8 +58,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Productivity & Math",
-            "item": "https://tabkit.tools/#productivity-math"
+            "name": "Work and money",
+            "item": "https://tabkit.tools/#work-money"
           },
           {
             "@type": "ListItem",
@@ -72,7 +72,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/time-zone-converter#howto",
-        "name": "How to Compare Global Working Hours & Plan Meetings",
+        "name": "How to compare global working hours & plan meetings",
         "step": [
           {
             "@type": "HowToStep",
@@ -100,7 +100,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the tool account for Daylight Saving Time (DST)?",
+            "name": "How does the tool account for daylight saving time (DST)?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "It uses the time zone data in your browser and today's date. You cannot pick a future date, so check again after the clocks change."
@@ -119,7 +119,7 @@
             "name": "Does this tool track my geographic location?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. TabKit requests no geolocation permissions and runs entirely client-side without logging user locations."
+              "text": "No. TabKit requests no geolocation permissions and runs in your browser without logging your location."
             }
           }
         ]
@@ -128,7 +128,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -152,7 +152,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>World Time Zone Converter</h1>
+        <h1>World time zone converter</h1>
         <p class="sub">Search any city and drag the timeline slider to find overlapping working hours instantly. Pinned zones save automatically.</p>
       </div>
     </div>
@@ -195,7 +195,7 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Global Time Zone Meeting & Remote Work Coordinator</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Global time zone meeting & remote work coordinator</h2>
         <p>
           Coordinating meetings across distributed engineering teams, international clients, and global business partners requires precise time zone alignment. Complex daylight saving time (DST) shifts make mental time conversion tricky.
         </p>
@@ -205,7 +205,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Compare Global Working Hours & Plan Meetings</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to compare global working hours & plan meetings</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Search & Pin Team Cities:</strong> Search any major city or country in the autocomplete bar to pin team locations to your timeline board.</li>
           <li><strong class="text-workspace-text">Drag the 24-Hour UTC Timeline Slider:</strong> Slide across 00:00–23:00 UTC to see the local time in every pinned city change together.</li>
@@ -214,7 +214,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Daylight Saving Time (DST) & UTC Offset Nuances</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Daylight saving time (DST) & UTC offset nuances</h2>
         <p>US, UK, European, and Southern Hemisphere countries enter and exit Daylight Saving Time on different calendar weeks—breaking fixed-hour mental offsets twice a year.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">IANA Timezone Precision:</strong> Powered by your browser’s built-in Intl.DateTimeFormat IANA database, the tool uses today’s offset for each city, including half-hour zones like India (UTC+5:30). For a meeting after a clock change, check again closer to the date.</li>
@@ -225,10 +225,10 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
-            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the tool account for Daylight Saving Time (DST)?</h3>
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the tool account for daylight saving time (DST)?</h3>
             <p class="text-xs text-workspace-muted leading-relaxed">It uses the time zone data in your browser and today's date. You cannot pick a future date, so check again after the clocks change.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
@@ -237,7 +237,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool track my geographic location?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit requests no geolocation permissions and runs entirely client-side without logging user locations.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit requests no geolocation permissions and runs in your browser without logging your location.</p>
           </div>
         </div>
       </div>
@@ -249,15 +249,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Global Distributed Team Meeting Scheduling</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Global distributed team meeting scheduling</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Engineering team leads coordinate sprint syncs across time zones (e.g. San Francisco PST, London GMT, Dubai GST, Singapore SGT) to find overlapping business hours without scheduling anyone at midnight.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Synchronized Worldwide Product Launches</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Synchronized worldwide product launches</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Product marketing and release engineering teams set synchronized deployment times for major software updates, webinars, and embargoed announcements across global markets.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Incident Post-Mortem Multi-Region Log Correlation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Incident post-mortem multi-region log correlation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Site Reliability Engineers (SREs) align server logs recorded in UTC with customer incident timestamps recorded in regional local times during outage investigations.</p>
             </div>
           </div>
@@ -279,11 +279,11 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Non-Synchronous Regional Daylight Saving Transitions</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Non-synchronous regional daylight saving transitions</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">The United States switches to Daylight Saving Time on the second Sunday of March, while European countries transition on the last Sunday of March. During the two or three weeks in between, the time difference between New York and London shrinks from 5 hours to 4 hours. Hardcoded offsets cause missed meetings.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Half-Hour and 45-Minute Fractional Timezone Blindspots</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Half-hour and 45-minute fractional timezone blindspots</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Not all time zones are whole-hour offsets from UTC. For example, India is UTC+05:30, Iran is UTC+03:30, and Nepal is UTC+05:45. Basic timezone tools that only permit whole-hour adjustments generate significant scheduling errors in these regions.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -295,13 +295,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Time Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related time utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Date Calculator &rarr;</a>
-          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix Timestamp &rarr;</a>
-          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro Timer &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
-          <a href="/unit-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unit Conversion Calculator &rarr;</a>
+          <a href="/date-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Days between dates &rarr;</a>
+          <a href="/unix-timestamp-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unix timestamp &rarr;</a>
+          <a href="/pomodoro-timer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Pomodoro timer &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage &rarr;</a>
+          <a href="/unit-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Unit converter &rarr;</a>
         </div>
       </div>
     </article>

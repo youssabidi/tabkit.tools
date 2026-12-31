@@ -73,7 +73,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['json-formatter'] = Object.assign(window.TOOLS_REGISTRY['json-formatter'] || {}, {
   id: 'json-formatter',
   name: 'JSON Formatter & Validator',
-  category: 'Text & Data',
+  category: 'Text and code',
   standaloneUrl: '/json-formatter',
   description: 'Format, validate, syntax-highlight, and minify JSON strings instantly.',
   render: (toolId) => `

@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
         "@id": "https://tabkit.tools/exif-metadata-stripper#app",
         "name": "Photo EXIF & GPS Metadata Stripper",
         "url": "https://tabkit.tools/exif-metadata-stripper",
-        "applicationCategory": "SecurityApplication",
+        "applicationCategory": "DesignApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Privacy & Security",
-            "item": "https://tabkit.tools/#privacy-security"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/exif-metadata-stripper#howto",
-        "name": "How to Strip EXIF, GPS & Camera Tags from Photos",
+        "name": "How to strip EXIF, GPS & camera tags from photos",
         "step": [
           {
             "@type": "HowToStep",
@@ -104,7 +104,7 @@
             "name": "What metadata tags does this tool remove?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The stripper strips all GPS coordinates, device serial numbers, camera model and make, exposure settings, shutter count, date/time stamps, software versions, and embedded thumbnail previews."
+              "text": "The tool removes all GPS coordinates, device serial numbers, camera model and make, exposure settings, shutter count, date/time stamps, software versions, and embedded thumbnail previews."
             }
           },
           {
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Photo EXIF & GPS Metadata Stripper</h1>
+        <h1 class="long">Photo EXIF & GPS metadata stripper</h1>
         <p class="sub">Strip hidden GPS coordinates, camera serial numbers, and device metadata from photos before sharing.</p>
       </div>
     </div>
@@ -164,7 +164,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Strip Hidden EXIF Metadata and GPS Geolocation from Photos</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Strip hidden EXIF metadata and GPS geolocation from photos</h2>
         <p>
           Whenever you take a photo with a modern smartphone or digital camera, the device automatically attaches extensive invisible metadata formatted in <strong>Exchangeable Image File Format (EXIF)</strong>. This embedded header often contains your exact GPS latitude and longitude coordinates, camera serial numbers, exact timestamps, altitude, and device hardware specifications.
         </p>
@@ -175,7 +175,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Strip EXIF, GPS & Camera Tags from Photos</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to strip EXIF, GPS & camera tags from photos</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop a JPEG, PNG or WebP Photo:</strong> Load one photo at a time from your phone, camera or computer.</li>
           <li><strong class="text-workspace-text">Wait for the Photo to Load:</strong> The status lines show what is removed from every photo. The page does not list the hidden details your photo had.</li>
@@ -184,7 +184,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Why Photo Metadata Leaks Location & Device Identity</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why photo metadata leaks location & device identity</h2>
         <p>Modern smartphones embed exact GPS coordinates, altitude, timestamp, and device model inside APP1/EXIF binary segments by default.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">How Canvas Re-Encoding Scrubs Metadata:</strong> Drawing the decoded image onto an HTML5 Canvas and exporting a fresh Blob omits all binary APP1/IPTC/XMP segments automatically.</li>
@@ -194,11 +194,11 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What metadata tags does this tool remove?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">The stripper strips all GPS coordinates, device serial numbers, camera model and make, exposure settings, shutter count, date/time stamps, software versions, and embedded thumbnail previews.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">The tool removes all GPS coordinates, device serial numbers, camera model and make, exposure settings, shutter count, date/time stamps, software versions, and embedded thumbnail previews.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does removing EXIF metadata reduce photo visual quality?</h3>
@@ -227,7 +227,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Photos taken at home for a marketplace or a property listing can include the location of your home. Many large sites remove it, but not all do, so clean the photo before you upload it.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Personal Data Inside Photos (GDPR, CCPA)</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Personal data inside photos (GDPR, CCPA)</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Embedded GPS coordinates, camera serial numbers, and capture timestamps can count as personal data under the European GDPR and the California CCPA when they relate to an identifiable person. Organizations that handle customer photos or warranty claim uploads can strip this metadata so they do not store location data they do not need.</p>
             </div>
           </div>
@@ -249,7 +249,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Orientation Metadata (EXIF Tag 0x0112) Inversion</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Orientation metadata (EXIF tag 0x0112) inversion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Smartphones frequently record portrait photos in landscape orientation physically on the camera sensor, relying on EXIF orientation flag 0x0112 to instruct image viewers how to rotate the display. Naively stripping metadata without re-orienting the pixel matrix causes images to appear upside-down or sideways. TabKit draws the image to an HTML5 canvas respecting hardware rotation before exporting clean pixels.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -265,12 +265,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Image Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related image utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
           <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
-          <a href="/pdf-metadata-editor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Metadata Editor &rarr;</a>
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
+          <a href="/pdf-metadata-editor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF metadata &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password generator &rarr;</a>
         </div>
       </div>
     </article>

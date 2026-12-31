@@ -23,9 +23,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,8 +58,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Media & Design",
-            "item": "https://tabkit.tools/#media-design"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -72,7 +72,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/color-palette-contrast#howto",
-        "name": "How to Audit WCAG Contrast & Preview UI Themes",
+        "name": "How to audit WCAG contrast & preview UI themes",
         "step": [
           {
             "@type": "HowToStep",
@@ -128,7 +128,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -152,7 +152,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Color Contrast Checker & Palette Studio</h1>
+        <h1 class="long">Color contrast checker & palette studio</h1>
         <p class="sub">Calculate WCAG 2.1 compliance ratios for foreground and background colors in real time. It shows a live text preview, AA and AAA results, and lighter and darker shades of the background.</p>
       </div>
     </div>
@@ -297,7 +297,7 @@
     <article class="in space-y-6 text-sm text-workspace-muted leading-relaxed">
       <div>
       <h2 class="text-lg font-semibold text-workspace-text">
-        Understanding WCAG 2.1 Color Contrast Standards
+        Understanding WCAG 2.1 color contrast standards
       </h2>
       <p>
         The Web Content Accessibility Guidelines (WCAG 2.1) specify relative luminance ratios between text and background colors to ensure digital products are accessible to users with low vision or color perception deficiencies:
@@ -310,7 +310,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Audit WCAG Contrast & Preview UI Themes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to audit WCAG contrast & preview UI themes</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Pick Foreground & Background Hex Colors:</strong> Enter hex values or use the color pickers for the text and the background, or start from a preset such as Dark / White or Indigo / White.</li>
           <li><strong class="text-workspace-text">Check AA and AAA Compliance Badges:</strong> Read the calculated luminance ratio (e.g., 4.5:1 or 7.0:1) to verify pass/fail status for normal body text and large headings.</li>
@@ -319,7 +319,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">WCAG 2.1 Contrast Thresholds Explained</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">WCAG 2.1 contrast thresholds explained</h2>
         <p>Contrast ratio measures relative luminance between two sRGB colors on a scale from 1:1 (identical) to 21:1 (pure black on pure white).</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">AA Minimum Ratios:</strong> Normal text under 18pt (or 14pt bold) requires at least 4.5:1; large text (18pt+ regular or 14pt+ bold) and UI icons require at least 3.0:1.</li>
@@ -329,7 +329,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-6 space-y-4">
-        <h2 class="text-lg font-semibold text-workspace-text">Frequently Asked Questions</h2>
+        <h2 class="text-lg font-semibold text-workspace-text">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the minimum WCAG contrast ratio for body text?</h3>
@@ -391,7 +391,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">This page compares two flat colors. For text on a gradient or a photo, test the spot where the text and the background are most alike.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Subpixel Antialiasing and Thin Typography Weights</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Subpixel antialiasing and thin typography weights</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Mathematical contrast formulas assume solid rasterized shapes. When thin typography (font-weight 300 or lighter) is rendered, subpixel antialiasing blends edge pixels with the background, effectively reducing real-world contrast. Always pair lighter font weights with higher contrast ratios.</p>
             </div>
           </div>
@@ -399,12 +399,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Design Tools</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related design tools</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HEX Color Converter &rarr;</a>
-          <a href="/favicon-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Favicon Generator &rarr;</a>
-          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG Optimizer &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
+          <a href="/hex-color-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">HEX to RGB &rarr;</a>
+          <a href="/favicon-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Favicon generator &rarr;</a>
+          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Optimize SVG &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
         </div>
       </div>
     </article>

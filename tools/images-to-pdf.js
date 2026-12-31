@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['images-to-pdf'] || {}, {
   id: 'images-to-pdf',
   name: 'Images to PDF Converter',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/images-to-pdf',
   description: 'Convert JPG, PNG, and WebP photos or scans into a clean multi-page PDF document.',
   render: (toolId) => `

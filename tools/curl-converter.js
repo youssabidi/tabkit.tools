@@ -2,9 +2,9 @@
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['curl-converter'] || {}, {
   id: 'curl-converter',
-  name: 'cURL to Fetch / Axios / Python Converter',
-  category: 'Developer & Code',
-  description: 'Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.',
+  name: 'cURL to Fetch / Axios / Python / Go Converter',
+  category: 'Text and code',
+  description: 'Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, Python requests, and Go code.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-2 font-sans text-xs">
       <div class="space-y-1">

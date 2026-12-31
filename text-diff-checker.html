@@ -32,7 +32,7 @@
         "@id": "https://tabkit.tools/text-diff-checker#app",
         "name": "Text Diff Checker & Notepad",
         "url": "https://tabkit.tools/text-diff-checker",
-        "applicationCategory": "BusinessApplication",
+        "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -55,8 +55,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -69,7 +69,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/text-diff-checker#howto",
-        "name": "How to Compare Two Text Blocks & Keep Local Notes",
+        "name": "How to compare two text blocks & keep local notes",
         "step": [
           {
             "@type": "HowToStep",
@@ -108,7 +108,7 @@
             "name": "Is my text data or code saved on remote servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All text diffing and notepad functions run 100% locally in your browser. Any scratchpad notes are saved solely in your device's browser LocalStorage and never sent over the network."
+              "text": "No. All text diffing and notepad functions run in your browser. Any scratchpad notes are saved solely in your device's browser LocalStorage and never sent over the network."
             }
           },
           {
@@ -133,11 +133,11 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -159,7 +159,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Text Diff Checker &amp; Notepad</h1>
+        <h1 class="long">Text diff checker &amp; notepad</h1>
         <p class="sub">Jot down notes or find exact line-by-line differences between two texts. Your text never leaves your browser.</p>
       </div>
     </div>
@@ -206,7 +206,7 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Why use an offline Diff Checker?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why use an offline diff checker?</h2>
         <p>
           Developers and writers frequently need to compare code files, legal documents, or configuration files. If you paste proprietary software code or sensitive internal memos into a cloud-based diff checker, those strings can be intercepted, cached, or logged by third parties.
         </p>
@@ -216,7 +216,7 @@
       </div>
     
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Why Use a Client-Side Diff Checker?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why use a client-side diff checker?</h2>
         <p>
           Comparing configuration files, SQL migration scripts, JSON payloads, or secret environment files often involves sensitive data. Most standard web diff utilities upload your text directly to cloud servers for comparison.
         </p>
@@ -227,11 +227,11 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-sm font-semibold text-white mb-1">Instant Line-by-Line Highlight</h3>
+          <h3 class="text-sm font-semibold text-white mb-1">Instant line-by-line highlight</h3>
           <p class="text-xs text-workspace-muted">Added lines are marked in green (+) and removed lines in red (-), and each row has a number.</p>
         </div>
         <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-sm font-semibold text-white mb-1">Auto-Saving Notepad</h3>
+          <h3 class="text-sm font-semibold text-white mb-1">Auto-saving notepad</h3>
           <p class="text-xs text-workspace-muted">Switch seamlessly to Notes mode to store work-in-progress code fragments, meeting notes, or lists safely in local browser storage.</p>
         </div>
       </div>
@@ -239,7 +239,7 @@
       <!-- FAQ Accordion for Search Engines & Visitors -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Compare Two Text Blocks & Keep Local Notes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to compare two text blocks & keep local notes</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Switch to Diff Mode & Paste Both Texts:</strong> Place the original version on the left and the revised version on the right (or use Notes mode as an auto-saving local scratchpad).</li>
           <li><strong class="text-workspace-text">Click Compare Text:</strong> Run the Longest Common Subsequence (LCS) engine to inspect green (+) additions and red (−) removals line by line.</li>
@@ -248,7 +248,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How LCS Line Diffing Works & Best Comparison Practices</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How LCS line diffing works & best comparison practices</h2>
         <p>Longest Common Subsequence (LCS) alignment finds the minimal set of insertions and deletions linking two documents instead of desynchronizing after one shifted line.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Line-Ending & Whitespace Awareness:</strong> Spaces at the end of a line show up as a change. Windows and Linux line endings do not, because the text box makes them the same.</li>
@@ -258,7 +258,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does this offline text diff checker work?</h3>
@@ -266,7 +266,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text data or code saved on remote servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All text diffing and notepad functions run 100% locally in your browser. Any scratchpad notes are saved solely in your device's browser LocalStorage and never sent over the network.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All text diffing and notepad functions run in your browser. Any scratchpad notes are saved solely in your device's browser LocalStorage and never sent over the network.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I use the text diff tool offline?</h3>
@@ -292,7 +292,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Paste two versions of an agreement to find the lines that changed. Word and PDF files cannot be opened, so copy the text first. A long paragraph counts as one line, so read it in full.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Environment Configuration & Secret Drift Detection</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Environment configuration & secret drift detection</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers troubleshooting deployment differences between staging and production environments can diff .env and configuration files to spot missing environment variables, mismatched ports, or altered flags before deploying.</p>
             </div>
           </div>
@@ -318,7 +318,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Two lines can look the same and still be marked as changed, because one has an extra space at the end or a tab at the start. There is no setting to ignore spaces.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Typographic Smart Quotes vs Straight Quotes</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Typographic smart quotes vs straight quotes</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Word processors frequently replace straight quotes (' and ") with typographic smart quotes (‘’ and “”). These glyphs have different Unicode code points and will trigger diff warnings even though the text appears identical on screen.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -330,12 +330,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Tools</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related developer tools</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &amp; Validator &rarr;</a>
-          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case Converter &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Previewer &rarr;</a>
-          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL Converter &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON formatter &rarr;</a>
+          <a href="/case-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Case and word count &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown preview &rarr;</a>
+          <a href="/curl-converter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">cURL converter &rarr;</a>
         </div>
       </div>
     </article>

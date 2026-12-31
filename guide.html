@@ -25,8 +25,8 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
 
   <!-- Structured JSON-LD Data -->
   <script type="application/ld+json">
@@ -73,7 +73,7 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -97,7 +97,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>Developer Security &amp; Local Computing Guide</h1>
+        <h1>Developer security &amp; local computing guide</h1>
         <p class="sub">Why engineering teams are migrating away from server-based web converters in favor of upload-free, client-side browser execution.</p>
       </div>
     </div>
@@ -105,7 +105,7 @@
     <div class="info in">
     
       <section>
-        <h2>1. The Hidden Vulnerability of Cloud Utility Sites</h2>
+        <h2>1. The hidden vulnerability of cloud utility sites</h2>
         <p>
           Software engineers, DevOps professionals, and data analysts frequently need quick utilities: formatting unreadable minified JSON, inspecting base64-encoded JWT tokens, verifying regex matches, or calculating SHA-256 checksums. Historically, the fastest path was Googling "online JSON formatter" and pasting the payload into the first search result.
         </p>
@@ -119,19 +119,19 @@
         </ul>
       </section>
       <section>
-        <h2>2. How Client-Side Execution Guarantees Data Isolation</h2>
+        <h2>2. How client-side execution guarantees data isolation</h2>
         <p>
           TabKit Tools is built entirely on the principle of <strong>Upload-Free Client-Side Processing</strong>. The fundamental architectural difference lies in where the computation takes place:
         </p>
         <div>
           <div>
-            <h3>Legacy Server-Side Converters</h3>
+            <h3>Legacy server-side converters</h3>
             <p>
               Browser &rarr; POST payload over Internet &rarr; Remote Server processes data &rarr; Returns formatted response. Your sensitive data crosses public networks and exists on external hardware.
             </p>
           </div>
           <div>
-            <h3>TabKit Client-Side Workbench</h3>
+            <h3>TabKit client-side workbench</h3>
             <p>
               Browser CPU executes local JavaScript &rarr; Browser memory stores output &rarr; Your data is never sent. It stays on your laptop or workstation.
             </p>
@@ -147,25 +147,25 @@
         </ul>
       </section>
       <section>
-        <h2>3. Safe Data Handling Workflows for Developers</h2>
+        <h2>3. Safe data handling workflows for developers</h2>
         <p>
           To maintain security compliance across your team, incorporate these standard practices into your daily engineering workflows:
         </p>
         <div>
           <div>
-            <h3>Sanitize URLs Before Sharing</h3>
+            <h3>Sanitize URLs before sharing</h3>
             <p>
               Tracking parameters (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>_hsenc</code>) track user behavior across domains. Use our local URL Link Cleaner to strip tracking bloat while preserving essential destination parameters.
             </p>
           </div>
           <div>
-            <h3>Verify Cryptographic Checksums Offline</h3>
+            <h3>Verify cryptographic checksums offline</h3>
             <p>
               Check downloaded files on your own computer: <code>certutil -hashfile file SHA256</code> on Windows, or <code>shasum -a 256 file</code> on Mac and Linux. Our hash tool takes text, not files.
             </p>
           </div>
           <div>
-            <h3>Inspect Regex Logic in an Isolated Sandbox</h3>
+            <h3>Inspect regex logic in an isolated sandbox</h3>
             <p>
               Test Regular Expressions against actual test fixtures locally to prevent catastrophic backtracking (ReDoS) and avoid exposing pattern structures that reveal backend architecture.
             </p>
@@ -173,18 +173,18 @@
         </div>
       </section>
       <section>
-        <h2>Explore Client-Side Privacy Utilities</h2>
+        <h2>Explore client-side privacy utilities</h2>
         <ul>
-          <li><a href="/json-formatter">JSON Formatter</a><br>Format, validate &amp; minify API payloads locally.</li>
-          <li><a href="/sha256-hash-generator">SHA-256 Hash Generator</a><br>Calculate cryptographic hashes using Web Crypto.</li>
-          <li><a href="/base64-encoder-decoder">Base64 Encoder/Decoder</a><br>Inspect UTF-8 strings and binary tokens securely.</li>
-          <li><a href="/regex-tester">RegEx Tester</a><br>Debug expressions with live syntax highlighting.</li>
-          <li><a href="/text-diff-checker">Text Diff Checker</a><br>Compare code changes side-by-side without uploading anything.</li>
-          <li><a href="/url-link-cleaner">URL Tracker Cleaner</a><br>Remove UTM, Facebook &amp; analytics tracking tags.</li>
+          <li><a href="/json-formatter">JSON formatter</a><br>Format, validate &amp; minify API payloads locally.</li>
+          <li><a href="/sha256-hash-generator">SHA-256 hash</a><br>Calculate cryptographic hashes using Web Crypto.</li>
+          <li><a href="/base64-encoder-decoder">Base64</a><br>Inspect UTF-8 strings and binary tokens securely.</li>
+          <li><a href="/regex-tester">Regex tester</a><br>Debug expressions with live syntax highlighting.</li>
+          <li><a href="/text-diff-checker">Compare text</a><br>Compare code changes side-by-side without uploading anything.</li>
+          <li><a href="/url-link-cleaner">Clean tracking links</a><br>Remove UTM, Facebook &amp; analytics tracking tags.</li>
         </ul>
       </section>
       <section>
-        <h2>How to Verify That Nothing Leaves Your Browser</h2>
+        <h2>How to verify that nothing leaves your browser</h2>
         <p>You should not have to take a privacy claim on trust. Every TabKit tool can be checked in about a minute with the developer tools you already have.</p>
         <ol>
           <li><strong>Watch the Network tab.</strong> Open DevTools (F12), switch to the Network panel, clear it, then paste a file or text into any tool. No request will contain what you typed or opened. You will see requests for ads and for our anonymous usage counts, which the privacy policy describes.</li>
@@ -194,7 +194,7 @@
         </ol>
       </section>
       <section>
-        <h2>Frequently Asked Questions</h2>
+        <h2>Frequently asked questions</h2>
         <div>
           <div>
             <h3>Does TabKit store any history of what I paste?</h3>

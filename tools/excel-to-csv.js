@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['excel-to-csv'] || {}, {
   id: 'excel-to-csv',
   name: 'Excel to CSV Converter',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-to-csv',
   description: 'Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.',
   render: (toolId) => `

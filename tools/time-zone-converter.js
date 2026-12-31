@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGISTRY['time-zone-converter'] || {}, {
     id: 'time-zone-converter',
     name: 'World Time Zone Converter',
-    category: 'Productivity & Math',
+    category: 'Work and money',
     standaloneUrl: '/time-zone-converter',
     description: 'Interactive world clock with 7,000+ searchable cities and synchronized hour slider.',
     render: (toolId) => `

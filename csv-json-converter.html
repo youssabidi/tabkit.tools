@@ -22,9 +22,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Spreadsheets",
+            "item": "https://tabkit.tools/#spreadsheets"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/csv-json-converter#howto",
-        "name": "How to Convert Between CSV and JSON Arrays",
+        "name": "How to convert between CSV and JSON arrays",
         "step": [
           {
             "@type": "HowToStep",
@@ -130,8 +130,8 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>CSV ↔ JSON Converter</h1>
+        <h1>CSV ↔ JSON converter</h1>
         <p class="sub">Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables on this device. No uploads.</p>
       </div>
     </div>
@@ -165,7 +165,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Bidirectional CSV and JSON Data Transformation</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Bidirectional CSV and JSON data transformation</h2>
         <p>
           Converting between tabular <strong>Comma-Separated Values (CSV)</strong> and <strong>JavaScript Object Notation (JSON)</strong> is an essential routine for software engineers, data analysts, and product managers. CSV files provide compact rows ideal for spreadsheets, whereas JSON objects represent structured key-value arrays expected by modern REST APIs and databases.
         </p>
@@ -176,7 +176,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Between CSV and JSON Arrays</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert between CSV and JSON arrays</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste CSV Rows or JSON Objects:</strong> Drop tabular CSV text (with a header row) or a JSON array of objects into the editor panel.</li>
           <li><strong class="text-workspace-text">Click Convert:</strong> The page looks at what you pasted. Text that starts with [ or { is read as JSON and becomes CSV, and anything else becomes JSON.</li>
@@ -185,7 +185,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Delimiter Escaping & Type Preservation Tips</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Delimiter escaping & type preservation tips</h2>
         <p>CSV is an untyped plain-text grid while JSON preserves numbers, booleans, nulls, and nested keys—requiring careful boundary handling when round-tripping.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Quoted Fields with Commas:</strong> Values containing embedded commas or line breaks (such as street addresses) must be wrapped in double quotes per RFC 4180 so columns do not shift.</li>
@@ -195,7 +195,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this converter handle commas inside quoted spreadsheet cells?</h3>
@@ -220,15 +220,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Database Seed & Migration Fixture Generation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Database seed & migration fixture generation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Developers migrating spreadsheet data into document databases (MongoDB, DynamoDB) or relational JSONB columns convert CSV exports into structured JSON arrays, accelerating test database seeding and automated integration testing.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data Pipeline ETL Ingestion & Microservice Integration</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data pipeline ETL ingestion & microservice integration</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Data engineering pipelines consuming legacy vendor CSV reports translate rows into standardized JSON payloads for ingestion into REST APIs, Kafka topics, and serverless webhook receivers.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Frontend Mock Data & Storybook Component Prototyping</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Frontend mock data & Storybook component prototyping</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Frontend developers convert sample CSV spreadsheets into JSON fixtures to populate UI mock states, table prototypes, and Storybook components before backend APIs are deployed.</p>
             </div>
           </div>
@@ -250,11 +250,11 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">RFC 4180 Escaped Commas and Internal Newlines</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">RFC 4180 escaped commas and internal newlines</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a CSV cell contains a comma or newline (e.g. "123 Main St, Suite 400"), the entire cell must be wrapped in double quotes. Escaped quotes inside the cell are represented by two double quotes (""). Naive split(',') parsers split these cells into broken pieces, corrupting column alignment.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Destructive Type Coercion of Leading Zero Identifiers</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Destructive type coercion of leading zero identifiers</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Blindly converting strings that look like numbers into numeric types strips leading zeros from US postal codes (e.g. "01234" becomes 1234) and international telephone numbers, corrupting primary keys. TabKit preserves leading zero strings.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -266,13 +266,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Data Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related data utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
           <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to JSON &rarr;</a>
           <a href="/json-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to Excel &rarr;</a>
           <a href="/excel-to-markdown" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to Markdown &rarr;</a>
-          <a href="/json-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to CSV Converter &rarr;</a>
+          <a href="/json-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to CSV &rarr;</a>
         </div>
       </div>
     </article>

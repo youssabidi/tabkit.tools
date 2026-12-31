@@ -23,9 +23,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -58,8 +58,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Media & Design",
-            "item": "https://tabkit.tools/#media-design"
+            "name": "Images",
+            "item": "https://tabkit.tools/#images"
           },
           {
             "@type": "ListItem",
@@ -72,7 +72,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/hex-color-converter#howto",
-        "name": "How to Convert Between HEX, RGB, and HSL Color Values",
+        "name": "How to convert between HEX, RGB, and HSL color values",
         "step": [
           {
             "@type": "HowToStep",
@@ -128,7 +128,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -152,7 +152,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>HEX to RGB Color Converter</h1>
+        <h1>HEX to RGB color converter</h1>
         <p class="sub">Input a HEX code or use the color picker to instantly generate CSS-ready RGB and HSL syntax strings.</p>
       </div>
     </div>
@@ -205,7 +205,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Convert HEX Colors to RGB and HSL</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert HEX colors to RGB and HSL</h2>
         <p>
           Working across web development, user interface design, and print production requires seamless translation between diverse color spaces. <strong>HEX (Hexadecimal)</strong> and <strong>RGB (Red, Green, Blue)</strong> define colors via digital screen light emission. <strong>HSL (Hue, Saturation, Lightness)</strong> models colors in a human-intuitive coordinate space, making theme adjustments and shading calculations straightforward.
         </p>
@@ -216,7 +216,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Between HEX, RGB, and HSL Color Values</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert between HEX, RGB, and HSL color values</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter a HEX Code or Use the Picker:</strong> Type a 3- or 6-digit hex code (e.g., #06B6D4) or choose a color in the color picker.</li>
           <li><strong class="text-workspace-text">Read Synchronized CSS Formats:</strong> View instantaneous conversions across #RRGGBB hex, rgb(r, g, b), and hsl(h, s%, l%) notation.</li>
@@ -225,7 +225,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">HEX, RGB & HSL Color Model Mechanics</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">HEX, RGB & HSL color model mechanics</h2>
         <p>All three CSS formats express the same 24-bit sRGB color space, optimized for different workflows from compact hex tokens to intuitive lightness tuning.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Hex Shorthand Expansion (#RGB):</strong> A 3-character hex token like #0CF duplicates each nibble to form #00CCFF; 8-character #RRGGBBAA adds an alpha byte at the end.</li>
@@ -235,7 +235,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What does an 8-digit HEX code represent?</h3>
@@ -289,15 +289,15 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">3-Digit vs 6-Digit Hex Shorthand Expansion Rules</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">3-digit vs 6-digit hex shorthand expansion rules</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">CSS shorthand hex values (e.g. #123) expand by doubling each individual character (#112233), NOT by appending trailing zeros (#123000). Misunderstanding this expansion rule results in completely wrong color values during CSS refactorings.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">HSL Color Space Perceptual Non-Uniformity</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Standard HSL is not perceptually uniform. For example, a pure yellow hue (hue 60) and pure blue hue (hue 240) sharing the exact same 50% lightness value exhibit vastly different perceived luminance to the human eye. Modern design systems recommend OKLCH for predictable visual brightness.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">HSL color space perceptual non-uniformity</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">Standard HSL is not perceptually uniform. For example, a pure yellow hue (hue 60) and a pure blue hue (hue 240) sharing the exact same 50% lightness value exhibit vastly different perceived luminance to the human eye. Modern design systems recommend OKLCH for predictable visual brightness.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">RGB Screen Hex to Print CMYK Gamut Clipping</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">RGB screen hex to print CMYK gamut clipping</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Converting screen hex colors to CMYK for physical print collateral involves physical ink limitations. Vibrant digital RGB greens and cyans fall outside the printable CMYK gamut, resulting in muddy, desaturated print outputs unless color profiles are calibrated.</p>
             </div>
           </div>
@@ -305,13 +305,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Design Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related design utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG Optimizer &rarr;</a>
-          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS Minifier &rarr;</a>
-          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social Previewer &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
-          <a href="/color-palette-contrast" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color Contrast Checker &rarr;</a>
+          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Optimize SVG &rarr;</a>
+          <a href="/css-html-minifier" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSS and HTML minify &rarr;</a>
+          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social preview &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
+          <a href="/color-palette-contrast" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Color contrast &rarr;</a>
         </div>
       </div>
     </article>

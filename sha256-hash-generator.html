@@ -23,9 +23,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
         "@id": "https://tabkit.tools/sha256-hash-generator#app",
         "name": "SHA-256 Hash Generator",
         "url": "https://tabkit.tools/sha256-hash-generator",
-        "applicationCategory": "SecurityApplication",
+        "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Privacy & Security",
-            "item": "https://tabkit.tools/#privacy-security"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/sha256-hash-generator#howto",
-        "name": "How to Compute Cryptographic SHA Digests Locally",
+        "name": "How to compute cryptographic SHA digests locally",
         "step": [
           {
             "@type": "HowToStep",
@@ -104,7 +104,7 @@
             "name": "Is it safe to generate hashes for sensitive passwords or API keys here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. This tool computes cryptographic hashes strictly client-side using the browser Web Crypto API (crypto.subtle.digest). No strings or hashes are ever transmitted across the internet."
+              "text": "Yes. This tool computes cryptographic hashes in your browser using the browser Web Crypto API (crypto.subtle.digest). No strings or hashes are ever transmitted across the internet."
             }
           },
           {
@@ -129,7 +129,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>SHA-256 Hash Generator</h1>
+        <h1>SHA-256 hash generator</h1>
         <p class="sub">Type or paste a string to generate SHA-256, SHA-384, and SHA-512 cryptographic hashes in real-time.</p>
       </div>
     </div>
@@ -209,7 +209,7 @@
     <!-- SEO Content -->
     <article class="in prose prose-invert max-w-none space-y-6 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-2">Why compute Hashes in the Browser?</h2>
+        <h2 class="text-xl font-semibold text-white mb-2">Why compute hashes in the browser?</h2>
         <p>
           Cryptographic hash functions like SHA-256 are one-way algorithms that transform an input string of any length into a fixed-size signature. Developers use this to check that data has not changed and to sign API requests.
         </p>
@@ -221,7 +221,7 @@
       <!-- FAQ Accordion -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Compute Cryptographic SHA Digests Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to compute cryptographic SHA digests locally</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Enter Your Text:</strong> Type or paste the text. Files cannot be opened here.</li>
           <li><strong class="text-workspace-text">Review Computed SHA-256 / SHA-384 / SHA-512 Hex:</strong> Read the three results, made by your browser's Web Crypto functions.</li>
@@ -230,7 +230,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">SHA-2 Integrity Verification vs. Password Hashing</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">SHA-2 integrity verification vs. password hashing</h2>
         <p>SHA-256 produces a deterministic 256-bit (64-hex-character) fingerprint where changing even a single bit flips roughly half the output bits.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">File Checksum Verification:</strong> Compare the SHA-256 value of a download with the one on the maker's website. This page hashes text only, so use certutil -hashfile on Windows or shasum -a 256 on a Mac for files.</li>
@@ -240,11 +240,11 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is it safe to generate hashes for sensitive passwords or API keys here?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Yes. This tool computes cryptographic hashes strictly client-side using the browser Web Crypto API (crypto.subtle.digest). No strings or hashes are ever transmitted across the internet.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. This tool computes cryptographic hashes in your browser using the browser Web Crypto API (crypto.subtle.digest). No strings or hashes are ever transmitted across the internet.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What is the difference between SHA-256, SHA-384, and SHA-512?</h3>
@@ -299,11 +299,11 @@
               <p class="text-xs text-workspace-muted leading-relaxed">A file from Windows ends its lines with two characters (CRLF), and one from Linux with one (LF). The text box turns all of them into LF, so the hash here can differ from the hash of the file itself.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Character Encoding Mismatches (UTF-8 vs UTF-16LE)</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Character encoding mismatches (UTF-8 vs UTF-16LE)</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Hashing a plain text string requires converting characters into raw bytes. Windows PowerShell traditionally outputs strings as UTF-16LE, whereas web browsers and Unix systems use UTF-8. Hashing the word "admin" in UTF-16 yields an entirely different hash than UTF-8. TabKit enforces standardized UTF-8 byte serialization.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Using Raw SHA-256 for Password Storage</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Using raw SHA-256 for password storage</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">SHA-256 is designed to be extremely fast for integrity checking. Because modern GPU clusters can calculate billions of SHA-256 hashes per second, hashing raw passwords with unsalted SHA-256 makes them trivial to crack via precomputed rainbow tables. Passwords must always use slow password hashing algorithms (Argon2id, bcrypt, PBKDF2).</p>
             </div>
           </div>
@@ -312,13 +312,13 @@
 
       <!-- Related Tools -->
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Security &amp; Dev Tools</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related security &amp; dev tools</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Encoder/Decoder &rarr;</a>
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
-          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">UUID Generator &rarr;</a>
-          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT Decoder &rarr;</a>
-          <a href="/password-strength" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Strength Checker &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password generator &rarr;</a>
+          <a href="/uuid-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">UUID generator &rarr;</a>
+          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT decoder &rarr;</a>
+          <a href="/password-strength" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password strength &rarr;</a>
         </div>
       </div>
     </article>

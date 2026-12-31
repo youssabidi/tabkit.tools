@@ -106,7 +106,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['regex-tester'] = Object.assign(window.TOOLS_REGISTRY['regex-tester'] || {}, {
   id: 'regex-tester',
   name: 'Regular Expression (Regex) Live Tester',
-  category: 'Developer & Code',
+  category: 'Text and code',
   standaloneUrl: '/regex-tester',
   description: 'Test regular expressions against sample text with live match highlighting and ready-made patterns.',
   render: (toolId) => `

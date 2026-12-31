@@ -23,9 +23,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <!-- Structured Data: WebApplication & FAQPage JSON-LD -->
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
         "@id": "https://tabkit.tools/base64-encoder-decoder#app",
         "name": "Base64 Encoder / Decoder",
         "url": "https://tabkit.tools/base64-encoder-decoder",
-        "applicationCategory": "SecurityApplication",
+        "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Privacy & Security",
-            "item": "https://tabkit.tools/#privacy-security"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/base64-encoder-decoder#howto",
-        "name": "How to Encode and Decode UTF-8 Strings in Base64",
+        "name": "How to encode and decode UTF-8 strings in Base64",
         "step": [
           {
             "@type": "HowToStep",
@@ -104,7 +104,7 @@
             "name": "Is my text data or decoded secret sent to any remote server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Base64 encoding and decoding are executed 100% locally in your browser using client-side JavaScript. Your text is never uploaded."
+              "text": "No. Base64 encoding and decoding are done in your browser with JavaScript. Your text is never uploaded."
             }
           },
           {
@@ -129,7 +129,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>Base64 Encoder / Decoder</h1>
+        <h1>Base64 encoder / decoder</h1>
         <p class="sub">Safely encode sensitive strings or decode Base64 API responses entirely in your browser memory.</p>
       </div>
     </div>
@@ -203,7 +203,7 @@
       <!-- RFC 4648 Technical Deep Dive -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">RFC 4648 Conversion Logic</h3>
+          <h3 class="text-base font-semibold text-white mb-2">RFC 4648 conversion logic</h3>
           <p class="text-xs text-workspace-muted mb-3 leading-relaxed">
             Base64 groups binary data into 24-bit chunks (three 8-bit bytes) and splits them into four 6-bit units. Each 6-bit unit maps to one of 64 characters in the index table (<code class="text-workspace-text font-mono">A-Z, a-z, 0-9, +, /</code>):
           </p>
@@ -229,7 +229,7 @@
       <!-- FAQ Accordion -->
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Encode and Decode UTF-8 Strings in Base64</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to encode and decode UTF-8 strings in Base64</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Text or Base64 Input:</strong> Type or paste plain UTF-8 text (including emojis or non-ASCII scripts) or an encoded Base64 string into the input box.</li>
           <li><strong class="text-workspace-text">Choose Encode or Decode Mode:</strong> Click Encode to Base64 to convert raw text, or Decode Base64 to recover the underlying UTF-8 payload.</li>
@@ -238,7 +238,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Base64 Alphabet, Padding & Unicode Behavior</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Base64 alphabet, padding & Unicode behavior</h2>
         <p>Native JavaScript btoa()/atob() fails on characters outside Latin-1. Encoding through UTF-8 byte arrays preserves multilingual characters and symbols safely.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">3-Byte to 4-Character Expansion:</strong> Base64 encodes every 3 bytes of binary data into 4 printable ASCII characters (A–Z, a–z, 0–9, +, /), increasing payload size by ~33%.</li>
@@ -248,11 +248,11 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Is my text data or decoded secret sent to any remote server?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. Base64 encoding and decoding are executed 100% locally in your browser using client-side JavaScript. Your text is never uploaded.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. Base64 encoding and decoding are done in your browser with JavaScript. Your text is never uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does this tool support UTF-8 characters and emojis?</h3>
@@ -277,7 +277,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Paste the code of a small SVG icon, encode it, and use the result in a data URI (data:image/svg+xml;base64,...). The icon then loads with the page, without a request of its own. For PNG or JPG files, use the image to Base64 tool.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">HTTP Basic Authentication & Authorization Headers</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">HTTP basic authentication & authorization headers</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Modern REST and GraphQL APIs frequently use HTTP Basic Auth (RFC 7617) for internal microservice communication and webhooks. Developers must concatenate username and password with a colon (username:password) and encode the resulting string into Base64 for the Authorization header. Conducting this encoding in-browser prevents confidential service credentials from entering third-party server access logs.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -310,7 +310,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Standard Base64 uses + and /. Base64URL, used in web addresses and JSON Web Tokens, uses - and _ instead and usually drops the = at the end. This tool works with standard Base64 only, so replace those signs by hand first.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">33% Data Expansion Overhead</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">33% data expansion overhead</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Base64 converts 3 bytes of raw binary data into 4 ASCII characters, incurring an unavoidable 33% increase in data volume. Avoid Base64-encoding massive assets (>10MB) inside JSON payloads when binary multipart form-data or direct S3 presigned URL uploads are available.</p>
             </div>
           </div>
@@ -319,12 +319,12 @@
 
       <!-- Related Tools -->
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related developer utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="/image-to-base64" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image to Base64 &rarr;</a>
-          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT Decoder &rarr;</a>
-          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Hash Generator &rarr;</a>
-          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">URL Cleaner &rarr;</a>
+          <a href="/jwt-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JWT decoder &rarr;</a>
+          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 hash &rarr;</a>
+          <a href="/url-link-cleaner" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Clean tracking links &rarr;</a>
         </div>
       </div>
     </article>

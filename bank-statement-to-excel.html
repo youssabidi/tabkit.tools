@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -73,7 +73,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -87,7 +87,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/bank-statement-to-excel#howto",
-        "name": "How to Convert a PDF Bank Statement to Excel",
+        "name": "How to convert a PDF bank statement to Excel",
         "step": [
           {
             "@type": "HowToStep",
@@ -158,7 +158,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>PDF Bank Statement to Excel Converter</h1>
+        <h1>PDF bank statement to Excel converter</h1>
         <p class="sub">Get the transactions out of a PDF statement and into Excel (.xlsx) or CSV. Your statement is read on this device, never uploaded.</p>
       </div>
     </div>
@@ -202,7 +202,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert a PDF Bank Statement to Excel</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert a PDF bank statement to Excel</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Load Your Statement PDF:</strong> Drop one checking or credit card PDF statement onto the page. To convert several, load them one after another. Multi-page statements are parsed page by page directly in memory.</li>
           <li><strong class="text-workspace-text">Inspect Detected Transaction Rows:</strong> Review the extracted date, description, debit/credit, and balance columns in the preview table before exporting.</li>
@@ -223,7 +223,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Which bank statement formats are supported?</h3>
@@ -278,7 +278,7 @@
       <div class="border-t border-workspace-border pt-8 mb-6">
         <h3 class="text-sm font-semibold text-workspace-muted mb-3">Pages for specific banks (same converter)</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank</a>
+          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase</a>
           <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America</a>
           <a href="/convert-wells-fargo-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Wells Fargo</a>
           <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays</a>
@@ -287,11 +287,11 @@
       </div>
 
       <div class="border-t border-workspace-border pt-6">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet & Document Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related spreadsheet & document utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator</a>
-          <a href="/pdf-text-extractor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Text Extractor</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove duplicate rows</a>
+          <a href="/pdf-text-extractor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Extract text</a>
           <a href="/excel-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to CSV</a>
         </div>
       </div>

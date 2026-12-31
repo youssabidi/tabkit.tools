@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY['chmod-calculator'] || {}, {
   id: 'chmod-calculator',
   name: 'Visual chmod Permissions Calculator',
-  category: 'Developer & Code',
+  category: 'Text and code',
   description: 'Interactive visual permission calculator for Linux/Unix file permissions with octal and symbolic modes.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
@@ -27,13 +27,13 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
         <div class="space-y-1.5">
           <div class="text-xs font-semibold text-workspace-text font-mono">Owner</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_u_r" checked class="accent-[#10B981] rounded" /> Read (4)
+            <input type="checkbox" id="${toolId}_u_r" checked class="accent-workspace-accent rounded" /> Read (4)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_u_w" checked class="accent-[#10B981] rounded" /> Write (2)
+            <input type="checkbox" id="${toolId}_u_w" checked class="accent-workspace-accent rounded" /> Write (2)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_u_x" checked class="accent-[#10B981] rounded" /> Exec (1)
+            <input type="checkbox" id="${toolId}_u_x" checked class="accent-workspace-accent rounded" /> Exec (1)
           </label>
         </div>
 
@@ -41,13 +41,13 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
         <div class="space-y-1.5 border-x border-workspace-border/60 px-1">
           <div class="text-xs font-semibold text-workspace-text font-mono">Group</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_g_r" checked class="accent-[#10B981] rounded" /> Read (4)
+            <input type="checkbox" id="${toolId}_g_r" checked class="accent-workspace-accent rounded" /> Read (4)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_g_w" class="accent-[#10B981] rounded" /> Write (2)
+            <input type="checkbox" id="${toolId}_g_w" class="accent-workspace-accent rounded" /> Write (2)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_g_x" checked class="accent-[#10B981] rounded" /> Exec (1)
+            <input type="checkbox" id="${toolId}_g_x" checked class="accent-workspace-accent rounded" /> Exec (1)
           </label>
         </div>
 
@@ -55,13 +55,13 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
         <div class="space-y-1.5">
           <div class="text-xs font-semibold text-workspace-text font-mono">Others</div>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_o_r" checked class="accent-[#10B981] rounded" /> Read (4)
+            <input type="checkbox" id="${toolId}_o_r" checked class="accent-workspace-accent rounded" /> Read (4)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_o_w" class="accent-[#10B981] rounded" /> Write (2)
+            <input type="checkbox" id="${toolId}_o_w" class="accent-workspace-accent rounded" /> Write (2)
           </label>
           <label class="flex items-center justify-center gap-1 text-xs text-workspace-muted cursor-pointer hover:text-white">
-            <input type="checkbox" id="${toolId}_o_x" checked class="accent-[#10B981] rounded" /> Exec (1)
+            <input type="checkbox" id="${toolId}_o_x" checked class="accent-workspace-accent rounded" /> Exec (1)
           </label>
         </div>
       </div>

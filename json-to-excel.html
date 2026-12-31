@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -71,8 +71,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Spreadsheets",
+            "item": "https://tabkit.tools/#spreadsheets"
           },
           {
             "@type": "ListItem",
@@ -85,7 +85,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/json-to-excel#howto",
-        "name": "How to Export JSON Payloads to Native Excel (.xlsx)",
+        "name": "How to export JSON payloads to native Excel (.xlsx)",
         "step": [
           {
             "@type": "HowToStep",
@@ -148,7 +148,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>JSON to Excel Converter</h1>
+        <h1>JSON to Excel converter</h1>
         <p class="sub">Convert JSON arrays of objects into structured Microsoft Excel (.xlsx) workbooks on this device. No uploads.</p>
       </div>
     </div>
@@ -160,7 +160,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Convert JSON Arrays and API Payloads to Excel (.xlsx)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Convert JSON arrays and API payloads to Excel (.xlsx)</h2>
         <p>
           Backend web applications, microservices, and modern SaaS platforms expose business data through JSON REST APIs. However, business stakeholders, finance teams, and operations managers require spreadsheets in Microsoft Excel (<code class="text-workspace-accent font-mono font-semibold">.xlsx</code>) format for analysis and reporting.
         </p>
@@ -171,7 +171,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Export JSON Payloads to Native Excel (.xlsx)</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to export JSON payloads to native Excel (.xlsx)</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste JSON Array or Load Sample:</strong> Paste your array of JSON records, or open a .json or .txt file. Every key found in any record gets a column.</li>
           <li><strong class="text-workspace-text">Check the Record Count:</strong> The line above the box shows how many objects were found. Type a sheet name if you want your own.</li>
@@ -180,7 +180,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Handling Heterogeneous API JSON Records</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Handling heterogeneous API JSON records</h2>
         <p>Real-world webhook logs and NoSQL exports rarely share identical keys on every item, making union-key discovery critical for complete exports.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Fields That Only Some Records Have:</strong> Optional fields such as errorMessage or discountCode get their own column when Columns is set to All keys, the normal setting. Records without the field have an empty cell. The other setting keeps only the fields of the first object.</li>
@@ -190,7 +190,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How does the converter handle nested JSON objects and arrays?</h3>
@@ -223,7 +223,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Every run makes one sheet. If your data comes from several API endpoints, convert them one at a time and copy the sheets into one workbook in Excel.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data Export for Non-Technical Stakeholders</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Data export for non-technical stakeholders</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Product managers and developers providing data extracts to customer support, finance, and legal teams can export structured JSON into native Excel files, eliminating the CSV formatting pitfalls non-technical users frequently encounter.</p>
             </div>
           </div>
@@ -262,11 +262,11 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Data Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related data utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
           <a href="/excel-to-json" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to JSON &rarr;</a>
-          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON Formatter &rarr;</a>
+          <a href="/json-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON formatter &rarr;</a>
           <a href="/json-to-typescript" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">JSON to TypeScript &rarr;</a>
         </div>
       </div>

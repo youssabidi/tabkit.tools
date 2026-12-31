@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['overtime-calculator'] = Object.assign(window.TOOLS_REGISTRY['overtime-calculator'] || {}, {
   id: 'overtime-calculator',
   name: 'Overtime & Time and a Half Calculator',
-  category: 'Productivity & Math',
+  category: 'Work and money',
   standaloneUrl: '/overtime-calculator',
   description: 'Work out time and a half, double time and gross pay from an hourly rate and hours worked.',
   render: (toolId) => `

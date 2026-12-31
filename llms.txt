@@ -30,14 +30,14 @@
 - [CSS & HTML Minifier & Beautifier](https://tabkit.tools/css-html-minifier): Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.
 - [CSV ↔ JSON Converter](https://tabkit.tools/csv-json-converter): Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.
 - [CSV to Excel (.xlsx) Converter](https://tabkit.tools/csv-to-excel): Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.
-- [cURL to Fetch / Axios / Python Converter](https://tabkit.tools/curl-converter): Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.
+- [cURL to Fetch / Axios / Python / Go Converter](https://tabkit.tools/curl-converter): Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, Python requests, and Go code.
 - [Days Between Dates Calculator](https://tabkit.tools/date-calculator): Calculate days between dates or add/subtract days from a date.
 - [Empty Rows & Whitespace Stripper](https://tabkit.tools/excel-empty-cleaner): Clean messy spreadsheets by removing blank rows, empty columns, and phantom whitespace in Excel & CSV files.
 - [Excel & Google Sheets Shortcuts Studio](https://tabkit.tools/excel-shortcuts): Searchable keyboard shortcuts for Microsoft Excel and Google Sheets, with a few modern formulas to try.
 - [Excel Formula Builder Cheat Sheet](https://tabkit.tools/excel-formula-builder): Search 88 Excel and Google Sheets formulas and fill in the blanks.
 - [Excel to CSV Converter](https://tabkit.tools/excel-to-csv): Convert Excel (.xlsx, .xls) spreadsheets to clean UTF-8 CSV.
 - [Excel to JSON Converter](https://tabkit.tools/excel-to-json): Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.
-- [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.
+- [Excel to Markdown Table Generator](https://tabkit.tools/excel-to-markdown): Convert Excel and CSV spreadsheets into clean GitHub Flavored Markdown tables.
 - [Favicon & PWA App Icon Generator](https://tabkit.tools/favicon-generator): Make PNG favicons, an Apple touch icon and Android app icons from one image.
 - [Free Invoice Generator & Excel Exporter](https://tabkit.tools/invoice-generator): Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.
 - [Free QR Code Generator](https://tabkit.tools/qr-code-generator): Generate high-contrast QR codes for links, phone dialer numbers, or plain text.
@@ -50,7 +50,7 @@
 - [JSON to Excel (.xlsx) Converter](https://tabkit.tools/json-to-excel): Convert JSON arrays or objects directly into Microsoft Excel (.xlsx) workbooks.
 - [JSON to TypeScript & Zod Schema](https://tabkit.tools/json-to-typescript): Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.
 - [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims with expiration validation.
-- [Markdown Live Editor & HTML Preview](https://tabkit.tools/markdown-preview): Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.
+- [Markdown Live Editor & HTML Preview](https://tabkit.tools/markdown-preview): Write, preview, and convert GitHub Flavored Markdown into clean HTML with live dual-view rendering.
 - [Online Percentage Calculator](https://tabkit.tools/percentage-calculator): Everyday percentage calculator for discounts, tips, and fractions.
 - [Overtime & Time and a Half Calculator](https://tabkit.tools/overtime-calculator): Work out time and a half, double time and gross pay from an hourly rate and hours worked.
 - [Password Strength & Entropy Meter](https://tabkit.tools/password-strength): Evaluate cryptographic password strength, entropy bits, and brute force crack duration.

@@ -3,9 +3,9 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY['excel-to-markdown'] || {}, {
   id: 'excel-to-markdown',
   name: 'Excel to Markdown Table Generator',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-to-markdown',
-  description: 'Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.',
+  description: 'Convert Excel and CSV spreadsheets into clean GitHub Flavored Markdown tables.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">
       <!-- Dropzone -->

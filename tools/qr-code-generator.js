@@ -35,7 +35,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY['qr-code-generator'] || {}, {
     id: 'qr-code-generator',
     name: 'Free QR Code Generator',
-    category: 'Media & Design',
+    category: 'Images',
     standaloneUrl: '/qr-code-generator',
     description: 'Generate high-contrast QR codes for links, phone dialer numbers, or plain text.',
     render: (toolId) => `
@@ -47,7 +47,7 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
             <span class="text-xs text-workspace-muted">Phone Number Detected</span>
           </div>
           <label class="flex items-center gap-1.5 cursor-pointer text-xs text-workspace-text">
-            <input id="${toolId}_telToggle" type="checkbox" checked class="accent-[#10B981] rounded" />
+            <input id="${toolId}_telToggle" type="checkbox" checked class="accent-workspace-accent rounded" />
             <span>Open Phone Keypad</span>
           </label>
         </div>

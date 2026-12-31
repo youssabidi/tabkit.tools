@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTRY['pdf-text-extractor'] || {}, {
   id: 'pdf-text-extractor',
   name: 'PDF Text & Markdown Extractor',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/pdf-text-extractor',
   description: 'Extract plain text from PDF files, with English text recognition for scanned pages.',
   render: (toolId) => `

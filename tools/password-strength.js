@@ -36,7 +36,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY['password-strength'] || {}, {
   id: 'password-strength',
   name: 'Password Strength & Entropy Meter',
-  category: 'Privacy & Security',
+  category: 'Text and code',
   standaloneUrl: '/password-strength',
   description: 'Evaluate cryptographic password strength, entropy bits, and brute force crack duration.',
   render: (toolId) => `
@@ -236,7 +236,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
         scoreLabel.textContent = 'Strong';
         scoreLabel.className = 'font-semibold text-indigo-400';
       } else {
-        bar.className = 'h-full transition duration-300 bg-emerald-400';
+        bar.className = 'h-full transition duration-300 bg-workspace-accent';
         scoreLabel.textContent = 'Very strong (80+ bits)';
         scoreLabel.className = 'font-semibold text-emerald-400';
       }
@@ -259,7 +259,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
 
     function updateChip(el, active) {
       if (active) {
-        el.className = 'px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold';
+        el.className = 'px-1.5 py-0.5 rounded bg-workspace-accent/10 text-emerald-400 border border-workspace-accent/20 font-semibold';
       } else {
         el.className = 'px-1.5 py-0.5 rounded bg-workspace-surface text-workspace-muted border border-workspace-border';
       }
@@ -273,7 +273,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       const icon = el.querySelector('span:first-child');
       if (pass) {
         el.className = 'flex items-center gap-1.5 text-emerald-400';
-        icon.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xs text-emerald-400';
+        icon.className = 'w-3.5 h-3.5 rounded-full bg-workspace-accent/20 border border-workspace-accent/40 flex items-center justify-center text-xs text-emerald-400';
         icon.innerHTML = '&#10003;';
       } else {
         el.className = 'flex items-center gap-1.5 text-workspace-muted';

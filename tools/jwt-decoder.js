@@ -67,7 +67,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['jwt-decoder'] = Object.assign(window.TOOLS_REGISTRY['jwt-decoder'] || {}, {
   id: 'jwt-decoder',
   name: 'JSON Web Token (JWT) Decoder',
-  category: 'Developer & Code',
+  category: 'Text and code',
   standaloneUrl: '/jwt-decoder',
   description: 'Decode and inspect JWT header and payload claims with expiration validation.',
   render: (toolId) => `

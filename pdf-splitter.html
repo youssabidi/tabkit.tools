@@ -54,7 +54,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -68,7 +68,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/pdf-splitter#howto",
-        "name": "How to Split PDFs or Extract Selected Pages",
+        "name": "How to split PDFs or extract selected pages",
         "step": [
           {
             "@type": "HowToStep",
@@ -86,7 +86,7 @@
             "@type": "HowToStep",
             "position": 3,
             "name": "Click Extract & Save",
-            "text": "Compile a lightweight standalone PDF containing strictly your chosen pages in preserved sequence."
+            "text": "Compile a lightweight standalone PDF containing only your chosen pages in preserved sequence."
           }
         ]
       },
@@ -115,7 +115,7 @@
             "name": "Are my sensitive PDF documents uploaded to external servers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. All parsing and binary extraction execute 100% locally in your web browser memory."
+              "text": "No. All parsing and binary extraction happen in your browser."
             }
           }
         ]
@@ -131,12 +131,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -155,7 +155,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">PDF Splitter &amp; Page Extractor</h1>
+        <h1 class="long">PDF splitter &amp; page extractor</h1>
         <p class="sub">Extract specific pages, isolate chapters, or delete unnecessary sheets with zero cloud uploads.</p>
       </div>
     </div>
@@ -171,7 +171,7 @@
     <!-- SEO & Explainer Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Split PDF Pages and Extract Custom Page Ranges</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Split PDF pages and extract custom page ranges</h2>
         <p>
           Large PDF files containing multiple chapters, invoices, or legal filings often need to be separated into distinct documents or specific single-page extracts for email attachments and secure distribution.
         </p>
@@ -184,16 +184,16 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Split PDFs or Extract Selected Pages</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to split PDFs or extract selected pages</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Drop a Multi-Page PDF:</strong> Load the source PDF to inspect total page count and select individual pages or ranges cleanly.</li>
           <li><strong class="text-workspace-text">Select Pages to Keep (or Invert):</strong> Click the page numbers, type a range, or use the All and Invert buttons to pick the pages you want to keep.</li>
-          <li><strong class="text-workspace-text">Click Extract & Save:</strong> Compile a lightweight standalone PDF containing strictly your chosen pages in preserved sequence.</li>
+          <li><strong class="text-workspace-text">Click Extract & Save:</strong> Compile a lightweight standalone PDF containing only your chosen pages in preserved sequence.</li>
         </ol>
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Pruning Heavy Reports & Isolating Exhibits</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Pruning heavy reports & isolating exhibits</h2>
         <p>Splitting massive compliance packets or 200-page manuals into focused sections avoids email attachment caps and keeps confidential appendices out of circulation.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Invert Selection for Quick Page Deletion:</strong> When removing 2 unwanted cover or appendix pages from a 40-page packet, select those 2 pages and click Invert to keep the remaining 38 instantly.</li>
@@ -205,7 +205,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I extract non-consecutive pages?</h3>
@@ -217,7 +217,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my sensitive PDF documents uploaded to external servers?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. All parsing and binary extraction execute 100% locally in your web browser memory.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. All parsing and binary extraction happen in your browser.</p>
           </div>
         </div>
       </div>
@@ -229,15 +229,15 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Large Legal & M&A Document Disaggregation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Large legal & M&A document disaggregation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Legal counsel and transaction teams extract specific exhibits, disclosure schedules, or signature pages from massive 500-page scanned court filings, annual reports, and closing binders.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Sensitive Section Extraction & Privacy Redaction</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Sensitive section extraction & privacy redaction</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Extracting only relevant pages from multi-year tax returns or closing packages before sharing with third-party vendors prevents inadvertent exposure of private financial schedules.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Email Attachment Size Budget Compliance</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Email attachment size budget compliance</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Splitting multi-megabyte PDF binders into smaller page ranges enables compliance with strict 10MB or 25MB corporate email server attachment limits.</p>
             </div>
           </div>
@@ -276,12 +276,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related PDF utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Merger &rarr;</a>
-          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Page Numberer &rarr;</a>
-          <a href="/pdf-rotator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Rotator &rarr;</a>
-          <a href="/pdf-text-extractor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">PDF Text Extractor &rarr;</a>
+          <a href="/pdf-merger" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Merge PDFs &rarr;</a>
+          <a href="/pdf-page-numberer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Add page numbers &rarr;</a>
+          <a href="/pdf-rotator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Rotate pages &rarr;</a>
+          <a href="/pdf-text-extractor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Extract text &rarr;</a>
         </div>
       </div>
     </article>

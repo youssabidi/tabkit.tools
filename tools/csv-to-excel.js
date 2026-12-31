@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv-to-excel'] || {}, {
   id: 'csv-to-excel',
   name: 'CSV to Excel (.xlsx) Converter',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/csv-to-excel',
   description: 'Convert raw CSV and TSV files or pasted text into Microsoft Excel (.xlsx) workbooks.',
   render: (toolId) => `

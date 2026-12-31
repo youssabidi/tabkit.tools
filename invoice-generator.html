@@ -20,12 +20,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -50,7 +50,7 @@
         "@id": "https://tabkit.tools/invoice-generator#app",
         "name": "Free Invoice Generator & Excel Exporter",
         "url": "https://tabkit.tools/invoice-generator",
-        "applicationCategory": "UtilitiesApplication",
+        "applicationCategory": "BusinessApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -73,8 +73,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Productivity & Math",
-            "item": "https://tabkit.tools/#productivity-math"
+            "name": "Work and money",
+            "item": "https://tabkit.tools/#work-money"
           },
           {
             "@type": "ListItem",
@@ -87,7 +87,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/invoice-generator#howto",
-        "name": "How to Make an Invoice and an Excel File",
+        "name": "How to make an invoice and an Excel file",
         "step": [
           {
             "@type": "HowToStep",
@@ -126,7 +126,7 @@
             "name": "Are my client addresses or invoice amounts saved to a database?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. TabKit is strictly client-side. No customer names, tax IDs, or invoice figures ever leave your local computer. All rendering is performed directly in your browser."
+              "text": "No. The invoice is built in your browser. No customer names, tax IDs, or invoice figures are uploaded."
             }
           },
           {
@@ -150,7 +150,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Free Invoice Generator &amp; Excel Exporter</h1>
+        <h1 class="long">Free invoice generator &amp; Excel exporter</h1>
         <p class="sub">Fill in an invoice, check the totals, and download it as an Excel file with working formulas. No account needed.</p>
       </div>
     </div>
@@ -166,7 +166,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Generate Professional Invoices Offline in Your Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Generate professional invoices offline in your browser</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How does client-side invoice generation work?</strong>
           Client-side invoice generation calculates line item subtotals, VAT or regional sales tax, and balance totals directly in browser memory without sending customer billing records to a web server. When exporting to Microsoft Excel, the tool embeds active spreadsheet formulas (such as <code class="text-workspace-accent">=SUM()</code> and multiplication operators) directly into the generated <code class="text-workspace-accent">.xlsx</code> file for effortless future adjustments.
@@ -181,7 +181,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Make an Invoice and an Excel File</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to make an invoice and an Excel file</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Fill Client, Sender & Currency Details:</strong> Enter your business name, the client, the invoice number, the due date and the tax percentage, and pick a currency (USD, EUR, GBP, QAR, SAR, AED, TND or CAD).</li>
           <li><strong class="text-workspace-text">Add Line Items & Inspect Totals:</strong> Add billable hours or fixed deliverables; line subtotals, tax, and net amount due compute automatically.</li>
@@ -190,7 +190,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">B2B Invoicing Fields & Spreadsheet Formula Notes</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">B2B invoicing fields & spreadsheet formula notes</h2>
         <p>Clear invoice numbering and itemized tax lines speed up accounts-payable approval and avoid payment holds across international clients.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Sequential Unique Invoice Numbers:</strong> Use predictable schemes like INV-2026-042 so clients and accounting ledgers can cross-reference bank wire memos effortlessly.</li>
@@ -200,7 +200,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the downloaded Excel file contain active formulas?</h3>
@@ -208,7 +208,7 @@
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my client addresses or invoice amounts saved to a database?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">No. TabKit is strictly client-side. No customer names, tax IDs, or invoice figures ever leave your local computer. All rendering is performed directly in your browser.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. The invoice is built in your browser. No customer names, tax IDs, or invoice figures are uploaded.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">How can I save the invoice as a PDF file?</h3>
@@ -229,7 +229,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">List your hours or products, add one tax rate and a discount, and get the total. There are no separate boxes for a tax number or IBAN. Write them next to your address or in the notes.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Privacy-Preserving Confidential Financial Billing</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Privacy-preserving confidential financial billing</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Invoices are generated in your browser, so customer names, physical addresses, confidential project hourly rates, and banking details are not sent to a cloud accounting platform. You remain responsible for how you store and share the finished invoice under laws such as GDPR and CCPA.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -271,12 +271,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Business &amp; Spreadsheet Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related business &amp; spreadsheet utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank Statement to Excel &rarr;</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank statement to Excel &rarr;</a>
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
           <a href="/excel-to-csv" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel to CSV &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage &rarr;</a>
         </div>
       </div>
     </article>

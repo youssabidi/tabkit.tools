@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json-to-csv'] || {}, {
   id: 'json-to-csv',
   name: 'JSON to CSV & TSV Converter',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/json-to-csv',
   description: 'Convert JSON into CSV or TSV. Nested objects become columns; arrays stay as JSON text.',
   render: (toolId) => `

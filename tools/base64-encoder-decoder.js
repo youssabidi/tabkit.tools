@@ -28,7 +28,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['base64-encoder-decoder'] = Object.assign(window.TOOLS_REGISTRY['base64-encoder-decoder'] || {}, {
     id: 'base64-encoder-decoder',
     name: 'Base64 Encoder / Decoder',
-    category: 'Privacy & Security',
+    category: 'Text and code',
     standaloneUrl: '/base64-encoder-decoder',
     description: 'Encode or decode text to Base64 format locally.',
     render: (toolId) => `

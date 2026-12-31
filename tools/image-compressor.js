@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY['image-compressor'] || {}, {
   id: 'image-compressor',
   name: 'Image Compressor & WebP',
-  category: 'Media & Design',
+  category: 'Images',
   standaloneUrl: '/image-compressor',
   description: 'Batch compress PNG, JPEG, and WebP images with dimension scaling.',
   render: (toolId) => `
@@ -35,7 +35,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
             </select>
           </div>
         </div>
-        <input id="${toolId}_quality" type="range" min="10" max="100" value="80" class="w-full accent-[#10B981] h-1.5 bg-workspace-border rounded-lg cursor-pointer" aria-label="quality" />
+        <input id="${toolId}_quality" type="range" min="10" max="100" value="80" class="w-full accent-workspace-accent h-1.5 bg-workspace-border rounded-lg cursor-pointer" aria-label="quality" />
       </div>
 
       <div id="${toolId}_batchList" class="hidden max-h-20 overflow-y-auto space-y-1 bg-workspace-bg p-1.5 rounded-lg border border-workspace-border text-xs font-mono"></div>

@@ -12,7 +12,7 @@ for (const file of files) {
   
   const text = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const words = text ? text.split(' ').length : 0;
-  const hasFaq = content.includes('Frequently Asked Questions');
+  const hasFaq = /frequently asked questions/i.test(content);
   const hasHowTo = content.includes('How to') || content.includes('How To');
   results.push({ file, words, hasFaq, hasHowTo });
 }

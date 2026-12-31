@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['excel-to-json'] || {}, {
   id: 'excel-to-json',
   name: 'Excel to JSON Converter',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-to-json',
   description: 'Convert Excel (.xlsx, .xls) spreadsheets to clean JSON objects or arrays.',
   render: (toolId) => `

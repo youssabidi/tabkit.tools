@@ -24,8 +24,8 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
 
   <!-- Schema.org JSON-LD (no FAQPage: Google only shows FAQ results for government and health sites) -->
   <script type="application/ld+json">
@@ -54,7 +54,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -78,7 +78,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>Frequently Asked Questions</h1>
+        <h1>Frequently asked questions</h1>
         <p class="sub">Everything you need to know about our local-first architecture, privacy guarantees, and everyday browser utilities.</p>
       </div>
     </div>
@@ -88,7 +88,7 @@
       <section>
         <h2>Are my files, PDFs, or passwords ever uploaded to your servers?</h2>
         <p>
-          <strong>Never.</strong> TabKit Tools runs 100% on your device. Every operation—including PDF splitting and merging, password generation, hash creation, JSON formatting, and image compression—takes place directly in your browser's local memory using native Web APIs. Your files and inputs are never sent over the internet.
+          <strong>Never.</strong> TabKit Tools runs in your browser. Every operation—including PDF splitting and merging, password generation, hash creation, JSON formatting, and image compression—takes place directly in your browser's local memory using native Web APIs. Your files and inputs are never sent over the internet.
         </p>
       </section>
 
@@ -130,7 +130,7 @@
       <section>
         <h2>What client-side technologies power TabKit under the hood?</h2>
         <p>
-          TabKit is built strictly with modern browser-native standards including HTML5 File API, WebAssembly (WASM), Web Workers for multi-threaded computation, Canvas API, and the W3C Web Cryptography API (window.crypto.subtle). The tools themselves do not depend on any processing server.
+          TabKit is built with modern browser-native standards including HTML5 File API, WebAssembly (WASM), Web Workers for multi-threaded computation, Canvas API, and the W3C Web Cryptography API (window.crypto.subtle). The tools themselves do not depend on any processing server.
         </p>
       </section>
 

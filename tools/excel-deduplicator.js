@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTRY['excel-deduplicator'] || {}, {
   id: 'excel-deduplicator',
   name: 'Spreadsheet Row Deduplicator',
-  category: 'Text & Data',
+  category: 'Spreadsheets',
   standaloneUrl: '/excel-deduplicator',
   description: 'Find and remove duplicate rows in Excel and CSV files, by one column or by the whole row.',
   render: (toolId) => `

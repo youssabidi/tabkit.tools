@@ -22,9 +22,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Developer & Code",
-            "item": "https://tabkit.tools/#developer-code"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/css-html-minifier#howto",
-        "name": "How to Minify or Beautify CSS and HTML Snippets",
+        "name": "How to minify or beautify CSS and HTML snippets",
         "step": [
           {
             "@type": "HowToStep",
@@ -130,8 +130,8 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">CSS & HTML Minifier & Beautifier</h1>
+        <h1 class="long">CSS & HTML minifier & beautifier</h1>
         <p class="sub">Compress and minify CSS styles and HTML markup offline, or format messy code into cleanly indented lines with instant byte analytics.</p>
       </div>
     </div>
@@ -170,7 +170,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Optimize Web Assets with Client-Side Minification</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Optimize web assets with client-side minification</h2>
         <p>
           Minifying production HTML and CSS code removes redundant whitespace, comments, trailing semicolons, and unneeded line breaks. Smaller files are sent faster, so a page can show up a little sooner.
         </p>
@@ -180,7 +180,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Minify or Beautify CSS and HTML Snippets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to minify or beautify CSS and HTML snippets</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Paste Source CSS or HTML:</strong> Insert raw stylesheet rules or HTML markup and choose Auto-Detect, CSS, or HTML mode.</li>
           <li><strong class="text-workspace-text">Choose Minify or Beautify:</strong> Choose Minify to collapse whitespace for production payloads, or Beautify to indent compressed code for debugging.</li>
@@ -189,19 +189,19 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Safe Minification Rules for Stylesheets & Markup</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Safe minification rules for stylesheets & markup</h2>
         <p>Aggressive regex stripping can accidentally break calc() expressions or inline &lt;pre&gt; formatting if structural whitespace rules are ignored.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Spaces Inside calc():</strong> CSS needs spaces around + and - inside calc(). This tool keeps them, so calc(100% + 2rem) still works after you minify.</li>
           <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> The content of &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is kept as it is. Line breaks in a &lt;code&gt; tag outside a &lt;pre&gt; become spaces.</li>
           <li><strong class="text-workspace-text">Real Compression Gains:</strong> Strip comments and redundant semicolons before gzip/Brotli delivery to trim critical-path render-blocking CSS bytes.</li>
-          <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files down even smaller without syntax ambiguity.</li>
+          <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files even further without syntax ambiguity.</li>
           <li><strong class="text-workspace-text">Source Map Retention:</strong> Keep your unminified source code and generated source maps in your version control repository so production debugging remains straightforward.</li>
         </ul>
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Will minification alter the behavior or appearance of my website?</h3>
@@ -259,7 +259,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">HTML shows the space between two inline elements, such as two links next to each other. The tool keeps one space there. If you delete it by hand to save a byte, the two links touch on the page.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Omission of Semicolons in Cascading Style Sheets</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Omission of semicolons in cascading style sheets</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">While the final declaration in a CSS block does not require a terminating semicolon according to the CSS specification, omitting it causes parsing syntax errors if styles are later concatenated or dynamically amended via JavaScript.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
@@ -271,12 +271,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Web Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related web utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SVG Optimizer &rarr;</a>
-          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social SEO Previewer &rarr;</a>
-          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Image Compressor &rarr;</a>
-          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown Preview &rarr;</a>
+          <a href="/svg-optimizer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Optimize SVG &rarr;</a>
+          <a href="/social-seo-previewer" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Social preview &rarr;</a>
+          <a href="/image-compressor" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Compress image &rarr;</a>
+          <a href="/markdown-preview" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Markdown preview &rarr;</a>
         </div>
       </div>
     </article>

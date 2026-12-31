@@ -21,12 +21,12 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
-  <script src="components.js?v=b8f054b0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
+  <script src="components.js?v=3ebb0853" defer></script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -74,7 +74,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Documents & PDF",
+            "name": "PDF",
             "item": "https://tabkit.tools/#documents-pdf"
           },
           {
@@ -88,7 +88,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/convert-wells-fargo-statement-to-excel#howto",
-        "name": "How to Convert Wells Fargo Statements to Spreadsheets",
+        "name": "How to convert Wells Fargo statements to spreadsheets",
         "step": [
           {
             "@type": "HowToStep",
@@ -151,7 +151,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1>Convert Wells Fargo Statement to Excel</h1>
+        <h1>Convert Wells Fargo statement to Excel</h1>
         <p class="sub">Get the transactions out of Wells Fargo checking, savings and credit card PDFs and into Excel (.xlsx) or CSV.</p>
       </div>
     </div>
@@ -174,7 +174,7 @@
 
     <article class="in">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Extracting Wells Fargo Transactions Locally</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Extracting Wells Fargo transactions locally</h2>
         <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-4">
           <strong class="text-white">How do I export Wells Fargo PDF statements to Excel safely?</strong>
           You can convert your Wells Fargo PDF statements directly inside your web browser using TabKit Tools. The converter reads the text of the PDF, puts deposits and withdrawals in separate columns, and creates an Excel <code class="text-workspace-accent font-mono">.xlsx</code> workbook without uploading the statement.
@@ -189,7 +189,7 @@
 
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Convert Wells Fargo Statements to Spreadsheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to convert Wells Fargo statements to spreadsheets</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Choose Your Wells Fargo Statement:</strong> Choose an Everyday Checking, Commercial Checking, or Active Cash PDF statement from your computer.</li>
           <li><strong class="text-workspace-text">Audit Running Balance & Totals:</strong> Confirm transaction dates, check numbers, and addition/subtraction amounts match your statement period summary.</li>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Wells Fargo Transaction Table Quirks</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Wells Fargo transaction table quirks</h2>
         <p>Wells Fargo combines posting date, check number, description, additions, subtractions, and ending daily balance into dense multi-column layouts.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Separate Additions & Subtractions:</strong> Additions go in the Credit column and subtractions in the Debit column. Check a few rows against the statement before you add them up.</li>
@@ -208,7 +208,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does the tool capture check numbers from Wells Fargo statements?</h3>
@@ -229,7 +229,7 @@
       <!-- What the Converter Does, in Detail -->
       <div data-enriched="true" class="border-t border-workspace-border pt-10 space-y-8">
         <div>
-          <h2 class="text-xl font-semibold text-white mb-3">What the Converter Does, in Detail</h2>
+          <h2 class="text-xl font-semibold text-white mb-3">What the converter does, in detail</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">
             How the converter reads a statement, what ends up in the spreadsheet, and what to check before you rely on the numbers. It makes one row from each line that holds a date and an amount. A payment line without its own date is added only when the running balance confirms it.
           </p>
@@ -237,7 +237,7 @@
 
         <!-- Production Use Cases -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-4">Common Uses</h3>
+          <h3 class="text-base font-semibold text-white mb-4">Common uses</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h4 class="text-sm font-semibold text-workspace-text mb-2">Wells Fargo Commercial & Consumer Statement Reconciliation</h4>
@@ -256,7 +256,7 @@
 
         <!-- Technical Architecture Comparison -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">What to Expect from Each Statement</h3>
+          <h3 class="text-base font-semibold text-white mb-3">What to expect from each statement</h3>
           <div class="overflow-x-auto my-4">
             <table class="w-full text-left text-xs border border-workspace-border rounded-xl overflow-hidden">
               <thead class="bg-workspace-surface border-b border-workspace-border text-workspace-text">
@@ -301,7 +301,7 @@
 
         <!-- Pitfalls & Troubleshooting -->
         <div>
-          <h3 class="text-base font-semibold text-white mb-3">Common Problems and What to Check</h3>
+          <h3 class="text-base font-semibold text-white mb-3">Common problems and what to check</h3>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h4 class="text-sm font-semibold text-workspace-text mb-1">Check Images at the End of a Statement</h4>
@@ -320,13 +320,13 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other Bank Statement Presets & Financial Utilities</h2>
+        <h2 class="text-sm font-semibold text-workspace-muted mb-3">Other bank statement presets & financial utilities</h2>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Universal Bank Parser</a>
-          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase Bank</a>
+          <a href="/bank-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank statement to Excel</a>
+          <a href="/convert-chase-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Chase</a>
           <a href="/convert-bank-of-america-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Bank of America</a>
-          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays Bank</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator</a>
+          <a href="/convert-barclays-statement-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Barclays</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove duplicate rows</a>
         </div>
       </div>
     </article>

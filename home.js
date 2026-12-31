@@ -155,7 +155,7 @@
     results.innerHTML =
       '<div class="rows printing">' +
       '<div class="row in" id="resultsHead" tabindex="-1" style="--i:0"><span class="mono filename" title="' + escapeHtml(label) + '">' + escapeHtml(label) + '</span><span class="gives">' + escapeHtml(extra) + '</span><button type="button" class="go linkish" data-clear>Clear</button></div>' +
-      tools.map((t, i) => '<button type="button" class="row in" data-tool="' + t[0] + '" aria-expanded="false" style="--i:' + (i + 1) + '"><span class="name">' + t[1] + '</span><span class="gives">' + t[2] + '</span><span class="go">Open</span></button>').join('') +
+      tools.map((t, i) => '<button type="button" class="row in" data-cat="' + toolCatKey(t[0]) + '" data-tool="' + t[0] + '" aria-expanded="false" style="--i:' + (i + 1) + '"><span class="name">' + t[1] + '</span><span class="gives">' + t[2] + '</span><span class="go">Open</span></button>').join('') +
       '</div>';
     reveal();
     $('homeStatus').textContent = label + ': ' + tools.length + ' tools can use this.';
@@ -209,6 +209,7 @@
       const panel = document.createElement('section');
       panel.id = 'toolPanel';
       panel.className = 'panel in';
+      panel.dataset.cat = row.dataset.cat;
       panel.setAttribute('aria-labelledby', 'toolPanelTitle');
       panel.innerHTML =
         '<header><h2 id="toolPanelTitle" tabindex="-1">' + escapeHtml(row.querySelector('.name').textContent) + '</h2>' +

@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_REGISTRY['cron-expression-generator'] || {}, {
   id: 'cron-expression-generator',
   name: 'Cron Expression Generator & Explainer',
-  category: 'Developer & Code',
+  category: 'Text and code',
   description: 'Interactive visual crontab generator and human-readable cron expression explainer with upcoming run schedule preview.',
   render: (toolId) => `
     <div class="flex flex-col h-full justify-between space-y-3 font-sans text-xs">

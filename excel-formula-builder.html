@@ -25,9 +25,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <!-- Google Structured Data (JSON-LD) for SEO Rich Snippets -->
   <script type="application/ld+json">
   {
@@ -61,8 +61,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Text & Data",
-            "item": "https://tabkit.tools/#text-data"
+            "name": "Spreadsheets",
+            "item": "https://tabkit.tools/#spreadsheets"
           },
           {
             "@type": "ListItem",
@@ -75,7 +75,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/excel-formula-builder#howto",
-        "name": "How to Look Up & Copy Tested Excel Formula Patterns",
+        "name": "How to look up & copy tested Excel formula patterns",
         "step": [
           {
             "@type": "HowToStep",
@@ -123,7 +123,7 @@
   }
   </script>
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -150,7 +150,7 @@
     <!-- Header Hero -->
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Excel &amp; Google Sheets Formula Builder</h1>
+        <h1 class="long">Excel &amp; Google Sheets formula builder</h1>
         <p class="sub">Stop memorizing syntax. Search 88 formulas, fill in your cell references, and copy the result.</p>
       </div>
     </div>
@@ -204,7 +204,7 @@
     <!-- SEO Explanatory Content Section (Great for Google Ranking) -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Why Use an Interactive Formula Generator?</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Why use an interactive formula generator?</h2>
         <p>
           Formulas in spreadsheets like Microsoft Excel and Google Sheets can be finicky. Missing a comma, forgetting double quotes around text criteria, or ordering your search arguments incorrectly can lead to frustrating errors like <code class="text-workspace-accent">#N/A</code>, <code class="text-workspace-accent">#VALUE!</code>, or <code class="text-workspace-accent">#REF!</code>. 
         </p>
@@ -215,13 +215,13 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">Modern Lookups (XLOOKUP vs VLOOKUP)</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Modern lookups (XLOOKUP vs VLOOKUP)</h3>
           <p class="text-xs text-workspace-muted">
             For decades, <strong class="text-white">VLOOKUP</strong> was standard, but required column counting and broke whenever new columns were added. Modern Excel and Google Sheets support <strong class="text-white">XLOOKUP</strong>, which searches any direction and handles missing values natively without extra <code class="text-workspace-accent">IFERROR</code> functions.
           </p>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">Multi-Condition Math (SUMIFS &amp; COUNTIFS)</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Multi-condition math (SUMIFS &amp; COUNTIFS)</h3>
           <p class="text-xs text-workspace-muted">
             Rather than creating pivot tables for simple totals, <strong class="text-white">SUMIFS</strong> and <strong class="text-white">COUNTIFS</strong> let you aggregate numbers across multiple criteria (e.g. summing total sales where status is "Complete" and region is "North America").
           </p>
@@ -229,7 +229,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Look Up & Copy Tested Excel Formula Patterns</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to look up & copy tested Excel formula patterns</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Browse or Filter Formula Categories:</strong> Find formulas for lookups (XLOOKUP, INDEX/MATCH), conditional math (SUMIFS, COUNTIFS), dates, or text cleanup.</li>
           <li><strong class="text-workspace-text">Review Syntax & Real Arguments:</strong> Inspect required vs. optional parameters and real cell-range examples to match your worksheet structure.</li>
@@ -238,7 +238,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">Formula Compatibility Between Excel & Google Sheets</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Formula compatibility between Excel & Google Sheets</h2>
         <p>While core functions share identical signatures, newer dynamic array functions behave differently on older desktop Office builds.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">XLOOKUP vs. VLOOKUP:</strong> XLOOKUP supports left-to-right and right-to-left lookups without fragile column-index counting, while INDEX/MATCH stays compatible with Excel 2016 and older.</li>
@@ -249,7 +249,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-4">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
             <h3 class="font-semibold text-white text-xs mb-1">Does this formula generator work with Google Sheets?</h3>
@@ -302,11 +302,11 @@
               <p class="text-xs text-workspace-muted leading-relaxed">If your computer uses a comma for decimals, as in Germany, France, Spain or Italy, Excel expects a semicolon (;) between the parts of a formula. This page always writes commas and English function names, so change them after you paste.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">VLOOKUP Column Index Fragility vs Modern XLOOKUP</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">VLOOKUP column index fragility vs modern XLOOKUP</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Legacy VLOOKUP requires a hardcoded column index integer (e.g. VLOOKUP(A2, B:Z, 4, FALSE)). If any user inserts or deletes a column between B and E, the formula silently returns incorrect data from the wrong column. XLOOKUP, or INDEX with MATCH, does not have this problem.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Cascading #N/A and #VALUE! Error Contagion</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Cascading #N/A and #VALUE! error contagion</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">When a lookup formula fails to find a match, it returns #N/A. In Excel, any dependent formula referencing an error cell will itself evaluate to an error, cascading across your entire balance sheet. Always wrap lookup functions in IFERROR() or IFNA() with appropriate fallback defaults.</p>
             </div>
           </div>
@@ -314,12 +314,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Spreadsheet Tools</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related spreadsheet tools</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Shortcuts &rarr;</a>
+          <a href="/excel-shortcuts" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel shortcuts &rarr;</a>
           <a href="/csv-to-excel" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">CSV to Excel &rarr;</a>
-          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Excel Deduplicator &rarr;</a>
-          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage Calculator &rarr;</a>
+          <a href="/excel-deduplicator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Remove duplicate rows &rarr;</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage &rarr;</a>
         </div>
       </div>
     </article>

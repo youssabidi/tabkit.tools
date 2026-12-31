@@ -47,26 +47,26 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['hex-color-converter'] = Object.assign(window.TOOLS_REGISTRY['hex-color-converter'] || {}, {
     id: 'hex-color-converter',
     name: 'HEX to RGB Color Converter',
-    category: 'Media & Design',
+    category: 'Images',
     standaloneUrl: '/hex-color-converter',
     description: 'Convert colors between HEX, RGB, and HSL formats.',
     render: (toolId) => `
       <div class="flex flex-col h-full space-y-3 font-sans">
         <div class="flex items-center gap-3 p-3 bg-workspace-bg border border-workspace-border rounded-lg">
-          <input type="color" id="${toolId}_picker" value="#10B981" oninput="updateColorConverter('${toolId}', 'picker')" class="w-12 h-12 rounded cursor-pointer bg-transparent border-0 p-0" aria-label="picker">
+          <input type="color" id="${toolId}_picker" value="#0B6E75" oninput="updateColorConverter('${toolId}', 'picker')" class="w-12 h-12 rounded cursor-pointer bg-transparent border-0 p-0" aria-label="picker">
           <div class="flex-1">
             <div class="text-xs font-mono text-workspace-muted mb-0.5">HEX Code</div>
-            <input id="${toolId}_hex" type="text" value="#10B981" oninput="updateColorConverter('${toolId}', 'hex')" class="w-full bg-workspace-surface border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-text focus:outline-none" aria-label="hex" />
+            <input id="${toolId}_hex" type="text" value="#0B6E75" oninput="updateColorConverter('${toolId}', 'hex')" class="w-full bg-workspace-surface border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-text focus:outline-none" aria-label="hex" />
           </div>
         </div>
         <div class="space-y-2">
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">RGB</div>
-            <input id="${toolId}_rgb" readonly value="rgb(16, 185, 129)" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="rgb" />
+            <input id="${toolId}_rgb" readonly value="rgb(11, 110, 117)" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="rgb" />
           </div>
           <div>
             <div class="text-xs font-mono text-workspace-muted mb-0.5">HSL</div>
-            <input id="${toolId}_hsl" readonly value="hsl(160, 84%, 39%)" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="hsl" />
+            <input id="${toolId}_hsl" readonly value="hsl(184, 83%, 25%)" class="w-full bg-workspace-bg border border-workspace-border rounded p-1.5 text-xs font-mono text-workspace-accent focus:outline-none select-all" aria-label="hsl" />
           </div>
         </div>
       </div>

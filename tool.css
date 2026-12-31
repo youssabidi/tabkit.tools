@@ -22,7 +22,7 @@
 .ledger.tool-page .tk-line p, .ledger.tool-page .tk-line span:not(.font-semibold) { font-size: 15px; }
 .ledger.tool-page .tk-line label { min-height: 40px; }
 .ledger.tool-page .tk-line button { font-family: var(--font-sans); font-size: 15px; font-weight: 700; min-height: 40px; text-decoration: underline; text-underline-offset: 4px; }
-.ledger.tool-page .tk-status { padding: 14px 16px; border: 2px solid var(--green); border-radius: 4px; background: var(--paper); color: var(--ink); text-align: left; font-family: var(--font-sans); font-size: 17px; }
+.ledger.tool-page .tk-status { padding: 14px 16px; border: 2px solid var(--ok); border-radius: 14px; background: var(--paper); color: var(--ink); text-align: left; font-family: var(--font-sans); font-size: 17px; }
 
 /* Totals sit on one line above the rows they add up */
 .ledger.tool-page .tk-stats { display: flex; flex-wrap: wrap; gap: 0 48px; padding: 8px 0; }
@@ -31,7 +31,7 @@
 .ledger.tool-page .tk-stats > div > div + div { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 .ledger.tool-page .tk-preview { max-height: calc(var(--r) * 11); margin-inline: 0 !important; border: 0; border-radius: 4px; background: none; }
-.ledger.tool-page .tk-preview > div:first-child { padding: 0 12px; min-height: var(--r); background: var(--paper) !important; color: var(--ink); border: 0; border-bottom: 2px solid var(--ink); }
+.ledger.tool-page .tk-preview > div:first-child { padding: 0 12px; min-height: var(--r); background: var(--paper) !important; color: var(--ink); border: 0; border-bottom: 1px solid var(--perf); }
 .ledger.tool-page .tk-preview > div:first-child span { font-size: 16px; color: inherit; font-family: var(--font-sans); }
 .tool-page table.tk-rows { width: 100%; border-collapse: collapse; font-size: 16px; }
 .tool-page table.tk-rows :is(th, td) { height: 40px; padding: 6px 12px; border: 0; }
@@ -47,13 +47,13 @@
 
 .ledger.tool-page .tk-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; }
 .ledger.tool-page .tk-actions.hidden { display: none; }
-.ledger.tool-page .tk-actions button { flex: none; margin: 0; min-height: 48px; padding: 0 24px; border-radius: 4px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; box-shadow: none; }
+.ledger.tool-page .tk-actions button { flex: none; margin: 0; min-height: 48px; padding: 0 24px; border-radius: 999px; font-family: var(--font-sans); font-size: 16px; font-weight: 700; box-shadow: none; }
 .ledger.tool-page .tk-actions button:first-child { background: var(--green); color: var(--on-green) !important; }
 .ledger.tool-page .tk-actions button:first-child:hover { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions button + button { border: 1.5px solid var(--ink) !important; background: var(--paper) !important; }
 .ledger.tool-page .tk-actions button + button:hover { background: var(--ink) !important; color: var(--paper); }
 
-.ledger.tool-page table.tk-rows td button { min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 16px var(--font-sans); }
+.ledger.tool-page table.tk-rows td button { min-height: 44px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 16px var(--font-sans); }
 .ledger.tool-page table.tk-rows td button:hover { background: var(--ink); color: var(--paper); }
 
 /* Totals and downloads first, so both are on screen before a long list */
@@ -102,7 +102,7 @@
 .ledger.tool-page article li::marker { font-weight: 700; color: var(--green-ink); }
 .ledger.tool-page article .overflow-x-auto { max-width: none; margin: 0; }
 .ledger.tool-page article table { font-size: 15px; line-height: 22px; border: 0; border-radius: 0; }
-.ledger.tool-page article thead tr { border-bottom: 2px solid var(--ink); }
+.ledger.tool-page article thead tr { border-bottom: 1px solid var(--perf); }
 .ledger.tool-page article thead { background: var(--paper) !important; }
 .ledger.tool-page article thead th { color: var(--ink); font-weight: 700; }
 .ledger.tool-page article tbody tr { border: 0; }
@@ -137,16 +137,16 @@
 /* Shared ledger controls & monospace editor for file/text converters */
 .ledger.tool-page .tk-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 0 0 20px; border: 0; border-bottom: 1.5px solid var(--perf); border-radius: 0; background: none !important; }
 .ledger.tool-page .tk-field label { display: block; margin-bottom: 6px; font: 700 14px/20px var(--font-sans); color: var(--ink); }
-.ledger.tool-page .tk-field :is(select, input) { width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); font: 500 15px var(--font-sans); }
+.ledger.tool-page .tk-field :is(select, input) { width: 100%; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--soft); border-radius: 8px; background: var(--paper); color: var(--ink); font: 500 15px var(--font-sans); }
 .ledger.tool-page .tk-field :is(select, input):disabled { opacity: .5; cursor: not-allowed; }
-.ledger.tool-page .tk-editor { display: flex; flex-direction: column; padding: 0; border: 1.5px solid var(--soft) !important; border-radius: 4px; background: var(--paper); }
-.ledger.tool-page .tk-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--r); margin: 0; padding: 0 14px; border: 0; border-bottom: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 15px var(--font-sans); }
+.ledger.tool-page .tk-editor { display: flex; flex-direction: column; padding: 0; border: 1.5px solid var(--soft) !important; border-radius: 14px; overflow: hidden; background: var(--paper); }
+.ledger.tool-page .tk-editor-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--r); margin: 0; padding: 0 14px; border: 0; border-bottom: 1px solid var(--perf); background: var(--paper); color: var(--ink); font: 700 15px var(--font-sans); }
 .ledger.tool-page .tk-editor-head button { min-height: 40px; padding: 0 10px; border: 0; background: none; color: inherit; font: 700 14px var(--font-sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .ledger.tool-page .tk-editor-head button:disabled { opacity: .55; cursor: not-allowed; }
 .ledger.tool-page .tk-editor textarea { flex: 1 0 auto; width: 100%; height: auto; min-height: 220px; padding: 14px; border: 0; background: var(--paper); color: var(--ink); font: 400 14px/22px var(--ledger-mono); resize: vertical; }
 .ledger.tool-page .tk-editor textarea:focus { outline: 2px solid var(--green); outline-offset: -2px; }
 .ledger.tool-page .tk-actions-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; }
-.ledger.tool-page .tk-actions-bar button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--green); color: var(--on-green) !important; font: 700 16px var(--font-sans); cursor: pointer; }
+.ledger.tool-page .tk-actions-bar button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--green); color: var(--on-green) !important; font: 700 16px var(--font-sans); cursor: pointer; }
 .ledger.tool-page .tk-actions-bar button:hover:not(:disabled) { background: var(--ink); color: var(--paper) !important; }
 .ledger.tool-page .tk-actions-bar button:disabled { opacity: .5; cursor: not-allowed; }
 .ledger.tool-page .tk-actions-bar button:is(.tk-btn-secondary, :not(.bg-workspace-accent)) { border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink) !important; }
@@ -197,3 +197,4 @@
 .ledger.tool-page .workspace label:has(> :is([type="checkbox"], [type="radio"])) { min-height: 44px; }
 @media (max-width: 767px), (pointer: coarse) { .ledger.tool-page .workspace button { min-width: 44px; } }
 
+#chmod-calculator_octal { min-width: 44px; }

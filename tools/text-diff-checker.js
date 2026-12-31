@@ -46,7 +46,7 @@ function runTextDiff(toolId) {
     if (line.type === 'add') {
       colorClass = 'text-green-400';
       prefix = '+';
-      bgClass = 'bg-green-400/10';
+      bgClass = 'bg-workspace-accent/10';
     } else if (line.type === 'del') {
       colorClass = 'text-red-400';
       prefix = '-';
@@ -68,7 +68,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['text-diff-checker'] = Object.assign(window.TOOLS_REGISTRY['text-diff-checker'] || {}, {
     id: 'text-diff-checker',
     name: 'Text Diff Checker & Notepad',
-    category: 'Text & Data',
+    category: 'Text and code',
     standaloneUrl: '/text-diff-checker',
     description: 'Auto-saving local notes and true line-by-line diff comparison.',
     render: (toolId) => `

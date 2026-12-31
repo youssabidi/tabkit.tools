@@ -22,9 +22,9 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
-  <link rel="stylesheet" href="tool.css?v=257bf8f7" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
+  <link rel="stylesheet" href="tool.css?v=13e7bf98" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -36,7 +36,7 @@
         "@id": "https://tabkit.tools/uuid-generator#app",
         "name": "Bulk UUID / GUID v4 Generator",
         "url": "https://tabkit.tools/uuid-generator",
-        "applicationCategory": "UtilitiesApplication",
+        "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
         "offers": {
@@ -59,8 +59,8 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Productivity & Math",
-            "item": "https://tabkit.tools/#productivity-math"
+            "name": "Text and code",
+            "item": "https://tabkit.tools/#text-code"
           },
           {
             "@type": "ListItem",
@@ -73,7 +73,7 @@
       {
         "@type": "HowTo",
         "@id": "https://tabkit.tools/uuid-generator#howto",
-        "name": "How to Generate Bulk Cryptographic UUID v4 Identifiers",
+        "name": "How to generate bulk cryptographic UUID v4 identifiers",
         "step": [
           {
             "@type": "HowToStep",
@@ -130,8 +130,8 @@
   </script>
 
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="components.js?v=b8f054b0" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
+  <script src="components.js?v=3ebb0853" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -153,7 +153,7 @@
   <main id="main-content">
     <div class="stripes">
       <div class="in">
-        <h1 class="long">Bulk UUID / GUID v4 Generator</h1>
+        <h1 class="long">Bulk UUID / GUID v4 generator</h1>
         <p class="sub">Generate bulk cryptographically secure UUID v4 identifiers locally with custom formatting and uppercase toggles.</p>
       </div>
     </div>
@@ -170,7 +170,7 @@
     <!-- SEO Educational Content -->
     <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
       <div>
-        <h2 class="text-xl font-semibold text-white mb-3">Generate Cryptographically Unique UUIDs (v4) In-Browser</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">Generate cryptographically unique UUIDs (v4) in-browser</h2>
         <p>
           Universally Unique Identifiers (UUID / GUID) uniquely identify database records, API transactions, session cookies, and distributed microservice entities without requiring centralized database sequence coordination.
         </p>
@@ -185,7 +185,7 @@
       <!-- UUID Versions Deep Dive -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">UUID Versions at a Glance</h3>
+          <h3 class="text-base font-semibold text-white mb-2">UUID versions at a glance</h3>
           <ul class="text-xs space-y-1.5 text-workspace-muted">
             <li><span class="text-workspace-accent font-semibold">Version 1:</span> Date-time and MAC address based (exposes device hardware).</li>
             <li><span class="text-workspace-accent font-semibold">Version 4:</span> Random numbers (the most common kind).</li>
@@ -194,7 +194,7 @@
           </ul>
         </div>
         <div class="p-5 rounded-xl border border-workspace-border bg-workspace-surface">
-          <h3 class="text-base font-semibold text-white mb-2">Collision Probability &amp; Math</h3>
+          <h3 class="text-base font-semibold text-white mb-2">Collision probability &amp; math</h3>
           <p class="text-xs text-workspace-muted leading-relaxed mb-2">
             A version 4 UUID consists of 32 hexadecimal digits across 5 groups: <code class="text-workspace-text font-mono">8-4-4-4-12</code>. 6 bits are reserved for variant and version, leaving 122 bits of true entropy:
           </p>
@@ -205,7 +205,7 @@
       </div>
       
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">How to Generate Bulk Cryptographic UUID v4 Identifiers</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">How to generate bulk cryptographic UUID v4 identifiers</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Select How Many (1, 5, 10, 25 or 50):</strong> Choose how many you need, and switch hyphens and uppercase on or off.</li>
           <li><strong class="text-workspace-text">Click Regenerate:</strong> Mint a fresh batch powered by crypto.randomUUID() / getRandomValues() directly inside your browser.</li>
@@ -214,7 +214,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-3">UUID v4 Structure, Collision Odds & Database Indexing</h2>
+        <h2 class="text-xl font-semibold text-white mb-3">UUID v4 structure, collision odds & database indexing</h2>
         <p>Version 4 UUIDs pack 122 bits of cryptographic randomness alongside 6 fixed version/variant bits into the canonical 8-4-4-4-12 hexadecimal format.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Version & Variant Nibbles:</strong> In xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx, the third group always starts with "4" (version 4) and the fourth group starts with 8, 9, a, or b (RFC 4122 variant).</li>
@@ -224,7 +224,7 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8 space-y-4">
-        <h2 class="text-xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">Frequently asked questions</h2>
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">What are the odds of a UUID v4 collision?</h3>
@@ -248,7 +248,7 @@
           <h2 class="text-xl font-semibold text-white mb-4">When it can help</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed Database Primary Key Generation</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed database primary key generation</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Software architects generate collision-resistant Universally Unique Identifiers (UUIDv4) for distributed databases (PostgreSQL, MongoDB, CockroachDB) where centralized auto-incrementing integer sequences create high-concurrency write bottlenecks.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
@@ -256,7 +256,7 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Payment services such as Stripe accept a unique key with each request. If the same request is sent twice with the same key, the customer pays once. A UUID works well as that key.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
-              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed Microservice Tracing & Correlation IDs</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-2">Distributed microservice tracing & correlation IDs</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">DevOps engineers tag incoming API requests with unique correlation IDs (X-Correlation-ID) across distributed microservice architectures (OpenTelemetry, Zipkin) to trace requests through complex service meshes.</p>
             </div>
           </div>
@@ -282,11 +282,11 @@
               <p class="text-xs text-workspace-muted leading-relaxed">Some code examples build UUIDs with Math.random(), which is not made for this. This page uses the secure random numbers of your browser (crypto.randomUUID).</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Database B-Tree Index Fragmentation with Random UUIDv4</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Database B-tree index fragmentation with random UUIDv4</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">Inserting completely random UUIDv4 keys into relational database B-tree indexes (PostgreSQL, MySQL InnoDB) causes severe page splitting and random disk I/O because new keys are scattered across the entire index. Modern high-write systems recommend time-ordered UUIDv7.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping Hyphens Causing Parser Incompatibilities</h3>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">Stripping hyphens causing parser incompatibilities</h3>
               <p class="text-xs text-workspace-muted leading-relaxed">While stripping hyphens produces a compact 32-character hexadecimal string, standard RFC 4122 database drivers and validator libraries strictly expect the canonical 8-4-4-4-12 hyphenated format (e.g. 123e4567-e89b-12d3-a456-426614174000).</p>
             </div>
           </div>
@@ -294,12 +294,12 @@
       </div>
 
       <div class="border-t border-workspace-border pt-8">
-        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related Developer Utilities</h3>
+        <h3 class="text-sm font-semibold text-workspace-muted mb-3">Related developer utilities</h3>
         <div class="flex flex-wrap gap-2 text-xs">
-          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password Generator &rarr;</a>
-          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 Generator &rarr;</a>
-          <a href="/sql-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SQL Formatter &rarr;</a>
-          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 Converter &rarr;</a>
+          <a href="/secure-password-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Password generator &rarr;</a>
+          <a href="/sha256-hash-generator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SHA-256 hash &rarr;</a>
+          <a href="/sql-formatter" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">SQL formatter &rarr;</a>
+          <a href="/base64-encoder-decoder" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Base64 &rarr;</a>
         </div>
       </div>
     </article>

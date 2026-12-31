@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY['favicon-generator'] || {}, {
   id: 'favicon-generator',
   name: 'Favicon & PWA App Icon Generator',
-  category: 'Media & Design',
+  category: 'Images',
   standaloneUrl: '/favicon-generator',
   description: 'Make PNG favicons, an Apple touch icon and Android app icons from one image.',
   render: (toolId) => `
@@ -35,7 +35,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
               <option value="transparent" selected>Transparent (PNG default)</option>
               <option value="#ffffff">Solid White (#FFFFFF)</option>
               <option value="#0f172a">Dark Slate (#0F172A)</option>
-              <option value="#10b981">Emerald Green (#10B981)</option>
+              <option value="#0b6e75">Teal (#0B6E75)</option>
             </select>
           </div>
         </div>

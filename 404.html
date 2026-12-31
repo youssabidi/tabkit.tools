@@ -16,14 +16,18 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/styles.css?v=ce228250" />
-  <link rel="stylesheet" href="/home.css?v=093a7993" />
+  <link rel="stylesheet" href="/styles.css?v=848505b2" />
+  <link rel="stylesheet" href="/home.css?v=1bf9f3cb" />
+  <script src="/utils.js?v=c0a672f8" defer></script>
 </head>
 <body class="ledger info-page font-sans antialiased min-h-screen overflow-x-hidden">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
   <div class="stripes">
     <header class="top in">
       <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
+      <button onclick="toggleTheme()" type="button" aria-label="Switch between light and dark" title="Switch between light and dark" class="tool-btn bare">
+        <svg aria-hidden="true" class="w-5 h-5 theme-toggle-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25"></svg>
+      </button>
     </header>
   </div>
   <main id="main-content">

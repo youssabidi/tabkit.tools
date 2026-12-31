@@ -3,7 +3,7 @@ window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
 window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_REGISTRY['bank-statement-to-excel'] || {}, {
   id: 'bank-statement-to-excel',
   name: 'PDF Bank Statement to Excel Converter',
-  category: 'Documents & PDF',
+  category: 'PDF',
   standaloneUrl: '/bank-statement-to-excel',
   description: 'Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.',
   dateRegex: (() => {

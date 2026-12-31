@@ -69,8 +69,8 @@
       if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
     } catch (e) {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=ce228250" />
-  <link rel="stylesheet" href="home.css?v=093a7993" />
+  <link rel="stylesheet" href="styles.css?v=848505b2" />
+  <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -127,39 +127,33 @@
         <button onclick="toggleNavMoreMenu(event)" type="button" aria-label="More" title="More" class="tool-btn bare">
           <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
         </button>
-        <div id="navMoreMenu" class="hidden absolute right-0 mt-1.5 w-48 rounded-xl bg-workspace-surface border border-workspace-border shadow-2xl p-1.5 z-50 text-xs font-mono">
-          <a href="/about" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01" /></svg>
+        <div id="navMoreMenu" class="menu hidden">
+          <a href="#allTools" class="below-wide">All 63 tools</a>
+          <a href="/guide" class="below-wide">Guides</a>
+          <a href="/about">
             <span>About TabKit</span>
           </a>
-          <a href="/faq" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>FAQ &amp; Guide</span>
+          <a href="/faq">
+            <span>FAQ</span>
           </a>
-          <a href="/contact" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <span>Contact Us</span>
+          <a href="/contact">
+            <span>Contact</span>
           </a>
-          <a href="/report-issue" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover text-rose-400 hover:text-rose-300 transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-            <span>Report Issue</span>
+          <a href="/report-issue" class="danger">
+            <span>Report an issue</span>
           </a>
-          <div class="my-1 border-t border-workspace-border/50"></div>
-          <button onclick="exportWorkspaceBackup()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-            <span>Export Backup</span>
+          <hr />
+          <button onclick="exportWorkspaceBackup()">
+            <span>Export backup</span>
           </button>
-          <button onclick="triggerImport()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-accent text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-            <span>Import Backup</span>
+          <button onclick="triggerImport()">
+            <span>Import backup</span>
           </button>
-          <button onclick="resetWorkbenchPrompt()" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-surfaceHover hover:text-workspace-danger text-workspace-muted transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          <button onclick="resetWorkbenchPrompt()">
             <span>Clear my tools</span>
           </button>
-          <button id="btnInstallApp" onclick="installPwaApp()" class="hidden w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-workspace-accent/15 text-workspace-accent font-semibold transition-colors flex items-center gap-2">
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-            <span>Install App</span>
+          <button id="btnInstallApp" onclick="installPwaApp()" class="hidden">
+            <span>Install app</span>
           </button>
         </div>
       </div>
@@ -171,7 +165,7 @@
     <div class="opening in">
       <div>
         <h1>Drop a file. See what it can become.</h1>
-        <p class="sub">63 free tools for PDFs, spreadsheets and images. Your file is processed on this device, never uploaded.</p>
+        <p class="sub">63 free tools for PDFs, spreadsheets, images, money, text and code. Your file is processed on this device, never uploaded.</p>
         <div class="finder"><label for="catalogSearchInput">Find a tool</label><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="merge, invoice, json" /><span id="catalogCountLabel" class="mono" role="status"></span></div>
       </div>
       <div class="band-wrap">
@@ -186,6 +180,7 @@
     <p id="homeStatus" class="sr-only" role="status"></p>
     <section id="results" aria-label="Tools for your file" hidden></section>
     <section id="deck" class="deck in" aria-label="My tools" hidden>
+      <h2 class="sr-only">My tools</h2>
       <div id="workspaceTabsBar" class="flex items-center justify-between gap-3 mb-6 pb-2 border-b border-workspace-border">
         <div id="workspaceTabsList" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
         <div class="flex items-center gap-2 shrink-0">
@@ -199,7 +194,7 @@
 
     <section id="allTools" class="dir in" aria-labelledby="allToolsTitle">
       <h2 id="allToolsTitle" class="sr-only">All 63 tools</h2>
-      <p id="noMatch" class="finder" hidden>No tool matches that. Try a shorter word, or <button type="button" class="tool-btn">show all 63 tools</button></p>
+      <p id="noMatch" class="finder" hidden>No tool matches that. Try a shorter word. <button type="button" class="tool-btn">Show all 63 tools</button></p>
       <div class="cols">
       <div class="group-block" data-cat="pdf">
         <span class="anchor" id="documents-pdf"></span>
@@ -245,6 +240,7 @@
         </ul>
       </div>
       <div class="group-block" data-cat="sheet">
+<span class="anchor" id="spreadsheets"></span>
         <span class="anchor" id="text-data"></span>
         <h3 class="cat"><span>Spreadsheets</span><span class="mono">12</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Spreadsheets tools"></button></h3>
         <ul class="rows">
@@ -276,7 +272,7 @@
             <div class="row in"><a href="/csv-json-converter" title="CSV ↔ JSON Converter">CSV and JSON</a><p>Convert CSV spreadsheets to JSON arrays or transform JSON objects back into CSV tables.</p><button type="button" data-pin="csv-json-converter" aria-label="Save to my tools: CSV ↔ JSON Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/excel-to-markdown" title="Excel to Markdown Table Generator">Excel to Markdown</a><p>Convert Excel and CSV spreadsheets into clean GitHub-flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Save to my tools: Excel to Markdown Table Generator">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/excel-to-markdown" title="Excel to Markdown Table Generator">Excel to Markdown</a><p>Convert Excel and CSV spreadsheets into clean GitHub Flavored Markdown tables.</p><button type="button" data-pin="excel-to-markdown" aria-label="Save to my tools: Excel to Markdown Table Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/excel-formula-builder" title="Excel Formula Builder Cheat Sheet">Formula builder</a><p>Search 88 Excel and Google Sheets formulas and fill in the blanks.</p><button type="button" data-pin="excel-formula-builder" aria-label="Save to my tools: Excel Formula Builder Cheat Sheet">Save<span class="on-desk"> to my tools</span></button></div>
@@ -287,6 +283,7 @@
         </ul>
       </div>
       <div class="group-block" data-cat="image">
+<span class="anchor" id="images"></span>
         <span class="anchor" id="media-design"></span>
         <h3 class="cat"><span>Images</span><span class="mono">10</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Images tools"></button></h3>
         <ul class="rows">
@@ -312,7 +309,7 @@
             <div class="row in"><a href="/qr-code-generator" title="Free QR Code Generator">QR code generator</a><p>Generate high-contrast QR codes for links, phone dialer numbers, or plain text.</p><button type="button" data-pin="qr-code-generator" aria-label="Save to my tools: Free QR Code Generator">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/color-palette-contrast" title="WCAG Color Contrast &amp; Palette Studio">Colour contrast</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Save to my tools: WCAG Color Contrast &amp; Palette Studio">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/color-palette-contrast" title="WCAG Color Contrast &amp; Palette Studio">Color contrast</a><p>Calculate WCAG 2.1 AA/AAA contrast ratios and test accessible foreground and background colors.</p><button type="button" data-pin="color-palette-contrast" aria-label="Save to my tools: WCAG Color Contrast &amp; Palette Studio">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/hex-color-converter" title="HEX to RGB Color Converter">HEX to RGB</a><p>Convert colors between HEX, RGB, and HSL formats.</p><button type="button" data-pin="hex-color-converter" aria-label="Save to my tools: HEX to RGB Color Converter">Save<span class="on-desk"> to my tools</span></button></div>
@@ -323,6 +320,7 @@
         </ul>
       </div>
       <div class="group-block" data-cat="work">
+<span class="anchor" id="work-money"></span>
         <span class="anchor" id="productivity-math"></span>
         <h3 class="cat"><span>Work and money</span><span class="mono">10</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Work and money tools"></button></h3>
         <ul class="rows">
@@ -359,6 +357,7 @@
         </ul>
       </div>
       <div class="group-block" data-cat="text">
+<span class="anchor" id="text-code"></span>
         <span class="anchor" id="developer-code"></span>
         <span class="anchor" id="privacy-security"></span>
         <h3 class="cat"><span>Text and code</span><span class="mono">19</span><button type="button" class="x" aria-expanded="false" aria-label="Show all Text and code tools"></button></h3>
@@ -373,7 +372,7 @@
             <div class="row in"><a href="/case-converter" title="Case Converter &amp; Word Counter">Case and word count</a><p>Deduplicate lines, toggle cases, and count words and characters.</p><button type="button" data-pin="case-converter" aria-label="Save to my tools: Case Converter &amp; Word Counter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/markdown-preview" title="Markdown Live Editor &amp; HTML Preview">Markdown preview</a><p>Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Save to my tools: Markdown Live Editor &amp; HTML Preview">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/markdown-preview" title="Markdown Live Editor &amp; HTML Preview">Markdown preview</a><p>Write, preview, and convert GitHub Flavored Markdown into clean HTML with live dual-view rendering.</p><button type="button" data-pin="markdown-preview" aria-label="Save to my tools: Markdown Live Editor &amp; HTML Preview">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/sql-formatter" title="SQL Query Beautifier &amp; Formatter">SQL formatter</a><p>Format, beautify, and capitalize SQL queries offline with clean clause indentation and minification.</p><button type="button" data-pin="sql-formatter" aria-label="Save to my tools: SQL Query Beautifier &amp; Formatter">Save<span class="on-desk"> to my tools</span></button></div>
@@ -412,7 +411,7 @@
             <div class="row in"><a href="/css-html-minifier" title="CSS &amp; HTML Minifier &amp; Beautifier">CSS and HTML minify</a><p>Minify, compress, or beautify CSS styles and HTML markup client-side with real-time compression metrics.</p><button type="button" data-pin="css-html-minifier" aria-label="Save to my tools: CSS &amp; HTML Minifier &amp; Beautifier">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
-            <div class="row in"><a href="/curl-converter" title="cURL to Fetch / Axios / Python Converter">cURL converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, and Python requests code.</p><button type="button" data-pin="curl-converter" aria-label="Save to my tools: cURL to Fetch / Axios / Python Converter">Save<span class="on-desk"> to my tools</span></button></div>
+            <div class="row in"><a href="/curl-converter" title="cURL to Fetch / Axios / Python / Go Converter">cURL converter</a><p>Convert cURL requests into copy-pasteable JavaScript fetch, Node.js axios, Python requests, and Go code.</p><button type="button" data-pin="curl-converter" aria-label="Save to my tools: cURL to Fetch / Axios / Python / Go Converter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
           <li>
             <div class="row in"><a href="/json-to-typescript" title="JSON to TypeScript &amp; Zod Schema">JSON to TypeScript</a><p>Convert JSON payloads into clean TypeScript interfaces, types, and Zod validation schemas.</p><button type="button" data-pin="json-to-typescript" aria-label="Save to my tools: JSON to TypeScript &amp; Zod Schema">Save<span class="on-desk"> to my tools</span></button></div>
@@ -435,12 +434,12 @@
       </ul>
     </section>
     <section id="startFrom">
-      <div><h2 class="in">No file yet? Start with a ready-made set</h2></div>
-      <div class="kits in"><span>Or open a ready-made set</span>
-        <button id="btnLoadFinanceDeck" type="button" class="tool-btn">Spreadsheets and finance</button>
-        <button id="btnLoadPdfDeck" type="button" class="tool-btn">PDF</button>
-        <button id="btnLoadEverydayDeck" type="button" class="tool-btn">Everyday</button>
-        <button id="btnLoadStarterDeck" type="button" class="tool-btn">Developer</button>
+      <div class="in"><h2>Starter sets</h2><p class="kits-note">Fill My tools with four related tools in one click. This replaces the tools in your current set.</p></div>
+      <div class="kits in">
+        <button id="btnLoadFinanceDeck" type="button" data-cat="sheet"><strong>Finance</strong><span>Bank statements, invoices, Excel shortcuts, duplicate rows</span></button>
+        <button id="btnLoadPdfDeck" type="button" data-cat="pdf"><strong>PDF</strong><span>Split, merge, watermark, sign</span></button>
+        <button id="btnLoadEverydayDeck" type="button" data-cat="work"><strong>Everyday</strong><span>Percentages, units, QR codes, time zones</span></button>
+        <button id="btnLoadStarterDeck" type="button" data-cat="text"><strong>Developer</strong><span>JSON, Base64, compare text, passwords</span></button>
       </div>
     </section>
 
@@ -489,27 +488,22 @@
   </footer>
 
   <!-- ==================== COMMAND PALETTE MODAL ==================== -->
-  <div id="commandPaletteModal" class="fixed inset-0 bg-black/75 z-50 hidden items-start justify-center pt-14 sm:pt-20 px-4">
-    <div class="w-full max-w-lg rounded-2xl border border-workspace-borderLight bg-workspace-surface shadow-2xl overflow-hidden transform transition">
-      <div class="p-4 border-b border-workspace-border flex items-center gap-3 bg-workspace-bg/50">
-        <svg aria-hidden="true" class="w-5 h-5 text-workspace-accent shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input id="commandInput" type="text" aria-label="Search tools" placeholder="Search 63 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
-        <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
+  <div id="commandPaletteModal" class="cmdk fixed inset-0 z-50 hidden">
+    <div class="cmdk-panel" role="dialog" aria-modal="true" aria-labelledby="cmdkTitle">
+      <h2 id="cmdkTitle" class="sr-only">Search tools</h2>
+      <div class="cmdk-head">
+        <input id="commandInput" type="search" autocomplete="off" aria-label="Search tools" placeholder="Search 63 tools" />
+        <button type="button" onclick="closeCommandPalette()" class="tool-btn">Close</button>
       </div>
-      <!-- Quick Category Filter Pills -->
-      <div id="commandCategoryPills" class="px-3.5 py-2 border-b border-workspace-border/50 bg-workspace-bg/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-mono shrink-0 select-none">
-        <button type="button" onclick="setCommandCategoryFilter('All')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold tabular-nums transition">All (63)</button>
-        <button type="button" onclick="setCommandCategoryFilter('Documents & PDF')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">PDF &amp; Docs</button>
-        <button type="button" onclick="setCommandCategoryFilter('Developer & Code')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Developer</button>
-        <button type="button" onclick="setCommandCategoryFilter('Privacy & Security')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Privacy</button>
-        <button type="button" onclick="setCommandCategoryFilter('Text & Data')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Text &amp; Data</button>
-        <button type="button" onclick="setCommandCategoryFilter('Media & Design')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Media &amp; Design</button>
-        <button type="button" onclick="setCommandCategoryFilter('Productivity & Math')" class="cmd-cat-btn whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition">Productivity</button>
+      <div id="commandCategoryPills" class="cmdk-chips" role="group" aria-label="Filter by group">
+        <button type="button" onclick="setCommandCategoryFilter('All')" data-filter="All" class="cmd-cat-btn" aria-pressed="true">All (63)</button>
+        <button type="button" onclick="setCommandCategoryFilter('PDF')" data-filter="PDF" data-cat="pdf" class="cmd-cat-btn" aria-pressed="false">PDF</button>
+        <button type="button" onclick="setCommandCategoryFilter('Spreadsheets')" data-filter="Spreadsheets" data-cat="sheet" class="cmd-cat-btn" aria-pressed="false">Spreadsheets</button>
+        <button type="button" onclick="setCommandCategoryFilter('Images')" data-filter="Images" data-cat="image" class="cmd-cat-btn" aria-pressed="false">Images</button>
+        <button type="button" onclick="setCommandCategoryFilter('Work and money')" data-filter="Work and money" data-cat="work" class="cmd-cat-btn" aria-pressed="false">Work and money</button>
+        <button type="button" onclick="setCommandCategoryFilter('Text and code')" data-filter="Text and code" data-cat="text" class="cmd-cat-btn" aria-pressed="false">Text and code</button>
       </div>
-      <div id="commandResultsList" class="max-h-96 overflow-y-auto p-2 space-y-1 bg-workspace-surface"></div>
+      <div id="commandResultsList" class="cmdk-list"></div>
     </div>
   </div>
 
@@ -520,15 +514,15 @@
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-workspace-border shrink-0 bg-workspace-bg/40">
         <div class="flex items-center gap-2.5">
           <span class="w-2.5 h-2.5 rounded-full bg-workspace-accent"></span>
-          <h2 id="focusModalTitle" class="text-sm font-semibold text-workspace-text font-mono">Tool Name</h2>
-          <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent">Focus Mode</span>
+          <h2 id="focusModalTitle" class="text-sm font-semibold text-workspace-text">Tool name</h2>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-workspace-accent/10 border border-workspace-accent/30 text-workspace-accent">Focus mode</span>
         </div>
         <div class="flex items-center gap-2">
-          <a id="focusModalStandaloneLink" href="/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-workspace-muted hover:text-workspace-accent px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-accent flex items-center gap-1.5 transition-colors">
-            <span>Open in Tab</span>
+          <a id="focusModalStandaloneLink" href="/" target="_blank" rel="noopener noreferrer" class="text-xs text-workspace-muted hover:text-workspace-accent px-2.5 py-1 rounded-full border border-workspace-border hover:border-workspace-accent flex items-center gap-1.5 transition-colors">
+            <span>Open in tab</span>
             <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-          <button onclick="closeFocusModal()" class="text-workspace-muted hover:text-workspace-text p-1.5 rounded-lg hover:bg-workspace-surfaceHover transition-colors" title="Close Focus Mode (Esc)">
+          <button onclick="closeFocusModal()" class="text-workspace-muted hover:text-workspace-text p-1.5 rounded-lg hover:bg-workspace-surfaceHover transition-colors" title="Close focus mode (Esc)">
             <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
@@ -541,8 +535,8 @@
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
   <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=f66e6df9" defer></script>
-  <script src="home.js?v=ab22335a" defer></script>
+  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="home.js?v=aa3bb0e7" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -698,14 +692,10 @@
         const isActive = w.id === workspacesData.activeId;
         const safeId = escapeHtml(String(w.id).replace(/[^a-z0-9_-]/gi, ''));
         return `
-          <div onclick="switchWorkspace('${safeId}')" ondblclick="renameWorkspace('${safeId}', event)" title="Click to switch, double-click to rename" class="group cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 border transition shrink-0 select-none ${
- isActive 
- ? 'bg-workspace-surface border-workspace-borderLight text-workspace-text font-semibold shadow-sm tab-pill-active' 
- : 'border-transparent text-workspace-muted hover:text-workspace-text hover:bg-workspace-surface/60'
- }">
-            <span class="${isActive ? 'text-workspace-accent font-semibold' : ''}">${escapeHtml(w.name)}</span>
-            <span class="text-xs px-1.5 py-0.5 rounded-md font-mono ${isActive ? 'bg-workspace-bg text-workspace-accent border border-workspace-border' : 'bg-workspace-surface/50 text-workspace-muted'}">${w.tools.length}</span>
-            ${canDelete ? `<button onclick="deleteWorkspace('${safeId}', event)" class="opacity-0 group-hover:opacity-100 hover:text-workspace-danger ml-0.5 text-xs text-workspace-muted leading-none p-0.5 rounded hover:bg-workspace-surfaceHover" title="Delete this set">&times;</button>` : ''}
+          <div onclick="switchWorkspace('${safeId}')" ondblclick="renameWorkspace('${safeId}', event)" title="Click to switch, double-click to rename" class="set-tab${isActive ? ' on' : ''}">
+            <span>${escapeHtml(w.name)}</span>
+            <span class="count">${w.tools.length}</span>
+            ${canDelete ? `<button type="button" onclick="deleteWorkspace('${safeId}', event)" class="set-x" title="Delete this set" aria-label="Delete the set ${escapeHtml(w.name)}">&times;</button>` : ''}
           </div>
         `;
       }).join('');
@@ -799,14 +789,11 @@
       }
     }
 
-    const CATEGORY_DOT_COLORS = {
-      'Documents & PDF': 'bg-emerald-400',
-      'Developer & Code': 'bg-cyan-400',
-      'Text & Data': 'bg-sky-400',
-      'Privacy & Security': 'bg-amber-400',
-      'Media & Design': 'bg-violet-400',
-      'Productivity & Math': 'bg-rose-400'
-    };
+    // The group a tool sits in on this page decides its colour; the bank pages belong to PDF.
+    function toolCatKey(id) {
+      const pin = document.querySelector(`#allTools [data-pin="${id}"]`);
+      return pin ? pin.closest('[data-cat]').dataset.cat : 'pdf';
+    }
 
     function hydrateDeferredLinks(root) {
       if (!root) return;
@@ -856,6 +843,7 @@
         if (!card) {
           card = document.createElement('div');
           card.id = `card_${toolId}`;
+          card.dataset.cat = toolCatKey(toolId);
           card.className = `rounded-2xl border border-workspace-border glass-card tool-card spotlight-card card-specular p-5 flex flex-col justify-between relative group min-h-[360px] z-10 ${isWide ? 'md:col-span-2' : 'col-span-1'}`;
 
           // Drag and drop events
@@ -866,33 +854,31 @@
           card.ondragleave = () => handleDragLeave(card);
           card.ondrop = (e) => handleDrop(toolId, card, e);
 
-          const dotColor = CATEGORY_DOT_COLORS[tool.category] || 'bg-workspace-accent';
-
           card.innerHTML = `
-            <div class="flex items-center justify-between pb-3 border-b border-workspace-border mb-4 h-10 shrink-0 cursor-grab active:cursor-grabbing" title="Drag card to reorder">
-              <div class="flex items-center gap-2.5 overflow-hidden mr-2">
-                <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-                <h3 class="text-xs font-semibold text-workspace-text font-mono truncate select-none">${tool.name}</h3>
+            <div class="card-head flex items-center justify-between gap-2 pb-3 border-b border-workspace-border mb-4 shrink-0 cursor-grab active:cursor-grabbing" title="Drag card to reorder">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-workspace-accent shrink-0"></span>
+                <h3 class="card-title">${tool.name}</h3>
               </div>
-              <div class="flex items-center gap-1 shrink-0 opacity-70 group-hover:opacity-100 transition-opacity">
-                <button onclick="openFocusModal('${toolId}')" title="Focus View" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
+              <div class="card-btns flex items-center gap-1 shrink-0">
+                <button onclick="openFocusModal('${toolId}')" title="Focus view" aria-label="Focus view" class="card-btn">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                   </svg>
                 </button>
-                <button onclick="toggleCardWidth('${toolId}')" title="${isWide ? 'Collapse to standard width' : 'Expand to 2 columns'}" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
+                <button data-wide onclick="toggleCardWidth('${toolId}')" title="${isWide ? 'Collapse to standard width' : 'Expand to 2 columns'}" aria-label="Change card width" class="card-btn">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8M4 12h16M8 17h8" />
                   </svg>
                 </button>
                 ${tool.standaloneUrl ? `
-                  <a data-tk-href="${tool.standaloneUrl}" target="_blank" rel="noopener noreferrer" title="Open in dedicated tab" class="text-workspace-muted hover:text-workspace-accent hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
+                  <a data-tk-href="${tool.standaloneUrl}" target="_blank" rel="noopener noreferrer" title="Open in dedicated tab" aria-label="Open in dedicated tab" class="card-btn">
                     <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 ` : ''}
-                <button onclick="unpinTool('${toolId}')" title="Remove from my tools" class="text-workspace-muted hover:text-workspace-danger hover:bg-workspace-surfaceHover p-1.5 rounded-lg transition-colors">
+                <button onclick="unpinTool('${toolId}')" title="Remove from my tools" aria-label="Remove from my tools" class="card-btn">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -936,6 +922,7 @@
       if (!backdrop || !bodyEl) return;
 
       if (titleEl) titleEl.textContent = tool.name;
+      backdrop.querySelector('.modal-card').dataset.cat = toolCatKey(toolId);
       if (linkEl) {
         if (tool.standaloneUrl) {
           linkEl.href = tool.standaloneUrl;
@@ -1011,7 +998,7 @@
       a.download = `tabkit-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      if (typeof showToast !== 'undefined') showToast('Workspace backup downloaded');
+      if (typeof showToast !== 'undefined') showToast('Backup downloaded');
     }
 
     function triggerImport() {
@@ -1056,7 +1043,7 @@
           renderWorkspaceTabs();
           renderWorkbench();
           updateStorageIndicator();
-          if (typeof showToast !== 'undefined') showToast('Workspace restored successfully!');
+          if (typeof showToast !== 'undefined') showToast('Backup restored');
         } catch (err) {
           if (typeof showToast !== 'undefined') showToast('Failed to import backup', 'error');
         }
@@ -1091,8 +1078,10 @@
     let commandFilteredTools = [];
     let selectedCommandIndex = 0;
 
+    let commandOpener = null;
     function openCommandPalette() {
       if (!commandModal || !commandInput) return;
+      if (commandModal.classList.contains('hidden')) commandOpener = document.activeElement;
       commandModal.classList.remove('hidden');
       commandModal.classList.add('flex');
       commandInput.value = '';
@@ -1101,9 +1090,10 @@
     }
 
     function closeCommandPalette() {
-      if (!commandModal) return;
+      if (!commandModal || commandModal.classList.contains('hidden')) return;
       commandModal.classList.add('hidden');
       commandModal.classList.remove('flex');
+      if (commandOpener && commandOpener.focus) commandOpener.focus();
     }
 
     function renderCommandList(query = '') {
@@ -1118,7 +1108,7 @@
 
       selectedCommandIndex = 0;
       if (commandFilteredTools.length === 0) {
-        commandResults.innerHTML = '<div class="p-6 text-center text-sm text-workspace-muted font-mono bg-workspace-bg rounded-lg mt-2">No tools found matching your query.</div>';
+        commandResults.innerHTML = '<p class="cmdk-none">No tool matches that. Try a shorter word.</p>';
         return;
       }
 
@@ -1128,31 +1118,15 @@
     function updateCommandListHtml() {
       commandResults.innerHTML = commandFilteredTools.map((t, idx) => {
         const isPinned = activePinnedTools.includes(t.id);
-        const isSelected = idx === selectedCommandIndex;
         return `
-          <div id="cmd_item_${idx}" class="w-full p-3 rounded-2xl flex items-center justify-between group transition border ${
- isSelected ? 'bg-workspace-accent/10 border-workspace-accent/60' : 'border-workspace-border/40 hover:bg-workspace-surfaceHover hover:border-workspace-borderLight'
- } mb-1.5">
-            <div class="cursor-pointer flex-1 min-w-0 pr-3" onclick="pinTool('${t.id}'); closeCommandPalette();">
-              <div class="flex items-center gap-2 truncate">
-                <span class="font-semibold text-workspace-text group-hover:text-workspace-accent transition-colors text-sm truncate">${escapeHtml(t.name)}</span>
-                <span class="hidden sm:inline-block text-xs font-mono px-1.5 py-0.5 rounded-md bg-workspace-bg text-workspace-muted border border-workspace-border shrink-0">${escapeHtml(t.category || 'Tool')}</span>
-              </div>
-              <div class="text-xs text-workspace-muted truncate mt-0.5">${escapeHtml(t.description)}</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0 font-mono">
-              <a data-tk-href="/${t.id}" target="_blank" rel="noopener noreferrer" class="btn-tactile px-2.5 py-1 rounded-lg border border-workspace-border hover:border-workspace-borderLight text-workspace-muted hover:text-workspace-text text-xs transition-colors flex items-center gap-1" title="Open standalone page in new tab">
-                <span>↗</span>
-                <span class="hidden sm:inline">Open</span>
-              </a>
-              <button type="button" onclick="pinTool('${t.id}'); closeCommandPalette();" class="btn-tactile px-3 py-1 rounded-lg text-xs font-semibold ${
- isPinned 
- ? 'bg-workspace-bg border border-workspace-border text-workspace-muted' 
- : 'bg-workspace-accent hover:bg-workspace-accentHover text-black'
- }">
-                ${isPinned ? 'Saved' : 'Save'}
-              </button>
-            </div>
+          <div id="cmd_item_${idx}" class="cmdk-item${idx === selectedCommandIndex ? ' sel' : ''}" data-cat="${toolCatKey(t.id)}">
+            <button type="button" class="cmdk-main" onclick="pinTool('${t.id}'); closeCommandPalette();">
+              <strong>${escapeHtml(t.name)}</strong>
+              <span>${escapeHtml(t.description)}</span>
+              <em>${escapeHtml(t.category || 'Tool')}</em>
+            </button>
+            <a data-tk-href="/${t.id}" target="_blank" rel="noopener noreferrer" class="tool-btn" title="Open the tool page in a new tab">Open</a>
+            <button type="button" onclick="pinTool('${t.id}'); closeCommandPalette();" class="tool-btn${isPinned ? '' : ' main'}">${isPinned ? 'Saved' : 'Save'}</button>
           </div>
         `;
       }).join('');
@@ -1199,6 +1173,18 @@
         if (menu) menu.classList.add('hidden');
       }
     });
+
+    // The popup is a modal: Tab stays inside it, and a click on the backdrop closes it.
+    if (commandModal) {
+      commandModal.addEventListener('click', (e) => { if (e.target === commandModal) closeCommandPalette(); });
+      commandModal.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const items = Array.from(commandModal.querySelectorAll('input, button, a[href]'));
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
 
     // Preset buttons on empty dashboard
     const btnLoadStarter = document.getElementById('btnLoadStarterDeck');
@@ -1268,7 +1254,7 @@
       }
 
       const cmdInput = document.getElementById('commandInput');
-      if (cmdInput) cmdInput.placeholder = `Search ${total} tools or filter by name...`;
+      if (cmdInput) cmdInput.placeholder = `Search ${total} tools`;
 
     }
 
@@ -1285,22 +1271,7 @@
 
     function setCommandCategoryFilter(cat) {
       commandActiveCategory = cat;
-      const btns = document.querySelectorAll('.cmd-cat-btn');
-      btns.forEach(btn => {
-        const text = btn.textContent.trim();
-        const matches = (cat === 'All' && text.startsWith('All')) ||
-                        (cat === 'Documents & PDF' && text.includes('PDF')) ||
-                        (cat === 'Developer & Code' && text.includes('Developer')) ||
-                        (cat === 'Privacy & Security' && text.includes('Privacy')) ||
-                        (cat === 'Text & Data' && text.includes('Text')) ||
-                        (cat === 'Media & Design' && text.includes('Media')) ||
-                        (cat === 'Productivity & Math' && text.includes('Productivity'));
-        if (matches) {
-          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-accent bg-workspace-accent/15 text-workspace-accent font-semibold transition';
-        } else {
-          btn.className = 'cmd-cat-btn px-2.5 py-1 rounded-lg border border-workspace-border bg-workspace-surface text-workspace-muted hover:text-workspace-text transition';
-        }
-      });
+      document.querySelectorAll('.cmd-cat-btn').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.filter === cat));
       const input = document.getElementById('commandInput');
       renderCommandList(input ? input.value : '');
     }
