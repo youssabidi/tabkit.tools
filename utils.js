@@ -1087,16 +1087,19 @@ function parseShiftClock(text) {
 
 // One day. A finish earlier than the start means the shift ended the next day.
 function shiftMinutes(start, finish, breakText) {
-  if (!start && !finish) return { minutes: 0, empty: true };
+  const breakTyped = String(breakText ?? '').trim() !== '';
+  if (!start && !finish) return breakTyped ? { minutes: 0, error: 'Add the times, or clear the break' } : { minutes: 0, empty: true };
   const a = parseShiftClock(start), b = parseShiftClock(finish);
   if (a === null) return { minutes: 0, error: 'Add a start time' };
   if (b === null) return { minutes: 0, error: 'Add a finish time' };
   if (a === b) return { minutes: 0, error: 'Start and finish are the same' };
-  const rest = String(breakText ?? '').trim() === '' ? 0 : Number(breakText);
+  const rest = breakTyped ? Number(breakText) : 0;
   if (!Number.isFinite(rest) || rest < 0) return { minutes: 0, error: 'Check the break' };
   const span = b > a ? b - a : b + 1440 - a;
   if (rest >= span) return { minutes: 0, error: 'The break is longer than the shift' };
-  return { minutes: span - Math.round(rest), overnight: b < a };
+  // Still counted: a long shift is possible, but AM typed for PM looks the same
+  const check = span > 960 ? 'Over 16 hours. Check AM and PM' : rest > 0 && rest < 5 ? 'Breaks are in minutes' : '';
+  return { minutes: span - Math.round(rest), overnight: b < a, check };
 }
 
 // "7:30", "7.5" or "7,5" hours -> minutes. null when it is not a length of time.
@@ -1147,8 +1150,81 @@ function blendedOvertime(jobs) {
 }
 
 function clockHours(minutes) { return Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0'); }
+// "17:30" -> "5:30 PM"
+function clockTime(text) {
+  const t = parseShiftClock(text);
+  return t === null ? '' : (Math.floor(t / 60) % 12 || 12) + ':' + String(t % 60).padStart(2, '0') + (t < 720 ? ' AM' : ' PM');
+}
 function decimalHours(minutes) { return (minutes / 60).toFixed(2); }
 function usd(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+
+// Cells of the Excel timesheet. Hours, overtime and pay are formulas, so a corrected time updates them.
+// days: [{ date: [y, m, d], start, finish, rest, minutes, empty }]; weeks: splitWeekMinutes results, with pay when there is a rate.
+function timesheetCells({ days, weeks, rule, rate, note }) {
+  const ca = rule === 'california', pay = Boolean(weeks[0].pay);
+  const f = (formula, v, z = '0.00') => ({ t: 'n', f: formula, v, z });
+  const time = (text) => text ? { t: 'n', v: parseShiftClock(text) / 1440, z: 'h:mm AM/PM' } : '';
+  const cells = [['Day', 'Start', 'Finish', 'Unpaid break (min)', 'Hours', ...(ca ? ['Regular', 'Overtime', 'Double time'] : [])]];
+  days.forEach((d, i) => {
+    const r = i + 2, first = r - i % 7, h = d.minutes / 60;
+    const hours = `IF(COUNT(B${r}:C${r})<2,"",ROUND(MOD(C${r}-B${r},1)*1440-N(D${r}),0)/60)`;
+    const row = [
+      { t: 'n', v: Date.UTC(...[d.date[0], d.date[1] - 1, d.date[2]]) / 86400000 + 25569, z: 'ddd, mmm d, yyyy' },
+      time(d.start), time(d.finish), d.empty ? '' : Math.round(Number(d.rest) || 0),
+      d.empty ? { t: 's', f: hours, v: '' } : f(hours, h)
+    ];
+    if (ca) {
+      // The seventh day has its own rates only when all seven days were worked
+      const seventh = i % 7 === 6, all = seventh && days.slice(i - 6, i + 1).every((x) => x.minutes > 0);
+      const pick = (yes, no) => seventh ? `IF(COUNTIF(E${first}:E${r},">0")=7,${yes},${no})` : no;
+      const n = `N(E${r})`;
+      row.push(
+        f(pick('0', `MIN(${n},8)`), all ? 0 : Math.min(h, 8)),
+        f(pick(`MIN(${n},8)`, `MIN(MAX(${n}-8,0),4)`), all ? Math.min(h, 8) : Math.min(Math.max(h - 8, 0), 4)),
+        f(pick(`MAX(${n}-8,0)`, `MAX(${n}-12,0)`), Math.max(h - (all ? 8 : 12), 0)));
+    }
+    cells.push(row);
+  });
+  cells.push([]);
+  if (pay) cells.push(['Hourly pay ($)', { t: 'n', v: rate, z: '0.00##' }]);
+  const rateCell = 'B' + cells.length;
+  cells.push(['', 'Total hours', 'Regular', 'Overtime', ...(ca ? ['Double time'] : []), ...(pay ? ['Gross pay ($)'] : [])]);
+  const top = cells.length + 1;
+  weeks.forEach((w, i) => {
+    const r = cells.length + 1, a = i * 7 + 2, b = a + 6;
+    const row = ['Week ' + (i + 1), f(`SUM(E${a}:E${b})`, w.total / 60)];
+    if (ca) row.push(f(`MIN(SUM(F${a}:F${b}),40)`, w.regular / 60), f(`SUM(G${a}:G${b})+MAX(SUM(F${a}:F${b})-40,0)`, w.overtime / 60), f(`SUM(H${a}:H${b})`, w.double / 60));
+    else if (rule === 'federal') row.push(f(`MIN(B${r},40)`, w.regular / 60), f(`MAX(B${r}-40,0)`, w.overtime / 60));
+    else row.push(f(`B${r}`, w.regular / 60), { t: 'n', v: 0, z: '0.00' });
+    if (pay) row.push(f(`ROUND(C${r}*${rateCell},2)+ROUND(D${r}*${rateCell}*1.5,2)` + (ca ? `+ROUND(E${r}*${rateCell}*2,2)` : ''), w.pay.total));
+    cells.push(row);
+  });
+  if (weeks.length > 1) {
+    const last = cells.length;
+    cells.push(['Total', ...cells[last - 1].slice(1).map((_, c) => {
+      const col = 'BCDEF'[c];
+      return f(`SUM(${col}${top}:${col}${last})`, cells.slice(top - 1, last).reduce((n, row) => n + row[c + 1].v, 0));
+    })]);
+  }
+  if (note) cells.push([], [note]);
+  return cells;
+}
+
+// A timesheet saved by an earlier visit, or null when it is missing or not in the expected form.
+function readSavedTimesheet(text) {
+  let s;
+  try { s = JSON.parse(text); } catch (e) { return null; }
+  if (!s || !Array.isArray(s.rows) || s.rows.length !== 14) return null;
+  const clock = (v) => typeof v === 'string' && parseShiftClock(v) !== null ? v : '';
+  const number = (v) => typeof v === 'string' && v !== '' && Number(v) >= 0 && Number.isFinite(Number(v)) ? v : '';
+  return {
+    weeks: s.weeks === '1' ? '1' : '2',
+    first: /^\d{4}-\d{2}-\d{2}$/.test(s.first) ? s.first : '',
+    rule: ['federal', 'california', 'none'].includes(s.rule) ? s.rule : 'federal',
+    rate: number(s.rate),
+    rows: s.rows.map((r) => ({ start: clock(r?.start), finish: clock(r?.finish), rest: number(r?.rest) }))
+  };
+}
 // work-hours:end
 
 // Shared self-hosted pdf.js 4.x loader (T1)

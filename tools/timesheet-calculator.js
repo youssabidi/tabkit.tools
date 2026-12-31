@@ -26,17 +26,38 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
         <button type="button" class="wh-btn" id="${toolId}_print">Print</button>
         <button type="button" class="wh-btn" id="${toolId}_clear">Clear</button>
       </div>
+      <p>This timesheet stays in this browser until you press Clear. On a shared computer, clear it when you are done.</p>
     </div>
   `,
   init: (toolId) => {
     const $ = (name) => document.getElementById(`${toolId}_${name}`);
     const pad = (n) => String(n).padStart(2, '0');
     const today = new Date();
-    // Two weeks ending with this one, starting on a Monday
-    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (today.getDay() + 6) % 7 - 7);
-    const defaultFirst = `${monday.getFullYear()}-${pad(monday.getMonth() + 1)}-${pad(monday.getDate())}`;
+    // Two weeks ending with this one, starting on a Monday unless another weekday was in use
+    const firstDay = (weekday) => {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (today.getDay() - weekday + 7) % 7 - 7);
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    };
+    const defaultFirst = firstDay(1);
     const rows = Array.from({ length: 14 }, () => ({ start: '', finish: '', rest: '' }));
     $('first').value = defaultFirst;
+
+    // Kept on this device only. Storage can be blocked or full: the page then works without it.
+    const KEY = 'tabkit_timesheet';
+    try {
+      const saved = readSavedTimesheet(localStorage.getItem(KEY));
+      if (saved) {
+        saved.rows.forEach((r, i) => Object.assign(rows[i], r));
+        ['weeks', 'rule', 'rate'].forEach((name) => { $(name).value = saved[name]; });
+        $('first').value = saved.first || defaultFirst;
+      }
+    } catch (e) {}
+    function save() {
+      try {
+        if (!$('rate').value && !rows.some((r) => r.start || r.finish || r.rest)) return localStorage.removeItem(KEY);
+        localStorage.setItem(KEY, JSON.stringify({ weeks: $('weeks').value, first: $('first').value, rule: $('rule').value, rate: $('rate').value, rows }));
+      } catch (e) {}
+    }
 
     const weekCount = () => Number($('weeks').value);
     const dayDate = (i) => {
@@ -95,10 +116,12 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
       const r = read();
       r.days.forEach((d, i) => {
         const cell = $('t' + i);
-        cell.textContent = d.error || (d.empty ? '' : clockHours(d.minutes) + (d.overnight ? ' (ends next day)' : ''));
-        cell.classList.toggle('wh-error', Boolean(d.error));
+        cell.textContent = d.error || (d.empty ? '' : clockHours(d.minutes) + (d.overnight ? ' (ends next day)' : '') + (d.check ? '. ' + d.check : ''));
+        cell.classList.toggle('wh-error', Boolean(d.error || d.check));
       });
+      const checks = r.days.filter((d) => d.check).length;
       $('result').innerHTML =
+        (checks ? `<p class="wh-error">${checks === 1 ? 'One day looks' : checks + ' days look'} unusual. See the note in the Hours column.</p>` : '') +
         (r.errors ? `<p class="wh-error">${r.errors === 1 ? 'One day is' : r.errors + ' days are'} not counted yet. See the note in the Hours column.</p>` : '') +
         (r.rateBad ? '<p class="wh-error">Hourly pay must be a number of 0 or more.</p>' : '') +
         `<p class="wh-answer"><span>Total hours</span> <strong>${clockHours(r.all.total)}</strong></p>` +
@@ -121,13 +144,14 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
       if (!field) return;
       rows[day][field] = e.target.value;
       update();
+      save();
     });
     // Half-typed times send no input event
     $('days').addEventListener('focusout', update);
-    $('weeks').addEventListener('change', drawDays);
-    $('first').addEventListener('change', drawDays);
-    $('rule').addEventListener('change', update);
-    $('rate').addEventListener('input', update);
+    $('weeks').addEventListener('change', () => { drawDays(); save(); });
+    $('first').addEventListener('change', () => { drawDays(); save(); });
+    $('rule').addEventListener('change', () => { update(); save(); });
+    $('rate').addEventListener('input', () => { update(); save(); });
 
     $('fill').addEventListener('click', () => {
       const first = rows.slice(0, weekCount() * 7).find((r) => { const s = shiftMinutes(r.start, r.finish, r.rest); return !s.empty && !s.error; });
@@ -137,11 +161,15 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
         if (isWeekday && !rows[i].start && !rows[i].finish) rows[i] = { ...first };
       }
       drawDays();
+      save();
     });
     $('clear').addEventListener('click', () => {
-      if (rows.some((r) => r.start || r.finish || r.rest) && !confirm('Clear all the days?')) return;
+      if (($('rate').value || rows.some((r) => r.start || r.finish || r.rest)) && !confirm('Clear all the days and the hourly pay?')) return;
       rows.forEach((r) => Object.assign(r, { start: '', finish: '', rest: '' }));
+      $('rate').value = '';
+      $('first').value = firstDay(dayDate(0).getDay());
       drawDays();
+      save();
     });
 
     $('excel').addEventListener('click', async () => {
@@ -155,17 +183,11 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
           script.onerror = () => reject(new Error('check your connection'));
           document.head.appendChild(script);
         });
-        const h = (minutes) => Number(decimalHours(minutes));
-        const pay = Boolean(r.all.pay);
-        const table = [['Day', 'Start', 'Finish', 'Unpaid break (min)', 'Hours (decimal)']];
-        r.days.forEach((d, i) => table.push([dayDate(i).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }), rows[i].start, rows[i].finish, d.empty ? '' : Number(rows[i].rest) || 0, d.empty ? '' : h(d.minutes)]));
-        table.push([], ['', 'Total hours', 'Regular', 'Overtime', 'Double time', ...(pay ? ['Gross pay ($)'] : [])]);
-        const sums = (label, x) => [label, h(x.total), h(x.regular), h(x.overtime), h(x.double), ...(pay ? [x.pay.total] : [])];
-        r.weeks.forEach((w, i) => table.push(sums('Week ' + (i + 1), w)));
-        if (r.weeks.length > 1) table.push(sums('Total', r.all));
-        if (r.note) table.push([], [r.note]);
-        const sheet = XLSX.utils.aoa_to_sheet(table);
-        sheet['!cols'] = [18, 12, 12, 20, 16, 14].map((wch) => ({ wch }));
+        const sheet = XLSX.utils.aoa_to_sheet(timesheetCells({
+          days: r.days.map((d, i) => { const day = dayDate(i); return { ...rows[i], ...d, date: [day.getFullYear(), day.getMonth() + 1, day.getDate()] }; }),
+          weeks: r.weeks, rule: $('rule').value, rate: r.rate, note: r.note
+        }));
+        sheet['!cols'] = [18, 12, 12, 20, 14, 14, 12, 12].map((wch) => ({ wch }));
         const book = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(book, sheet, 'Timesheet');
         XLSX.writeFile(book, `timesheet-${$('first').value || defaultFirst}.xlsx`);
@@ -181,7 +203,7 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
       const page = document.createElement('div');
       page.className = 'wh-print';
       page.innerHTML = `<h1>Timesheet</h1><p>${dayName(0)} to ${dayName(r.days.length - 1)}, ${dayDate(r.days.length - 1).getFullYear()}</p>
-        <table><thead><tr><th>Day</th><th>Start</th><th>Finish</th><th>Break (min)</th><th>Hours</th></tr></thead><tbody>${r.days.map((d, i) => `<tr><td>${dayName(i)}</td><td>${escapeHtml(rows[i].start)}</td><td>${escapeHtml(rows[i].finish)}</td><td>${d.empty ? '' : Number(rows[i].rest) || 0}</td><td>${d.empty ? '' : clockHours(d.minutes)}</td></tr>`).join('')}</tbody></table>
+        <table><thead><tr><th>Day</th><th>Start</th><th>Finish</th><th>Break (min)</th><th>Hours</th></tr></thead><tbody>${r.days.map((d, i) => `<tr><td>${dayName(i)}</td><td>${clockTime(rows[i].start)}</td><td>${clockTime(rows[i].finish)}</td><td>${d.empty ? '' : Math.round(Number(rows[i].rest) || 0)}</td><td>${d.empty ? '' : clockHours(d.minutes)}</td></tr>`).join('')}</tbody></table>
         ${resultTable(r)}${r.note ? `<p>${r.note}</p>` : ''}<p class="wh-sign">Name</p><p class="wh-sign">Signature</p>`;
       document.body.append(page);
       document.body.classList.add('wh-printing');
