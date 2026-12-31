@@ -1077,6 +1077,80 @@ document.addEventListener('click', (ev) => {
   else if (/btn(merge|split|convert|format|minify|compress|generate|calc|parse|extract|encrypt|decrypt|rotate|watermark|hash|sign|stamp|test|diff|clean|dedup|transpose|opt)/i.test(id) || el.className.indexOf('bg-workspace-accent') !== -1) window.__pulse('tool_run', slug, 1, true);
 }, { passive: true });
 
+// work-hours:start  Sums for the three work hours calculators. Whole minutes until the last step.
+// Rules: federal, 29 CFR 778 (over 40 h a workweek). California, Labor Code 510.
+function parseShiftClock(text) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(String(text || '').trim());
+  if (!m || +m[1] > 23 || +m[2] > 59) return null;
+  return +m[1] * 60 + +m[2];
+}
+
+// One day. A finish earlier than the start means the shift ended the next day.
+function shiftMinutes(start, finish, breakText) {
+  if (!start && !finish) return { minutes: 0, empty: true };
+  const a = parseShiftClock(start), b = parseShiftClock(finish);
+  if (a === null) return { minutes: 0, error: 'Add a start time' };
+  if (b === null) return { minutes: 0, error: 'Add a finish time' };
+  if (a === b) return { minutes: 0, error: 'Start and finish are the same' };
+  const rest = String(breakText ?? '').trim() === '' ? 0 : Number(breakText);
+  if (!Number.isFinite(rest) || rest < 0) return { minutes: 0, error: 'Check the break' };
+  const span = b > a ? b - a : b + 1440 - a;
+  if (rest >= span) return { minutes: 0, error: 'The break is longer than the shift' };
+  return { minutes: span - Math.round(rest), overnight: b < a };
+}
+
+// "7:30", "7.5" or "7,5" hours -> minutes. null when it is not a length of time.
+function hoursToMinutes(text) {
+  const t = String(text ?? '').trim().replace(',', '.');
+  if (t === '') return 0;
+  const clock = /^(\d{1,3}):([0-5]\d)$/.exec(t);
+  if (clock) return +clock[1] * 60 + +clock[2];
+  return /^(\d+\.?\d*|\.\d+)$/.test(t) ? Math.round(Number(t) * 60) : null;
+}
+
+// days: minutes for each day of one workweek, in order. rule: 'none', 'federal' or 'california'.
+function splitWeekMinutes(days, rule) {
+  const total = days.reduce((sum, d) => sum + d, 0);
+  if (rule === 'none') return { total, regular: total, overtime: 0, double: 0 };
+  if (rule === 'federal') return { total, regular: Math.min(total, 2400), overtime: Math.max(total - 2400, 0), double: 0 };
+  const everyDay = days.length === 7 && days.every((d) => d > 0);
+  let regular = 0, overtime = 0, double = 0;
+  days.forEach((d, i) => {
+    if (everyDay && i === 6) { overtime += Math.min(d, 480); double += Math.max(d - 480, 0); return; }
+    regular += Math.min(d, 480);
+    overtime += Math.min(Math.max(d - 480, 0), 240);
+    double += Math.max(d - 720, 0);
+  });
+  // Only hours not already paid as daily overtime count towards the 40.
+  const extra = Math.max(regular - 2400, 0);
+  return { total, regular: regular - extra, overtime: overtime + extra, double };
+}
+
+function roundMoney(n) { return Math.round((n + Number.EPSILON) * 100 + 1e-7) / 100; }
+
+function splitPay(split, rate) {
+  const regular = roundMoney(split.regular * rate / 60);
+  const overtime = roundMoney(split.overtime * rate * 1.5 / 60);
+  const double = roundMoney(split.double * rate * 2 / 60);
+  return { regular, overtime, double, total: roundMoney(regular + overtime + double) };
+}
+
+// jobs: [{ minutes, rate }] worked in one workweek. The regular rate is the weighted average (29 CFR 778.115);
+// hours over 40 were already paid once at their own rate, so they earn the other half of it.
+function blendedOvertime(jobs) {
+  const total = jobs.reduce((sum, j) => sum + j.minutes, 0);
+  const straight = jobs.reduce((sum, j) => sum + j.minutes * j.rate / 60, 0);
+  const regularRate = total ? straight / (total / 60) : 0;
+  const overtime = Math.max(total - 2400, 0);
+  const premium = roundMoney(overtime / 60 * regularRate / 2);
+  return { total, overtime, regularRate, straight: roundMoney(straight), premium, pay: roundMoney(roundMoney(straight) + premium) };
+}
+
+function clockHours(minutes) { return Math.floor(minutes / 60) + ':' + String(minutes % 60).padStart(2, '0'); }
+function decimalHours(minutes) { return (minutes / 60).toFixed(2); }
+function usd(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+// work-hours:end
+
 // Shared self-hosted pdf.js 4.x loader (T1)
 window.ensurePdfJs = window.ensurePdfJs || async function ensurePdfJs() {
   if (window.pdfjsLib) return window.pdfjsLib;

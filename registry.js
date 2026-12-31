@@ -162,6 +162,27 @@ window.TOOLS_REGISTRY = {
     "standaloneUrl": "/pdf-splitter",
     "description": "Extract specific pages or split multi-page PDF documents."
   },
+  "timesheet-calculator": {
+    "id": "timesheet-calculator",
+    "name": "Timesheet Calculator with Lunch & Overtime",
+    "category": "Productivity & Math",
+    "standaloneUrl": "/timesheet-calculator",
+    "description": "Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print."
+  },
+  "overtime-calculator": {
+    "id": "overtime-calculator",
+    "name": "Overtime & Time and a Half Calculator",
+    "category": "Productivity & Math",
+    "standaloneUrl": "/overtime-calculator",
+    "description": "Work out time and a half, double time and gross pay from an hourly rate and hours worked."
+  },
+  "blended-overtime-calculator": {
+    "id": "blended-overtime-calculator",
+    "name": "Blended Overtime Rate Calculator",
+    "category": "Productivity & Math",
+    "standaloneUrl": "/blended-overtime-calculator",
+    "description": "Work out overtime for a week worked at two or more hourly rates, using the weighted average."
+  },
   "percentage-calculator": {
     "id": "percentage-calculator",
     "name": "Online Percentage Calculator",

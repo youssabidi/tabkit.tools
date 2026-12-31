@@ -70,8 +70,8 @@
     } catch (e) {}
   </script>
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=5933dc54" />
-  <link rel="stylesheet" href="home.css?v=cdb918f3" />
+  <link rel="stylesheet" href="styles.css?v=ce228250" />
+  <link rel="stylesheet" href="home.css?v=fd2049d4" />
   <!-- Client-Side QR Code Engine -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 
@@ -112,7 +112,8 @@
     <header class="top in">
       <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
       <nav aria-label="Main">
-        <a href="#allTools">All 60 tools</a>
+        <a href="#workHours">Work hours</a>
+        <a href="#allTools">All 63 tools</a>
         <a href="/guide">Guides</a>
         <a href="/about">About</a>
       </nav>
@@ -171,7 +172,7 @@
     <div class="stripes">
       <div class="in">
         <h1>Drop a file.<br> Pick what it becomes.</h1>
-        <p class="sub">60 free tools for PDFs, spreadsheets and images. Your file is processed on this device, never uploaded.</p>
+        <p class="sub">63 free tools for PDFs, spreadsheets and images. Your file is processed on this device, never uploaded.</p>
       </div>
     </div>
     <div class="in band-wrap">
@@ -183,6 +184,15 @@
     </div>
     <p id="homeStatus" class="sr-only" role="status"></p>
     <section id="results" aria-label="Tools for your file" hidden></section>
+    <!-- Work hours calculators. Self-contained: its styles are the .work-hours block in home.css -->
+    <section id="workHours" class="work-hours in" aria-labelledby="workHoursTitle">
+      <h2 id="workHoursTitle">Work hours and overtime</h2>
+      <ul>
+        <li><a href="/timesheet-calculator"><strong>Timesheet calculator</strong><span>Add up your week or two weeks, with lunch breaks and overtime</span></a></li>
+        <li><a href="/overtime-calculator"><strong>Overtime calculator</strong><span>See time and a half, double time and your gross pay</span></a></li>
+        <li><a href="/blended-overtime-calculator"><strong>Blended overtime calculator</strong><span>Worked at two pay rates in one week? Get the right overtime</span></a></li>
+      </ul>
+    </section>
     <div id="example" class="rows">
       <div class="row in"><span class="mono filename"><span class="note">Example</span> statement-march.pdf</span><span class="gives">You get</span></div>
       <a class="row in" href="/bank-statement-to-excel"><span class="name">Turn a bank statement into a spreadsheet</span><span class="gives">.xlsx or .csv</span><span class="go">Open</span></a>
@@ -263,9 +273,9 @@
     </section>
 
     <section id="allTools" class="dir">
-      <div class="stripes"><h2 class="in">All 60 tools</h2></div>
+      <div class="stripes"><h2 class="in">All 63 tools</h2></div>
       <div class="finder in"><label for="catalogSearchInput">Find a tool</label><input id="catalogSearchInput" type="search" autocomplete="off" placeholder="merge, invoice, json" /><span id="catalogCountLabel" class="mono" role="status"></span></div>
-      <p id="noMatch" class="finder in" hidden>No tool matches that. Try a shorter word, or <button type="button" class="tool-btn">show all 60 tools</button></p>
+      <p id="noMatch" class="finder in" hidden>No tool matches that. Try a shorter word, or <button type="button" class="tool-btn">show all 63 tools</button></p>
       <div class="group-block" id="documents-pdf">
         <h3 class="cat in"><span>Documents &amp; PDF</span><span class="mono">12</span></h3>
         <ul class="rows">
@@ -391,8 +401,17 @@
         </ul>
       </div>
       <div class="group-block" id="productivity-math">
-        <h3 class="cat in"><span>Productivity &amp; Math</span><span class="mono">9</span></h3>
+        <h3 class="cat in"><span>Productivity &amp; Math</span><span class="mono">12</span></h3>
         <ul class="rows">
+          <li>
+            <div class="row in"><a href="/timesheet-calculator">Timesheet Calculator with Lunch &amp; Overtime</a><p>Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.</p><button type="button" data-pin="timesheet-calculator" aria-label="Save to my tools: Timesheet Calculator with Lunch &amp; Overtime">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/overtime-calculator">Overtime &amp; Time and a Half Calculator</a><p>Work out time and a half, double time and gross pay from an hourly rate and hours worked.</p><button type="button" data-pin="overtime-calculator" aria-label="Save to my tools: Overtime &amp; Time and a Half Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
+          <li>
+            <div class="row in"><a href="/blended-overtime-calculator">Blended Overtime Rate Calculator</a><p>Work out overtime for a week worked at two or more hourly rates, using the weighted average.</p><button type="button" data-pin="blended-overtime-calculator" aria-label="Save to my tools: Blended Overtime Rate Calculator">Save<span class="on-desk"> to my tools</span></button></div>
+          </li>
           <li>
             <div class="row in"><a href="/invoice-generator">Free Invoice Generator &amp; Excel Exporter</a><p>Make invoices with live totals, an Excel (.xlsx) file with working formulas, and a print button.</p><button type="button" data-pin="invoice-generator" aria-label="Save to my tools: Free Invoice Generator &amp; Excel Exporter">Save<span class="on-desk"> to my tools</span></button></div>
           </li>
@@ -483,7 +502,7 @@
       <h2>Questions</h2>
         <details>
           <summary><h3>What is TabKit Tools and how does it work?</h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <p>TabKit Tools is a set of 60 PDF, spreadsheet, image, finance and developer tools that run in your browser. Most online converters send your file to their server. Here, your browser does the work on your own device.</p>
+          <p>TabKit Tools is a set of 63 PDF, spreadsheet, image, finance and developer tools that run in your browser. Most online converters send your file to their server. Here, your browser does the work on your own device.</p>
         </details>
         <details>
           <summary><h3>Do my files or documents get uploaded to any server?</h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -531,7 +550,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="commandInput" type="text" aria-label="Search tools" placeholder="Search 60 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
+        <input id="commandInput" type="text" aria-label="Search tools" placeholder="Search 63 tools or filter by name..." class="w-full bg-transparent text-base sm:text-sm text-workspace-text placeholder-workspace-muted focus:outline-none font-mono" />
         <kbd onclick="closeCommandPalette()" class="cursor-pointer px-2 py-1 rounded-md bg-workspace-bg border border-workspace-border text-xs font-mono text-workspace-muted hover:text-workspace-text hover:border-workspace-borderLight transition-colors">ESC</kbd>
       </div>
       <!-- Quick Category Filter Pills -->
@@ -575,8 +594,8 @@
 
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
-  <script src="utils.js?v=21928845" defer></script>
-  <script src="registry.js?v=bbd0676b" defer></script>
+  <script src="utils.js?v=da852dab" defer></script>
+  <script src="registry.js?v=08b0033c" defer></script>
   <script src="home.js?v=fd630bed" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
@@ -1280,7 +1299,7 @@
       });
       const updateNetStatus = () => {
         const ind = document.getElementById('offlineIndicatorLabel');
-        const total = typeof TOOLS_REGISTRY !== 'undefined' ? Object.keys(TOOLS_REGISTRY).length - (typeof _toolAliases === 'object' ? Object.keys(_toolAliases).length : 0) : 60;
+        const total = typeof TOOLS_REGISTRY !== 'undefined' ? Object.keys(TOOLS_REGISTRY).length - (typeof _toolAliases === 'object' ? Object.keys(_toolAliases).length : 0) : 63;
         if (ind) ind.textContent = navigator.onLine ? `100% Local • ${total} Tools` : 'Working Offline';
       };
       window.addEventListener('offline', updateNetStatus);

@@ -1,6 +1,6 @@
 # TabKit Tools — Full Technical Specification for LLMs & AI Agents
 
-> TabKit Tools (https://tabkit.tools/) is a local-first browser workbench and open collection of 60 client-side web applications engineered for developer productivity, document transformations, financial data parsing, and design workflows.
+> TabKit Tools (https://tabkit.tools/) is a local-first browser workbench and open collection of 63 client-side web applications engineered for developer productivity, document transformations, financial data parsing, and design workflows.
 
 ## System Architecture & Security Proof
 
@@ -137,6 +137,24 @@
 - **URL**: https://tabkit.tools/date-calculator
 - **Category**: Productivity & Math
 - **Description**: Calculate days between dates or add/subtract days from a date.
+- **Privacy**: Runs in the browser. Files and inputs are not uploaded.
+
+#### Timesheet Calculator with Lunch & Overtime
+- **URL**: https://tabkit.tools/timesheet-calculator
+- **Category**: Productivity & Math
+- **Description**: Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.
+- **Privacy**: Runs in the browser. Files and inputs are not uploaded.
+
+#### Overtime & Time and a Half Calculator
+- **URL**: https://tabkit.tools/overtime-calculator
+- **Category**: Productivity & Math
+- **Description**: Work out time and a half, double time and gross pay from an hourly rate and hours worked.
+- **Privacy**: Runs in the browser. Files and inputs are not uploaded.
+
+#### Blended Overtime Rate Calculator
+- **URL**: https://tabkit.tools/blended-overtime-calculator
+- **Category**: Productivity & Math
+- **Description**: Work out overtime for a week worked at two or more hourly rates, using the weighted average.
 - **Privacy**: Runs in the browser. Files and inputs are not uploaded.
 
 #### Online Percentage Calculator

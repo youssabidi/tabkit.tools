@@ -1,6 +1,6 @@
 # TabKit Tools (tabkit.tools)
 
-> TabKit Tools is an open catalog of 60 free, in-browser utilities for PDFs, spreadsheets, images, text and code. User files and inputs are never uploaded, and tools already used keep working offline.
+> TabKit Tools is an open catalog of 63 free, in-browser utilities for PDFs, spreadsheets, images, text and code. User files and inputs are never uploaded, and tools already used keep working offline.
 
 ## Core Architectural Guarantees for AI Agents & Developers
 
@@ -10,7 +10,7 @@
 
 ## Core Pages & Documentation
 
-- [TabKit Tools Home](https://tabkit.tools/): The 60 tools in one directory, with a My tools section for the ones you pin.
+- [TabKit Tools Home](https://tabkit.tools/): The 63 tools in one directory, with a My tools section for the ones you pin.
 - [TabKit Tools Guide](https://tabkit.tools/guide): Technical overview of Web Workers, Web Crypto, and offline execution.
 - [Frequently Asked Questions](https://tabkit.tools/faq): Privacy, browser compatibility, file limits and offline use.
 - [About TabKit Tools](https://tabkit.tools/about): What the tools are for and how they work.
@@ -18,6 +18,7 @@
 ## Developer Utilities Directory
 
 - [Base64 Encoder / Decoder](https://tabkit.tools/base64-encoder-decoder): Encode or decode text to Base64 format.
+- [Blended Overtime Rate Calculator](https://tabkit.tools/blended-overtime-calculator): Work out overtime for a week worked at two or more hourly rates, using the weighted average.
 - [Bulk UUID / GUID v4 Generator](https://tabkit.tools/uuid-generator): Generate bulk cryptographically secure UUID v4 identifiers with custom formatting and uppercase toggles.
 - [Case Converter & Word Counter](https://tabkit.tools/case-converter): Deduplicate lines, toggle cases, and count words and characters.
 - [Convert Bank of America Statement to Excel](https://tabkit.tools/convert-bank-of-america-statement-to-excel): Extract Bank of America PDF statements into formatted Excel (.xlsx) and CSV workbooks.
@@ -51,6 +52,7 @@
 - [JSON Web Token (JWT) Decoder](https://tabkit.tools/jwt-decoder): Decode and inspect JWT header and payload claims with expiration validation.
 - [Markdown Live Editor & HTML Preview](https://tabkit.tools/markdown-preview): Write, preview, and convert GitHub-flavored Markdown into clean HTML with live dual-view rendering.
 - [Online Percentage Calculator](https://tabkit.tools/percentage-calculator): Everyday percentage calculator for discounts, tips, and fractions.
+- [Overtime & Time and a Half Calculator](https://tabkit.tools/overtime-calculator): Work out time and a half, double time and gross pay from an hourly rate and hours worked.
 - [Password Strength & Entropy Meter](https://tabkit.tools/password-strength): Evaluate cryptographic password strength, entropy bits, and brute force crack duration.
 - [PDF Bank Statement to Excel Converter](https://tabkit.tools/bank-statement-to-excel): Convert PDF bank statements into structured Excel (.xlsx) and CSV spreadsheets.
 - [PDF Merger & Combiner](https://tabkit.tools/pdf-merger): Combine multiple PDF documents into a single file.
@@ -76,6 +78,7 @@
 - [SVG Optimizer & React / CSS Exporter](https://tabkit.tools/svg-optimizer): Clean and minify SVG markup, convert to CSS Data URIs, and export to React JSX components.
 - [SVG to PNG & WebP Converter](https://tabkit.tools/svg-to-png): Convert SVG files and raw markup into crisp, high-DPI PNG or WebP raster images.
 - [Text Diff Checker & Notepad](https://tabkit.tools/text-diff-checker): Auto-saving local notes and true line-by-line diff comparison.
+- [Timesheet Calculator with Lunch & Overtime](https://tabkit.tools/timesheet-calculator): Add up one or two weeks of hours with lunch breaks and overtime, then download Excel or print.
 - [Universal Unit Converter](https://tabkit.tools/unit-converter): Multi-category converter for data, length, mass, temperature, speed, volume, and time.
 - [Unix Timestamp & Epoch Converter](https://tabkit.tools/unix-timestamp-converter): Convert between Unix timestamps (seconds & milliseconds), UTC dates, local timezones, and relative time.
 - [URL Tracking Link Cleaner](https://tabkit.tools/url-link-cleaner): Extract URLs, strip tracking tags (UTM, fbclid, gclid), and copy clean links.

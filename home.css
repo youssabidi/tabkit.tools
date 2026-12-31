@@ -377,3 +377,69 @@ body.ledger .info-form :is(input, select, textarea):focus { outline: 2px solid v
   .info-three > div + div, .info-form > div + div { margin-top: 28px; }
 }
 @media (hover: none) { .ledger .touch-hide { display: none; } }
+
+/* Homepage: the work hours calculators. Nothing else uses this block */
+.ledger .work-hours { background: var(--paper); padding-block: 32px 40px; }
+.work-hours h2 { font-size: 30px; line-height: 40px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 16px; }
+.work-hours ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.work-hours a { display: block; height: 100%; padding: 20px; border: 2px solid var(--green); border-radius: 4px; background: var(--color-workspace-surface); }
+.work-hours a:hover, .work-hours a:focus-visible { background: var(--green); color: var(--on-green); }
+.work-hours strong { display: block; font-size: 21px; line-height: 28px; text-decoration: underline; text-underline-offset: 4px; }
+.work-hours a span { display: block; margin-top: 6px; font-size: 16px; line-height: 24px; }
+
+/* The work hours calculators themselves, on their pages and as saved tools */
+.wh { display: flex; flex-direction: column; gap: 20px; font-size: 16px; line-height: 24px; container-type: inline-size; }
+.wh p { margin: 0; }
+.wh label { display: block; font-weight: 700; }
+.wh :is(input, select) { width: 100%; min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--soft); border-radius: 4px; background-color: var(--color-workspace-surface); color: var(--ink); font: 400 16px/24px var(--font-sans); }
+.wh label :is(input, select) { display: block; margin-top: 4px; }
+.wh :is(input, select):focus { outline: 2px solid var(--green-ink); outline-offset: -1px; }
+.wh-options, .wh-job { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; align-items: end; }
+.wh-job { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
+.wh-jobs { display: grid; gap: 16px; }
+.wh-btn { min-height: 48px; padding: 8px 20px; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); font: 700 16px/24px var(--font-sans); }
+.wh-btn.main { border-color: var(--green); background: var(--green); color: var(--on-green); }
+.wh-btn:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.wh-job .wh-btn { justify-self: start; }
+.wh-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.wh-error { color: var(--note); font-weight: 700; }
+.wh-days { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.wh-days + .wh-days { margin-top: 24px; }
+.wh-days caption { text-align: left; font-size: 20px; line-height: 40px; font-weight: 800; }
+.wh-days :is(th, td) { padding: 6px 8px; text-align: left; font-weight: 700; }
+.wh-days tbody tr:nth-child(odd) { background: var(--bar); }
+.wh-total { overflow-wrap: anywhere; }
+.wh-result { border: 2px solid var(--green); border-radius: 4px; padding: 16px; display: grid; gap: 12px; }
+.wh-answer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; font-size: 18px; line-height: 32px; }
+.wh-answer strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.wh-scroll { overflow-x: auto; }
+.wh-sums { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wh-sums :is(th, td) { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--perf); }
+.wh-sums :is(th, td):first-child { text-align: left; white-space: normal; }
+.wh-sums tbody tr:last-child > * { border-bottom: 0; }
+@container (max-width: 620px) {
+  .wh-days thead { display: none; }
+  .wh-days, .wh-days tbody { display: block; }
+  .wh-days tr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 4fr); gap: 4px 8px; padding: 12px 8px; }
+  .wh-days caption { display: block; }
+  .wh-days :is(th, td) { padding: 0; }
+  .wh-days th { grid-area: 1 / 1; white-space: nowrap; }
+  .wh-days .wh-total { grid-area: 1 / 2 / 2 / 4; text-align: right; }
+  .wh-days td[data-label]::before { content: attr(data-label); display: block; font-size: 14px; line-height: 20px; color: var(--soft); }
+  .wh-days input { padding-inline: 6px; }
+  .wh-days input::-webkit-calendar-picker-indicator { display: none; }
+  .wh-sums { font-size: 15px; }
+  .wh-sums :is(th, td) { padding-inline: 4px; }
+}
+.wh-print { display: none; }
+@media print {
+  body.wh-printing { background: #fff !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+  body.wh-printing > *:not(.wh-print) { display: none !important; }
+  body.wh-printing::before, body.wh-printing::after { display: none !important; }
+  .wh-print { display: block; font: 11pt/1.4 Arial, Helvetica, sans-serif; color: #000; background: #fff; }
+  .wh-print h1 { font: 700 20pt/1.2 Arial, Helvetica, sans-serif !important; top: 0 !important; margin: 0 0 3mm; }
+  .wh-print table { width: 100%; margin-top: 6mm; border-collapse: collapse; color: #000; font-size: 11pt; }
+  .wh-print :is(th, td) { padding: 1.2mm 2mm; border-bottom: 1px solid #999; text-align: left; }
+  .wh-print tr { break-inside: avoid; }
+  .wh-print .wh-sign { margin-top: 10mm; padding-bottom: 6mm; border-bottom: 1px solid #000; }
+}

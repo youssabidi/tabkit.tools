@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A6B45" />
+  <title>Blended Overtime Rate Calculator (Two Pay Rates) | TabKit</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="description" content="Worked at two or more hourly rates in one week? Get the blended (weighted average) rate, the overtime owed on it and gross pay. Free, no sign-up." />
+  <link rel="canonical" href="https://tabkit.tools/blended-overtime-calculator" />
+  <!-- OpenGraph SEO -->
+  <meta property="og:title" content="Blended Overtime Rate Calculator (Two Pay Rates) | TabKit" />
+  <meta property="og:description" content="Worked at two or more hourly rates in one week? Get the blended (weighted average) rate, the overtime owed on it and gross pay. Free, no sign-up." />
+  <meta property="og:url" content="https://tabkit.tools/blended-overtime-calculator" />
+  <meta property="og:type" content="website" />
+  <script>
+    // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
+    try {
+      if (!localStorage.getItem('tabkit_theme') && !localStorage.getItem('tabkit_workspaces')) localStorage.setItem('tabkit_theme', 'light');
+      if (localStorage.getItem('tabkit_theme') === 'light') document.documentElement.classList.add('theme-light');
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=ce228250" />
+  <link rel="stylesheet" href="home.css?v=fd2049d4" />
+  <link rel="stylesheet" href="tool.css?v=dc2cc3bf" />
+  <script src="components.js?v=b8f054b0" defer></script>
+  <script src="utils.js?v=da852dab" defer></script>
+  <script src="registry.js?v=08b0033c" defer></script>
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
+  <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <!-- Social & OpenGraph Meta -->
+  <meta property="og:image" content="https://tabkit.tools/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blended Overtime Rate Calculator (Two Pay Rates) | TabKit" />
+  <meta name="twitter:description" content="Worked at two or more hourly rates in one week? Get the blended (weighted average) rate, the overtime owed on it and gross pay. Free, no sign-up." />
+  <meta name="twitter:image" content="https://tabkit.tools/og-image.png" />
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://tabkit.tools/blended-overtime-calculator#app",
+        "name": "Blended Overtime Rate Calculator",
+        "url": "https://tabkit.tools/blended-overtime-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Requires HTML5.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Worked at two or more hourly rates in one week? Get the blended (weighted average) rate, the overtime owed on it and gross pay. Free, no sign-up."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tabkit.tools/blended-overtime-calculator#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "TabKit",
+            "item": "https://tabkit.tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Productivity & Math",
+            "item": "https://tabkit.tools/#productivity-math"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Blended Overtime Rate Calculator",
+            "item": "https://tabkit.tools/blended-overtime-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://tabkit.tools/blended-overtime-calculator#howto",
+        "name": "How to calculate blended overtime",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Enter the first rate",
+            "text": "Type the hours you worked at that rate in one workweek, and the hourly pay."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Enter the other rates",
+            "text": "There are two lines to start with. Add a line for each extra rate."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Read the blended rate",
+            "text": "It is all your hourly earnings for the week divided by all your hours."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Check the overtime",
+            "text": "The page adds half of the blended rate for each hour over 40."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tabkit.tools/blended-overtime-calculator#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a blended overtime rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the overtime rate for someone who worked at more than one hourly rate in the same week. It is based on the weighted average of those rates, so the rate you worked the most hours at counts the most."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the blended rate just the middle of the two rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you worked the same number of hours at each one. 30 hours at $20 and 20 hours at $15 gives $18, not $17.50."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it matter which job I did after 40 hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not with the weighted average method. All hours in the week count together, in any order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for three or more rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Add a line for each rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my pay details sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. What you type stays in your browser and is gone when you close the page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="ledger tool-page font-sans antialiased min-h-screen overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-workspace-accent focus:text-black focus:font-semibold focus:text-sm">Skip to content</a>
+  <tool-header tool-name="blended-overtime-calculator"></tool-header>
+
+  <main id="main-content">
+    <div class="stripes">
+      <div class="in">
+        <h1 class="long">Blended Overtime Rate Calculator</h1>
+        <p class="sub">For a week worked at two or more hourly rates. See the weighted average rate and the overtime on it.</p>
+      </div>
+    </div>
+
+    <div class="workspace in">
+      <div id="tool-container" style="--tool-h-phone:796px;--tool-h:575px"></div>
+    </div>
+
+    <article class="in prose prose-invert max-w-none space-y-8 text-sm text-workspace-muted leading-relaxed">
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">How to calculate blended overtime</h2>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
+          <li><strong class="text-workspace-text">Enter the first rate:</strong> Type the hours you worked at that rate in one workweek, and the hourly pay.</li>
+          <li><strong class="text-workspace-text">Enter the other rates:</strong> There are two lines to start with. Add a line for each extra rate.</li>
+          <li><strong class="text-workspace-text">Read the blended rate:</strong> It is all your hourly earnings for the week divided by all your hours.</li>
+          <li><strong class="text-workspace-text">Check the overtime:</strong> The page adds half of the blended rate for each hour over 40.</li>
+        </ol>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">An example with two pay rates</h2>
+        <p>You work 30 hours at $20 and 20 hours at $15 for the same employer in one week. Your pay at each rate is $600 plus $300, so $900 for 50 hours. The blended rate is $900 divided by 50, which is $18 an hour.</p>
+        <p>You worked 10 hours over 40. Those hours are already in the $900 at their normal rate, so what is still owed is the extra half: 10 hours x $9 = $90. Gross pay for the week is $990.</p>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">Why the extra is half, not one and a half</h2>
+        <p>This is the step people most often get wrong. Time and a half has two parts: the hour itself, and the extra half. The pay at each rate already covers the hour itself for all 50 hours. If you add one and a half times the blended rate on top, the overtime hours are paid twice.</p>
+        <p>With one pay rate the two ways of counting give the same answer. 45 hours at $20 is $900 plus 5 x $10, or 40 x $20 plus 5 x $30. Both are $950.</p>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">How to check it on your payslip</h2>
+        <p>Payslips show this in different ways. Some list every hour at its own rate and then a separate overtime premium line. That line should match the extra half shown above. Others take the overtime hours out of the normal lines and pay them at one and a half times the blended rate, so compare the gross pay for the week instead of the single lines.</p>
+        <p>If your payslip covers two weeks, do the sum for each week and add the two results.</p>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">Where the rule comes from</h2>
+        <p>The weighted average is the standard US federal method. It is set out in <a class="underline" href="https://www.law.cornell.edu/cfr/text/29/778.115">29 CFR 778.115</a>, for employees who work at two or more hourly rates in one workweek.</p>
+        <p>There is a second method. If you and your employer agree before the work is done, overtime can in some cases be paid at one and a half times the rate of the job you do during the overtime hours. This page does not use that method.</p>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">What to check before you rely on it</h2>
+        <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
+          <li><strong class="text-workspace-text">One workweek at a time:</strong> Do not add two weeks together. Federal overtime is counted for each workweek on its own.</li>
+          <li><strong class="text-workspace-text">One employer:</strong> Hours at two jobs for two separate employers are normally not added together.</li>
+          <li><strong class="text-workspace-text">Federal rule only:</strong> The page counts hours over 40 in a week. It does not count daily overtime, so it is not enough for states such as California.</li>
+          <li><strong class="text-workspace-text">Bonuses and shift extras:</strong> Many of them raise the regular rate. They are not included here.</li>
+          <li><strong class="text-workspace-text">Rounding:</strong> The blended rate is shown with up to four decimals but is not rounded before the overtime is worked out. Payroll programs that round it first can differ by a few cents.</li>
+        </ul>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8 space-y-4">
+        <h2 class="text-xl font-semibold text-white mb-3">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">What is a blended overtime rate?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">It is the overtime rate for someone who worked at more than one hourly rate in the same week. It is based on the weighted average of those rates, so the rate you worked the most hours at counts the most.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Is the blended rate just the middle of the two rates?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">Only if you worked the same number of hours at each one. 30 hours at $20 and 20 hours at $15 gives $18, not $17.50.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Does it matter which job I did after 40 hours?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">Not with the weighted average method. All hours in the week count together, in any order.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I use it for three or more rates?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">Yes. Add a line for each rate.</p>
+          </div>
+          <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
+            <h3 class="text-sm font-semibold text-workspace-text mb-1">Are my pay details sent anywhere?</h3>
+            <p class="text-xs text-workspace-muted leading-relaxed">No. What you type stays in your browser and is gone when you close the page.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-workspace-border pt-8">
+        <h2 class="text-xl font-semibold text-white mb-3">Related tools</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="/overtime-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Overtime and Time and a Half Calculator</a>
+          <a href="/timesheet-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Timesheet Calculator with Lunch and Overtime</a>
+          <a href="/percentage-calculator" class="px-3 py-1.5 rounded-lg border border-workspace-border bg-workspace-surface hover:border-workspace-accent hover:text-workspace-accent transition">Percentage calculator</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <tabkit-footer></tabkit-footer>
+  <div id="toastContainer" class="fixed bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const tool = await loadTool('blended-overtime-calculator');
+        const container = document.getElementById('tool-container');
+        container.innerHTML = tool.render('blended-overtime-calculator');
+        tool.init('blended-overtime-calculator');
+      } catch (e) {
+        console.error('Error loading tool:', e);
+      }
+    });
+  </script>
+</body>
+</html>

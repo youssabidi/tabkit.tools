@@ -92,6 +92,18 @@ const TABKIT_TOOLS_MAP = {
     "n": "PDF Splitter & Page Remover",
     "c": "Documents & PDF"
   },
+  "timesheet-calculator": {
+    "n": "Timesheet Calculator with Lunch & Overtime",
+    "c": "Productivity & Math"
+  },
+  "overtime-calculator": {
+    "n": "Overtime & Time and a Half Calculator",
+    "c": "Productivity & Math"
+  },
+  "blended-overtime-calculator": {
+    "n": "Blended Overtime Rate Calculator",
+    "c": "Productivity & Math"
+  },
   "percentage-calculator": {
     "n": "Online Percentage Calculator",
     "c": "Productivity & Math"
@@ -382,7 +394,7 @@ class ToolHeader extends HTMLElement {
         <header class="top in">
           <a href="/" class="brand"><img src="/favicon.svg?v=2" alt="" width="34" height="34"><span>tabkit.tools</span></a>
           <nav aria-label="Main">
-            <a data-tk-href="/#allTools">All 60 tools</a>
+            <a data-tk-href="/#allTools">All 63 tools</a>
             ${categorySlug ? `<a data-tk-href="/#${categorySlug}">${categoryName}</a>` : ''}
             <a data-tk-href="/guide">Guides</a>
           </nav>
