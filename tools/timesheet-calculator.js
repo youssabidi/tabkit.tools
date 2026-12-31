@@ -70,7 +70,9 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
       const rateText = $('rate').value.trim();
       const rate = Number(rateText);
       const rateBad = $('rate').validity.badInput || rate < 0;
-      const days = rows.slice(0, weekCount() * 7).map((r) => shiftMinutes(r.start, r.finish, r.rest));
+      // A half-typed time or number reads as empty in the browser, so ask the boxes themselves
+      const unfinished = new Set(Array.from($('days').querySelectorAll('[data-field]')).filter((e) => e.validity.badInput).map((e) => Number(e.dataset.day)));
+      const days = rows.slice(0, weekCount() * 7).map((r, i) => unfinished.has(i) ? { minutes: 0, error: 'Finish the entry (times need AM or PM)' } : shiftMinutes(r.start, r.finish, r.rest));
       const weeks = [];
       for (let w = 0; w < weekCount(); w++) {
         const split = splitWeekMinutes(days.slice(w * 7, w * 7 + 7).map((d) => d.minutes), $('rule').value);
@@ -117,10 +119,11 @@ window.TOOLS_REGISTRY['timesheet-calculator'] = Object.assign(window.TOOLS_REGIS
     $('days').addEventListener('input', (e) => {
       const { day, field } = e.target.dataset;
       if (!field) return;
-      // A half-typed number reads as empty: keep it visible as a problem, not as no break
-      rows[day][field] = e.target.validity.badInput ? 'x' : e.target.value;
+      rows[day][field] = e.target.value;
       update();
     });
+    // Half-typed times send no input event
+    $('days').addEventListener('focusout', update);
     $('weeks').addEventListener('change', drawDays);
     $('first').addEventListener('change', drawDays);
     $('rule').addEventListener('change', update);

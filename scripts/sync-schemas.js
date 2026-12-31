@@ -98,7 +98,7 @@ files.forEach(file => {
   const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i) ||
                     html.match(/<meta\s+content=["']([^"']+)["']\s+name=["']description["']/i);
   if (descMatch) {
-    desc = descMatch[1].trim();
+    desc = plain(descMatch[1]);
   }
 
   const category = tool.category || 'Utilities';
