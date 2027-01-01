@@ -35,4 +35,8 @@ for (const text of samples) {
 }
 assert.deepEqual(Array.from(context.qrcode.stringToBytes('é✅')), [...Buffer.from('é✅')]);
 assert.throws(() => context.drawQrCode('a'.repeat(1274), 200, '#000000'));
+// A huge paste must be refused at once, not after encoding it 40 times.
+const started = Date.now();
+assert.throws(() => context.drawQrCode('a'.repeat(1000000), 200, '#000000'));
+assert.ok(Date.now() - started < 1000, 'huge text took ' + (Date.now() - started) + ' ms');
 console.log(`test-qr: ${samples.length} texts passed`);

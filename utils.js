@@ -1358,6 +1358,8 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
 // and whole pixels per module (at least 4), so long text stays readable.
 function drawQrCode(text, minSize, dark) {
   qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
+  // Level H holds 1273 bytes. Longer text would be encoded 40 times before the library gave up.
+  if (new TextEncoder().encode(text).length > 1273) throw new Error('too long for a QR code');
   const qr = qrcode(0, 'H');
   qr.addData(text, 'Byte');
   qr.make(); // throws when the text does not fit the largest code
