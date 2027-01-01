@@ -267,7 +267,10 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     // can be an advert on a bank statement, so it needs a second card line, and nothing that says bank account.
     const undated = (re) => lines.findIndex(l => re.test(l) && !/overdraft/i.test(l) && !dateRegex.test(l));
     const limit = undated(/\bcredit limit\b/i);
-    const card = !lines.some(l => /\b(checking|savings|beginning balance)\b/i.test(l)) && (undated(/\bminimum payment due\b/i) >= 0 ||
+    // Card statements also say "checking" and "savings" (payment box, autopay), so two card lines with a figure outweigh those words.
+    const figures = [/\bminimum payment due\b/i, /\bcredit limit\b/i, /\bpayment due date\b/i, /\bnew balance\b/i, /\bavailable credit\b/i]
+      .filter(re => lines.some(l => re.test(l) && /\d/.test(l) && !/overdraft/i.test(l))).length;
+    const card = !lines.some(l => /\bbeginning balance\b/i.test(l)) && (figures >= 2 || !lines.some(l => /\b(checking|savings)\b/i.test(l))) && (undated(/\bminimum payment due\b/i) >= 0 ||
       (limit >= 0 && lines.some((l, i) => i !== limit && (/\bpayment due date\b/i.test(l) || (/\b(new balance|available credit)\b/i.test(l) && !dateRegex.test(l))))));
     const depositTotals = new Set();
     let section = '';

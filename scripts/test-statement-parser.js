@@ -252,6 +252,8 @@ for (const promo of [['Ask us about a higher credit limit'], ['Credit limit offe
   assert.deepEqual(flow([...promo, '01/05 Payroll 900.00', '01/06 SHOP -23.45']), [['', 900], [23.45, '']], promo[0]);
 }
 assert.deepEqual(flow(['Credit Limit $5,000.00', 'Available Credit $4,000.00', '01/05 INTEREST CHARGE 12.00']), [[12, '']]);
+// A card statement that mentions savings and a checking account is still a card statement.
+assert.deepEqual(flow(['Minimum Payment Due $35.00', 'Payment Due Date 02/15/26', 'Credit Limit $5,000', '$62 36 months $2,232 (Savings=$1,234)', 'We will debit your checking account', '01/05 AMAZON 50.00', '01/06 AUTOPAY THANK YOU -200.00']).slice(-2), [[50, ''], ['', 200]]);
 // Card evidence never overrides a section heading.
 assert.deepEqual(flow(['Minimum Payment Due: $35.00', 'Deposits', '01/05 ACME 900.00']), [['', 900]]);
 
