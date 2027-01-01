@@ -1,11 +1,8 @@
 // Tool: sql-formatter (Client-Side SQL Query Beautifier & Minifier)
 
-// Text that is copied through untouched. A quote may be escaped with a backslash (MySQL) unless that
-// would leave the closing quote stuck to a word, as in 'C:\' (standard SQL). "#name" is a temp table
-// (SQL Server), not a comment.
-const SQL_PROTECTED = new RegExp([
-  "'(?:[^'\\\\]|\\\\[\\s\\S]|'')*'(?![\\p{L}\\p{N}_])", "'(?:[^']|'')*'",
-  '"(?:[^"\\\\]|\\\\[\\s\\S]|"")*"(?![\\p{L}\\p{N}_])', '"(?:[^"]|"")*"',
+// Text that is copied through untouched. "#name" is a temp table (SQL Server), not a comment.
+const sqlProtected = (single, double) => new RegExp([
+  single, double,
   '\u0060(?:[^\u0060]|\u0060\u0060)*\u0060',
   '\\[(?:[^\\]]|\\]\\])*\\]',
   '\\$(?<tag>[A-Za-z_]\\w*)?\\$[\\s\\S]*?\\$\\k<tag>\\$',
@@ -14,6 +11,16 @@ const SQL_PROTECTED = new RegExp([
   '#(?=\\s|$)[^\\r\\n]*',
   '(?<=^[ \\t]*)(?<![,(]\\s*|\\b(?:from|join|into|table|update)\\s+)#(?![>\\-])[^\\r\\n]*'
 ].join('|'), 'gmiu');
+// Standard SQL: a backslash is an ordinary character. MySQL: it escapes the quote after it.
+const SQL_STANDARD = sqlProtected("'(?:[^']|'')*'", '"(?:[^"]|"")*"');
+const SQL_BACKSLASH = sqlProtected("'(?:[^'\\\\]|\\\\[\\s\\S]|'')*'", '"(?:[^"\\\\]|\\\\[\\s\\S]|"")*"');
+
+// One reading for the whole query: standard SQL, unless that leaves a quote open or a closing quote
+// stuck to a word (as in 'O\'Brien') and the MySQL reading does not.
+function sqlProtectedFor(sql) {
+  const fits = (re) => !/['"]|\u0003[\p{L}\p{N}_]/u.test(sql.replace(re, (m) => (m[0] === "'" || m[0] === '"' ? '\u0003' : ' ')));
+  return fits(SQL_STANDARD) || !fits(SQL_BACKSLASH) ? SQL_STANDARD : SQL_BACKSLASH;
+}
 function formatSqlTool(toolId, minify = false) {
   const input = document.getElementById(`${toolId}_input`);
   if (!input || !input.value.trim()) return;
@@ -22,7 +29,8 @@ function formatSqlTool(toolId, minify = false) {
   // casing and line breaks never touch text inside them ('black and white' stays as typed).
   const saved = [];
   const protect = (s) => { saved.push(s); return '\u0001' + (saved.length - 1) + '\u0001'; };
-  const sql = input.value.trim().replace(SQL_PROTECTED, (m) => {
+  const source = input.value.trim();
+  const sql = source.replace(sqlProtectedFor(source), (m) => {
     // A "--" comment would swallow the rest of a one-line query, so it becomes /* ... */ when minifying.
     if (minify && m.startsWith('--')) return protect('/* ' + m.slice(2).trim().replace(/\*\//g, '* /') + ' */');
     // "#" starts a comment in MySQL and is an operator elsewhere, so it is not rewritten: the line break stays.

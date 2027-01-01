@@ -232,5 +232,32 @@ test('D33 BOM', () => {
   has(read('base64-encoder-decoder.html'), 'ignoreBOM: true');
 });
 
+// Review of the fix pass
+test('review 1 markdown placeholder injection', () => {
+  const evil = '[z](https://x/onmouseover=alert(1)//)\n\n> [a](http://y "`q`")';
+  for (const s of [evil, '[a](http://y "`q`")', '[a](http://y/`q`)', '[z](https://e.com) \u00000\u0000']) {
+    const h = md(s); hasNot(h, '\u0000');
+    for (const attr of h.match(/\w+="[^"]*"/g) || []) hasNot(attr, '<');
+  }
+});
+test('review 2 sql standard backslash', () => {
+  for (const min of [false, true]) {
+    has(sql("select * from t where a like 'x\\_%' escape '\\' and b like '%foo and  bar%'", min), "'%foo and  bar%'");
+    has(sql("select 'C:\\' as p from t where b = '(from  x)'", min), "'(from  x)'");
+    has(sql("select * from t where n = 'O\\'Brien' and m = 'it\\'s  from'", min), "'it\\'s  from'");
+    has(sql("select 'the dogs\\' order  by' from t", min), "'the dogs\\' order  by'");
+  }
+});
+test('review 3 carets in bash data', () => {
+  has(curl(`curl ${U} -d '{"re":"^","x":"a^b","y":" ^"}'`, 'fetch'), 'JSON.stringify({"re":"^","x":"a^b","y":" ^"})');
+});
+test('review 4 unclosed tags are linear', () => {
+  for (const s of ['<a ', '<a x="', '<!-- ', '<! ', '<div style="white-space:pre"><div ']) {
+    const big = s.repeat(Math.ceil(60000 / s.length));
+    const t = Date.now(); fn('detectCodeType', big); fn('minifyHtml', big); fn('beautifyHtml', big);
+    assert.ok(Date.now() - t < 300, s + ' took ' + (Date.now() - t) + ' ms');
+  }
+});
+
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

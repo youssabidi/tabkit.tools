@@ -2,7 +2,7 @@
 
 function detectCodeType(code) {
   const trimmed = code.trim();
-  if (trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html') || /<\s*[a-z][a-z0-9]*\b[^>]*>/i.test(trimmed)) {
+  if (trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html') || /<\s*[a-z][a-z0-9]*\b[^<>]*>/i.test(trimmed)) {
     return 'html';
   }
   return 'css';
@@ -56,8 +56,9 @@ function beautifyCss(css) {
     .replace(/\u0002(\d+)\u0002/g, (_, i) => comments[i]);
 }
 
-// A tag, with ">" allowed inside quoted attribute values.
-const HTML_TAG = /<\/?[a-z](?:=\s*(?:"[^"]*"|'[^']*'|(?![\s"']))|[^>=])*>/iy;
+// A tag, with "<" and ">" allowed inside quoted attribute values. A bare "<" ends the attempt, so a
+// run of unclosed tags is not scanned again from each one.
+const HTML_TAG = /<\/?[a-z](?:=\s*(?:"[^"]*"|'[^']*'|(?![\s"']))|[^<>=])*>/iy;
 const HTML_RAW_NAMES = /^(pre|textarea|script|style)$/;
 const HTML_VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
 const HTML_BLOCK = new Set(('address article aside base blockquote body caption col colgroup dd details dialog div dl dt fieldset figcaption figure footer form ' +
@@ -74,14 +75,22 @@ function tokenizeHtml(html) {
     tokens.push({ type, text: html.slice(i, end), name: name || '' });
     textStart = end;
   };
+  // Once a closer is missing it is missing for the rest of the text, so it is searched for only once.
+  const missing = {};
+  const find = (closer, from) => {
+    if (missing[closer]) return -1;
+    const at = html.indexOf(closer, from);
+    if (at === -1) missing[closer] = true;
+    return at;
+  };
   const stickyEnd = (re, from) => { re.lastIndex = from; return re.test(html) ? re.lastIndex : -1; };
   while (i !== -1) {
     let end = -1;
     if (html.startsWith('<!--', i)) {
-      const close = html.indexOf('-->', i + 4);
+      const close = find('-->', i + 4);
       if (close !== -1) push('comment', end = close + 3);
     } else if (html[i + 1] === '!' || html[i + 1] === '?') {
-      const close = html.indexOf('>', i);
+      const close = find('>', i);
       if (close !== -1) push('decl', end = close + 1);
     } else if ((end = stickyEnd(HTML_TAG, i)) !== -1) {
       const tag = html.slice(i, end);
@@ -94,11 +103,12 @@ function tokenizeHtml(html) {
         re.lastIndex = end;
         raw = re.test(html) ? re.lastIndex : html.length;
       } else if (opens && /\sstyle\s*=\s*("[^"]*|'[^']*)white-space\s*:\s*(pre|break-spaces)/i.test(tag)) {
-        const re = new RegExp('<(/?)' + name + '(?![\\w-])[^>]*>', 'ig');
+        const re = new RegExp('<(/?)' + name + '(?![\\w-])', 'ig');
         re.lastIndex = end;
         let depth = 1, m;
         while (depth && (m = re.exec(html))) depth += m[1] ? -1 : 1;
-        raw = depth ? html.length : re.lastIndex;
+        const gt = depth ? -1 : find('>', re.lastIndex);
+        raw = gt === -1 ? html.length : gt + 1;
       }
       if (raw !== -1) push('raw', end = raw, name);
       else push(closing ? 'close' : opens ? 'open' : 'void', end, name);

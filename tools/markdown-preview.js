@@ -6,16 +6,19 @@ function parseMarkdownToHtml(md) {
   const stash = [];
   const keep = (html) => `\u0000${stash.push(html) - 1}\u0000`;
   const restore = (s) => s.replace(/\u0000(\d+)\u0000/g, (m, i) => stash[i]);
+  const codeText = {};
+  // Inside a link address or title a code span stays plain text, never the HTML it stands for.
+  const asText = (s) => s.replace(/\u0000(\d+)\u0000/g, (m, i) => '`' + (codeText[i] || '') + '`');
 
   const inline = (text) => {
     let s = escapeHtml(text);
-    s = s.replace(/`([^`]+)`/g, (m, c) => keep(`<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">${c}</code>`));
+    s = s.replace(/`([^`]+)`/g, (m, c) => { codeText[stash.length] = c; return keep(`<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">${c}</code>`); });
     // Links: the URL may contain balanced parentheses, e.g. https://en.wikipedia.org/wiki/Foo_(bar)
     // A title in quotes may follow the URL.
     s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)(?:\s+(?:&quot;(.*?)&quot;|&#0?39;(.*?)&#0?39;))?\s*\)/g, (m, label, href, t1, t2) => {
       if (/^(https?:\/\/|mailto:|#|\/)/i.test(href)) {
-        const title = t1 || t2 ? ` title="${t1 || t2}"` : '';
-        return keep(`<a href="${href}"${title} target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">`) + label + keep('</a>');
+        const title = t1 || t2 ? ` title="${asText(t1 || t2)}"` : '';
+        return keep(`<a href="${asText(href)}"${title} target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">`) + label + keep('</a>');
       }
       return label;
     });
@@ -25,7 +28,7 @@ function parseMarkdownToHtml(md) {
     return s;
   };
 
-  const lines = md.replace(/\r\n?/g, '\n').split('\n');
+  const lines = md.replace(/\u0000/g, '').replace(/\r\n?/g, '\n').split('\n');
   const out = [];
   // "\|" is a pipe inside a cell, not the edge of one.
   const cells = (row) => row.trim().replace(/^\||(?<!\\)\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
@@ -63,7 +66,7 @@ function parseMarkdownToHtml(md) {
       const q = [];
       while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''));
       i--;
-      out.push(`<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">${parseMarkdownToHtml(q.join('\n'))}</blockquote>`);
+      out.push(`<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">${keep(parseMarkdownToHtml(q.join('\n')))}</blockquote>`);
       continue;
     }
     if (line.includes('|') && isTableSep(lines[i + 1])) {

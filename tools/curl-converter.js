@@ -121,7 +121,9 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       // Windows cmd uses ^ for line continuation. "Copy as cURL (cmd)" also puts ^ before quotes and other
       // signs, and writes a line break inside a value as ^ followed by two of them.
       let text = str.trim().replace(/\r\n/g, '\n');
-      text = text.includes('^"') ? text.replace(/\^\n(\n)?|\^([\s\S])/g, (m, nl, c) => nl || c || ' ') : text.replace(/\^\n/g, ' ');
+      // cmd form only when ^" opens an argument: inside bash quotes, carets are ordinary characters.
+      const quoted = text.match(/\\[\s\S]|\$'(?:\\[\s\S]|[^'\\])*'|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|(?<!\S)\^"/g) || [];
+      text = quoted.includes('^"') ? text.replace(/\^\n(\n)?|\^([\s\S])/g, (m, nl, c) => nl || c || ' ') : text.replace(/\^\n/g, ' ');
       const args = shellSplit(text);
       if (!args.length || args[0].toLowerCase() !== 'curl') return null;
 

@@ -243,4 +243,16 @@ assert.equal(parse(['Deposits', '01/09 MOBILE CHECK 900.50']).guessed, false);
 assert.deepEqual(rows(['01/01 Opening balance 50.00 CR', '02/01 RENT 80.00 30.00 DR', '03/01 TRANSFER IN 10.00 20.00 DR']).map(r => [r.debit, r.credit, r.balance]), [['', '', 50], [80, '', -30], ['', 10, -20]]);
 assert.deepEqual(flow(['2 Mar 2026 Top-Up by *4411 500.00']), [['', 500]]);
 
+// A heading that is not a known deposits or withdrawals one ends the section before it.
+assert.deepEqual(flow(['Deposits', '01/05 Payroll 1,500.00', 'Card purchases', '01/06 Grocery 23.45', 'Fees', '01/07 Monthly fee 12.00']), [['', 1500], [23.45, ''], [12, '']]);
+assert.deepEqual(flow(['Deposits', '01/05 Payroll 1,500.00', 'Subtotal: 1,500.00', 'Electronic Payments', '01/06 GAS BILL 50.00']), [['', 1500], [50, '']]);
+assert.deepEqual(flow(['Withdrawals', '01/05 RENT 800.00', 'Credits', '01/06 Payroll 1,500.00']), [[800, ''], ['', 1500]]);
+// One "credit limit" line is an advert, not a card statement.
+for (const promo of [['Ask us about a higher credit limit'], ['Credit limit offers inside', 'Available credit on request', 'Your checking account'], ['Minimum payment due on your loan: see your savings letter']]) {
+  assert.deepEqual(flow([...promo, '01/05 Payroll 900.00', '01/06 SHOP -23.45']), [['', 900], [23.45, '']], promo[0]);
+}
+assert.deepEqual(flow(['Credit Limit $5,000.00', 'Available Credit $4,000.00', '01/05 INTEREST CHARGE 12.00']), [[12, '']]);
+// Card evidence never overrides a section heading.
+assert.deepEqual(flow(['Minimum Payment Due: $35.00', 'Deposits', '01/05 ACME 900.00']), [['', 900]]);
+
 console.log('statement parser: 24 cases and Excel download OK');

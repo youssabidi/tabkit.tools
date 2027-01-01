@@ -263,8 +263,12 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     const balanceWords = /\b(opening|closing|previous|start|starting|beginning|end|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
     // Section headings and summary totals: "Deposits and other additions", "ATM & Debit Card Withdrawals".
     const sectionWords = /^(?:total )?(?:((?:electronic |other )?deposits(?: (?:and|&) (?:other )?(?:additions|credits))?)|(?:atm (?:&|and) debit card |electronic |other )?withdrawals(?: (?:and|&) (?:other )?(?:subtractions|debits))?|other subtractions|checks paid)(?: ?-? ?\(?continued\)?)?$/i;
-    // Only a credit card statement prints these, away from any payment. There a minus is money coming back.
-    const card = lines.some(l => /\bminimum payment due\b|\bcredit limit\b/i.test(l) && !/overdraft/i.test(l) && !dateRegex.test(l));
+    // Only a credit card statement prints these. There a minus is money coming back. One "credit limit" line
+    // can be an advert on a bank statement, so it needs a second card line, and nothing that says bank account.
+    const undated = (re) => lines.findIndex(l => re.test(l) && !/overdraft/i.test(l) && !dateRegex.test(l));
+    const limit = undated(/\bcredit limit\b/i);
+    const card = !lines.some(l => /\b(checking|savings|beginning balance)\b/i.test(l)) && (undated(/\bminimum payment due\b/i) >= 0 ||
+      (limit >= 0 && lines.some((l, i) => i !== limit && (/\bpayment due date\b/i.test(l) || (/\b(new balance|available credit)\b/i.test(l) && !dateRegex.test(l))))));
     const depositTotals = new Set();
     let section = '';
     let ownDate = false;
@@ -311,8 +315,11 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       const dateMatch = line.match(dateRegex);
       const head = line.replace(amountRegex, '').replace(/\s+/g, ' ').trim();
       const heading = sectionWords.exec(head);
-      if (heading && head === line) section = heading[1] ? 'in' : 'out';
-      else if (/^total\b|\bdaily\b.*\bbalance/i.test(line) || balanceWords.test(line)) section = '';
+      // Only a known heading sets a direction. Any other undated line ends it (another heading, a subtotal),
+      // apart from the column titles and a payment's reference number.
+      if (heading && head === line && !/^total\b/i.test(line)) section = heading[1] ? 'in' : 'out';
+      else if (/^(sub[- ]?)?total\b/i.test(line) || balanceWords.test(line) ||
+        (!dateMatch && !/^date\b.*\b(description|details|amount)\b/i.test(line) && !(head === line && /\d{6}/.test(line)))) section = '';
       if (heading && heading[1]) (line.match(amountRegex) || []).forEach(t => depositTotals.add(Math.round(Math.abs(toNumber(t)) * 100)));
       if (!dateMatch && !lastDate && !balanceWords.test(line)) return;
       let rest = dateMatch ? line.replace(dateMatch[0], ' ') : line;
@@ -404,8 +411,9 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     const open = kept.filter(r => r.amount !== undefined && !r.proven && r.balance === '');
     let guessed = open;
     if (card && !kept.some(r => r.amount !== undefined && r.balance !== '')) {
-      open.forEach(r => file(r, !(r.signed || r.cr)));
-    } else if (open.some(r => r.signed) && depositTotals.has(open.filter(r => !r.signed).reduce((sum, r) => sum + cents(r.amount), 0))) {
+      open.forEach(r => file(r, r.section ? r.signed || r.section === 'out' : !(r.signed || r.cr)));
+      guessed = open.filter(r => !r.section);
+    } else if (open.some(r => r.signed) && !open.some(r => !r.signed && r.section === 'out') && depositTotals.has(open.filter(r => !r.signed).reduce((sum, r) => sum + cents(r.amount), 0))) {
       // The unsigned amounts add up to the printed deposits total, so they are the money in.
       open.forEach(r => file(r, r.signed));
       guessed = [];
