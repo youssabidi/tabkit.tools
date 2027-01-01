@@ -463,7 +463,7 @@ function copyCitation(toolName) {
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <img src="/badges/tabkit-private.svg?v=2" alt="TabKit Privacy Badge" width="120" height="20" class="h-5 shrink-0" />
           <input id="citeBadgeInput" readonly type="text" value="${badgeMarkdown.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Badge Markdown copied!') : alert('Badge copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${badgeMarkdown.replace(/'/g, "\\'")}').then(() => { if (typeof showToast === 'function') showToast('Badge Markdown copied!'); })" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-accent hover:bg-workspace-accentHover text-black font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 
@@ -471,7 +471,7 @@ function copyCitation(toolName) {
         <label for="citeMdInput" class="block text-xs font-semibold text-workspace-muted">2. Plain Markdown Citation</label>
         <div class="flex items-center gap-2 p-2.5 rounded-xl bg-workspace-bg border border-workspace-border">
           <input id="citeMdInput" readonly type="text" value="${mdCitation.replace(/"/g, '&quot;')}" class="flex-1 bg-transparent text-xs font-mono text-workspace-muted select-all focus:outline-none truncate" />
-          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => (typeof showToast === 'function' ? showToast('Citation copied!') : alert('Citation copied!')))" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-semibold font-mono text-xs shrink-0">Copy</button>
+          <button type="button" onclick="navigator.clipboard.writeText('${mdCitation.replace(/'/g, "\\'")}').then(() => { if (typeof showToast === 'function') showToast('Citation copied!'); })" class="btn-tactile px-3 py-1.5 rounded-lg bg-workspace-surface border border-workspace-border hover:border-workspace-accent text-workspace-text font-semibold font-mono text-xs shrink-0">Copy</button>
         </div>
       </div>
 

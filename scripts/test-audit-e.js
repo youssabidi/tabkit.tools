@@ -63,8 +63,8 @@ tests['E3 QR keeps IPs, dates and decimals as text'] = () => {
   for (const [file, src] of [['page', inline('qr-code-generator.html', 'isPhoneNumber')], ['card', read('tools/qr-code-generator.js')]]) {
     const body = src.match(/function isPhoneNumber\(str\) \{[\s\S]*?\n\s*\}\n/)[0];
     const isPhone = vm.runInNewContext(`(${body})`);
-    for (const s of ['192.168.1.1', '2027-01-01', '01/02/2027', '31.12.2026', '3.14159']) assert.equal(isPhone(s), false, `${file} ${s}`);
-    for (const s of ['+974 5555 1234', '55551234', '(100) 200-300', '555.123.4567', '01.23.45.67.89', '+33.123456789']) assert.equal(isPhone(s), true, `${file} ${s}`);
+    for (const s of ['192.168.1.1', '2027-01-01', '01/02/2027', '31.12.2026', '3.14159', '10.0.26300', '120.0.6099', '1.2.3', '1990-2000', '1990 – 2000', '2019-2024']) assert.equal(isPhone(s), false, `${file} ${s}`);
+    for (const s of ['+974 5555 1234', '55551234', '(100) 200-300', '555.123.4567', '01.23.45.67.89', '+33.123456789', '1.555.123.4567', '4444-5555', '2000-1000', '2019 2024', '+1.2.345678']) assert.equal(isPhone(s), true, `${file} ${s}`);
   }
 };
 

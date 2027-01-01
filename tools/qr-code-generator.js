@@ -67,6 +67,11 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
         const s = str.trim();
         // Decimals, IP addresses and dates are digits too, but they are not phone numbers.
         if (/^(-?\d*\.\d+|\d{1,3}(\.\d{1,3}){3}|\d{4}([-./])\d{1,2}\3\d{1,2}|\d{1,2}([-./])\d{1,2}\4\d{4})$/.test(s)) return false;
+        // Year ranges (1990-2000) and version numbers (10.0.26300). A leading + always means a phone number.
+        const years = s.match(/^((?:19|20)\d\d)\s*[-–]\s*((?:19|20)\d\d)$/);
+        if (years && Number(years[2]) > Number(years[1])) return false;
+        const parts = s.split('.');
+        if (s[0] !== '+' && parts.length > 1 && parts.some((p, n) => p.length === 1 && !(n === 0 && p === '1'))) return false;
         return /^\+?[0-9]{3,15}$/.test(s.replace(/[\s().-]/g, ''));
       }
 
