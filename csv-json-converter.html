@@ -129,9 +129,9 @@
   }
   </script>
 
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -243,6 +243,8 @@
             <li>The word null in a CSV stays text, and an empty cell becomes empty text.</li>
             <li>An object or list inside an object is written as JSON text in one cell. To give each inner field its own column, use the JSON to CSV tool.</li>
             <li>Field names and values that contain a comma, a quote or a line break are put in quotes.</li>
+            <li>Text starting with =, +, - or @ gets an apostrophe in front in CSV output, so it cannot run as a formula. Plain numbers such as -5 are left as they are.</li>
+            <li>In JSON output, a repeated field name is numbered (id, id_1) and a column without a name is called column_N.</li>
           </ul>
         </div>
         <!-- Common problems -->

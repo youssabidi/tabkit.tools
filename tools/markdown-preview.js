@@ -11,9 +11,11 @@ function parseMarkdownToHtml(md) {
     let s = escapeHtml(text);
     s = s.replace(/`([^`]+)`/g, (m, c) => keep(`<code class="px-1.5 py-0.5 rounded bg-workspace-bg border border-workspace-border text-emerald-400 font-mono text-xs">${c}</code>`));
     // Links: the URL may contain balanced parentheses, e.g. https://en.wikipedia.org/wiki/Foo_(bar)
-    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, label, href) => {
+    // A title in quotes may follow the URL.
+    s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)(?:\s+(?:&quot;(.*?)&quot;|&#0?39;(.*?)&#0?39;))?\s*\)/g, (m, label, href, t1, t2) => {
       if (/^(https?:\/\/|mailto:|#|\/)/i.test(href)) {
-        return keep(`<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">`) + label + keep('</a>');
+        const title = t1 || t2 ? ` title="${t1 || t2}"` : '';
+        return keep(`<a href="${href}"${title} target="_blank" rel="noopener noreferrer" class="text-workspace-accent underline hover:text-workspace-accentHover">`) + label + keep('</a>');
       }
       return label;
     });
@@ -25,7 +27,8 @@ function parseMarkdownToHtml(md) {
 
   const lines = md.replace(/\r\n?/g, '\n').split('\n');
   const out = [];
-  const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  // "\|" is a pipe inside a cell, not the edge of one.
+  const cells = (row) => row.trim().replace(/^\||(?<!\\)\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
   const isTableSep = (row) => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(row || '');
   const listRe = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
   let para = [];
@@ -33,11 +36,13 @@ function parseMarkdownToHtml(md) {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const fence = line.match(/^\s*```\s*([\w+-]*)\s*$/);
+    // Anything may follow the opening fence: "c#", "js title=app.js".
+    const fence = line.match(/^\s*(`{3,}(?=[^`]*$)|~{3,})/);
     if (fence) {
       flushPara();
       const code = [];
-      while (++i < lines.length && !/^\s*```\s*$/.test(lines[i])) code.push(lines[i]);
+      const close = new RegExp(`^\\s*${fence[1][0]}{${fence[1].length},}\\s*$`);
+      while (++i < lines.length && !close.test(lines[i])) code.push(lines[i]);
       out.push(keep(`<pre class="bg-workspace-bg p-3 rounded-lg border border-workspace-border overflow-x-auto text-xs font-mono text-emerald-400 my-2"><code>${escapeHtml(code.join('\n'))}</code></pre>`));
       continue;
     }
@@ -58,7 +63,7 @@ function parseMarkdownToHtml(md) {
       const q = [];
       while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''));
       i--;
-      out.push(`<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">${q.map(inline).join('<br>')}</blockquote>`);
+      out.push(`<blockquote class="border-l-2 border-workspace-accent pl-3 my-2 text-workspace-muted italic">${parseMarkdownToHtml(q.join('\n'))}</blockquote>`);
       continue;
     }
     if (line.includes('|') && isTableSep(lines[i + 1])) {
@@ -79,9 +84,12 @@ function parseMarkdownToHtml(md) {
     if (listRe.test(line)) {
       flushPara();
       const ordered = /^\s*\d/.test(line);
+      const first = ordered ? parseInt(line.trim(), 10) : 1;
       const items = [];
       while (i < lines.length && listRe.test(lines[i]) && /^\s*\d/.test(lines[i]) === ordered) {
-        const text = lines[i++].match(listRe)[3];
+        let text = lines[i++].match(listRe)[3];
+        // Indented lines under an item are part of that item.
+        while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !listRe.test(lines[i]) && !/^\s*(```|~~~|>|#)/.test(lines[i])) text += ' ' + lines[i++].trim();
         const task = text.match(/^\[([ xX])\]\s+(.*)$/);
         items.push(task
           ? `<li class="list-none -ml-4"><input type="checkbox" disabled ${task[1] !== ' ' ? 'checked' : ''} class="mr-1.5 align-middle" aria-label="Toggle option">${inline(task[2])}</li>`
@@ -89,7 +97,7 @@ function parseMarkdownToHtml(md) {
       }
       i--;
       const tag = ordered ? 'ol' : 'ul';
-      out.push(`<${tag} class="ml-5 my-2 ${ordered ? 'list-decimal' : 'list-disc'} text-workspace-text space-y-0.5">${items.join('')}</${tag}>`);
+      out.push(`<${tag}${first !== 1 ? ` start="${first}"` : ''} class="ml-5 my-2 ${ordered ? 'list-decimal' : 'list-disc'} text-workspace-text space-y-0.5">${items.join('')}</${tag}>`);
       continue;
     }
     para.push(line.trim());
@@ -105,23 +113,33 @@ function updateMarkdownView(toolId) {
   preview.innerHTML = parseMarkdownToHtml(input.value) || '<span class="text-workspace-muted italic text-xs">Formatted preview will appear here...</span>';
 }
 
+// The HTML to hand on: without the classes that only style this preview. Empty when nothing is typed.
+function markdownExportHtml(toolId) {
+  const input = document.getElementById(`${toolId}_input`);
+  if (!input || !input.value.trim()) return '';
+  return parseMarkdownToHtml(input.value).replace(/ class="[^"]*"/g, '');
+}
+
 function copyMarkdownHtml(toolId) {
-  const preview = document.getElementById(`${toolId}_preview`);
-  if (!preview) return;
+  const html = markdownExportHtml(toolId);
+  if (!html) {
+    if (typeof showToast !== 'undefined') showToast('Nothing to copy', 'error');
+    return;
+  }
   if (navigator.clipboard) {
-    navigator.clipboard.writeText(preview.innerHTML);
+    navigator.clipboard.writeText(html);
     if (typeof showToast !== 'undefined') showToast('Rendered HTML copied!');
   }
 }
 
 function chainMarkdownHtmlTo(toolId, targetTool) {
-  const preview = document.getElementById(`${toolId}_preview`);
-  if (!preview || !preview.innerHTML.trim() || preview.innerHTML.includes('Formatted preview will appear here')) {
+  const html = markdownExportHtml(toolId);
+  if (!html) {
     if (typeof showToast !== 'undefined') showToast('No HTML to send', 'error');
     return;
   }
   if (typeof sendToTool === 'function') {
-    sendToTool(targetTool, preview.innerHTML);
+    sendToTool(targetTool, html);
   }
 }
 

@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -104,7 +104,7 @@
             "name": "Does optimizing an SVG cause visual quality loss?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Usually not. The tool removes data that is not drawn and rounds numbers to three decimals. Compare the preview with your original, above all for very small or detailed drawings."
+              "text": "Usually not. The tool removes data that is not drawn and rounds long numbers to three decimals where that should not move anything. Compare the preview with your original, above all for very small or detailed drawings."
             }
           },
           {
@@ -168,7 +168,7 @@
           Scalable Vector Graphics (SVG) exported from graphic design applications like Figma, Adobe Illustrator, or Inkscape contain substantial metadata bloat, including editor tags, unused namespaces, redundant group wrappers, and excessive decimal coordinates.
         </p>
         <p class="mt-3">
-          TabKit SVG Optimizer strips vector bloat in local memory. It removes comments, editor data, unused namespaces and empty groups, shortens numbers to three decimals, and collapses whitespace. Your SVG code is not uploaded.
+          TabKit SVG Optimizer strips vector bloat in local memory. It removes comments, editor data, unused namespaces and empty groups, removes the line breaks and indents between elements. Long numbers are rounded to three decimals, except in transforms and in drawings with a transform or a tiny viewBox, where only trailing zeros go. Spaces inside text, styles and scripts are kept. Your SVG code is not uploaded.
         </p>
         <p class="mt-3">
           Clean SVGs load faster, improve web accessibility, and reduce DOM element counts in high-traffic frontend web applications.
@@ -188,7 +188,7 @@
         <h2 class="text-xl font-semibold text-white mb-3">Figma/Illustrator SVG bloat & React attribute differences</h2>
         <p>Vector editors leave hidden Inkscape/Adobe XML namespaces, redundant decimal precision, and empty <g> wrappers inside exported icons.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
-          <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion maps them to strokeWidth, fillRule, and className. Others, such as stop-color, need a change by hand.</li>
+          <li><strong class="text-workspace-text">JSX CamelCase Attributes:</strong> React rejects hyphenated SVG attributes like stroke-width, fill-rule, and class; JSX conversion renames them to strokeWidth, fillRule, className and stopColor, turns style text into a style object and wraps style sheets in braces.</li>
           <li><strong class="text-workspace-text">Inline CSS Data URI Rules:</strong> Encoding # as %23 allows tiny vector icons and noise textures to embed cleanly directly inside CSS background-image url(...) rules without Base64 overhead.</li>
           <li><strong class="text-workspace-text">Keep viewBox Intact:</strong> Always preserve the viewBox="0 0 W H" attribute so responsive CSS width/height classes scale vectors cleanly without clipping artwork.</li>
           <li><strong class="text-workspace-text">Strip Invisible Metadata:</strong> Exporting from Illustrator or Inkscape leaves hidden editor metadata, guides, and empty groups; stripping them makes the file smaller, most often with no visible change.</li>
@@ -200,7 +200,7 @@
         <div class="space-y-3">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Does optimizing an SVG cause visual quality loss?</h3>
-            <p class="text-xs text-workspace-muted leading-relaxed">Usually not. The tool removes data that is not drawn and rounds numbers to three decimals. Compare the preview with your original, above all for very small or detailed drawings.</p>
+            <p class="text-xs text-workspace-muted leading-relaxed">Usually not. The tool removes data that is not drawn and rounds long numbers to three decimals where that should not move anything. Compare the preview with your original, above all for very small or detailed drawings.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/60">
             <h3 class="text-sm font-semibold text-workspace-text mb-1">Can I copy the optimized SVG markup directly for React or HTML?</h3>
@@ -242,7 +242,7 @@
             <li>You paste code. To use a file, open it in a text editor and copy everything.</li>
             <li>The viewBox is kept, so the icon still scales.</li>
             <li>Shapes are not merged or redrawn, so a complex drawing stays complex.</li>
-            <li>If the code is not valid SVG, only a simple clean-up of spaces and comments is done.</li>
+            <li>If the code is not valid SVG, the page says so and gives no output.</li>
           </ul>
         </div>
         <!-- Common problems -->

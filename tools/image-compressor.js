@@ -63,6 +63,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
     let fileQueue = [];
     let processedResults = [];
     let latestRun = 0;
+    let rejected = 0;
 
     function formatBytes(bytes) {
       if (bytes < 1024) return bytes + ' B';
@@ -89,6 +90,9 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
       let totalOrig = 0;
       let totalComp = 0;
       let unreadable = 0;
+      let tooLarge = 0;
+      let animationsLost = 0;
+      let shrunk = '';
 
       for (let i = 0; i < fileQueue.length; i++) {
         const file = fileQueue[i];
@@ -104,8 +108,17 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         if (!img) { unreadable++; continue; }
 
         const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scaleVal);
-        canvas.height = Math.round(img.height * scaleVal);
+        let width = Math.round(img.width * scaleVal);
+        let height = Math.round(img.height * scaleVal);
+        // A WebP cannot be wider or taller than 16383 px; the browser would cut the picture off.
+        if (fmt === 'image/webp' && Math.max(width, height) > 16383) {
+          const fit = 16383 / Math.max(width, height);
+          width = Math.max(1, Math.floor(width * fit));
+          height = Math.max(1, Math.floor(height * fit));
+          shrunk = `${width} x ${height} px`;
+        }
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext('2d');
         if (fmt === 'image/jpeg') {
           // JPEG has no transparency; without this, see-through pixels turn black.
@@ -116,7 +129,7 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
 
         let blob = await new Promise(resolve => canvas.toBlob(resolve, fmt, qVal));
         if (run !== latestRun) return;
-        if (!blob) continue;
+        if (!blob) { tooLarge++; continue; }
 
         const baseName = file.name.replace(/\.[^/.]+$/, "");
         let ext = fmt === 'image/webp' ? '.webp' : (fmt === 'image/jpeg' ? '.jpg' : '.png');
@@ -126,6 +139,9 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
           blob = file;
           name = file.name;
         }
+        const animated = file.type === 'image/gif' || (file.type === 'image/webp' && (await file.slice(12, 40).text()).includes('ANIM'));
+        if (run !== latestRun) return;
+        if (animated && blob !== file) animationsLost++;
         totalOrig += file.size;
         totalComp += blob.size;
         results.push({ name, blob, origSize: file.size, compSize: blob.size, kept: blob === file });
@@ -137,15 +153,21 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
         batchList.innerHTML = processedResults.map((r, idx) => `
           <div class="flex items-center justify-between p-1 rounded bg-workspace-surface/50 border border-workspace-border">
             <span class="truncate max-w-[130px] text-workspace-text">${escapeHtml(r.name)}</span>
-            <span class="text-workspace-accent font-semibold">${r.kept ? 'Already smaller as is' : formatBytes(r.compSize)}</span>
+            <span class="text-workspace-accent font-semibold">${r.kept ? 'Already smaller as is' : `${formatBytes(r.origSize)} → ${formatBytes(r.compSize)}${r.compSize > r.origSize ? ` (${Math.round((r.compSize / r.origSize - 1) * 100)}% bigger)` : ''}`}</span>
           </div>
         `).join('');
       }
 
-      if (unreadable && typeof showToast !== 'undefined') showToast(`${unreadable} file(s) skipped: damaged or unsupported format (like HEIC).`, 'error');
-      const savedPct = totalOrig ? Math.max(0, Math.round((1 - (totalComp / totalOrig)) * 100)) : 0;
-      stats.textContent = `${processedResults.length} file(s) • Saved ${savedPct}%`;
-      btnDownload.disabled = false;
+      if (typeof showToast !== 'undefined') {
+        const skipped = unreadable + rejected;
+        if (skipped) showToast(`${skipped} file(s) skipped: damaged or unsupported format (like HEIC).`, 'error');
+        if (tooLarge) showToast(`${tooLarge} file(s) too large for this browser. Choose a smaller scale.`, 'error');
+        if (shrunk) showToast(`Resized to ${shrunk}: WebP cannot be larger than 16383 px.`, 'info');
+        if (animationsLost) showToast('Animation is not kept: only one still frame is saved.', 'info');
+      }
+      const savedPct = totalOrig ? Math.round((1 - (totalComp / totalOrig)) * 100) : 0;
+      stats.textContent = `${processedResults.length} file(s) • ${savedPct < 0 ? `${-savedPct}% bigger` : `Saved ${savedPct}%`}`;
+      btnDownload.disabled = processedResults.length === 0;
       btnDownload.textContent = processedResults.length > 1 ? `Save All (${processedResults.length})` : 'Download';
     }
 
@@ -157,7 +179,19 @@ window.TOOLS_REGISTRY['image-compressor'] = Object.assign(window.TOOLS_REGISTRY[
       }
       if (!files || files.length === 0) return;
       fileQueue = Array.from(files).filter(f => f.type.startsWith('image/'));
-      if (fileQueue.length === 0) return;
+      rejected = files.length - fileQueue.length;
+      if (fileQueue.length === 0) {
+        // Drop the earlier result, so it is not mistaken for this file's.
+        latestRun++;
+        processedResults = [];
+        btnDownload.disabled = true;
+        btnDownload.textContent = 'Download';
+        batchList.classList.add('hidden');
+        stats.textContent = 'No files selected';
+        fileName.textContent = 'Drop your images here';
+        if (typeof showToast === 'function') showToast('This file type is not supported. Use PNG, JPG or WebP (save HEIC as JPG first).', 'error');
+        return;
+      }
 
       fileName.textContent = fileQueue.length === 1 ? fileQueue[0].name : `${fileQueue.length} images selected`;
       processQueue();

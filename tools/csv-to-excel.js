@@ -65,6 +65,17 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     const status = document.getElementById(`${toolId}_status`);
 
     let originalBaseName = 'converted_spreadsheet';
+    // A large text box freezes the page, so a large file is kept here and only its start is shown.
+    let largeText = '';
+    let largePreview = '';
+    const showInput = (text) => {
+      const large = text.length > 200000;
+      largeText = large ? text : '';
+      largePreview = large ? text.slice(0, 5000) : '';
+      input.readOnly = large;
+      input.value = large ? largePreview : text;
+    };
+    const csvText = () => (largeText && input.value === largePreview ? largeText : input.value);
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {
@@ -98,11 +109,11 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
       const reader = new FileReader();
       reader.onload = (e) => {
-        input.value = e.target.result;
+        showInput(decodeCsvBytes(new Uint8Array(e.target.result)).replace(/\r\n?/g, '\n'));
         updateStats();
-        status.textContent = 'CSV loaded from file';
+        status.textContent = largeText ? 'Large file loaded. The box shows only its start; the download has every row.' : 'CSV loaded from file';
       };
-      reader.readAsText(file);
+      reader.readAsArrayBuffer(file);
     }
 
     // Text cells that are plainly numbers become numbers. Kept as text: leading zeros (00501),
@@ -121,7 +132,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     }
 
     function updateStats() {
-      const text = input.value.trim();
+      const text = csvText().trim();
       if (!text) {
         stats.textContent = 'CSV Data Input';
         return;
@@ -133,7 +144,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
     input.addEventListener('input', updateStats);
 
     btnClear.addEventListener('click', () => {
-      input.value = '';
+      showInput('');
       fileName.textContent = 'Drop your CSV file here';
       originalBaseName = 'converted_spreadsheet';
       updateStats();
@@ -141,7 +152,7 @@ window.TOOLS_REGISTRY['csv-to-excel'] = Object.assign(window.TOOLS_REGISTRY['csv
 
     btnDownload.addEventListener('click', async () => {
       // A tab at the start is an empty first heading, so only blank lines and spaces are cut there.
-      const rawText = input.value.replace(/^[ \uFEFF\r\n]+/, '').trimEnd();
+      const rawText = csvText().replace(/^[ \uFEFF\r\n]+/, '').trimEnd();
       if (!rawText) {
         status.textContent = 'Paste CSV text or choose a CSV file first';
         showToast('Paste CSV text or choose a CSV file first.', 'error');

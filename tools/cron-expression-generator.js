@@ -91,6 +91,9 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
 
     if (!elMin || !elDisplay) return;
 
+    const FIELDS = [[0, 59], [0, 23], [1, 31], [1, 12, ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']], [0, 7, ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']]];
+    const FIELD_NAMES = ['minute', 'hour', 'day-of-month', 'month', 'day-of-week'];
+
     // "1,3-5" -> "Monday and Wednesday through Friday"; "1-5/2" -> "every 2 from Monday through Friday".
     function explainValues(expr, name) {
       const parts = expr.split(',').map(p => p.trim()).filter(Boolean).map((part) => {
@@ -120,9 +123,21 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
         parts.push(`past hour ${explainValues(h, v => v + ':00')}`);
       }
 
-      // Day of month
+      const dows = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      let weekday = '';
+      if (dow === '1-5') {
+        weekday = 'Monday through Friday';
+      } else if (dow !== '*') {
+        const text = explainValues(dow, v => dows[parseInt(v, 10)] || v);
+        weekday = text.startsWith('every ') ? text.replace(/^every (\d+)/, 'every $1 days') + (/[A-Z]/.test(text) ? '' : ' of the week') : `on ${text}`;
+      }
+
+      // Day of month. With a day of week as well, cron runs when EITHER one matches.
       if (dom !== '*') {
-        parts.push(`on day ${explainValues(dom, v => v)} of the month`);
+        const text = explainValues(dom, v => v);
+        const day = text.startsWith('every ') ? text.replace(/^every (\d+)/, 'every $1 days') : `day ${text}`;
+        parts.push(`on ${day} of the month${weekday ? ` or ${weekday}` : ''}`);
+        weekday = '';
       }
 
       // Month
@@ -131,60 +146,53 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
         parts.push(`in ${explainValues(mon, v => months[parseInt(v, 10)] || v)}`);
       }
 
-      // Day of week
-      const dows = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-      if (dow === '1-5') {
-        parts.push('Monday through Friday');
-      } else if (dow !== '*') {
-        parts.push(`on ${explainValues(dow, v => dows[parseInt(v, 10)] || v)}`);
-      }
+      if (weekday) parts.push(weekday);
 
       return parts.join(', ');
     }
 
-    function parseCronField(expr, min, max, wrapZeroToSeven) {
-      if (!expr || expr === '*') return null; // null = wildcard (matches all)
+    // Returns the matching values, null for "*", or false if the field is not valid cron.
+    function parseCronField(expr, min, max, names = []) {
+      const number = (token) => /^\d+$/.test(token) ? Number(token) : names.includes(token.toLowerCase()) ? names.indexOf(token.toLowerCase()) + min : NaN;
       const allowed = new Set();
-      for (const rawPart of expr.split(',')) {
-        const part = rawPart.trim();
-        if (!part) continue;
-        const [rangeStr, stepStr] = part.split('/');
-        const step = stepStr ? Math.max(1, parseInt(stepStr, 10) || 1) : 1;
+      for (const part of expr.split(',')) {
+        const match = /^(\*|[a-z\d]+(?:-[a-z\d]+)?)(?:\/(\d+))?$/i.exec(part);
+        if (!match) return false;
+        const [, range, stepStr] = match;
+        const step = stepStr === undefined ? 1 : Number(stepStr);
         let start = min, end = max;
-        if (rangeStr !== '*' && rangeStr !== '') {
-          if (rangeStr.includes('-')) {
-            const [a, b] = rangeStr.split('-').map(n => parseInt(n, 10));
-            if (isNaN(a) || isNaN(b)) return new Set();
-            start = Math.max(min, a);
-            end = Math.min(max, b);
-          } else {
-            const v = parseInt(rangeStr, 10);
-            if (isNaN(v)) return new Set();
-            start = v;
-            end = stepStr ? max : v;
-          }
+        if (range !== '*') {
+          const [a, b] = range.split('-');
+          start = number(a);
+          end = b !== undefined ? number(b) : stepStr !== undefined ? max : start;
+          if (max === 7 && b && b.toLowerCase() === 'sun') end = 7; // FRI-SUN
         }
+        if (!(start >= min && start <= end && end <= max && step >= 1)) return false;
         for (let i = start; i <= end; i += step) {
-          allowed.add(wrapZeroToSeven && i === 7 ? 0 : i);
+          allowed.add(max === 7 && i === 7 ? 0 : i);
         }
       }
-      return allowed;
+      return expr === '*' ? null : allowed;
+    }
+
+    // Names become numbers, and a step wider than the field ("*/90" minutes) becomes its only value.
+    function plain(expr, min, max, names = []) {
+      return expr
+        .replace(/[a-z]{3}/gi, name => names.indexOf(name.toLowerCase()) + min)
+        .replace(/^\*\/(\d+)$/, (all, step) => Number(step) > max - min ? String(min) : all);
     }
 
     function calculateNextRuns(m, h, dom, mon, dow) {
-      const mSet = parseCronField(m, 0, 59, false);
-      const hSet = parseCronField(h, 0, 23, false);
-      const domSet = parseCronField(dom, 1, 31, false);
-      const monSet = parseCronField(mon, 1, 12, false);
-      const dowSet = parseCronField(dow, 0, 7, true);
+      const [mSet, hSet, domSet, monSet, dowSet] = [m, h, dom, mon, dow].map((expr, i) => parseCronField(expr, ...FIELDS[i]));
 
       const results = [];
       const cur = new Date();
       cur.setSeconds(0, 0);
       cur.setMinutes(cur.getMinutes() + 1);
 
-      // Scan up to 1 year (366 days) skipping non-matching days/hours quickly
-      const limit = cur.getTime() + 366 * 24 * 60 * 60000;
+      // Scan far enough for three leap days, skipping non-matching days/hours quickly
+      const limit = cur.getTime() + 13 * 366 * 24 * 60 * 60000;
+      const thisYear = cur.getFullYear();
       while (results.length < 3 && cur.getTime() <= limit) {
         if (monSet && !monSet.has(cur.getMonth() + 1)) {
           cur.setMonth(cur.getMonth() + 1, 1);
@@ -209,16 +217,19 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
           continue;
         }
         results.push(cur.toLocaleString(undefined, {
-          weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+          year: cur.getFullYear() === thisYear ? undefined : 'numeric'
         }));
         cur.setMinutes(cur.getMinutes() + 1, 0, 0);
       }
 
       if (results.length === 0) {
-        return ['No matching run within the next 12 months (check field syntax)'];
+        return ['No matching run: this date never happens'];
       }
       return results;
     }
+
+    let invalid = false;
 
     function update() {
       const m = elMin.value.trim() || '*';
@@ -230,10 +241,18 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
       const cronStr = `${m} ${h} ${dom} ${mon} ${dow}`;
       elDisplay.textContent = cronStr;
 
-      const desc = explainCron(m, h, dom, mon, dow);
-      elExplain.textContent = desc;
+      const fields = [m, h, dom, mon, dow];
+      const bad = fields.findIndex((expr, i) => parseCronField(expr, ...FIELDS[i]) === false);
+      invalid = bad !== -1;
+      if (invalid) {
+        const [min, max] = FIELDS[bad];
+        elExplain.textContent = `Invalid ${FIELD_NAMES[bad]} field: use ${min}-${max}, *, lists, ranges or steps`;
+        elNext.innerHTML = '';
+        return;
+      }
+      elExplain.textContent = explainCron(...fields.map((expr, i) => plain(expr, FIELDS[i][0], i === 4 ? 6 : FIELDS[i][1], FIELDS[i][2])));
 
-      const runs = calculateNextRuns(m, h, dom, mon, dow);
+      const runs = calculateNextRuns(...fields);
       elNext.innerHTML = runs.map((r, idx) => `
         <div class="flex items-center justify-between py-0.5 px-2 rounded-lg bg-workspace-bg/40 border border-workspace-border/40">
           <span>${idx + 1}. ${r}</span>
@@ -263,6 +282,10 @@ window.TOOLS_REGISTRY['cron-expression-generator'] = Object.assign(window.TOOLS_
     });
 
     btnCopy.addEventListener('click', () => {
+      if (invalid) {
+        if (typeof showToast === 'function') showToast('Fix the invalid field before copying.', 'error');
+        return;
+      }
       const str = elDisplay.textContent;
       const label = btnCopy.querySelector('span') || btnCopy;
       if (navigator.clipboard) {

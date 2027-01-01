@@ -75,6 +75,7 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
 
     let currentWorkbook = null;
     let originalBaseName = 'data';
+    const idleStats = stats.textContent;
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {
@@ -107,6 +108,13 @@ window.TOOLS_REGISTRY['excel-to-json'] = Object.assign(window.TOOLS_REGISTRY['ex
       status.textContent = 'Parsing file...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      currentWorkbook = null;
+      sheetSelect.replaceChildren();
+      sheetSelect.disabled = true;
+      output.value = '';
+      stats.textContent = idleStats;
+      btnCopy.disabled = true;
+      btnDownload.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="styles.css?v=848505b2" />
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -307,6 +307,7 @@
 
   <script>
     let timeLeft = 25 * 60;
+    let duration = 25 * 60;
     let isRunning = false;
     let interval = null;
     let endsAt = 0;
@@ -326,6 +327,7 @@
         document.getElementById('pomo_btnToggle').textContent = 'Pause';
         document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-surface text-workspace-accent border border-workspace-border hover:border-workspace-borderLight font-semibold text-lg rounded-2xl transition shadow-inner";
         
+        if (timeLeft === 0) { timeLeft = duration; updateTimerDisplay(); } // Start again after time is up
         // Count from the clock: browsers slow down intervals in hidden tabs.
         endsAt = Date.now() + timeLeft * 1000;
         interval = setInterval(tick, 250);
@@ -360,7 +362,8 @@
     function setTimer(minutes) {
       clearInterval(interval);
       isRunning = false;
-      timeLeft = minutes * 60;
+      duration = minutes * 60;
+      timeLeft = duration;
       
       document.getElementById('pomo_btnToggle').textContent = 'Start Focus';
       document.getElementById('pomo_btnToggle').className = "w-full max-w-xs py-4 bg-workspace-accent text-black font-semibold text-lg rounded-2xl hover:bg-workspace-accentHover transition shadow-[0_0_20px_rgba(16,185,129,0.3)]";

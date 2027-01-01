@@ -64,6 +64,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
     const btnCopy = document.getElementById(`${toolId}_btnCopy`);
     const btnDownload = document.getElementById(`${toolId}_btnDownload`);
     const status = document.getElementById(`${toolId}_status`);
+    const idleStats = stats.textContent;
 
     let tableRows = [];
     let originalBaseName = 'table';
@@ -99,6 +100,11 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       status.textContent = 'Reading spreadsheet...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      tableRows = [];
+      output.value = '';
+      stats.textContent = idleStats;
+      btnCopy.disabled = true;
+      btnDownload.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();
@@ -123,7 +129,7 @@ window.TOOLS_REGISTRY['excel-to-markdown'] = Object.assign(window.TOOLS_REGISTRY
       const align = alignSelect.value;
       const isPadded = styleSelect.value === 'padded';
 
-      const maxCols = Math.max(...tableRows.map(r => r.length));
+      const maxCols = tableRows.reduce((max, r) => Math.max(max, r.length), 0);
       const colWidths = Array(maxCols).fill(3);
 
       // Normalize row cell strings

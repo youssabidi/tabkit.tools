@@ -129,9 +129,9 @@
   }
   </script>
 
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -193,7 +193,7 @@
         <p>Aggressive regex stripping can accidentally break calc() expressions or inline &lt;pre&gt; formatting if structural whitespace rules are ignored.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Spaces Inside calc():</strong> CSS needs spaces around + and - inside calc(). This tool keeps them, so calc(100% + 2rem) still works after you minify.</li>
-          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> The content of &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is kept as it is. Line breaks in a &lt;code&gt; tag outside a &lt;pre&gt; become spaces.</li>
+          <li><strong class="text-workspace-text">Preformatted HTML Elements:</strong> The content of &lt;pre&gt;, &lt;textarea&gt;, &lt;script&gt; and &lt;style&gt; is kept as it is. So is an element whose own style attribute sets white-space: pre. Line breaks in a &lt;code&gt; tag outside a &lt;pre&gt; become spaces.</li>
           <li><strong class="text-workspace-text">Real Compression Gains:</strong> Strip comments and redundant semicolons before gzip/Brotli delivery to trim critical-path render-blocking CSS bytes.</li>
           <li><strong class="text-workspace-text">Gzip & Brotli Synergy:</strong> Minification works hand-in-hand with HTTP compression: stripping redundant comment blocks and whitespace allows dictionary-based DEFLATE and Brotli algorithms to compress files even further without syntax ambiguity.</li>
           <li><strong class="text-workspace-text">Source Map Retention:</strong> Keep your unminified source code and generated source maps in your version control repository so production debugging remains straightforward.</li>
@@ -244,7 +244,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">What the minifier does and does not do</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">Paste CSS or HTML, then make it smaller or lay it out with clean line breaks. The page shows the size before and after.</p>
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
-            <li>Auto-Detect chooses between CSS and HTML. You can also choose yourself.</li>
+            <li>Auto-Detect chooses between CSS and HTML each time and shows which one it used. You can also choose yourself.</li>
             <li>There is no source map, so keep your original file.</li>
             <li>It works with pasted text, not with files or whole folders.</li>
             <li>Mistakes in the code are not found or corrected.</li>

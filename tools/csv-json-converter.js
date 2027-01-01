@@ -50,7 +50,8 @@ function jsonRowsToCsv(arr) {
   const cell = (raw) => {
     if (raw === null || raw === undefined) return '';
     const plain = typeof raw === 'object' ? JSON.stringify(raw) : raw;
-    const v = String(typeof sanitizeSpreadsheetCell === 'function' && !isLongNumberText(plain) ? sanitizeSpreadsheetCell(plain) : plain);
+    // A plain signed number such as -5 cannot run as a formula, so it keeps its own spelling.
+    const v = String(typeof sanitizeSpreadsheetCell === 'function' && !/^[+-]?\d+(\.\d+)?$/.test(plain) && !isLongNumberText(plain) ? sanitizeSpreadsheetCell(plain) : plain);
     return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
   };
   return [keys.map(cell).join(','), ...rows.map(r => keys.map(k => cell(Object.prototype.hasOwnProperty.call(r, k) ? r[k] : '')).join(','))].join('\n');
@@ -59,7 +60,10 @@ function jsonRowsToCsv(arr) {
 function convertCsvToJsonTool(toolId) {
   const input = document.getElementById(`${toolId}_input`);
   const output = document.getElementById(`${toolId}_output`);
-  if (!input || !output || !input.value.trim()) return;
+  if (!input || !output) return;
+  output.value = '';
+  const fail = (message) => { if (typeof showToast !== 'undefined') showToast(message, 'error'); };
+  if (!input.value.trim()) return fail('Paste CSV or JSON first.');
 
   try {
     const raw = input.value.trim();
@@ -67,7 +71,7 @@ function convertCsvToJsonTool(toolId) {
     if (raw.startsWith('[') || raw.startsWith('{')) {
       const parsed = parseJsonKeepingLongNumbers(raw);
       const arr = Array.isArray(parsed) ? parsed : [parsed];
-      if (arr.length === 0) return;
+      if (arr.length === 0) return fail('The JSON array is empty.');
 
       output.value = jsonRowsToCsv(arr);
       if (typeof showToast !== 'undefined') showToast('Converted JSON to CSV!');
@@ -79,18 +83,31 @@ function convertCsvToJsonTool(toolId) {
     const csv = input.value.replace(/^[ \uFEFF\r\n]+/, '').trimEnd();
     const delimiter = detectCsvDelimiter(csv);
     const rows = parseCsvRows(csv, delimiter).filter(r => r.some(c => c.trim() !== ''));
-    if (rows.length < 2) {
-      if (typeof showToast !== 'undefined') showToast('Please enter at least header + 1 row', 'error');
-      return;
-    }
+    if (rows.length < 2) return fail('Please enter at least header + 1 row');
 
-    const headers = rows[0].map(h => h.trim());
+    // Every cell gets its own field: repeated names are numbered, unnamed columns are called column_N.
+    const width = rows.reduce((max, r) => {
+      let last = r.length;
+      while (last > max && r[last - 1].trim() === '') last--;
+      return Math.max(max, last);
+    }, rows[0].length);
+    const used = new Set();
+    const headers = Array.from({ length: width }, (_, idx) => {
+      const name = (rows[0][idx] || '').trim();
+      // An unnamed column with nothing in it is only a trailing delimiter.
+      if (!name && rows.slice(1).every(r => (r[idx] || '').trim() === '')) return null;
+      const base = name || `column_${idx + 1}`;
+      let key = base;
+      for (let n = 1; used.has(key); n++) key = `${base}_${n}`;
+      used.add(key);
+      return key;
+    });
     const result = [];
     for (let i = 1; i < rows.length; i++) {
       const parts = rows[i];
       const obj = {};
       headers.forEach((h, idx) => {
-        if (h === '__proto__' || h === 'constructor' || h === 'prototype') return;
+        if (h === null || h === '__proto__' || h === 'constructor' || h === 'prototype') return;
         obj[h] = csvCellValue(parts[idx] !== undefined ? parts[idx] : '');
       });
       result.push(obj);

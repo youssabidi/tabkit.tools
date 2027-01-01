@@ -109,7 +109,7 @@ window.TOOLS_REGISTRY['unix-timestamp-converter'] = Object.assign(window.TOOLS_R
       if (isNaN(num)) return;
 
       // Detect if in seconds or milliseconds
-      let ms = num < 10000000000 ? num * 1000 : num;
+      let ms = Math.abs(num) < 10000000000 ? num * 1000 : num;
       const d = new Date(ms);
 
       if (isNaN(d.getTime())) {

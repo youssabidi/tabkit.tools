@@ -95,6 +95,62 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+// Myers diff in linear space: finds a point halfway along a shortest edit path, then solves both halves.
+function diffLargeMiddle(a, b) {
+  // A line that is nowhere in the other text is a change for certain, so it is left out of the search.
+  const inA = new Set(a), inB = new Set(b);
+  const ai = [], bi = [];
+  a.forEach((s, i) => { if (inB.has(s)) ai.push(i); });
+  b.forEach((s, j) => { if (inA.has(s)) bi.push(j); });
+  const x = ai.map(i => a[i]), y = bi.map(j => b[j]);
+  const pairs = [];
+
+  const middle = (x0, x1, y0, y1) => {
+    const n = x1 - x0, m = y1 - y0, max = Math.ceil((n + m) / 2), size = 2 * max + 2;
+    const fwd = new Int32Array(size).fill(-1), back = new Int32Array(size).fill(-1);
+    fwd[max + 1] = back[max + 1] = 0;
+    const delta = n - m, odd = delta % 2 !== 0;
+    for (let d = 0; d < max; d++) {
+      for (let k = -d; k <= d; k += 2) {
+        let i = k === -d || (k !== d && fwd[max + k - 1] < fwd[max + k + 1]) ? fwd[max + k + 1] : fwd[max + k - 1] + 1;
+        let j = i - k;
+        while (i < n && j < m && x[x0 + i] === y[y0 + j]) { i++; j++; }
+        fwd[max + k] = i;
+        const o = max + delta - k;
+        if (odd && o >= 0 && o < size && back[o] !== -1 && i >= n - back[o]) return [x0 + i, y0 + j];
+      }
+      for (let k = -d; k <= d; k += 2) {
+        let i = k === -d || (k !== d && back[max + k - 1] < back[max + k + 1]) ? back[max + k + 1] : back[max + k - 1] + 1;
+        let j = i - k;
+        while (i < n && j < m && x[x1 - i - 1] === y[y1 - j - 1]) { i++; j++; }
+        back[max + k] = i;
+        const o = max + delta - k;
+        if (!odd && o >= 0 && o < size && fwd[o] !== -1 && fwd[o] >= n - i) return [x0 + fwd[o], y0 + fwd[o] - (o - max)];
+      }
+    }
+    return null; // nothing in common
+  };
+
+  const solve = (x0, x1, y0, y1) => {
+    while (x0 < x1 && y0 < y1 && x[x0] === y[y0]) pairs.push([ai[x0++], bi[y0++]]);
+    const end = [];
+    while (x0 < x1 && y0 < y1 && x[x1 - 1] === y[y1 - 1]) end.push([ai[--x1], bi[--y1]]);
+    const split = x0 < x1 && y0 < y1 && middle(x0, x1, y0, y1);
+    if (split) { solve(x0, split[0], y0, split[1]); solve(split[0], x1, split[1], y1); }
+    while (end.length) pairs.push(end.pop());
+  };
+  solve(0, x.length, 0, y.length);
+
+  const out = [];
+  let i = 0, j = 0;
+  pairs.concat([[a.length, b.length]]).forEach(([pa, pb]) => {
+    while (i < pa) out.push({ type: 'del', text: a[i++] });
+    while (j < pb) out.push({ type: 'add', text: b[j++] });
+    if (pa < a.length) { out.push({ type: 'same', text: a[i++] }); j++; }
+  });
+  return out;
+}
+
 // LCS Difference Algorithm for Text Diff
 function computeLCSDiff(linesA, linesB) {
   // Unchanged lines at the start and end are matched directly, so a small edit in a long file
@@ -110,11 +166,9 @@ function computeLCSDiff(linesA, linesB) {
   const b = linesB.slice(start, endB);
   const m = a.length, n = b.length;
 
-  // shortcut: past ~4M cells (2,000 x 2,000 changed lines, 16 MB) the middle is shown as
-  // removed-then-added instead of line-by-line; a Myers diff would lift this limit.
-  if ((m + 1) * (n + 1) > 4000000) {
-    return head.concat(a.map(text => ({ type: 'del', text })), b.map(text => ({ type: 'add', text })), tail);
-  }
+  // Past ~4M cells (2,000 x 2,000 changed lines, 16 MB) the table is too big: diffLargeMiddle needs
+  // memory only in proportion to the number of lines.
+  if ((m + 1) * (n + 1) > 4000000) return head.concat(diffLargeMiddle(a, b), tail);
 
   const w = n + 1;
   const dp = new Uint32Array((m + 1) * w);
@@ -352,6 +406,21 @@ function copyTextTool(toolId) {
 // ==========================================
 // TOOL CHAINING & DATA HANDOFF ("Send To...")
 // ==========================================
+// The field that receives text sent from another tool. The diff checker's first textarea is its notes
+// pad, which is saved, so there the text goes to the "Original text" box of the Diff tab.
+function handoffInput(toolId, root) {
+  if (toolId === 'text-diff-checker') {
+    const card = document.getElementById(`${toolId}_diffA`);
+    const page = document.getElementById('diffA');
+    if (typeof toggleScratchMode === 'function') {
+      if (card) toggleScratchMode(toolId, 'diff');
+      else if (page) toggleScratchMode('diff');
+    }
+    return card || page;
+  }
+  return document.getElementById(`${toolId}_input`) || root.querySelector('textarea, input[type="text"]');
+}
+
 async function sendToTool(targetToolId, payload) {
   if (window.__pulse) window.__pulse('tool_chain', targetToolId, 1, false);
   if (typeof payload !== 'string') {
@@ -371,7 +440,7 @@ async function sendToTool(targetToolId, payload) {
         card.classList.add('ring-2', 'ring-workspace-accent');
         setTimeout(() => card.classList.remove('ring-2', 'ring-workspace-accent'), 1500);
 
-        const inputEl = document.getElementById(`${targetToolId}_input`) || card.querySelector('textarea, input[type="text"]');
+        const inputEl = handoffInput(targetToolId, card);
         if (inputEl) {
           inputEl.value = payload;
           inputEl.dispatchEvent(new Event('input', { bubbles: true }));
@@ -398,7 +467,7 @@ if (typeof window !== 'undefined') {
         if (currentPath === toolId) {
           localStorage.removeItem('tabkit_handoff_data');
           setTimeout(() => {
-            const inputEl = document.getElementById(`${toolId}_input`) || document.querySelector('textarea, input[type="text"]');
+            const inputEl = handoffInput(toolId, document);
             if (inputEl) {
               inputEl.value = payload;
               inputEl.dispatchEvent(new Event('input', { bubbles: true }));
@@ -695,11 +764,16 @@ function excelDatesToText(sheet) {
 // then country/zone matches ("Tokyo" used to list Okayama, Kanoya... before Tokyo itself).
 function searchCities(data, q, limit) {
   const scored = [];
+  const regions = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
   for (let i = 0; i < data.length; i++) {
     const item = data[i];
-    if (!item.tokens.includes(q)) continue;
+    // The data holds two-letter codes; visitors type the country's name.
+    if (item.land === undefined) item.land = regions && /^[A-Z]{2}$/.test(item.country) ? regions.of(item.country).toLowerCase() : '';
+    if (!item.tokens.includes(q) && !item.land.includes(q)) continue;
     const name = item.city.toLowerCase();
-    const score = name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
+    // A whole country name lists its time-zone cities first (Tokyo, Berlin), then its other cities.
+    const score = name === q ? 0 : item.land === q ? (item.iana.split('/').pop().replace(/_/g, ' ') === item.city ? 0.5 : 0.7)
+      : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
     scored.push([score, name.length, item]);
   }
   scored.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -718,8 +792,9 @@ function convertCase(text, type) {
     return { text: unique.join('\n'), message: `Removed ${lines.length - unique.length} duplicate line(s)` };
   }
   const cap = (w) => w.replace(/^./u, (c) => c.toUpperCase());
-  // "getHTTPResponse v2" -> get, HTTP, Response, v2. Accents are dropped so the result works as a code name.
-  const words = (line) => line.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/['’]/g, '')
+  // "getHTTPResponse v2" -> get, HTTP, Response, v2. Accents on Latin letters are dropped so the result works as a code name. In other scripts the
+  // mark makes a different letter (Cyrillic "й" is not "и"), so it stays.
+  const words = (line) => line.normalize('NFD').replace(/(?<=\p{Script=Latin})[\u0300-\u036f]+/gu, '').normalize('NFC').replace(/['’]/g, '')
     .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, '$1 $2').replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
     .split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean).map((w) => w.toLowerCase());
   const join = {
@@ -755,6 +830,29 @@ const TRACKING_PARAMS = new Set([
   'trk', 'trkcampaign', 'sc_campaign', 'sc_channel', 'sc_content', 'sc_medium', 'sc_outcome',
   'sc_geo', 'sc_country', 'cmpid', 'icid', 'ncid', 'spm', 'scm', 'xtor', 'zanpid'
 ]);
+// Removes tracking keys from one link found in pasted text. Everything else stays exactly as written,
+// because re-encoding the query can break a signed link.
+function cleanLink(raw) {
+  // Sentence punctuation or a closing bracket right after a link is not part of it.
+  const extraParen = (s) => s.endsWith(')') && s.split(')').length > s.split('(').length;
+  let link = raw;
+  while (/[.;:!?>]$/.test(link) || extraParen(link)) link = link.slice(0, -1);
+  new URL(link); // throws when it is not a link
+  const hash = link.indexOf('#') < 0 ? '' : link.slice(link.indexOf('#'));
+  const rest = link.slice(0, link.length - hash.length);
+  const q = rest.indexOf('?');
+  if (q < 0) return link;
+  const pairs = rest.slice(q + 1).split('&');
+  const kept = pairs.filter(pair => {
+    let key = pair.split('=')[0].replace(/\+/g, ' ');
+    try { key = decodeURIComponent(key); } catch (e) {}
+    return !isTrackingParam(key);
+  });
+  if (kept.length === pairs.length) return link;
+  const query = kept.join('&');
+  return rest.slice(0, q) + (query ? '?' + query : '') + hash;
+}
+
 function isTrackingParam(key) {
   const k = key.toLowerCase();
   return k.startsWith('utm_') || k.startsWith('pk_') || k.startsWith('mtm_') || TRACKING_PARAMS.has(k);
@@ -763,9 +861,10 @@ function isTrackingParam(key) {
 // JSON.parse rounds numbers past 2^53 (post IDs, 20-digit decimals). They are parked as marker
 // strings during parse/stringify and put back as the original digits afterwards.
 function formatJsonKeepingBigNumbers(text, minify) {
+  JSON.parse(text); // rejects invalid JSON before any number is swapped for a string
   const big = [];
   const guarded = text.replace(/"[^"\\]*(?:\\.[^"\\]*)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (tok) => {
-    if (tok[0] === '"' || String(Number(tok)) === tok || tok.replace(/[-.]|[eE].*$/g, '').length < 16) return tok;
+    if (tok[0] === '"' || String(Number(tok)) === tok || (Number.isFinite(Number(tok)) && tok.replace(/[-.]|[eE].*$/g, '').length < 16)) return tok;
     big.push(tok);
     return `"__tabkit_big_${big.length - 1}__"`;
   });

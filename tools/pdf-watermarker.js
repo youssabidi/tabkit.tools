@@ -132,6 +132,9 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
       status.textContent = 'Loading document...';
       originalName = file.name.replace(/\.pdf$/i, '');
       fileName.textContent = file.name;
+      pdfBytes = null;
+      pageMeta.textContent = '';
+      btnApply.disabled = true;
 
       try {
         const lib = await ensurePdfLib();
@@ -156,8 +159,37 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
       } catch (err) {
         console.error(err);
         status.textContent = 'Failed to load PDF';
+        pdfBytes = null;
+        pageMeta.textContent = 'This file could not be read';
         btnApply.disabled = true;
       }
+    }
+
+    // Same colours as the text version below, as CSS.
+    function drawTextPicture(text, colorName) {
+      const css = { red: 'rgb(230,51,51)', gray: 'rgb(128,128,128)', blue: 'rgb(51,115,230)', emerald: 'rgb(15,184,128)' };
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const lineHeight = 1.4;
+      let px = 200;
+      const fontOf = () => `bold ${px}px Helvetica, Arial, sans-serif`;
+      ctx.font = fontOf();
+      px = Math.min(px, px * 4000 / ctx.measureText(text).width); // stay within canvas limits
+      ctx.font = fontOf();
+      canvas.width = Math.ceil(ctx.measureText(text).width + px * 0.2);
+      canvas.height = Math.ceil(px * lineHeight);
+      ctx.font = fontOf();
+      ctx.fillStyle = css[colorName] || css.red;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      const drawn = ctx.getImageData(0, 0, canvas.width, canvas.height).data.some((v, i) => i % 4 === 3 && v > 0);
+      if (!drawn) {
+        const err = new Error('Nothing was drawn for the watermark text');
+        err.userMessage = 'This text cannot be drawn. Try different characters.';
+        throw err;
+      }
+      return { dataUrl: canvas.toDataURL('image/png'), ratio: canvas.width / canvas.height, lineHeight };
     }
 
     btnApply.onclick = async () => {
@@ -177,6 +209,18 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
         const font = await doc.embedFont(lib.StandardFonts.HelveticaBold);
         const count = doc.getPageCount();
 
+        // The built-in PDF font covers Latin text only. Anything else is drawn by the browser
+        // on a canvas and placed on the page as a picture.
+        let picture = null;
+        try {
+          font.encodeText(stampText);
+        } catch (e) {
+          picture = drawTextPicture(stampText, colorSelect.value);
+        }
+        const image = picture && await doc.embedPng(picture.dataUrl);
+        const widthAt = (size) => picture ? size * picture.ratio * picture.lineHeight : font.widthOfTextAtSize(stampText, size);
+        const heightAt = (size) => picture ? size * picture.lineHeight : font.heightAtSize(size);
+
         // Color mapping
         const colors = {
           red: lib.rgb(0.9, 0.2, 0.2),
@@ -195,11 +239,16 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
           // Adaptive font size based on page width; longer text gets smaller letters so that all of it fits.
           const side = Math.min(width, height);
           const fullSize = side / 8;
-          const fullWidth = font.widthOfTextAtSize(stampText, fullSize);
-          const needed = isDiagonal ? (fullWidth + font.heightAtSize(fullSize)) / Math.SQRT2 / side : fullWidth / width;
+          const fullWidth = widthAt(fullSize);
+          const needed = isDiagonal ? (fullWidth + heightAt(fullSize)) / Math.SQRT2 / side : fullWidth / width;
           const fontSize = fullSize * Math.min(1, 0.95 / needed);
-          const textWidth = font.widthOfTextAtSize(stampText, fontSize);
-          const textHeight = font.heightAtSize(fontSize);
+          const textWidth = widthAt(fontSize);
+          const textHeight = heightAt(fontSize);
+          const stamp = (x, y, rotation) => {
+            const place = { ...at(x, y), opacity: opacity, rotate: lib.degrees(rotation) };
+            if (image) page.drawImage(image, { ...place, width: textWidth, height: textHeight });
+            else page.drawText(stampText, { ...place, size: fontSize, font: font, color: chosenColor });
+          };
 
           if (isDiagonal) {
             // Center of the page
@@ -212,23 +261,9 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
             const x = centerX - (textWidth / 2) * Math.cos(angleRad) + (textHeight / 2) * Math.sin(angleRad);
             const y = centerY - (textWidth / 2) * Math.sin(angleRad) - (textHeight / 2) * Math.cos(angleRad);
 
-            page.drawText(stampText, {
-              ...at(x, y),
-              size: fontSize,
-              font: font,
-              color: chosenColor,
-              opacity: opacity,
-              rotate: lib.degrees(angleDeg + angle)
-            });
+            stamp(x, y, angleDeg + angle);
           } else {
-            page.drawText(stampText, {
-              ...at((width - textWidth) / 2, (height - textHeight) / 2),
-              size: fontSize,
-              font: font,
-              color: chosenColor,
-              opacity: opacity,
-              rotate: lib.degrees(angle)
-            });
+            stamp((width - textWidth) / 2, (height - textHeight) / 2, angle);
           }
         }
 
@@ -247,7 +282,7 @@ window.TOOLS_REGISTRY['pdf-watermarker'] = Object.assign(window.TOOLS_REGISTRY['
         console.error(err);
         status.textContent = 'Watermarking failed';
         btnApply.disabled = false;
-        if (typeof showToast !== 'undefined') showToast('Failed to apply watermark', 'error');
+        if (typeof showToast !== 'undefined') showToast(err.userMessage || 'Failed to apply watermark', 'error');
       }
     };
   }

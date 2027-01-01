@@ -60,6 +60,12 @@
     bmp: ['image', 'image/bmp'],
     svg: ['svg', 'image/svg+xml']
   };
+  // Tools of the same kind that refuse this extension, so they are not offered for it.
+  const REFUSED = {
+    tsv: ['json-to-excel', 'json-to-csv'],
+    gif: ['favicon-generator'],
+    bmp: ['images-to-pdf', 'favicon-generator']
+  };
   const HELP = {
     doc: 'In Word, choose Save as and pick PDF. Then drop the PDF here.',
     docx: 'In Word, choose Save as and pick PDF. Then drop the PDF here.',
@@ -140,7 +146,8 @@
     const kinds = new Set(found.map((f) => f.kind));
     if (kinds.size > 1) return showProblem('Those are different kinds of file', 'Drop one kind at a time, such as only PDFs or only images.');
 
-    let tools = TOOLS_BY_KIND[found[0].kind];
+    const refused = found.flatMap((f) => REFUSED[extensionOf(f.file.name)] || []);
+    let tools = TOOLS_BY_KIND[found[0].kind].filter((t) => !refused.includes(t[0]));
     let label = found[0].file.name;
     let extra = sizeOf(found[0].file.size);
     if (found.length > 1) {

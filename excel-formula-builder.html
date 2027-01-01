@@ -106,7 +106,7 @@
             "name": "Does this formula generator work with Google Sheets?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Almost all standard functions supported here (including XLOOKUP, FILTER, UNIQUE, SUMIFS, and TEXTJOIN) share identical syntax between Google Sheets and modern Microsoft Excel."
+              "text": "Partly. The builder writes Excel syntax, and many functions (such as XLOOKUP, UNIQUE, SUMIFS and TEXTJOIN) are written the same way in Google Sheets. FILTER and SORT are not: in Google Sheets, FILTER has no “if empty” argument (extra arguments are more conditions, so wrap it in IFNA instead), and SORT takes TRUE or FALSE for ascending or descending, not 1 or -1."
             }
           },
           {
@@ -122,7 +122,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -253,7 +253,7 @@
         <div class="space-y-4">
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
             <h3 class="font-semibold text-white text-xs mb-1">Does this formula generator work with Google Sheets?</h3>
-            <p class="text-xs text-workspace-muted">Yes. Almost all standard functions supported here (including XLOOKUP, FILTER, UNIQUE, SUMIFS, and TEXTJOIN) share identical syntax between Google Sheets and modern Microsoft Excel.</p>
+            <p class="text-xs text-workspace-muted">Partly. The builder writes Excel syntax, and many functions (such as XLOOKUP, UNIQUE, SUMIFS and TEXTJOIN) are written the same way in Google Sheets. FILTER and SORT are not: in Google Sheets, FILTER has no “if empty” argument (extra arguments are more conditions, so wrap it in IFNA instead), and SORT takes TRUE or FALSE for ascending or descending, not 1 or -1.</p>
           </div>
           <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface">
             <h3 class="font-semibold text-white text-xs mb-1">Are my spreadsheet formulas uploaded to any servers?</h3>
@@ -274,7 +274,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h3 class="text-sm font-semibold text-workspace-text mb-2">Lists that update by themselves</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">FILTER, UNIQUE and SORT return a whole list from one formula, and the list changes when your data does. They work in Microsoft 365, Excel 2021 and later, and Google Sheets.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">FILTER, UNIQUE and SORT return a whole list from one formula, and the list changes when your data does. They work in Microsoft 365, Excel 2021 and later. Google Sheets has them too, but writes the FILTER and SORT options differently.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h3 class="text-sm font-semibold text-workspace-text mb-2">Data on another sheet</h3>
@@ -337,7 +337,7 @@
       { id: 'xlookup', name: 'XLOOKUP', cat: 'Lookups', desc: 'Modern search. Find a value and return a match from another array.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr1', label: 'Lookup Array (Where to search)', pl: 'Sheet2!A:A' }, { id: 'arr2', label: 'Return Array (Column with answer)', pl: 'Sheet2!C:C' }, { id: 'err', label: 'If not found (opt)', pl: '"Not Found"' }], gen: (v) => `=XLOOKUP(${v.val||'A2'}, ${v.arr1||'Sheet2!A:A'}, ${v.arr2||'Sheet2!C:C'}, ${v.err||'""'})` },
       { id: 'vlookup', name: 'VLOOKUP', cat: 'Lookups', desc: 'Classic vertical lookup.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr', label: 'Table Array', pl: 'Sheet2!A:D' }, { id: 'col', label: 'Column Index Number', pl: '2' }, { id: 'exact', label: 'Exact Match? (FALSE/0=Exact)', pl: 'FALSE' }], gen: (v) => `=VLOOKUP(${v.val||'A2'}, ${v.arr||'Sheet2!A:D'}, ${v.col||'2'}, ${v.exact||'FALSE'})` },
       { id: 'hlookup', name: 'HLOOKUP', cat: 'Lookups', desc: 'Classic horizontal lookup.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr', label: 'Table Array', pl: 'Sheet2!A1:Z5' }, { id: 'row', label: 'Row Index Number', pl: '2' }, { id: 'exact', label: 'Exact Match?', pl: 'FALSE' }], gen: (v) => `=HLOOKUP(${v.val||'A2'}, ${v.arr||'Sheet2!A1:Z5'}, ${v.row||'2'}, ${v.exact||'FALSE'})` },
-      { id: 'index', name: 'INDEX', cat: 'Lookups', desc: 'Returns the value in a specific row/col.', inputs: [{ id: 'arr', label: 'Array / Range', pl: 'A1:C10' }, { id: 'row', label: 'Row Number', pl: '2' }, { id: 'col', label: 'Column Number (opt)', pl: '3' }], gen: (v) => `=INDEX(${v.arr||'A1:C10'}, ${v.row||'2'}${v.col ? `, ${v.col}` : ''})` },
+      { id: 'index', name: 'INDEX', cat: 'Lookups', desc: 'Returns the value in a specific row/col.', inputs: [{ id: 'arr', label: 'Array / Range', pl: 'A1:C10' }, { id: 'row', label: 'Row Number', pl: '2' }, { id: 'col', label: 'Column Number (opt)', pl: '3' }], gen: (v) => `=INDEX(${v.arr||'A1:C10'}, ${v.row||'2'}${v.col ? `, ${v.col}` : v.arr ? '' : ', 3'})` },
       { id: 'match', name: 'MATCH', cat: 'Lookups', desc: 'Returns the position of an item in a range.', inputs: [{ id: 'val', label: 'Lookup Value', pl: 'A2' }, { id: 'arr', label: 'Lookup Array', pl: 'B:B' }, { id: 'type', label: 'Match Type (0=Exact)', pl: '0' }], gen: (v) => `=MATCH(${v.val||'A2'}, ${v.arr||'B:B'}, ${v.type||'0'})` },
       { id: 'indirect', name: 'INDIRECT', cat: 'Lookups', desc: 'Converts a text string into a valid cell reference.', inputs: [{ id: 'text', label: 'Text String / Cell ref', pl: '"A1"' }], gen: (v) => `=INDIRECT(${v.text||'"A1"'})` },
       { id: 'offset', name: 'OFFSET', cat: 'Lookups', desc: 'Returns a reference offset from a starting cell.', inputs: [{ id: 'ref', label: 'Starting Reference', pl: 'A1' }, { id: 'rows', label: 'Rows to offset', pl: '1' }, { id: 'cols', label: 'Cols to offset', pl: '1' }], gen: (v) => `=OFFSET(${v.ref||'A1'}, ${v.rows||'1'}, ${v.cols||'1'})` },
@@ -404,7 +404,7 @@
       { id: 'if', name: 'IF', cat: 'Logic', desc: 'Checks a condition, returns one value if true, another if false.', inputs: [{ id: 'l', label: 'Logical Test', pl: 'A2>100' }, { id: 't', label: 'If True', pl: '"High"' }, { id: 'f', label: 'If False', pl: '"Low"' }], gen: (v) => `=IF(${v.l||'A2>100'}, ${v.t||'"High"'}, ${v.f||'"Low"'})` },
       { id: 'ifs', name: 'IFS', cat: 'Logic', desc: 'Checks multiple conditions in order.', inputs: [{ id: 'l1', label: 'Test 1', pl: 'A2>90' }, { id: 'r1', label: 'Result 1', pl: '"A"' }, { id: 'l2', label: 'Test 2', pl: 'A2>80' }, { id: 'r2', label: 'Result 2', pl: '"B"' }], gen: (v) => `=IFS(${v.l1||'A2>90'}, ${v.r1||'"A"'}, ${v.l2||'A2>80'}, ${v.r2||'"B"'})` },
       { id: 'iferror', name: 'IFERROR', cat: 'Logic', desc: 'Returns fallback if a formula throws an error.', inputs: [{ id: 'v', label: 'Value / Formula', pl: 'A2/B2' }, { id: 'e', label: 'If Error', pl: '0' }], gen: (v) => `=IFERROR(${v.v||'A2/B2'}, ${v.e||'0'})` },
-      { id: 'ifna', name: 'IFNA', cat: 'Logic', desc: 'Returns fallback specifically for #N/A errors.', inputs: [{ id: 'v', label: 'Value / Formula', pl: 'VLOOKUP(...)' }, { id: 'e', label: 'If N/A', pl: '"Not Found"' }], gen: (v) => `=IFNA(${v.v||'VLOOKUP(...)'}, ${v.e||'"Not Found"'})` },
+      { id: 'ifna', name: 'IFNA', cat: 'Logic', desc: 'Returns fallback specifically for #N/A errors.', inputs: [{ id: 'v', label: 'Value / Formula', pl: 'VLOOKUP(D1, A1:B10, 2, FALSE)' }, { id: 'e', label: 'If N/A', pl: '"Not Found"' }], gen: (v) => `=IFNA(${v.v||'VLOOKUP(D1, A1:B10, 2, FALSE)'}, ${v.e||'"Not Found"'})` },
       { id: 'and', name: 'AND', cat: 'Logic', desc: 'TRUE if all arguments are true.', inputs: [{ id: 'l1', label: 'Logical 1', pl: 'A2>10' }, { id: 'l2', label: 'Logical 2', pl: 'B2<50' }], gen: (v) => `=AND(${v.l1||'A2>10'}, ${v.l2||'B2<50'})` },
       { id: 'or', name: 'OR', cat: 'Logic', desc: 'TRUE if any argument is true.', inputs: [{ id: 'l1', label: 'Logical 1', pl: 'A2="Y"' }, { id: 'l2', label: 'Logical 2', pl: 'B2="Y"' }], gen: (v) => `=OR(${v.l1||'A2="Y"'}, ${v.l2||'B2="Y"'})` },
       { id: 'not', name: 'NOT', cat: 'Logic', desc: 'Changes FALSE to TRUE, or TRUE to FALSE.', inputs: [{ id: 'l', label: 'Logical', pl: 'A2="Red"' }], gen: (v) => `=NOT(${v.l||'A2="Red"'})` },
@@ -504,7 +504,7 @@
         bldInputs.innerHTML = activeFormula.inputs.map(inp => `
           <div>
             <label for="inp_${inp.id}" class="block text-xs font-mono text-workspace-muted mb-1">${inp.label}</label>
-            <input id="inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl}" class="w-full bg-workspace-bg border border-workspace-border rounded-xl p-2.5 text-sm text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" />
+            <input id="inp_${inp.id}" type="text" placeholder="e.g. ${inp.pl.replace(/"/g, '&quot;')}" class="w-full bg-workspace-bg border border-workspace-border rounded-xl p-2.5 text-sm text-workspace-text focus:border-workspace-accent focus:outline-none font-mono" />
           </div>
         `).join('');
         

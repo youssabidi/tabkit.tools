@@ -94,13 +94,35 @@ window.TOOLS_REGISTRY['pdf-password-protect'] = Object.assign(window.TOOLS_REGIS
       if (e.target.files.length) handleFile(e.target.files[0]);
     });
 
-    function handleFile(file) {
+    let latestLoad = 0;
+
+    async function handleFile(file) {
       if (typeof validateInputFile === 'function') {
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, ['pdf']);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
-      currentFile = file;
+      const load = ++latestLoad;
+      currentFile = null;
+      validateForm();
       fileName.textContent = file.name;
+      status.textContent = 'Reading PDF...';
+      let problem = '';
+      try {
+        await ensurePdfLib();
+        const doc = await window.PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        if (doc.isEncrypted) problem = 'This PDF is protected. Save an unlocked copy first.';
+        else doc.getPageCount();
+      } catch (err) {
+        console.error(err);
+        problem = 'This file could not be read';
+      }
+      if (load !== latestLoad) return;
+      if (problem) {
+        status.textContent = problem;
+        if (typeof showToast === 'function') showToast(problem, 'error');
+        return;
+      }
+      currentFile = file;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
       status.textContent = 'PDF loaded. Enter password to protect.';
       validateForm();

@@ -55,12 +55,33 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
           }
           i++; inArg = true; continue;
         }
+        // $'...' (bash, used by "Copy as cURL" for text with line breaks or quotes) reads backslash escapes.
+        if (c === '$' && str[i + 1] === "'") {
+          const m = /^(?:[^'\\]|\\[\s\S])*/.exec(str.slice(i + 2))[0];
+          cur += m.replace(/\\(?:x([0-9a-fA-F]{1,2})|u([0-9a-fA-F]{1,4})|U([0-9a-fA-F]{1,8})|([0-7]{1,3})|([\s\S]))/g, (e, x, u, U, oct, ch) =>
+            ch !== undefined ? (ANSI_ESCAPES[ch] ?? e) : String.fromCodePoint(oct ? parseInt(oct, 8) : parseInt(x || u || U, 16)));
+          i += m.length + 3; inArg = true; continue;
+        }
         if (c === '\\') { if (str[i + 1] !== '\n' && str[i + 1] !== undefined) { cur += str[i + 1]; inArg = true; } i += 2; continue; }
         if (/\s/.test(c)) { if (inArg) { args.push(cur); cur = ''; inArg = false; } i++; continue; }
         cur += c; inArg = true; i++;
       }
       if (inArg) args.push(cur);
       return args;
+    }
+
+    const ANSI_ESCAPES = { n: '\n', t: '\t', r: '\r', a: '\x07', b: '\b', e: '\x1b', f: '\f', v: '\v', '\\': '\\', "'": "'", '"': '"', '?': '?' };
+
+    // Percent-encodes the way curl --data-urlencode does: a space becomes "+".
+    function curlEncode(s) {
+      return encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, '+');
+    }
+
+    // The forms are "content", "=content" and "name=content". With no "=", an "@" names a file.
+    function urlencodeData(value) {
+      const eq = value.indexOf('=');
+      if (eq < 0) return value.includes('@') ? null : curlEncode(value);
+      return (eq ? value.slice(0, eq) + '=' : '') + curlEncode(value.slice(eq + 1));
     }
 
     function hasHeader(headers, name) {
@@ -97,14 +118,18 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
 
     function parseCurl(str) {
       if (!str) return null;
-      // Windows cmd uses ^ for line continuation.
-      const args = shellSplit(str.trim().replace(/\r\n/g, '\n').replace(/\^\n/g, ' '));
+      // Windows cmd uses ^ for line continuation. "Copy as cURL (cmd)" also puts ^ before quotes and other
+      // signs, and writes a line break inside a value as ^ followed by two of them.
+      let text = str.trim().replace(/\r\n/g, '\n');
+      text = text.includes('^"') ? text.replace(/\^\n(\n)?|\^([\s\S])/g, (m, nl, c) => nl || c || ' ') : text.replace(/\^\n/g, ' ');
+      const args = shellSplit(text);
       if (!args.length || args[0].toLowerCase() !== 'curl') return null;
 
       let method = null;
       let url = '';
       const headers = {};
       const data = [];
+      let hasData = false;
       let forceGet = false;
       let head = false;
       const words = [];
@@ -113,11 +138,21 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
         if (name === 'request') method = value.toUpperCase();
         else if (name === 'header') {
           const idx = value.indexOf(':');
-          if (idx > 0) headers[value.slice(0, idx).trim()] = value.slice(idx + 1).trim();
+          if (idx > 0) {
+            const key = value.slice(0, idx).trim();
+            const v = value.slice(idx + 1).trim();
+            const same = Object.keys(headers).find(k => k.toLowerCase() === key.toLowerCase());
+            if (same) headers[same] += (key.toLowerCase() === 'cookie' ? '; ' : ', ') + v;
+            else headers[key] = v;
+          }
         }
-        else if (['data', 'data-raw', 'data-binary', 'data-ascii', 'data-urlencode'].includes(name)) data.push(value);
-        else if (name === 'json') {
-          data.push(value);
+        else if (['data', 'data-raw', 'data-binary', 'data-ascii', 'data-urlencode', 'json'].includes(name)) {
+          hasData = true;
+          // A file on your computer cannot be read here. --data-raw takes "@" as ordinary text.
+          const part = name === 'data-urlencode' ? urlencodeData(value) : name !== 'data-raw' && value.startsWith('@') ? null : value;
+          if (part === null) skipped.add(value.replace(/[\r\n]+/g, ' '));
+          else data.push(part);
+          if (name !== 'json') continue;
           if (!hasHeader(headers, 'content-type')) headers['Content-Type'] = 'application/json';
           if (!hasHeader(headers, 'accept')) headers['Accept'] = 'application/json';
         }
@@ -138,7 +173,7 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
 
       let body = data.length ? data.join('&') : null;
       if (forceGet && body) { url += (url.includes('?') ? '&' : '?') + body; body = null; }
-      if (!method) method = head ? 'HEAD' : body ? 'POST' : 'GET';
+      if (!method) method = head ? 'HEAD' : hasData && !forceGet ? 'POST' : 'GET';
       return { method, url, headers, body, skipped: [...skipped] };
     }
 
@@ -154,8 +189,14 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       return keys.length ? `{\n${keys.map(k => `${inner}${JSON.stringify(k)}: ${toPython(v[k], inner)}`).join(',\n')}\n${indent}}` : '{}';
     }
 
+    // "ok" only when the body can be written as a JavaScript or Python value without changing a number:
+    // 12345678901234567890 and 1.0 would come out different, so such a body stays a string.
     function parseJsonBody(body) {
-      try { return { ok: true, value: JSON.parse(body) }; } catch (e) { return { ok: false }; }
+      try {
+        const value = JSON.parse(body);
+        const numbers = body.replace(/"(?:[^"\\]|\\.)*"/g, '""').match(/-?\d[\d.eE+-]*/g) || [];
+        return numbers.every(n => String(Number(n)) === n) ? { ok: true, value } : { ok: false };
+      } catch (e) { return { ok: false }; }
     }
 
     function goString(s) {
@@ -173,27 +214,14 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       const { method, url, headers, body } = parsed;
 
       if (lang === 'fetch') {
-        const opts = { method };
-        if (Object.keys(headers).length) opts.headers = headers;
-        if (body) {
-          try {
-            opts.body = JSON.stringify(JSON.parse(body), null, 2);
-          } catch (e) {
-            opts.body = body;
-          }
-        }
-
-        let code = `fetch("${url}", {\n  method: "${method}",\n`;
+        let code = `fetch(${JSON.stringify(url)}, {\n  method: "${method}",\n`;
         if (Object.keys(headers).length) {
           code += `  headers: ${JSON.stringify(headers, null, 4).replace(/\n/g, '\n  ')},\n`;
         }
-        if (body) {
-          try {
-            JSON.parse(body);
-            code += `  body: JSON.stringify(${body})\n`;
-          } catch(e) {
-            code += `  body: ${JSON.stringify(body)}\n`;
-          }
+        if (body && (method === 'GET' || method === 'HEAD')) {
+          code = `// fetch cannot send a body with ${method}, so it is left out. The axios, Python and Go code keeps it.\n` + code;
+        } else if (body) {
+          code += parseJsonBody(body).ok ? `  body: JSON.stringify(${body})\n` : `  body: ${JSON.stringify(body)}\n`;
         }
         // An answer to HEAD has no body, only a status and headers.
         code += method === 'HEAD' ? `})\n  .then(res => console.log(res.status, Object.fromEntries(res.headers)))\n  .catch(err => console.error(err));` : `})\n  .then(res => res.json())\n  .then(data => console.log(data))\n  .catch(err => console.error(err));`;
@@ -201,17 +229,12 @@ window.TOOLS_REGISTRY['curl-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       }
 
       if (lang === 'axios') {
-        let code = `const axios = require('axios');\n\naxios({\n  method: '${method.toLowerCase()}',\n  url: '${url}',\n`;
+        let code = `const axios = require('axios');\n\naxios({\n  method: '${method.toLowerCase()}',\n  url: ${JSON.stringify(url)},\n`;
         if (Object.keys(headers).length) {
           code += `  headers: ${JSON.stringify(headers, null, 4).replace(/\n/g, '\n  ')},\n`;
         }
         if (body) {
-          try {
-            JSON.parse(body);
-            code += `  data: ${body}\n`;
-          } catch(e) {
-            code += `  data: ${JSON.stringify(body)}\n`;
-          }
+          code += parseJsonBody(body).ok ? `  data: ${body}\n` : `  data: ${JSON.stringify(body)}\n`;
         }
         code += `})\n  .then(response => console.log(${method === 'HEAD' ? 'response.status, response.headers' : 'response.data'}))\n  .catch(error => console.error(error));`;
         return code;

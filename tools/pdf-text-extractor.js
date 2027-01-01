@@ -68,6 +68,7 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
     const status = document.getElementById(`${toolId}_status`);
 
     let extractedPages = [];
+    let latestRun = 0;
     let originalBaseName = 'document';
     const ensurePdfJs = () => window.ensurePdfJs();
 
@@ -100,6 +101,13 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, ['pdf']);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
+      // A new file replaces the old result at once and stops the previous run.
+      const run = ++latestRun;
+      extractedPages = [];
+      statsBadge.textContent = '0 pages • 0 words';
+      btnCopy.disabled = true;
+      btnDownloadTxt.disabled = true;
+      btnDownloadMd.disabled = true;
       status.textContent = 'Extracting text...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
@@ -108,27 +116,19 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
       try {
         const pdfjs = await ensurePdfJs();
         const arrayBuffer = await file.arrayBuffer();
-        const loadingTask = pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false });
+        const loadingTask = pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false, cMapUrl: '/vendor/pdfjs/cmaps/', cMapPacked: true });
         const pdf = await loadingTask.promise;
 
-        extractedPages = [];
+        const pages = [];
         let ocrWorker = null;
+        let ocrProblem = '';
 
-        for (let i = 1; i <= pdf.numPages; i++) {
+        for (let i = 1; i <= pdf.numPages && run === latestRun; i++) {
           status.textContent = `Extracting page ${i} of ${pdf.numPages}...`;
           const page = await pdf.getPage(i);
           const textContent = await page.getTextContent();
           
-          let lastY, pageText = '';
-          for (let item of textContent.items) {
-            if (lastY !== undefined && Math.abs(item.transform[5] - lastY) > 5) {
-              pageText += '\n';
-            } else if (pageText && !pageText.endsWith(' ') && !pageText.endsWith('\n')) {
-              pageText += ' ';
-            }
-            pageText += item.str;
-            lastY = item.transform[5];
-          }
+          let pageText = joinTextItems(textContent.items);
 
           // If page has no text layer or user requested OCR
           if ((!pageText.trim() || chkOcr.checked) && typeof window !== 'undefined') {
@@ -150,23 +150,49 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
                 pageText = data.text;
               }
             } catch(ocrErr) {
+              ocrProblem = ocrWorker ? 'Text recognition failed on some pages' : 'Text recognition could not be loaded';
               console.warn('OCR error on page ' + i, ocrErr);
             }
           }
 
-          extractedPages.push(pageText.trim());
+          pages.push(pageText.trim());
         }
 
         if (ocrWorker) {
           await ocrWorker.terminate();
         }
 
+        if (run !== latestRun) return;
+        extractedPages = pages;
         renderOutput();
-        status.textContent = 'Text extracted successfully';
+        status.textContent = ocrProblem || 'Text extracted successfully';
       } catch (err) {
+        if (run !== latestRun) return;
         status.textContent = 'Error: ' + err.message;
         output.value = 'Failed to extract text from this PDF.';
       }
+    }
+
+    // pdf.js often splits one word into several pieces: add a space only where there is a visible gap.
+    function joinTextItems(items) {
+      let text = '';
+      let prev;
+      for (const item of items) {
+        if (!item.str) continue;
+        const x = item.transform[4];
+        const y = item.transform[5];
+        if (prev) {
+          const size = Math.hypot(item.transform[2], item.transform[3]) || 10;
+          const prevX = prev.transform[4];
+          // Distance between the two pieces, whichever side the next one is on (right-to-left text).
+          const gap = Math.max(x - (prevX + prev.width), prevX - (x + item.width));
+          if (Math.abs(y - prev.transform[5]) > 5) text += '\n';
+          else if (gap > size * 0.15 && !/\s$/.test(text) && !/^\s/.test(item.str)) text += ' ';
+        }
+        text += item.str;
+        prev = item;
+      }
+      return text;
     }
 
     function renderOutput() {
@@ -182,7 +208,7 @@ window.TOOLS_REGISTRY['pdf-text-extractor'] = Object.assign(window.TOOLS_REGISTR
       });
 
       output.value = fullText.trim();
-      const words = fullText.trim().split(/\s+/).filter(Boolean).length;
+      const words = extractedPages.join(' ').split(/\s+/).filter(Boolean).length;
       statsBadge.textContent = `${extractedPages.length} pages • ${words} words`;
 
       btnCopy.disabled = !fullText;

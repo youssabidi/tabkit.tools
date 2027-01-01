@@ -128,6 +128,9 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
       status.textContent = 'Reading document...';
       originalName = file.name.replace(/\.pdf$/i, '');
       fileName.textContent = file.name;
+      pdfBytes = null;
+      pageMeta.textContent = '';
+      btnRotate.disabled = true;
 
       try {
         const lib = await ensurePdfLib();
@@ -154,15 +157,18 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
       } catch (err) {
         console.error(err);
         status.textContent = 'Failed to load PDF';
+        pdfBytes = null;
+        pageMeta.textContent = 'This file could not be read';
         btnRotate.disabled = true;
       }
     }
 
     function parseRange(rangeStr, max) {
       const set = new Set();
-      const parts = rangeStr.split(',');
+      const parts = rangeStr.replace(/[–—]/g, '-').split(',');
       for (const p of parts) {
         const trimmed = p.trim();
+        if (trimmed && !/^\d+(\s*-\s*\d+)?$/.test(trimmed)) return null; // not a page or a range
         if (trimmed.includes('-')) {
           const [startStr, endStr] = trimmed.split('-');
           const start = parseInt(startStr, 10);
@@ -193,6 +199,12 @@ window.TOOLS_REGISTRY['pdf-rotator'] = Object.assign(window.TOOLS_REGISTRY['pdf-
 
         if (customInput) {
           const parsedSet = parseRange(customInput, count);
+          if (!parsedSet) {
+            if (typeof showToast !== 'undefined') showToast('Use page numbers and ranges like 1-3, 5', 'error');
+            btnRotate.disabled = false;
+            status.textContent = 'Use page numbers and ranges like 1-3, 5';
+            return;
+          }
           targetIndices = Array.from(parsedSet).map(p => p - 1);
         } else if (selectedScope === 'all') {
           targetIndices = Array.from({ length: count }, (_, i) => i);

@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -251,7 +251,7 @@
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Exceeding Excel's maximum 16,384 column limit</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Microsoft Excel enforces a strict maximum boundary of 16,384 columns (column XFD) versus 1,048,576 rows. Transposing a dataset containing more than 16,384 rows horizontally will exceed Excel's maximum column capacity, causing catastrophic data truncation.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Microsoft Excel enforces a strict maximum boundary of 16,384 columns (column XFD) versus 1,048,576 rows. Transposing a dataset containing more than 16,384 rows horizontally will exceed Excel's maximum column capacity. For such a table this tool turns off the .xlsx download and offers CSV only; Excel shows just the first 16,384 columns of that CSV.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Formulas become plain values</h3>

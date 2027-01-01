@@ -71,7 +71,10 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
       const telToggle = document.getElementById(`${toolId}_telToggle`);
 
       function isPhoneNumber(str) {
-        return /^\+?[0-9]{3,15}$/.test(str.trim().replace(/[\s().-]/g, ''));
+        const s = str.trim();
+        // Decimals, IP addresses and dates are digits too, but they are not phone numbers.
+        if (/^(-?\d*\.\d+|\d{1,3}(\.\d{1,3}){3}|\d{4}([-./])\d{1,2}\3\d{1,2}|\d{1,2}([-./])\d{1,2}\4\d{4})$/.test(s)) return false;
+        return /^\+?[0-9]{3,15}$/.test(s.replace(/[\s().-]/g, ''));
       }
 
       function renderCode() {

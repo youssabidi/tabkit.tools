@@ -128,7 +128,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -355,7 +355,7 @@
         } else {
           const bin = atob(input);
           const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-          output.value = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+          output.value = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
           showToast('Decoded successfully');
         }
       } catch (e) {

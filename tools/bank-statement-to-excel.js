@@ -259,8 +259,15 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     const { dateRegex, toNumber } = window.TOOLS_REGISTRY['bank-statement-to-excel'];
     // 1,234.56 / 1.234,56 / 1'234.56 / 12,50, with optional currency, minus or (parentheses).
     const amountRegex = /\(?-?[$€£]?\s?-?(?:\d{1,3}(?:[,.']\d{3})+|\d+)[.,]\d{2}\)?-?(?!\d)/g;
-    const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal)\b/i;
+    const creditWords = /\b(deposit|credit|refund|salary|payroll|interest|received|transfer from|reversal|top-?up by)\b/i;
     const balanceWords = /\b(opening|closing|previous|start|starting|beginning|end|ending)\s+balance\b|\bbalance\s+(brought|carried)\s+forward\b|\bbalance\s+[bc]\/f\b|\bbrought\s+forward\b/i;
+    // Section headings and summary totals: "Deposits and other additions", "ATM & Debit Card Withdrawals".
+    const sectionWords = /^(?:total )?(?:((?:electronic |other )?deposits(?: (?:and|&) (?:other )?(?:additions|credits))?)|(?:atm (?:&|and) debit card |electronic |other )?withdrawals(?: (?:and|&) (?:other )?(?:subtractions|debits))?|other subtractions|checks paid)(?: ?-? ?\(?continued\)?)?$/i;
+    // Only a credit card statement prints these, away from any payment. There a minus is money coming back.
+    const card = lines.some(l => /\bminimum payment due\b|\bcredit limit\b/i.test(l) && !/overdraft/i.test(l) && !dateRegex.test(l));
+    const depositTotals = new Set();
+    let section = '';
+    let ownDate = false;
     const rows = [];
     let prevBalance = null;
     let lastDate = '';
@@ -279,7 +286,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       const target = cents(balance) - cents(start);
       const dated = group.filter(r => !r.undated);
       const sets = dated.length && dated.length < group.length ? [dated, group] : [group];
-      const accept = (set, isDebit) => { set.forEach((r, i) => { file(r, isDebit(r, i)); r.undated = false; }); return true; };
+      const accept = (set, isDebit) => { set.forEach((r, i) => { file(r, isDebit(r, i)); r.undated = false; r.proven = true; }); return true; };
       for (const set of sets) {
         if (set.reduce((sum, r) => sum + (r.guess ? -1 : 1) * cents(r.amount), 0) === target) return accept(set, r => r.guess);
       }
@@ -302,12 +309,25 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
     lines.forEach(raw => {
       const line = String(raw || '').trim();
       const dateMatch = line.match(dateRegex);
+      const head = line.replace(amountRegex, '').replace(/\s+/g, ' ').trim();
+      const heading = sectionWords.exec(head);
+      if (heading && head === line) section = heading[1] ? 'in' : 'out';
+      else if (/^total\b|\bdaily\b.*\bbalance/i.test(line) || balanceWords.test(line)) section = '';
+      if (heading && heading[1]) (line.match(amountRegex) || []).forEach(t => depositTotals.add(Math.round(Math.abs(toNumber(t)) * 100)));
       if (!dateMatch && !lastDate && !balanceWords.test(line)) return;
-      const rest = dateMatch ? line.replace(dateMatch[0], ' ') : line;
+      let rest = dateMatch ? line.replace(dateMatch[0], ' ') : line;
+      if (dateMatch && !rest.trim()) ownDate = true;
       const tokens = rest.match(amountRegex);
       if (dateMatch && (tokens || (dateMatch.index === 0 && !dateRegex.test(rest) && (!rows.length || style(dateMatch[0]) === style(rows[0].date))))) lastDate = dateMatch[0];
       if (!tokens) return;
       const amounts = tokens.map(toNumber);
+      // "500.00 DR" after a balance means the account is overdrawn.
+      const last = tokens[tokens.length - 1];
+      const mark = /^\s*(CR|DR|OD)\.?\s*$/i.exec(rest.slice(rest.lastIndexOf(last) + last.length));
+      if (mark && (amounts.length > 1 || balanceWords.test(rest))) {
+        if (mark[1].toUpperCase() !== 'CR') amounts[amounts.length - 1] = -Math.abs(amounts[amounts.length - 1]);
+        rest = rest.slice(0, rest.lastIndexOf(last) + last.length);
+      }
       let description = rest;
       tokens.forEach(t => { description = description.replace(t, ' '); });
       description = description.replace(/\s+/g, ' ').replace(/^[\s,]+/, '').trim();
@@ -315,6 +335,14 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
 
       if (amounts.length === 1 && balanceWords.test(description)) {
         // "Opening balance 2,000.00" is a balance, not a payment; it also seeds the running-balance check.
+        // An ending balance before any dated payment closes an account summary: its totals add up, but are not payments.
+        if (/\b(end|ending|closing)\s+balance\b/i.test(description) && !ownDate && pending.length && pending.every(r => r.undated) &&
+          !rows.some(r => !r.undated && (r.debit !== '' || r.credit !== ''))) {
+          pending = [];
+          spare = null;
+          if (dateMatch) { row.balance = amounts[0]; rows.push(row); }
+          return;
+        }
         const settled = settle(amounts[0]);
         if (dateMatch) { row.balance = amounts[0]; rows.push(row); }
         if (dateMatch || settled || (prevBalance === null && /\b(opening|start|starting|beginning|previous|brought)\b/i.test(description))) {
@@ -348,11 +376,13 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         rows.push(row);
         return;
       }
-      if (!dateMatch && (/^(sub)?-?total/i.test(description) || !description)) return;
+      if (!dateMatch && (/^(sub)?-?total/i.test(description) || sectionWords.test(description) || !description)) return;
       row.amount = Math.abs(amounts[0]);
       row.signed = amounts[0] < 0;
       // shortcut: with no balance to check against, guess from the wording; upgrade to column x-positions if users report misfiled rows.
       row.guess = row.signed || !creditWords.test(description);
+      row.section = section;
+      row.cr = /\d\s?CR\b/.test(line);
       file(row, row.guess);
       rows.push(row);
       pending.push(row);
@@ -362,14 +392,30 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
         if (!settled && dateMatch && prevBalance !== null) {
           // The rows before it do not add up, but this one may still follow directly from the last balance.
           const step = cents(row.balance) - cents(prevBalance);
-          if (!row.signed && Math.abs(step) === cents(row.amount)) file(row, step < 0);
+          if (!row.signed && Math.abs(step) === cents(row.amount)) { file(row, step < 0); row.proven = true; }
           if (!row.signed && Math.abs(step) !== cents(row.amount)) row.check = true;
         } else if (!settled && dateMatch && !row.signed) row.check = true; // first row, no opening balance: judged by its wording
         if (settled || dateMatch) { prevBalance = row.balance; pending = []; spare = null; }
         else { pending.pop(); spare = { balance: row.balance, from: pending.length }; }
       }
     });
-    return rows.filter(r => !r.undated).map(({ date, description, debit, credit, balance, check }) => ({ date, description, debit, credit, balance, ...(check && { check }) }));
+    const kept = rows.filter(r => !r.undated);
+    // Rows with no balance to prove them: the statement's layout decides, where it says anything.
+    const open = kept.filter(r => r.amount !== undefined && !r.proven && r.balance === '');
+    let guessed = open;
+    if (card && !kept.some(r => r.amount !== undefined && r.balance !== '')) {
+      open.forEach(r => file(r, !(r.signed || r.cr)));
+    } else if (open.some(r => r.signed) && depositTotals.has(open.filter(r => !r.signed).reduce((sum, r) => sum + cents(r.amount), 0))) {
+      // The unsigned amounts add up to the printed deposits total, so they are the money in.
+      open.forEach(r => file(r, r.signed));
+      guessed = [];
+    } else {
+      open.filter(r => r.section).forEach(r => file(r, r.signed || r.section === 'out'));
+      guessed = open.filter(r => !r.section);
+    }
+    const result = kept.map(({ date, description, debit, credit, balance, check }) => ({ date, description, debit, credit, balance, ...(check && { check }) }));
+    result.guessed = guessed.length > 0;
+    return result;
   },
   render: (toolId) => `
     <div class="tk-flush flex flex-col h-full justify-between space-y-4 font-sans text-xs">
@@ -541,7 +587,8 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       } finally {
         await worker.terminate().catch(() => {});
       }
-      return parseLines(ocrLines).map(r => ({ ...r, description: r.description || 'Scanned Transaction' }));
+      const read = parseLines(ocrLines);
+      return Object.assign(read.map(r => ({ ...r, description: r.description || 'Scanned Transaction' })), { guessed: read.guessed });
     }
 
     dropzone.addEventListener('click', () => fileInput.click());
@@ -586,7 +633,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       try {
         const pdfjs = await ensurePdfJs();
         const arrayBuffer = await file.arrayBuffer();
-        const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
+        const pdf = await pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false, cMapUrl: '/vendor/pdfjs/cmaps/', cMapPacked: true }).promise;
         loadedPdfDoc = pdf;
         fileInfo.textContent = `${pdf.numPages} ${pdf.numPages === 1 ? 'page' : 'pages'}, ${(file.size / 1024).toFixed(1)} KB`;
 
@@ -624,7 +671,8 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
             sortedY.forEach(y => allLines.push(lines[y].sort((a, b) => a.x - b.x).map(i => i.str).join(' ')));
           }
           columns = parseColumns(pages);
-          parsedRows = (columns ? columns.rows : parseLines(allLines)).map(r => ({ ...r, description: r.description || 'Transaction' }));
+          const read = columns ? columns.rows : parseLines(allLines);
+          parsedRows = Object.assign(read.map(r => ({ ...r, description: r.description || 'Transaction' })), { guessed: read.guessed });
         }
 
         // Auto-fallback to WebAssembly OCR if digital text yielded 0 rows or if OCR was checked
@@ -677,6 +725,7 @@ window.TOOLS_REGISTRY['bank-statement-to-excel'] = Object.assign(window.TOOLS_RE
       document.getElementById(`${toolId}_shown`).textContent = [
         rows.length > 100 ? `First 100 of ${rows.length}. The download has them all.` : '',
         unsure.length ? `Please check ${unsure.length === 1 ? 'this row' : `these ${unsure.length} rows`} against the PDF, ${columns ? 'the date or the amounts are not clear' : 'the balance does not confirm money in or out'}: ${names}.` : '',
+        rows.guessed ? 'Some rows have no running balance, so money in or out on them is a guess. Check the Debit and Credit columns against your PDF.' : '',
         columns ? totalNote(columns) : ''
       ].filter(Boolean).join(' ');
       document.getElementById(`${toolId}_actions`).classList.toggle('hidden', rows.length === 0);

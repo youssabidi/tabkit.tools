@@ -133,11 +133,12 @@ window.TOOLS_REGISTRY['chmod-calculator'] = Object.assign(window.TOOLS_REGISTRY[
     }
 
     Object.values(boxes).forEach(b => {
-      if (b) b.addEventListener('change', updateFromCheckboxes);
+      // A manual change is no longer the chosen preset, so the same preset can be picked again.
+      if (b) b.addEventListener('change', () => { presets.value = ''; updateFromCheckboxes(); });
     });
 
     if (octalInput) {
-      octalInput.addEventListener('input', (e) => applyOctal(e.target.value.trim()));
+      octalInput.addEventListener('input', (e) => { presets.value = ''; applyOctal(e.target.value.trim()); });
     }
 
     if (presets) {

@@ -77,6 +77,8 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
     let currentFile = null;
     let isDrawing = false;
     let hasSignature = false;
+    let strokeStart = null;
+    let latestLoad = 0;
     let originalBaseName = 'signed_doc';
 
     function ensurePdfLib() {
@@ -90,40 +92,72 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
       });
     }
 
-    // Set up canvas resolution
+    // The drawn strokes alone, cut out of the empty pad around them.
+    function cropInk() {
+      const { width, height } = sigCanvas;
+      const data = sigCanvas.getContext('2d').getImageData(0, 0, width, height).data;
+      let left = width, top = height, right = -1, bottom = -1;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (data[(y * width + x) * 4 + 3] === 0) continue;
+          if (x < left) left = x;
+          if (x > right) right = x;
+          if (y < top) top = y;
+          if (y > bottom) bottom = y;
+        }
+      }
+      if (right < 0) return null;
+      const pad = 4;
+      left = Math.max(0, left - pad);
+      top = Math.max(0, top - pad);
+      const ink = document.createElement('canvas');
+      ink.width = Math.min(width, right + pad + 1) - left;
+      ink.height = Math.min(height, bottom + pad + 1) - top;
+      ink.getContext('2d').drawImage(sigCanvas, left, top, ink.width, ink.height, 0, 0, ink.width, ink.height);
+      return ink;
+    }
+
+    // Set up canvas resolution; again whenever the pad changes size, keeping the signature's shape.
     function initCanvas() {
       const rect = sigCanvas.getBoundingClientRect();
-      sigCanvas.width = rect.width * 2;
-      sigCanvas.height = rect.height * 2;
+      const w = Math.round(rect.width * 2);
+      const h = Math.round(rect.height * 2);
+      if (!w || !h || (sigCanvas.width === w && sigCanvas.height === h)) return;
+      const old = hasSignature ? cropInk() : null;
+      sigCanvas.width = w;
+      sigCanvas.height = h;
       const ctx = sigCanvas.getContext('2d');
       ctx.scale(2, 2);
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 2.5;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
+      if (old) {
+        const fit = Math.min(1, w / old.width, h / old.height);
+        ctx.drawImage(old, (w - old.width * fit) / 4, (h - old.height * fit) / 4, old.width * fit / 2, old.height * fit / 2);
+      }
     }
-    setTimeout(initCanvas, 50);
+    new ResizeObserver(initCanvas).observe(sigCanvas);
 
     function getCoords(e) {
       const rect = sigCanvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      // The drawing context is scaled by 2, so bitmap size / 2 is its coordinate space.
       return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
+        x: (clientX - rect.left) * (sigCanvas.width / 2) / rect.width,
+        y: (clientY - rect.top) * (sigCanvas.height / 2) / rect.height
       };
     }
 
     function startDraw(e) {
       e.preventDefault();
       isDrawing = true;
-      hasSignature = true;
-      sigPlaceholder.classList.add('hidden');
       const ctx = sigCanvas.getContext('2d');
       const pos = getCoords(e);
       ctx.beginPath();
       ctx.moveTo(pos.x, pos.y);
-      checkReady();
+      strokeStart = pos;
     }
 
     function draw(e) {
@@ -131,6 +165,14 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
       e.preventDefault();
       const ctx = sigCanvas.getContext('2d');
       const pos = getCoords(e);
+      // A click or tap alone is not a signature: wait for the pointer to move.
+      if (strokeStart) {
+        if (Math.hypot(pos.x - strokeStart.x, pos.y - strokeStart.y) < 3) return;
+        strokeStart = null;
+        hasSignature = true;
+        sigPlaceholder.classList.add('hidden');
+        checkReady();
+      }
       ctx.lineTo(pos.x, pos.y);
       ctx.stroke();
     }
@@ -176,8 +218,29 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, ['pdf']);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
-      currentFile = file;
+      const load = ++latestLoad;
+      currentFile = null;
+      pageSelect.disabled = true;
+      checkReady();
       fileName.textContent = file.name;
+      status.textContent = 'Reading PDF...';
+      let problem = '';
+      try {
+        const lib = await ensurePdfLib();
+        const doc = await lib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
+        if (doc.isEncrypted) problem = 'This PDF is protected. Save an unlocked copy first.';
+        else doc.getPageCount();
+      } catch (err) {
+        console.error(err);
+        problem = 'This file could not be read';
+      }
+      if (load !== latestLoad) return;
+      if (problem) {
+        status.textContent = problem;
+        if (typeof showToast === 'function') showToast(problem, 'error');
+        return;
+      }
+      currentFile = file;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
       pageSelect.disabled = false;
       status.textContent = 'PDF loaded. Sign above and stamp.';
@@ -198,7 +261,8 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
         const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
 
         // Export signature canvas as PNG bytes
-        const sigPngDataUrl = sigCanvas.toDataURL('image/png');
+        const ink = cropInk();
+        const sigPngDataUrl = ink.toDataURL('image/png');
         const sigImage = await pdfDoc.embedPng(sigPngDataUrl);
 
         const pages = pdfDoc.getPages();
@@ -210,8 +274,10 @@ window.TOOLS_REGISTRY['pdf-sign-stamp'] = Object.assign(window.TOOLS_REGISTRY['p
         else if (targetOption === 'all') targetPages.push(...pages);
 
         const pos = positionSelect.value;
-        const sigWidth = 150;
-        const sigHeight = (sigCanvas.height / sigCanvas.width) * sigWidth;
+        // Fit the strokes into 150 x 60 pt; a small mark is not blown up past 0.75 pt per pixel.
+        const fit = Math.min(150 / ink.width, 60 / ink.height, 0.75);
+        const sigWidth = ink.width * fit;
+        const sigHeight = ink.height * fit;
 
         targetPages.forEach(p => {
           const { width, height, angle, at } = pdfVisiblePage(p);

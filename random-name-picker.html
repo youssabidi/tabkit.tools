@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="styles.css?v=848505b2" />
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -177,7 +177,7 @@
           
           <div class="bg-workspace-surface/50 border border-workspace-border rounded-xl p-4 text-center min-h-[4rem] flex flex-col items-center justify-center">
             <span class="text-xs text-workspace-muted mb-1 font-mono">Result</span>
-            <div id="rnd_listRes" class="text-xl sm:text-2xl font-semibold text-workspace-accent truncate w-full px-2">--</div>
+            <div id="rnd_listRes" class="text-xl sm:text-2xl font-semibold text-workspace-accent w-full px-2" style="overflow-wrap:anywhere">--</div>
           </div>
         </div>
       </div>
@@ -287,7 +287,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">What the picker does and does not do</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">Use the list to draw a name, or the number boxes to draw a whole number.</p>
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
-            <li>In a number draw, the first and last number can both come up. If you type them the wrong way round, it still works.</li>
+            <li>In a number draw, the first and last number can both come up. If you type them the wrong way round, it still works. Use whole numbers; one draw can cover up to 4,294,967,296 of them.</li>
             <li>There is no spinning wheel, no sound and no way to draw several winners at once.</li>
             <li>Teams or groups are not made for you. Draw names one by one and place them yourself.</li>
             <li>You cannot give one name a better chance, except by adding it more than once.</li>
@@ -338,15 +338,19 @@
     }
 
     function rollNumber() {
-      let min = parseInt(document.getElementById('rnd_min').value) || 0;
-      let max = parseInt(document.getElementById('rnd_max').value) || 0;
+      const el = document.getElementById('rnd_numRes');
+      const a = document.getElementById('rnd_min').value.trim();
+      const b = document.getElementById('rnd_max').value.trim();
+      let min = Number(a), max = Number(b);
+      if (!a || !b || !Number.isSafeInteger(min) || !Number.isSafeInteger(max)) { el.textContent = 'Whole numbers only'; return; }
       // Entered the wrong way round (min 9, max 3): roll between them anyway.
       if (min > max) [min, max] = [max, min];
+      // One 32-bit draw covers at most 2^32 numbers.
+      if (max - min >= 0x100000000) { el.textContent = 'Range too large'; return; }
       
       const res = secureRandomInt(max - min + 1) + min;
       
       // Fun little animation
-      const el = document.getElementById('rnd_numRes');
       el.classList.add('scale-110', 'text-white');
       el.textContent = res;
       setTimeout(() => el.classList.remove('scale-110', 'text-white'), 150);

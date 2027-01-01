@@ -180,7 +180,7 @@ bookmarkTest().then(() => {
 
   // An empty first heading in tab-separated text stays a column.
   ['tools/csv-to-excel.js', 'tools/csv-json-converter.js'].forEach((file) => {
-    const chain = /input\.value(\.replace\(.*?\)\.trimEnd\(\))/.exec(toolSource(file));
+    const chain = /(?:input\.value|csvText\(\))(\.replace\(.*?\)\.trimEnd\(\))/.exec(toolSource(file));
     assert.ok(chain, file);
     assert.equal(new Function('text', 'return text' + chain[1])('\uFEFF\n\tQ1\tQ2\nNorth\t1\t2\n'), '\tQ1\tQ2\nNorth\t1\t2');
   });

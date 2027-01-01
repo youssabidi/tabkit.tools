@@ -5,7 +5,7 @@ const CONVERTER_CONFIG = {
   length: { name: 'Length & Distance', units: { mm: { label: 'Millimeters (mm)', ratio: 0.001 }, cm: { label: 'Centimeters (cm)', ratio: 0.01 }, m: { label: 'Meters (m)', ratio: 1 }, km: { label: 'Kilometers (km)', ratio: 1000 }, in: { label: 'Inches (in)', ratio: 0.0254 }, ft: { label: 'Feet (ft)', ratio: 0.3048 }, yd: { label: 'Yards (yd)', ratio: 0.9144 }, mi: { label: 'Miles (mi)', ratio: 1609.344 } }, defaultA: 'cm', defaultB: 'in' },
   weight: { name: 'Weight & Mass', units: { mg: { label: 'Milligrams (mg)', ratio: 0.000001 }, g: { label: 'Grams (g)', ratio: 0.001 }, kg: { label: 'Kilograms (kg)', ratio: 1 }, t: { label: 'Metric Tons (t)', ratio: 1000 }, oz: { label: 'Ounces (oz)', ratio: 0.028349523125 }, lbs: { label: 'Pounds (lbs)', ratio: 0.45359237 }, st: { label: 'Stone (st)', ratio: 6.35029318 } }, defaultA: 'kg', defaultB: 'lbs' },
   temp: { name: 'Temperature', units: { c: { label: 'Celsius (°C)' }, f: { label: 'Fahrenheit (°F)' }, k: { label: 'Kelvin (K)' } }, defaultA: 'c', defaultB: 'f' },
-  speed: { name: 'Speed', units: { mps: { label: 'Meters / sec (m/s)', ratio: 1 }, kmh: { label: 'Kilometers / hr (km/h)', ratio: 0.2777777778 }, mph: { label: 'Miles / hr (mph)', ratio: 0.44704 }, kn: { label: 'Knots (kn)', ratio: 0.5144444444 }, mach: { label: 'Mach (std atm)', ratio: 340.29 } }, defaultA: 'kmh', defaultB: 'mph' },
+  speed: { name: 'Speed', units: { mps: { label: 'Meters / sec (m/s)', ratio: 1 }, kmh: { label: 'Kilometers / hr (km/h)', ratio: 1 / 3.6 }, mph: { label: 'Miles / hr (mph)', ratio: 0.44704 }, kn: { label: 'Knots (kn)', ratio: 1852 / 3600 }, mach: { label: 'Mach (std atm)', ratio: 340.29 } }, defaultA: 'kmh', defaultB: 'mph' },
   volume: { name: 'Volume & Capacity', units: { ml: { label: 'Milliliters (ml)', ratio: 0.001 }, l: { label: 'Liters (L)', ratio: 1 }, m3: { label: 'Cubic Meters (m³)', ratio: 1000 }, floz: { label: 'US Fluid Ounces (fl oz)', ratio: 0.0295735295625 }, cup: { label: 'US Cups', ratio: 0.2365882365 }, pt: { label: 'US Pints (pt)', ratio: 0.473176473 }, gal: { label: 'US Gallons (gal)', ratio: 3.785411784 } }, defaultA: 'l', defaultB: 'gal' },
   time: { name: 'Time Duration', units: { ms: { label: 'Milliseconds (ms)', ratio: 0.001 }, s: { label: 'Seconds (s)', ratio: 1 }, min: { label: 'Minutes (min)', ratio: 60 }, h: { label: 'Hours (h)', ratio: 3600 }, d: { label: 'Days (d)', ratio: 86400 }, wk: { label: 'Weeks (wk)', ratio: 604800 } }, defaultA: 'min', defaultB: 's' }
 };
@@ -103,7 +103,8 @@ window.TOOLS_REGISTRY['unit-converter'] = Object.assign(window.TOOLS_REGISTRY['u
         if (Math.abs(num) < 1e-4 || Math.abs(num) >= 1e12) {
           return num.toExponential(dec);
         }
-        return parseFloat(num.toFixed(dec)).toString();
+        // A small value must not print as 0 just because the chosen decimals are too few.
+        return String(parseFloat(num.toFixed(dec)) || parseFloat(num.toPrecision(Math.max(dec, 2))));
       }
 
       function calculateFromA() {

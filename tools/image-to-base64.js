@@ -63,7 +63,17 @@ window.TOOLS_REGISTRY['image-to-base64'] = Object.assign(window.TOOLS_REGISTRY['
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, []);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
-      if (!file || !file.type.startsWith('image/')) return;
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        // Drop the earlier result, so it is not mistaken for this file's.
+        rawDataUri = '';
+        output.value = '';
+        btnCopy.disabled = true;
+        stats.textContent = 'No file loaded';
+        fileName.textContent = 'File type not supported';
+        if (typeof showToast === 'function') showToast('This file type is not supported. Use an image such as PNG, JPG, WebP or SVG (save HEIC as JPG first).', 'error');
+        return;
+      }
       fileName.textContent = file.name;
       const reader = new FileReader();
       reader.onload = (e) => {

@@ -109,22 +109,30 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
       // Small files finish loading first, so each batch waits for all its files and keeps the chosen order.
       const reads = valid.map(file => new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onload = (e) => resolve({
-          id: 'img_' + Math.random().toString(36).substr(2, 9),
-          name: file.name,
-          size: (file.size / 1024).toFixed(1) + ' KB',
-          type: file.type,
-          dataUrl: e.target.result,
-          file: file
-        });
-        reader.onerror = () => resolve(null);
+        const unreadable = () => resolve({ name: file.name, unreadable: true });
+        reader.onload = (e) => {
+          // Only list images the browser can really decode.
+          const probe = new Image();
+          probe.onload = () => resolve({
+            id: 'img_' + Math.random().toString(36).substr(2, 9),
+            name: file.name,
+            size: (file.size / 1024).toFixed(1) + ' KB',
+            type: file.type,
+            dataUrl: e.target.result,
+            file: file
+          });
+          probe.onerror = unreadable;
+          probe.src = e.target.result;
+        };
+        reader.onerror = unreadable;
         reader.readAsDataURL(file);
       }));
       const mine = listVersion;
       loading = loading.then(() => Promise.all(reads)).then((images) => {
         if (mine !== listVersion) return; // cleared while loading
-        const ok = images.filter(Boolean);
-        if (ok.length < images.length && typeof showToast !== 'undefined') showToast(`${images.length - ok.length} image(s) could not be read.`, 'error');
+        const ok = images.filter(i => !i.unreadable);
+        const bad = images.filter(i => i.unreadable);
+        if (bad.length && typeof showToast !== 'undefined') showToast(`Could not read: ${bad.map(i => i.name).join(', ')}`, 'error');
         loadedImages.push(...ok);
         renderImages();
       });
@@ -178,8 +186,8 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
       renderImages();
     };
 
-    // Helper: Convert any image (including WebP/GIF) to a clean PNG ArrayBuffer via Canvas
-    function convertDataUrlToPngBuffer(dataUrl) {
+    // Helper: redraw any image (including WebP/GIF) on a canvas. The canvas applies EXIF rotation.
+    function convertDataUrl(dataUrl, type) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
@@ -192,7 +200,7 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
             if (!blob) return reject(new Error('Canvas conversion failed'));
             const buf = await blob.arrayBuffer();
             resolve({ buffer: buf, width: canvas.width, height: canvas.height });
-          }, 'image/png');
+          }, type, 0.92);
         };
         img.onerror = reject;
         img.src = dataUrl;
@@ -217,8 +225,10 @@ window.TOOLS_REGISTRY['images-to-pdf'] = Object.assign(window.TOOLS_REGISTRY['im
         };
 
         for (const item of loadedImages) {
-          const converted = await convertDataUrlToPngBuffer(item.dataUrl);
-          const embedded = await doc.embedPng(converted.buffer);
+          // A photo stays a JPEG (as PNG it grew many times over); everything else stays lossless.
+          const isJpeg = item.type === 'image/jpeg';
+          const converted = await convertDataUrl(item.dataUrl, isJpeg ? 'image/jpeg' : 'image/png');
+          const embedded = isJpeg ? await doc.embedJpg(converted.buffer) : await doc.embedPng(converted.buffer);
 
           let pageWidth, pageHeight, drawX, drawY, drawWidth, drawHeight;
 

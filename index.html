@@ -534,9 +534,9 @@
 
   <!-- LOAD THE CENTRAL TOOLS FILE -->
   <!-- LOAD UTILITIES & REGISTRY -->
-  <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
-  <script src="home.js?v=aa3bb0e7" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
+  <script src="home.js?v=960be604" defer></script>
 
   <!-- WORKBENCH APP LOGIC -->
   <script>
@@ -598,6 +598,12 @@
             }
           } catch (e) {}
         }
+      }
+
+      // A damaged or hand-edited backup must not break the saved-tools area.
+      if (data && Array.isArray(data.list)) {
+        data.list = data.list.filter(w => w && typeof w.id === 'string')
+          .map(w => ({ ...w, name: String(w.name || 'My tools'), tools: Array.isArray(w.tools) ? w.tools : [] }));
       }
 
       if (!data || !Array.isArray(data.list) || data.list.length === 0) {
@@ -1031,7 +1037,8 @@
           }
           if (parsed.data && typeof parsed.data === 'object') {
             Object.entries(parsed.data).forEach(([k, v]) => {
-              if (k.startsWith('tabkit_') && !k.includes('__proto__')) { localStorage.setItem(k, String(v)); restored++; }
+              // Sets are restored above, after checking; the raw copy would undo that check.
+              if (k.startsWith('tabkit_') && k !== 'tabkit_workspaces' && !k.includes('__proto__')) { localStorage.setItem(k, String(v)); restored++; }
             });
           }
           if (!restored) {

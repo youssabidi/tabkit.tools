@@ -50,10 +50,13 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
 
       function renderPinnedZones() {
         if (!container) return;
-        container.innerHTML = pinned.map(iana => {
+        // A pinned entry is a zone name, plus "|City" when the picked city is not the one the zone is named after.
+        container.innerHTML = pinned.map(entry => {
+          const [iana, city] = entry.split('|');
+          const escEntry = escapeHtml(entry);
           const escIana = typeof escapeHtml === 'function' ? escapeHtml(iana) : String(iana).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
           const parts = String(iana).split('/');
-          const rawTitle = parts[parts.length - 1].replace(/_/g, ' ');
+          const rawTitle = city || parts[parts.length - 1].replace(/_/g, ' ');
           const title = typeof escapeHtml === 'function' ? escapeHtml(rawTitle) : rawTitle;
           const rawSub = parts[0] || 'Zone';
           const subtitle = typeof escapeHtml === 'function' ? escapeHtml(rawSub) : rawSub;
@@ -70,7 +73,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
               </div>
               <div class="flex items-center gap-2">
                 <span class="font-semibold text-sm ${isWork ? 'text-workspace-accent' : 'text-workspace-muted'}">${timeStr}</span>
-                <button data-remove-iana="${escIana}" title="Remove zone" class="text-workspace-muted hover:text-workspace-danger p-0.5 rounded text-xs leading-none">×</button>
+                <button data-remove-iana="${escEntry}" title="Remove zone" class="text-workspace-muted hover:text-workspace-danger p-0.5 rounded text-xs leading-none">×</button>
               </div>
             </div>
           `;
@@ -123,7 +126,7 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
               results.innerHTML = `<div class="p-2 text-center text-workspace-muted text-xs font-mono">No matching cities found</div>`;
             } else {
               results.innerHTML = matches.map(item => `
-                <div data-pick-iana="${item.iana}" class="p-2 hover:bg-workspace-surfaceHover rounded cursor-pointer flex items-center justify-between">
+                <div data-pick-iana="${item.iana}" data-pick-city="${escapeHtml(item.city)}" class="p-2 hover:bg-workspace-surfaceHover rounded cursor-pointer flex items-center justify-between">
                   <div>
                     <span class="font-semibold text-workspace-text">${item.city}</span>
                     <span class="text-workspace-muted text-xs"> (${item.country})</span>
@@ -134,7 +137,8 @@ window.TOOLS_REGISTRY['time-zone-converter'] = Object.assign(window.TOOLS_REGIST
 
               results.querySelectorAll('[data-pick-iana]').forEach(row => {
                 row.onclick = () => {
-                  const pick = row.dataset.pickIana;
+                  const { pickIana, pickCity } = row.dataset;
+                  const pick = pickCity === pickIana.split('/').pop().replace(/_/g, ' ') ? pickIana : `${pickIana}|${pickCity}`;
                   if (!pinned.includes(pick)) {
                     pinned.push(pick);
                     localStorage.setItem('tabkit_tz_pinned', JSON.stringify(pinned));

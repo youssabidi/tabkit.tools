@@ -16,7 +16,7 @@ function convertBase64(toolId, action) {
     } else {
       const bin = atob(input.value);
       const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      input.value = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      input.value = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
       showToast('Decoded from Base64');
     }
   } catch (e) {

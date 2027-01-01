@@ -219,4 +219,28 @@ assert.deepEqual(['A2', 'B2', 'C2', 'E2'].map(cell), [['n', 46327], ['s', 'SAMPL
 assert.equal(saved.A2.z, 'yyyy-mm-dd');
 assert.deepEqual(['A3', 'B3', 'D3'].map(cell), [['s', '2 Nov'], ['s', "'=SAMPLE()"], ['n', 5.5]]); // no year; formula defused
 
+// Checks for audit 2027-01-01, group C.
+const flow = (lines) => rows(lines).filter(r => r.debit !== '' || r.credit !== '').map(r => [r.debit, r.credit]);
+// An account summary on top adds up to the ending balance, but its lines are not payments.
+for (const [into, ...out] of [['Deposits and other additions', 'Withdrawals and other subtractions'], ['Deposits and Additions', 'ATM & Debit Card Withdrawals', 'Electronic Withdrawals']]) {
+  const summary = ['Beginning balance on January 1, 2026 $1,000.00', into + ' 4,000.50', ...out.map((w, i) => w + (i ? ' -42.13' : out.length > 1 ? ' -100.00' : ' -142.13')), 'Ending balance on January 31, 2026 $4,858.37'];
+  assert.deepEqual(flow([...summary, '01/05/26 ACME CORP 3,100.00', '01/21/26 MOBILE CHECK 900.50', '01/22/26 CITY WATER -142.13']), [['', 3100], ['', 900.5], [142.13, '']], into);
+}
+// The same shape with dates printed on their own lines is real payments.
+assert.equal(flow(['2 Mar Opening balance 100.00', '4 Mar', 'Taxi 8.00', 'Bus 2.00', 'Closing balance 90.00']).length, 2);
+// Card statement: a minus is money back, unsigned is spent, whatever the wording.
+assert.deepEqual(flow(['Minimum Payment Due: $35.00', '01/03 Payment Thank You-Mobile -500.00', '01/11 BEST BUY RETURN -129.99', '01/12 INTEREST CHARGE 12.00']), [['', 500], ['', 129.99], [12, '']]);
+// A bank's overdraft limit does not make it a card.
+assert.deepEqual(flow(['Arranged overdraft credit limit 500.00', '01/03 GAS BILL -50.00', '01/04 Salary 900.00']), [[50, ''], ['', 900]]);
+// A printed deposits total, or a section heading, shows that unsigned amounts are money in.
+const signed = ['01/05 ACME 3,100.00', '01/06 SHOP -82.13', '01/09 MOBILE CHECK 900.50'];
+assert.deepEqual(flow(['Total deposits and other additions 4,000.50', ...signed]), [['', 3100], [82.13, ''], ['', 900.5]]);
+assert.deepEqual(flow(['Deposits and other additions', '01/09 MOBILE CHECK 900.50', 'Withdrawals and other subtractions', '01/10 CREDIT CARD BILL 20.00']), [['', 900.5], [20, '']]);
+// With nothing to go by, the reading says it is a guess.
+assert.equal(parse(signed).guessed, true);
+assert.equal(parse(['Deposits', '01/09 MOBILE CHECK 900.50']).guessed, false);
+// DR after a balance is an overdraft.
+assert.deepEqual(rows(['01/01 Opening balance 50.00 CR', '02/01 RENT 80.00 30.00 DR', '03/01 TRANSFER IN 10.00 20.00 DR']).map(r => [r.debit, r.credit, r.balance]), [['', '', 50], [80, '', -30], ['', 10, -20]]);
+assert.deepEqual(flow(['2 Mar 2026 Top-Up by *4411 500.00']), [['', 500]]);
+
 console.log('statement parser: 24 cases and Excel download OK');

@@ -71,9 +71,10 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
 
     function parsePageRange(rangeStr, max) {
       const pages = new Set();
-      const parts = rangeStr.split(',');
+      const parts = rangeStr.replace(/[–—]/g, '-').split(',');
       for (let part of parts) {
         part = part.trim();
+        if (part && !/^\d+(\s*-\s*\d+)?$/.test(part)) return null; // not a page or a range
         if (part.includes('-')) {
           const [startStr, endStr] = part.split('-');
           const start = parseInt(startStr, 10);
@@ -146,8 +147,9 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
 
     function syncSetFromInput() {
       const pages = parsePageRange(pageRange.value, totalPages);
-      selectedPagesSet = new Set(pages);
+      selectedPagesSet = new Set(pages || []);
       updateChipsUI();
+      if (!pages) status.textContent = 'Use page numbers and ranges like 1-3, 5';
     }
 
     async function handleFile(file) {
@@ -159,13 +161,30 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
       fileName.textContent = file.name;
       originalName = file.name.replace(/\.pdf$/i, '');
       status.textContent = 'Reading PDF...';
+      // Forget the previous file before reading the new one.
+      pdfBytes = null;
+      totalPages = 0;
+      selectedPagesSet = new Set();
+      pageCount.textContent = '';
+      pageRange.value = '';
+      pageRange.disabled = true;
+      btnExtract.disabled = true;
+      btnSelectAll.disabled = true;
+      btnInvert.disabled = true;
+      chipsContainer.replaceChildren();
+      chipsContainer.classList.add('hidden');
 
       try {
         const lib = await ensurePdfLib();
         const arrayBuffer = await file.arrayBuffer();
+        const doc = await lib.PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+        if (doc.isEncrypted) {
+          status.textContent = 'Protected PDF';
+          pageCount.textContent = 'Protected PDF: save an unlocked copy first';
+          if (typeof showToast !== 'undefined') showToast('This PDF is protected. Save an unlocked copy first.', 'error');
+          return;
+        }
         pdfBytes = arrayBuffer;
-
-        const doc = await lib.PDFDocument.load(arrayBuffer);
         totalPages = doc.getPageCount();
 
         pageCount.textContent = `Found ${totalPages} page${totalPages === 1 ? '' : 's'}`;
@@ -181,6 +200,7 @@ window.TOOLS_REGISTRY['pdf-splitter'] = Object.assign(window.TOOLS_REGISTRY['pdf
         chipsContainer.classList.remove('hidden');
       } catch (err) {
         status.textContent = 'Error loading PDF';
+        pageCount.textContent = 'This file could not be read';
         console.error(err);
       }
     }

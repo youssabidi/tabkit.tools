@@ -16,12 +16,15 @@ async function generateHashes(toolId) {
   const msgBuffer = new TextEncoder().encode(text);
   try {
     const hash256 = await crypto.subtle.digest('SHA-256', msgBuffer);
+    if (document.getElementById(`${toolId}_input`).value !== text) return; // the text changed while hashing
     if (o256) o256.value = Array.from(new Uint8Array(hash256)).map(b => b.toString(16).padStart(2, '0')).join('');
 
     const hash384 = await crypto.subtle.digest('SHA-384', msgBuffer);
+    if (document.getElementById(`${toolId}_input`).value !== text) return; // the text changed while hashing
     if (o384) o384.value = Array.from(new Uint8Array(hash384)).map(b => b.toString(16).padStart(2, '0')).join('');
 
     const hash512 = await crypto.subtle.digest('SHA-512', msgBuffer);
+    if (document.getElementById(`${toolId}_input`).value !== text) return; // the text changed while hashing
     if (o512) o512.value = Array.from(new Uint8Array(hash512)).map(b => b.toString(16).padStart(2, '0')).join('');
   } catch (e) {}
 }

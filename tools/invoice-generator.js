@@ -204,8 +204,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
       });
 
       // Discount comes off before tax, as on a normal invoice.
-      const tRate = Number(taxRate.value) || 0;
-      const discAmt = Math.min(Number(discount.value) || 0, sub);
+      const tRate = Math.max(0, Number(taxRate.value) || 0);
+      const discAmt = Math.max(0, Math.min(Number(discount.value) || 0, sub));
       const taxAmt = ((sub - discAmt) * tRate) / 100;
       const total = Math.max(0, sub - discAmt + taxAmt);
       return { sub, tRate, discAmt, taxAmt, total };
@@ -292,6 +292,8 @@ window.TOOLS_REGISTRY['invoice-generator'] = Object.assign(window.TOOLS_REGISTRY
         aoa.push([notes.value]);
 
         const ws = XLSX.utils.aoa_to_sheet(aoa);
+        // Money shows with two decimals, as on the page; the cells keep their exact values.
+        Object.keys(ws).filter(k => /^[DE]\d+$/.test(k) && Number(k.slice(1)) >= startRow && ws[k].t === 'n').forEach(k => { ws[k].z = '#,##0.00'; });
         ws['!cols'] = [{ wch: 6 }, { wch: 38 }, { wch: 12 }, { wch: 16 }, { wch: 18 }];
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Invoice');

@@ -1,4 +1,19 @@
 // Tool: sql-formatter (Client-Side SQL Query Beautifier & Minifier)
+
+// Text that is copied through untouched. A quote may be escaped with a backslash (MySQL) unless that
+// would leave the closing quote stuck to a word, as in 'C:\' (standard SQL). "#name" is a temp table
+// (SQL Server), not a comment.
+const SQL_PROTECTED = new RegExp([
+  "'(?:[^'\\\\]|\\\\[\\s\\S]|'')*'(?![\\p{L}\\p{N}_])", "'(?:[^']|'')*'",
+  '"(?:[^"\\\\]|\\\\[\\s\\S]|"")*"(?![\\p{L}\\p{N}_])', '"(?:[^"]|"")*"',
+  '\u0060(?:[^\u0060]|\u0060\u0060)*\u0060',
+  '\\[(?:[^\\]]|\\]\\])*\\]',
+  '\\$(?<tag>[A-Za-z_]\\w*)?\\$[\\s\\S]*?\\$\\k<tag>\\$',
+  '--[^\\r\\n]*',
+  '\\/\\*[\\s\\S]*?\\*\\/',
+  '#(?=\\s|$)[^\\r\\n]*',
+  '(?<=^[ \\t]*)(?<![,(]\\s*|\\b(?:from|join|into|table|update)\\s+)#(?![>\\-])[^\\r\\n]*'
+].join('|'), 'gmiu');
 function formatSqlTool(toolId, minify = false) {
   const input = document.getElementById(`${toolId}_input`);
   if (!input || !input.value.trim()) return;
@@ -6,19 +21,18 @@ function formatSqlTool(toolId, minify = false) {
   // Strings, quoted identifiers and comments are swapped out for placeholders first, so keyword
   // casing and line breaks never touch text inside them ('black and white' stays as typed).
   const saved = [];
-  const protect = (s) => { saved.push(s); return `\u0001${saved.length - 1}\u0001`; };
-  const sql = input.value.trim().replace(
-    /'(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|--[^\r\n]*|\/\*[\s\S]*?\*\//g,
-    (m) => {
-      // A "--" comment would swallow the rest of a one-line query, so it becomes /* ... */ when minifying.
-      if (minify && m.startsWith('--')) return protect('/* ' + m.slice(2).trim().replace(/\*\//g, '* /') + ' */');
-      return protect(m);
-    }
-  );
+  const protect = (s) => { saved.push(s); return '\u0001' + (saved.length - 1) + '\u0001'; };
+  const sql = input.value.trim().replace(SQL_PROTECTED, (m) => {
+    // A "--" comment would swallow the rest of a one-line query, so it becomes /* ... */ when minifying.
+    if (minify && m.startsWith('--')) return protect('/* ' + m.slice(2).trim().replace(/\*\//g, '* /') + ' */');
+    // "#" starts a comment in MySQL and is an operator elsewhere, so it is not rewritten: the line break stays.
+    if (minify && m.startsWith('#')) return protect(m) + '\u0002';
+    return protect(m);
+  });
   const restore = (s) => s.replace(/\u0001(\d+)\u0001/g, (_, i) => saved[Number(i)]);
 
   if (minify) {
-    input.value = restore(sql.replace(/\s+/g, ' '));
+    input.value = restore(sql.replace(/\s+/g, ' ')).replace(/\u0002 ?/g, '\n').trim();
     if (typeof showToast !== 'undefined') showToast('SQL Minified!');
     return;
   }
@@ -33,9 +47,13 @@ function formatSqlTool(toolId, minify = false) {
 
   let formatted = sql;
 
+  // Whole words only, counting accented letters: "créas" does not contain the keyword AS.
+  const start = '(?<![\\p{L}\\p{M}\\p{N}_])';
+  const end = '(?![\\p{L}\\p{M}\\p{N}_])';
+
   // Uppercase keywords
   keywords.forEach(kw => {
-    const regex = new RegExp(`\\b${kw}\\b`, 'gi');
+    const regex = new RegExp(`${start}${kw}${end}`, 'giu');
     formatted = formatted.replace(regex, kw);
   });
 
@@ -46,11 +64,11 @@ function formatSqlTool(toolId, minify = false) {
     'FULL JOIN', 'CROSS JOIN', 'JOIN', 'SELECT', 'FROM', 'WHERE', 'GROUP BY', 'ORDER BY', 'HAVING',
     'LIMIT', 'OFFSET', 'VALUES', 'SET'
   ];
-  const clauseRe = new RegExp(`\\s*\\b(${majorClauses.map(c => c.replace(/ /g, '\\s+')).join('|')})\\b\\s*`, 'gi');
+  const clauseRe = new RegExp(`\\s*${start}(${majorClauses.map(c => c.replace(/ /g, '\\s+')).join('|')})${end}\\s*`, 'giu');
   formatted = formatted.replace(clauseRe, (_, c) => '\n' + c.toUpperCase().replace(/\s+/g, ' ') + ' ');
 
   // Indent secondary conditions
-  formatted = formatted.replace(/\s*\b(AND|OR)\b\s*/g, '\n  $1 ');
+  formatted = formatted.replace(new RegExp(`\\s*${start}(AND|OR)${end}\\s*`, 'gu'), '\n  $1 ');
 
   // Clean trailing spaces and normalize line breaks
   formatted = formatted.split('\n').map(l => l.trimRight()).filter((l, i) => i === 0 || l.length > 0).join('\n').trim();

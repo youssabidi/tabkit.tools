@@ -85,16 +85,22 @@ window.TOOLS_REGISTRY['json-to-csv'] = Object.assign(window.TOOLS_REGISTRY['json
     // Helper: Flatten an arbitrary object
     function flattenObject(obj, prefix = '', sep = '.') {
       const flattened = {};
+      // {"a.b":1,"a":{"b":2}} gives one path twice: the later one is numbered, not overwritten.
+      const put = (key, value) => {
+        let name = key;
+        for (let n = 2; Object.prototype.hasOwnProperty.call(flattened, name); n++) name = `${key}_${n}`;
+        flattened[name] = value;
+      };
       for (const key in obj) {
         if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
         const val = obj[key];
         const newKey = prefix ? `${prefix}${sep}${key}` : key;
         if (val !== null && typeof val === 'object' && !Array.isArray(val) && !(val instanceof Date)) {
-          Object.assign(flattened, flattenObject(val, newKey, sep));
+          for (const [k, v] of Object.entries(flattenObject(val, newKey, sep))) put(k, v);
         } else if (Array.isArray(val)) {
-          flattened[newKey] = JSON.stringify(val);
+          put(newKey, JSON.stringify(val));
         } else {
-          flattened[newKey] = val;
+          put(newKey, val);
         }
       }
       return flattened;

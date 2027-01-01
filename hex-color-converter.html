@@ -127,7 +127,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -338,10 +338,8 @@
       // Simple 6-char hex validation
       if (/^#[0-9A-F]{6}$/i.test(hex)) {
         if (source !== 'hex') hexInput.value = hex.toUpperCase();
-        if (source !== 'picker') {
-          picker.value = hex;
-          preview.style.backgroundColor = hex;
-        }
+        if (source !== 'picker') picker.value = hex;
+        preview.style.backgroundColor = hex;
         
         // Convert to RGB
         let r = parseInt(hex.slice(1, 3), 16);
@@ -367,6 +365,10 @@
           h /= 6;
         }
         hslInput.value = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+      } else {
+        // Not a color: do not leave the previous color's values next to it.
+        rgbInput.value = 'Not a valid HEX color';
+        hslInput.value = '';
       }
     }
 

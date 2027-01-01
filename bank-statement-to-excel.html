@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -217,7 +217,7 @@
           <li><strong class="text-workspace-text">Lines:</strong> The PDF stores each piece of text with its position on the page. The tool uses the position to put the words back on the right line, in reading order.</li>
           <li><strong class="text-workspace-text">Dates and amounts:</strong> A row needs a date and an amount. Dates such as 03/02/2026, 2026-02-03, 2 Mar and Mar 2, 2026 are recognized. Amounts need two decimals, as in 1,234.56 or 1.234,56.</li>
           <li><strong class="text-workspace-text">Payments without their own date:</strong> Some statements print the date once for several payments. Those payments are kept only when the next printed balance shows that they belong. If no balance is printed, they are left out.</li>
-          <li><strong class="text-workspace-text">Money in or out:</strong> A line with three amounts is read as debit, credit and balance. If that does not fit the running balance, as with a payment in a foreign currency, the tool takes the amount that does fit. With fewer amounts, the tool compares them with the running balance to work out the direction. Rows with a printed balance that does not confirm the direction are named above the download buttons, so you can check them against the PDF. A line without a balance after it is judged by its wording. If there is no balance, it guesses from words such as deposit, refund or salary, and counts the rest as money out. If the statement has a debit and a credit column with 0.00 in the unused one, and no balance, the tool reads both columns by their position and compares the sums with the totals line at the end.</li>
+          <li><strong class="text-workspace-text">Money in or out:</strong> A line with three amounts is read as debit, credit and balance. If that does not fit the running balance, as with a payment in a foreign currency, the tool takes the amount that does fit. With fewer amounts, the tool compares them with the running balance to work out the direction. Rows with a printed balance that does not confirm the direction are named above the download buttons, so you can check them against the PDF. A line without a balance after it is judged by its wording. If there is no balance, it goes by headings such as Deposits or Withdrawals, then guesses from words such as deposit, refund or salary, and counts the rest as money out. On a credit card statement, a minus is read as money coming back. If the statement has a debit and a credit column with 0.00 in the unused one, and no balance, the tool reads both columns by their position and compares the sums with the totals line at the end.</li>
           <li><strong class="text-workspace-text">Scans:</strong> If no rows are found in the text of the PDF, or if you tick “Read scanned statements (OCR)”, your browser downloads a text reader called Tesseract and runs it on the page images. This is slower than reading a normal PDF.</li>
         </ul>
       </div>

@@ -116,6 +116,9 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
       status.textContent = 'Loading document...';
       originalName = file.name.replace(/\.pdf$/i, '');
       fileName.textContent = file.name;
+      pdfBytes = null;
+      pageMeta.textContent = '';
+      btnPaginate.disabled = true;
 
       try {
         const lib = await ensurePdfLib();
@@ -140,6 +143,8 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
       } catch (err) {
         console.error(err);
         status.textContent = 'Failed to load PDF';
+        pdfBytes = null;
+        pageMeta.textContent = 'This file could not be read';
         btnPaginate.disabled = true;
       }
     }
@@ -155,11 +160,18 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
         const font = await doc.embedFont(lib.StandardFonts.Helvetica);
         const count = doc.getPageCount();
         const skipCover = skipFirst.checked;
-        const initialNum = parseInt(startNum.value, 10) || 1;
+        const initialNum = Math.max(1, parseInt(startNum.value, 10) || 1);
+        startNum.value = initialNum;
         const fmt = formatSelect.value;
         const pos = posSelect.value;
 
         const effectiveTotal = skipCover ? count - 1 : count;
+        if (effectiveTotal < 1) {
+          status.textContent = 'No pages to number: the only page is the cover';
+          if (typeof showToast !== 'undefined') showToast('No pages to number: the only page is the cover', 'error');
+          btnPaginate.disabled = false;
+          return;
+        }
         const lastNum = initialNum + effectiveTotal - 1;
         let currentNum = initialNum;
 
@@ -216,7 +228,7 @@ window.TOOLS_REGISTRY['pdf-page-numberer'] = Object.assign(window.TOOLS_REGISTRY
         a.click();
         URL.revokeObjectURL(a.href);
 
-        status.textContent = `Numbered ${count} pages!`;
+        status.textContent = `Numbered ${effectiveTotal} page${effectiveTotal === 1 ? '' : 's'}!`;
         btnPaginate.disabled = false;
         if (typeof showToast !== 'undefined') showToast(`Successfully added page numbers!`);
       } catch (err) {

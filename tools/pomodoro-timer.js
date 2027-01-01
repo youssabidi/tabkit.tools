@@ -19,7 +19,7 @@ function togglePomodoroTimer(toolId) {
   } else {
     // Request notification permission if enabled
     if (t.notifyEnabled && typeof Notification !== 'undefined' && Notification.permission === 'default') {
-      Notification.requestPermission();
+      Promise.resolve(Notification.requestPermission()).then(() => updatePomodoroAlerts(toolId));
     }
     t.isRunning = true;
     if (btn) {
@@ -27,10 +27,12 @@ function togglePomodoroTimer(toolId) {
       btn.classList.add('bg-workspace-danger/20', 'text-workspace-danger');
       btn.classList.remove('bg-workspace-accent/15', 'text-workspace-accent');
     }
+    if (t.timeLeft === 0) { t.timeLeft = t.duration; updatePomodoroTimerDisplay(toolId); } // Start again after time is up
     // Count from the clock: browsers slow down intervals in hidden tabs.
     t.endsAt = Date.now() + t.timeLeft * 1000;
     t.tick = () => {
       if (!t.isRunning) return;
+      const btn = document.getElementById(`${toolId}_btnToggle`); // the focus view may have redrawn it
       t.timeLeft = Math.max(0, Math.ceil((t.endsAt - Date.now()) / 1000));
       if (t.timeLeft > 0) {
         updatePomodoroTimerDisplay(toolId);
@@ -80,7 +82,8 @@ function setPomodoroTimer(toolId, minutes) {
   if (!t) return;
   clearInterval(t.interval);
   t.isRunning = false;
-  t.timeLeft = minutes * 60;
+  t.duration = minutes * 60;
+  t.timeLeft = t.duration;
   const btn = document.getElementById(`${toolId}_btnToggle`);
   if (btn) {
     btn.textContent = 'Start';
@@ -96,16 +99,31 @@ function togglePomodoroNotifications(toolId) {
   t.notifyEnabled = !t.notifyEnabled;
   if (t.notifyEnabled && typeof Notification !== 'undefined') {
     Notification.requestPermission().then(perm => {
+      updatePomodoroAlerts(toolId);
       if (typeof showToast !== 'undefined') {
         showToast(perm === 'granted' ? 'Desktop alerts enabled!' : 'Browser alerts blocked');
       }
     });
   }
+  updatePomodoroAlerts(toolId);
+}
+
+// The bell and the caption under the clock say what will really happen at zero.
+function updatePomodoroAlerts(toolId) {
+  const t = pomodoroTimers[toolId];
+  if (!t) return;
   const btn = document.getElementById(`${toolId}_btnNotify`);
   if (btn) {
     btn.classList.toggle('text-workspace-accent', t.notifyEnabled);
     btn.classList.toggle('text-workspace-muted', !t.notifyEnabled);
   }
+  const caption = document.getElementById(`${toolId}_alerts`);
+  if (!caption) return;
+  const permission = typeof Notification !== 'undefined' ? Notification.permission : 'denied';
+  caption.textContent = !t.notifyEnabled ? 'Sound on, desktop alerts off'
+    : permission === 'granted' ? 'Sound and desktop alerts on'
+    : permission === 'denied' ? 'Sound on, desktop alerts blocked'
+    : 'Sound on, desktop alerts not allowed yet';
 }
 
 function updatePomodoroTimerDisplay(toolId) {
@@ -137,7 +155,7 @@ window.TOOLS_REGISTRY['pomodoro-timer'] = Object.assign(window.TOOLS_REGISTRY['p
 
       <div class="flex flex-col items-center justify-center my-auto py-3">
         <div id="${toolId}_display" class="text-6xl font-semibold font-mono text-workspace-accent tracking-widest drop-shadow-[0_0_15px_rgba(16,185,129,0.25)] select-none">25:00</div>
-        <span class="text-xs font-mono text-workspace-muted mt-1">Audio Chime & Desktop Alerts Active</span>
+        <span id="${toolId}_alerts" class="text-xs font-mono text-workspace-muted mt-1">Sound on</span>
       </div>
 
       <button id="${toolId}_btnToggle" onclick="togglePomodoroTimer('${toolId}')" class="w-full py-2 bg-workspace-accent/15 border border-workspace-accent/40 hover:bg-workspace-accent hover:text-black text-workspace-accent font-semibold rounded-lg transition text-xs font-mono tracking-wider">
@@ -146,7 +164,17 @@ window.TOOLS_REGISTRY['pomodoro-timer'] = Object.assign(window.TOOLS_REGISTRY['p
     </div>
   `,
   init: (toolId) => {
-    pomodoroTimers[toolId] = { timeLeft: 25 * 60, isRunning: false, interval: null, notifyEnabled: true };
+    // Reopening the focus view draws new elements: keep the countdown that is already there.
+    const t = pomodoroTimers[toolId] || (pomodoroTimers[toolId] = { timeLeft: 25 * 60, duration: 25 * 60, isRunning: false, interval: null, notifyEnabled: true });
     updatePomodoroTimerDisplay(toolId);
+    updatePomodoroAlerts(toolId);
+    const btn = document.getElementById(`${toolId}_btnToggle`);
+    if (btn && (t.isRunning || t.timeLeft < t.duration)) {
+      btn.textContent = t.isRunning ? 'Pause' : t.timeLeft > 0 ? 'Resume' : 'Start';
+      if (t.isRunning) {
+        btn.classList.add('bg-workspace-danger/20', 'text-workspace-danger');
+        btn.classList.remove('bg-workspace-accent/15', 'text-workspace-accent');
+      }
+    }
   }
 });

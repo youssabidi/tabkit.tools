@@ -108,6 +108,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
     let currentSvgText = '';
     let currentBlob = null;
     let currentCanvas = null;
+    let latestRender = 0;
     let baseFileName = 'vector-export';
 
     const dropzone = document.getElementById(`${toolId}_dropzone`);
@@ -188,13 +189,41 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
       reader.readAsText(file);
     }
 
+    // audit-f:length-start
+    // An SVG width or height in px. 0 means "take it from the viewBox" (missing, % or unreadable).
+    function svgLength(value) {
+      const m = /^\s*(\d*\.?\d+(?:e[-+]?\d+)?)\s*(px|pt|pc|in|cm|mm|q|em|rem|ex)?\s*$/i.exec(value || '');
+      if (!m) return 0;
+      const perUnit = { px: 1, pt: 96 / 72, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6, em: 16, rem: 16, ex: 8 };
+      return parseFloat(m[1]) * perUnit[(m[2] || 'px').toLowerCase()];
+    }
+    function svgSize(width, height, viewBox) {
+      let w = svgLength(width);
+      let h = svgLength(height);
+      const box = (viewBox || '').trim().split(/[\s,]+/).map(Number);
+      if (box.length === 4 && box[2] > 0 && box[3] > 0) {
+        if (!w && !h) { w = box[2]; h = box[3]; }
+        else if (!w) w = h * box[2] / box[3];
+        else if (!h) h = w * box[3] / box[2];
+      }
+      return { w: w || 300, h: h || 300 };
+    }
+    // audit-f:length-end
+
+    // Nothing from an earlier SVG may stay available for download.
+    function clearRaster() {
+      currentBlob = null;
+      currentCanvas = null;
+      previewImg.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+    }
+
     async function renderRaster() {
+      const render = ++latestRender;
+      clearRaster();
       const svgText = rawInput.value.trim();
       if (!svgText || !svgText.includes('<svg')) {
-        previewImg.classList.add('hidden');
-        placeholder.classList.remove('hidden');
         dimBadge.textContent = '0 x 0 px';
-        currentBlob = null;
         return;
       }
 
@@ -205,22 +234,7 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         const svgEl = doc.querySelector('svg');
         if (!svgEl) throw new Error('No <svg> element found');
 
-        let origW = parseFloat(svgEl.getAttribute('width')) || 0;
-        let origH = parseFloat(svgEl.getAttribute('height')) || 0;
-
-        if (!origW || !origH) {
-          const viewBox = svgEl.getAttribute('viewBox');
-          if (viewBox) {
-            const parts = viewBox.split(/[\s,]+/).map(Number);
-            if (parts.length === 4) {
-              origW = parts[2];
-              origH = parts[3];
-            }
-          }
-        }
-
-        if (!origW) origW = 300;
-        if (!origH) origH = 300;
+        const { w: origW, h: origH } = svgSize(svgEl.getAttribute('width'), svgEl.getAttribute('height'), svgEl.getAttribute('viewBox'));
 
         const scale = parseFloat(scaleSelect.value) || 1;
         let finalW = origW * scale;
@@ -247,6 +261,10 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
         };
 
         img.onload = () => {
+          if (render !== latestRender) return;
+          const tooLarge = () => { if (window.showToast) window.showToast('This size is too large to export. Lower the scale or the width.', 'error'); };
+          // A WebP cannot be wider or taller than 16383 px; the browser would cut it off.
+          if (formatSelect.value === 'image/webp' && Math.max(finalW, finalH) > 16383) { URL.revokeObjectURL(url); tooLarge(); return; }
           const canvas = document.createElement('canvas');
           canvas.width = finalW;
           canvas.height = finalH;
@@ -263,7 +281,8 @@ window.TOOLS_REGISTRY['svg-to-png'] = Object.assign(window.TOOLS_REGISTRY['svg-t
 
           const format = formatSelect.value;
           canvas.toBlob((outBlob) => {
-            if (!outBlob) return;
+            if (render !== latestRender) return;
+            if (!outBlob) { tooLarge(); return; }
             currentBlob = outBlob;
             currentCanvas = canvas;
             if (previewImg.dataset.objUrl) URL.revokeObjectURL(previewImg.dataset.objUrl);

@@ -40,6 +40,10 @@ function updateColorConverter(toolId, source) {
       h /= 6;
     }
     hslInput.value = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+  } else {
+    // Not a color: do not leave the previous color's values next to it.
+    rgbInput.value = 'Not a valid HEX color';
+    hslInput.value = '';
   }
 }
 

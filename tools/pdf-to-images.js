@@ -97,6 +97,9 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       latestRun++; // stop drawing pages of the previous file
       currentPdf = null;
       btnDownloadAll.disabled = true;
+      pagesGrid.replaceChildren();
+      renderedImages = [];
+      stats.textContent = 'Rendered Pages (0)';
       status.textContent = 'Rendering PDF pages...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
@@ -104,7 +107,7 @@ window.TOOLS_REGISTRY['pdf-to-images'] = Object.assign(window.TOOLS_REGISTRY['pd
       try {
         const pdfjs = await ensurePdfJs();
         const arrayBuffer = await file.arrayBuffer();
-        const loadingTask = pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false });
+        const loadingTask = pdfjs.getDocument({ data: arrayBuffer, isEvalSupported: false, cMapUrl: '/vendor/pdfjs/cmaps/', cMapPacked: true });
         const pdf = await loadingTask.promise;
         if (load !== latestLoad) return;
         currentPdf = pdf;

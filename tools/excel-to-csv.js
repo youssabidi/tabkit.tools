@@ -67,6 +67,7 @@ window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['exc
 
     let currentWorkbook = null;
     let originalBaseName = 'spreadsheet';
+    const idleStats = stats.textContent;
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {
@@ -99,6 +100,13 @@ window.TOOLS_REGISTRY['excel-to-csv'] = Object.assign(window.TOOLS_REGISTRY['exc
       status.textContent = 'Reading spreadsheet...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      currentWorkbook = null;
+      sheetSelect.replaceChildren();
+      sheetSelect.disabled = true;
+      output.value = '';
+      stats.textContent = idleStats;
+      btnCopy.disabled = true;
+      btnDownload.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();

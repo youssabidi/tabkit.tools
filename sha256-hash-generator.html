@@ -128,7 +128,7 @@
     ]
   }
   </script>
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
@@ -346,12 +346,15 @@
       
       try {
         const hash256 = await crypto.subtle.digest('SHA-256', msgBuffer);
+        if (document.getElementById('hash_input').value !== text) return; // the text changed while hashing
         o256.value = Array.from(new Uint8Array(hash256)).map(b => b.toString(16).padStart(2, '0')).join('');
         
         const hash384 = await crypto.subtle.digest('SHA-384', msgBuffer);
+        if (document.getElementById('hash_input').value !== text) return; // the text changed while hashing
         o384.value = Array.from(new Uint8Array(hash384)).map(b => b.toString(16).padStart(2, '0')).join('');
         
         const hash512 = await crypto.subtle.digest('SHA-512', msgBuffer);
+        if (document.getElementById('hash_input').value !== text) return; // the text changed while hashing
         o512.value = Array.from(new Uint8Array(hash512)).map(b => b.toString(16).padStart(2, '0')).join('');
       } catch(e) {
         showToast("Error generating hashes", "error");

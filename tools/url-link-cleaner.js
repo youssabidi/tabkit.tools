@@ -10,27 +10,21 @@ function cleanUrls(toolId) {
     return;
   }
 
-  const urlRegex = /(https?:\/\/[^\s"',]+)/g;
+  const urlRegex = /(https?:\/\/[^\s"',]+)/gi;
   let match;
-  const cleanSet = new Set();
+  const cleanSet = new Map(); // normalised form -> link as written
   let totalFound = 0;
 
   while ((match = urlRegex.exec(input.value)) !== null) {
     totalFound++;
     try {
-      const u = new URL(match[0]);
-      const paramsToDelete = [];
-      for (const key of u.searchParams.keys()) {
-        if (isTrackingParam(key)) {
-          paramsToDelete.push(key);
-        }
-      }
-      paramsToDelete.forEach(k => u.searchParams.delete(k));
-      cleanSet.add(u.toString());
+      const link = cleanLink(match[0]);
+      const key = new URL(link).href;
+      if (!cleanSet.has(key)) cleanSet.set(key, link);
     } catch (e) {}
   }
 
-  const outArray = Array.from(cleanSet);
+  const outArray = Array.from(cleanSet.values());
   if (output) output.value = outArray.join('\n');
   if (count) count.textContent = `${outArray.length} link${outArray.length === 1 ? '' : 's'}`;
 

@@ -5,9 +5,17 @@
 const PW_COMMON_WORDS = ['password', 'passw0rd', 'qwerty', 'qwertz', 'azerty', 'asdf', 'zxcv', 'letmein', 'welcome', 'admin', 'login', 'master', 'monkey', 'dragon', 'football', 'baseball', 'soccer', 'hockey', 'iloveyou', 'love', 'princess', 'sunshine', 'shadow', 'superman', 'batman', 'trustno1', 'starwars', 'pokemon', 'secret', 'hello', 'freedom', 'whatever', 'computer', 'internet', 'charlie', 'michael', 'jordan', 'jennifer', 'summer', 'winter', 'spring', 'autumn', 'abc', 'test', 'user', 'guest', 'root', 'access', 'changeme', 'default', 'flower', 'cookie', 'cheese', 'pepper', 'ninja', 'mustang', 'harley', 'ranger', 'killer', 'hunter', 'tigger', 'buster', 'thomas', 'robert', 'daniel', 'matrix', 'google', 'apple', 'samsung', 'facebook', 'twitter', 'company', 'office'];
 const PW_LEET = { '0': 'o', '1': 'l', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i' };
 
+// Four in a row along the digits, the alphabet or a keyboard row, forwards or backwards.
+const PW_RUNS = ['01234567890', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+function hasSimpleRun(pwd) {
+  const forwards = pwd.toLowerCase();
+  return [forwards, [...forwards].reverse().join('')].some(text =>
+    PW_RUNS.some(run => [...run].some((_, i) => i + 4 <= run.length && text.includes(run.slice(i, i + 4)))));
+}
+
 function hasWeakPattern(pwd) {
   const norm = pwd.toLowerCase().replace(/[0134578@$!]/g, c => PW_LEET[c]);
-  return /(.)\1\1/.test(pwd) || /(?:0123|1234|2345|3456|4567|5678|6789|7890|abcd|bcde|cdef|qwer|wert|asdf|zxcv)/i.test(pwd)
+  return /(.)\1\1/u.test(pwd) || hasSimpleRun(pwd)
     || PW_COMMON_WORDS.some(w => w.length >= 4 && norm.includes(w));
 }
 
@@ -15,8 +23,10 @@ function estimateEntropy(pwd, pool) {
   if (!pool) return 0;
   const perChar = Math.log2(pool);
   let bits = 0;
-  for (let i = 0; i < pwd.length; i++) {
-    const c = pwd.charCodeAt(i), p = pwd.charCodeAt(i - 1), pp = pwd.charCodeAt(i - 2);
+  // Whole characters: an emoji is one, not two halves.
+  const codes = Array.from(pwd, ch => ch.codePointAt(0));
+  for (let i = 0; i < codes.length; i++) {
+    const c = codes[i], p = codes[i - 1], pp = codes[i - 2];
     // A repeated character or the next step of a run (abc, 123, 987) adds almost nothing.
     const repeat = i > 0 && c === p;
     const step = i > 0 && Math.abs(c - p) === 1 && (i < 2 || c - p === p - pp);
@@ -29,7 +39,7 @@ function estimateEntropy(pwd, pool) {
     bits -= Math.max(0, w.length * perChar - 12);
     if (norm === w) { bits = Math.min(bits, 10); break; }
   }
-  return Math.max(bits, Math.min(pwd.length, 4));
+  return Math.max(bits, Math.min(codes.length, 4));
 }
 
 window.TOOLS_REGISTRY = window.TOOLS_REGISTRY || {};
@@ -242,7 +252,7 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
       }
 
       // Checklist
-      const lenPass = pwd.length >= 12;
+      const lenPass = [...pwd].length >= 12;
       const varPass = (hasLower || hasUpper) && hasNum;
       const symPass = hasSym;
       const seqPattern = hasWeakPattern(pwd);
@@ -288,11 +298,12 @@ window.TOOLS_REGISTRY['password-strength'] = Object.assign(window.TOOLS_REGISTRY
 
     function formatCrackTime(log10Seconds) {
       if (log10Seconds <= 0) return 'Instant (< 1 sec)';
-      if (log10Seconds < 1.78) return Math.round(Math.pow(10, log10Seconds)) + ' seconds';
-      if (log10Seconds < 3.55) return Math.round(Math.pow(10, log10Seconds) / 60) + ' minutes';
-      if (log10Seconds < 4.93) return Math.round(Math.pow(10, log10Seconds) / 3600) + ' hours';
-      if (log10Seconds < 7.50) return Math.round(Math.pow(10, log10Seconds) / 86400) + ' days';
-      if (log10Seconds < 9.50) return Math.round(Math.pow(10, log10Seconds) / 31536000) + ' years';
+      const count = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+      if (log10Seconds < 1.78) return count(Math.round(Math.pow(10, log10Seconds)), 'second');
+      if (log10Seconds < 3.55) return count(Math.round(Math.pow(10, log10Seconds) / 60), 'minute');
+      if (log10Seconds < 4.93) return count(Math.round(Math.pow(10, log10Seconds) / 3600), 'hour');
+      if (log10Seconds < 7.50) return count(Math.round(Math.pow(10, log10Seconds) / 86400), 'day');
+      if (log10Seconds < 9.50) return count(Math.round(Math.pow(10, log10Seconds) / 31536000), 'year');
       const log10Years = log10Seconds - Math.log10(31536000);
       if (log10Years >= 12) return 'Trillions of years';
       // Two figures are enough: "210,000 years", "17 million years".

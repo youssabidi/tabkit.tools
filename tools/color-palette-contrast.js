@@ -19,7 +19,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
             <input type="color" id="${toolId}_fgPicker" value="#FFFFFF" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" aria-label="fg Picker" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted tk-code font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="fg Hex" />
+              <input type="text" id="${toolId}_fgHex" value="FFFFFF" maxlength="7" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="fg Hex" />
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
             <input type="color" id="${toolId}_bgPicker" value="#0F172A" class="w-10 h-10 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" aria-label="bg Picker" />
             <div class="relative flex-1">
               <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-workspace-muted tk-code font-mono text-xs">#</span>
-              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="6" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="bg Hex" />
+              <input type="text" id="${toolId}_bgHex" value="0F172A" maxlength="7" class="w-full pl-6 pr-2.5 py-1.5 bg-workspace-surface border border-workspace-border rounded-lg font-mono text-xs font-semibold text-workspace-text focus:outline-none focus:border-workspace-accent" aria-label="bg Hex" />
             </div>
           </div>
         </div>
@@ -188,7 +188,7 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
 
     function update() {
       const ratio = calcContrast(currentFg, currentBg);
-      if (ratioVal) ratioVal.textContent = ratio.toFixed(2);
+      if (ratioVal) ratioVal.textContent = (Math.floor(ratio * 100 + 1e-9) / 100).toFixed(2); // rounded down: 4.496 is not 4.50
 
       const normalAA = ratio >= 4.5;
       const normalAAA = ratio >= 7.0;
@@ -237,10 +237,16 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       if (!swatchesContainer) return;
       swatchesContainer.replaceChildren();
       const rgb = hexToRgb(currentBg);
-      const steps = [0.35, 0.55, 0.75, 0.95, 1.15, 1.35];
+      // Near black has nothing darker and near white nothing lighter, so all six go the other way.
+      // Below 0 mixes toward black, above 0 toward white.
+      const max = Math.max(rgb.r, rgb.g, rgb.b), min = Math.min(rgb.r, rgb.g, rgb.b);
+      const steps = max < 40 ? [0.1, 0.2, 0.3, 0.45, 0.6, 0.75]
+        : min > 215 ? [-0.75, -0.6, -0.45, -0.3, -0.2, -0.1]
+        : [-0.6, -0.4, -0.2, 0.2, 0.4, 0.6];
 
-      steps.forEach(mult => {
-        const hex = rgbToHex(rgb.r * mult, rgb.g * mult, rgb.b * mult);
+      steps.forEach(t => {
+        const mix = (c) => t < 0 ? c * (1 + t) : c + (255 - c) * t;
+        const hex = rgbToHex(mix(rgb.r), mix(rgb.g), mix(rgb.b));
         const chip = document.createElement('div');
         chip.className = 'p-1.5 rounded-lg border border-workspace-border bg-workspace-surface text-center cursor-pointer transition shadow-xs';
         chip.title = `Click to copy ${hex}`;
@@ -273,19 +279,16 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
     if (fgPicker) fgPicker.addEventListener('input', (e) => sync('fg', e.target.value));
     if (bgPicker) bgPicker.addEventListener('input', (e) => sync('bg', e.target.value));
 
-    if (fgHex) {
-      fgHex.addEventListener('input', (e) => {
-        const clean = e.target.value.replace(/[^0-9A-Fa-f]/g, '');
-        if (clean.length === 6) sync('fg', '#' + clean);
-      });
-    }
-
-    if (bgHex) {
-      bgHex.addEventListener('input', (e) => {
-        const clean = e.target.value.replace(/[^0-9A-Fa-f]/g, '');
-        if (clean.length === 6) sync('bg', '#' + clean);
-      });
-    }
+    [['fg', fgHex], ['bg', bgHex]].forEach(([type, input]) => {
+      if (!input) return;
+      const apply = (done) => {
+        let clean = input.value.replace(/[^0-9A-Fa-f]/g, '');
+        if (done && clean.length === 3) clean = clean.replace(/./g, '$&$&');
+        if (clean.length === 6) sync(type, '#' + clean);
+      };
+      input.addEventListener('input', () => apply(false));
+      input.addEventListener('change', () => apply(true));
+    });
 
     if (btnSwap) {
       btnSwap.addEventListener('click', () => {
@@ -297,9 +300,10 @@ window.TOOLS_REGISTRY['color-palette-contrast'] = Object.assign(window.TOOLS_REG
       });
     }
 
-    const card = document.getElementById(`card_${toolId}`);
-    if (card) {
-      const presetButtons = card.querySelectorAll('.preset-btn');
+    // Found from this instance, so it works on a card and in focus view alike.
+    const root = btnSwap && btnSwap.parentElement;
+    if (root) {
+      const presetButtons = root.querySelectorAll('.preset-btn');
       presetButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const fg = btn.getAttribute('data-fg');

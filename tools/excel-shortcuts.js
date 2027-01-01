@@ -12,7 +12,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl border border-workspace-border bg-workspace-bg">
         <!-- Search Input -->
         <div class="relative w-full sm:w-2/3">
-          <input type="text" id="${toolId}_searchInput" placeholder="Search shortcuts or actions (e.g., flash fill, freeze, xlookup, filter)..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg pl-8 pr-3 py-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden font-mono" aria-label="Search shortcuts or actions (e.g., flash fill, freeze, xlookup, filter)" />
+          <input type="text" id="${toolId}_searchInput" placeholder="Search shortcuts or actions (e.g., flash fill, autosum, filter)..." class="w-full bg-workspace-surface border border-workspace-border rounded-lg pl-8 pr-3 py-2 text-workspace-text text-xs focus:border-workspace-accent focus:outline-hidden font-mono" aria-label="Search shortcuts or actions (e.g., flash fill, autosum, filter)" />
           <svg aria-hidden="true" class="w-4 h-4 text-workspace-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
@@ -87,8 +87,8 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       // Navigation
       { cat: 'nav', action: 'Move to edge of current data region', win: 'Ctrl + Arrow Key', mac: 'Cmd + Arrow Key' },
       { cat: 'nav', action: 'Select all cells to the edge of data', win: 'Ctrl + Shift + Arrow Key', mac: 'Cmd + Shift + Arrow Key' },
-      { cat: 'nav', action: 'Move to beginning of worksheet (A1)', win: 'Ctrl + Home', mac: 'Cmd + Fn + Left Arrow' },
-      { cat: 'nav', action: 'Move to last used cell on worksheet', win: 'Ctrl + End', mac: 'Cmd + Fn + Right Arrow' },
+      { cat: 'nav', action: 'Move to beginning of worksheet (A1)', win: 'Ctrl + Home', mac: 'Ctrl + Fn + Left Arrow' },
+      { cat: 'nav', action: 'Move to last used cell on worksheet', win: 'Ctrl + End', mac: 'Ctrl + Fn + Right Arrow' },
       { cat: 'nav', action: 'Switch to next worksheet tab', win: 'Ctrl + Page Down', mac: 'Option + Right Arrow' },
       { cat: 'nav', action: 'Switch to previous worksheet tab', win: 'Ctrl + Page Up', mac: 'Option + Left Arrow' },
 
@@ -113,7 +113,7 @@ window.TOOLS_REGISTRY['excel-shortcuts'] = Object.assign(window.TOOLS_REGISTRY['
       // Rows & Columns
       { cat: 'rows', action: 'Select entire row', win: 'Shift + Spacebar', mac: 'Shift + Spacebar' },
       { cat: 'rows', action: 'Select entire column', win: 'Ctrl + Spacebar', mac: 'Ctrl + Spacebar' },
-      { cat: 'rows', action: 'Insert new row / column', win: 'Ctrl + Shift + +', mac: 'Cmd + Shift + +' },
+      { cat: 'rows', action: 'Insert new row / column', win: 'Ctrl + Shift + +', mac: 'Ctrl + Shift + =' },
       { cat: 'rows', action: 'Delete selected row / column', win: 'Ctrl + -', mac: 'Cmd + -' },
       { cat: 'rows', action: 'Hide selected column(s)', win: 'Ctrl + 0', mac: 'Ctrl + 0' },
       { cat: 'rows', action: 'Hide selected row(s)', win: 'Ctrl + 9', mac: 'Ctrl + 9' },

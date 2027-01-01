@@ -96,6 +96,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
     let cleanedData = [];
     let csvDelim = '';
     let originalBaseName = 'cleaned_spreadsheet';
+    const idlePreview = previewTable.innerHTML;
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {
@@ -128,6 +129,14 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
       status.textContent = 'Reading spreadsheet...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      rawData = [];
+      cleanedData = [];
+      statOriginal.textContent = statRemoved.textContent = statClean.textContent = '0';
+      previewTable.innerHTML = idlePreview;
+      columnSelect.value = '__ALL__';
+      columnSelect.disabled = true;
+      btnDownloadCsv.disabled = true;
+      btnDownloadXlsx.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();
@@ -142,6 +151,7 @@ window.TOOLS_REGISTRY['excel-deduplicator'] = Object.assign(window.TOOLS_REGISTR
 
         headers = json2d[0].map(h => excelCellText(h).trim());
         rawData = json2d.slice(1).filter(row => row.some(cell => cell !== undefined && cell !== null && cell !== ''));
+        if (!rawData.length) throw new Error('No data rows below the header row.');
 
         columnSelect.innerHTML = '<option value="__ALL__">All Columns (Exact Duplicate Rows)</option>';
         headers.forEach((h, idx) => {

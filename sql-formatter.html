@@ -112,7 +112,7 @@
             "name": "Will formatting alter the query execution logic?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Beautify changes only spaces, line breaks and the case of keywords. Minify removes line breaks and turns -- comments into /* */ comments. The query itself stays the same."
+              "text": "No. Beautify changes only spaces, line breaks and the case of keywords. Minify removes line breaks and turns -- comments into /* */ comments; the line break after a # comment stays. Text in quotes, [brackets] and $$ blocks is copied as it is."
             }
           },
           {
@@ -129,9 +129,9 @@
   }
   </script>
 
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -264,7 +264,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">What the SQL formatter does and does not do</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">Paste a query, then click Beautify for line breaks and capital keywords, or Minify to put it on one line.</p>
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
-            <li>Text in quotes, quoted names and comments are kept.</li>
+            <li>Text in quotes, quoted names, [bracket] names, $$ blocks and comments are kept.</li>
             <li>When you minify, a comment that starts with -- is changed to /* */ so it does not hide the rest of the line.</li>
             <li>The query is not run and not checked for mistakes.</li>
             <li>There are no settings for indents, commas or small letters.</li>

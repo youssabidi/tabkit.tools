@@ -129,9 +129,9 @@
   }
   </script>
 
-  <script src="utils.js?v=c0a672f8" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Google AdSense -->
   <meta name="google-adsense-account" content="ca-pub-6634555517108396" />
   <script data-cfasync="false" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6634555517108396" crossorigin="anonymous"></script>
@@ -217,7 +217,7 @@
         <p>Testing edge cases locally catches greedy quantifier surprises and catastrophic backtracking bugs before bad patterns ship to production servers.</p>
         <ul class="list-disc pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Beware Catastrophic Backtracking (ReDoS):</strong> Nested quantifiers like (a+)+ or ([a-zA-Z]+)* can freeze single-threaded Node/browser tabs exponentially on non-matching input strings.</li>
-          <li><strong class="text-workspace-text">Global Flag (g) vs. Single Match:</strong> Remember g finds all occurrences across test fixtures, whereas unflagged regexes stop at the first match and populate capture groups inside .match().</li>
+          <li><strong class="text-workspace-text">Global Flag (g) vs. Single Match:</strong> This tester always highlights every match, with or without g. In your own JavaScript, a regex without g stops at the first match, and .match() then returns its capture groups.</li>
           <li><strong class="text-workspace-text">Multiline Anchors (m Flag):</strong> Without m, ^ and $ only match the start and end of the entire document string—enable m when matching line-by-line log entries.</li>
         </ul>
       </div>

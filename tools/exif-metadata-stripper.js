@@ -56,7 +56,17 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, []);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
-      if (!file || !file.type.startsWith('image/')) return;
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        // Drop the earlier photo, so it is not mistaken for this file.
+        latestPhoto++;
+        cleanedBlob = null;
+        btnDownload.disabled = true;
+        fileName.textContent = 'Drop your photo here';
+        status.textContent = 'File type not supported';
+        if (typeof showToast === 'function') showToast('This file type is not supported. Use JPG, PNG or WebP (save HEIC as JPG first).', 'error');
+        return;
+      }
       fileName.textContent = file.name;
       originalName = file.name.replace(/\.[^/.]+$/, "");
       status.textContent = 'Sanitizing pixels...';
@@ -66,9 +76,9 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
       btnDownload.disabled = true;
 
       // Keep a format that can hold transparency: PNG/GIF -> PNG, WebP -> WebP, everything else -> JPEG.
-      const keepsAlpha = file.type === 'image/png' || file.type === 'image/gif';
+      const keepsAlpha = file.type === 'image/png' || file.type === 'image/gif' || file.type === 'image/avif';
       const isWebp = file.type === 'image/webp';
-      const outMime = keepsAlpha ? 'image/png' : (isWebp ? 'image/webp' : 'image/jpeg');
+      let outMime = keepsAlpha ? 'image/png' : (isWebp ? 'image/webp' : 'image/jpeg');
       cleanedExt = keepsAlpha ? 'png' : (isWebp ? 'webp' : 'jpg');
 
       const reader = new FileReader();
@@ -82,6 +92,8 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
         img.onload = () => {
           // Re-render to offscreen canvas to completely discard EXIF/IPTC/XMP headers
           const canvas = document.createElement('canvas');
+          // A WebP cannot be larger than 16383 px; PNG keeps every pixel.
+          if (outMime === 'image/webp' && Math.max(img.width, img.height) > 16383) { outMime = 'image/png'; cleanedExt = 'png'; }
           canvas.width = img.width;
           canvas.height = img.height;
           const ctx = canvas.getContext('2d');
@@ -92,13 +104,15 @@ window.TOOLS_REGISTRY['exif-metadata-stripper'] = Object.assign(window.TOOLS_REG
           }
           ctx.drawImage(img, 0, 0);
 
-          canvas.toBlob((blob) => {
+          canvas.toBlob(async (blob) => {
             if (photo !== latestPhoto) return;
             if (!blob) { status.textContent = 'Could not read this image'; return; }
+            const animated = file.type === 'image/gif' || (isWebp && (await file.slice(12, 40).text()).includes('ANIM'));
+            if (photo !== latestPhoto) return;
             cleanedBlob = blob;
-            status.textContent = 'Sanitized & Ready';
+            status.textContent = animated ? 'Ready: one still frame, animation not kept' : 'Sanitized & Ready';
             btnDownload.disabled = false;
-            if (typeof showToast !== 'undefined') showToast('Metadata stripped successfully!');
+            if (typeof showToast !== 'undefined') showToast(animated ? 'Metadata stripped. Animation is not kept: only one frame is saved.' : 'Metadata stripped successfully!');
           }, outMime, 0.95);
         };
         img.src = e.target.result;

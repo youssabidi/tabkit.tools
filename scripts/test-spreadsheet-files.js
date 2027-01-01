@@ -100,7 +100,7 @@ const fromTool = (file, start, end, name) => {
 };
 const explain = fromTool('cron-expression-generator.js', '    function explainValues', '    function parseCronField', 'explainCron');
 [['0 9 * * 1,3,5', 'At minute 0, past hour 9:00, on Monday, Wednesday and Friday'], ['0 0 1 1,6 *', 'At minute 0, past hour 0:00, on day 1 of the month, in Jan and Jun'],
-  ['0,30 9-17 * * 1-5', 'At minute 0 and 30, past hour 9:00 through 17:00, Monday through Friday'], ['5 4 * * 1-5/2', 'At minute 5, past hour 4:00, on every 2 from Monday through Friday'],
+  ['0,30 9-17 * * 1-5', 'At minute 0 and 30, past hour 9:00 through 17:00, Monday through Friday'], ['5 4 * * 1-5/2', 'At minute 5, past hour 4:00, every 2 days from Monday through Friday'],
   ['*/15 * * * *', 'Every 15 minutes'], ['0 */6 * * 7', 'At minute 0, every 6 hours, on Sunday'], ['0 9 * 3-5 *', 'At minute 0, past hour 9:00, in Mar through May']
 ].forEach(([cron, want]) => assert.equal(explain(...cron.split(' ')), want));
 const time = fromTool('password-strength.js', '    function formatCrackTime', '  }\n});', 'formatCrackTime');

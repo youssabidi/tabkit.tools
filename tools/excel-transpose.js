@@ -65,6 +65,9 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
     let excelData = [];
     let fromCsv = false;
     let originalBaseName = 'transposed';
+    const idlePreview = previewTable.innerHTML;
+    const idleBefore = statBefore.textContent;
+    const idleAfter = statAfter.textContent;
 
     function ensureXlsx() {
       return new Promise((resolve, reject) => {
@@ -97,6 +100,13 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
       status.textContent = 'Reading spreadsheet...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      transposedData = [];
+      excelData = [];
+      previewTable.innerHTML = idlePreview;
+      statBefore.textContent = idleBefore;
+      statAfter.textContent = idleAfter;
+      btnDownloadCsv.disabled = true;
+      btnDownloadXlsx.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();
@@ -108,7 +118,7 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         if (!json2d || json2d.length === 0) throw new Error('File has no readable cells.');
 
         const origRows = json2d.length;
-        const origCols = Math.max(...json2d.map(r => r.length));
+        const origCols = json2d.reduce((max, r) => Math.max(max, r.length), 0);
 
         // Perform 2D Array Matrix Transposition: matrix[col][row]
         const transpose = (rows) => Array.from({ length: origCols }, (_, c) => rows.map(row => row && row[c] !== undefined ? row[c] : ''));
@@ -121,10 +131,12 @@ window.TOOLS_REGISTRY['excel-transpose'] = Object.assign(window.TOOLS_REGISTRY['
         statAfter.textContent = `${transposedData.length} rows × ${origRows} cols`;
 
         renderPreview();
-        status.textContent = 'Transposed successfully';
+        // Rows become columns, and an Excel sheet stops at column XFD.
+        const tooWide = origRows > 16384;
+        status.textContent = tooWide ? 'Transposed. Over 16,384 columns is too wide for .xlsx, so download CSV.' : 'Transposed successfully';
 
         btnDownloadCsv.disabled = false;
-        btnDownloadXlsx.disabled = false;
+        btnDownloadXlsx.disabled = tooWide;
       } catch (err) {
         status.textContent = 'Error: ' + err.message;
       }

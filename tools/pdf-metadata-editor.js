@@ -115,6 +115,15 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
 
       originalName = file.name.replace(/\.pdf$/i, '');
       fileName.textContent = file.name;
+      // Forget the previous file before reading the new one.
+      pdfBytes = null;
+      pageMeta.textContent = '';
+      [metaTitle, metaAuthor, metaSubject, metaKeywords, metaCreator, metaProducer].forEach(input => {
+        input.value = '';
+        input.disabled = true;
+      });
+      btnStrip.disabled = true;
+      btnSave.disabled = true;
 
       try {
         const lib = await ensurePdfLib();
@@ -154,6 +163,8 @@ window.TOOLS_REGISTRY['pdf-metadata-editor'] = Object.assign(window.TOOLS_REGIST
         if (typeof showToast !== 'undefined') showToast('Extracted document metadata');
       } catch (err) {
         console.error(err);
+        pdfBytes = null;
+        pageMeta.textContent = 'This file could not be read';
         if (typeof showToast !== 'undefined') showToast('Failed to parse metadata', 'error');
       }
     }

@@ -118,13 +118,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
         canvas.height = target.size;
         const ctx = canvas.getContext('2d');
 
-        // Background
-        if (bg !== 'transparent') {
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, target.size, target.size);
-        }
-
-        // Shape Clipping
+        // Shape Clipping (before the background, so the corners stay empty)
         ctx.save();
         if (shape === 'circle') {
           ctx.beginPath();
@@ -145,6 +139,12 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
           ctx.quadraticCurveTo(0, 0, radius, 0);
           ctx.closePath();
           ctx.clip();
+        }
+
+        // Background
+        if (bg !== 'transparent') {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, target.size, target.size);
         }
 
         // Fit the whole image and center it. Some SVG files report no size: treat those as square.
@@ -192,7 +192,6 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
         const check = validateInputFile(file, typeof TABKIT_MAX_FILE_BYTES !== 'undefined' ? TABKIT_MAX_FILE_BYTES : 52428800, ['png', 'jpg', 'jpeg', 'webp', 'svg']);
         if (!check.valid) { if (typeof showToast === 'function') showToast(check.error, 'error'); return; }
       }
-      fileName.textContent = file.name;
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
@@ -201,6 +200,7 @@ window.TOOLS_REGISTRY['favicon-generator'] = Object.assign(window.TOOLS_REGISTRY
         };
         img.onload = () => {
           loadedImage = img;
+          fileName.textContent = file.name;
           renderIcons();
           if (typeof showToast !== 'undefined') showToast(`Loaded ${img.width}x${img.height} source image`);
         };

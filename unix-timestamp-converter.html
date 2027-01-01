@@ -24,8 +24,8 @@
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
   <script src="components.js?v=3ebb0853" defer></script>
-  <script src="utils.js?v=c0a672f8" defer></script>
-  <script src="registry.js?v=c43b8b78" defer></script>
+  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="registry.js?v=b8ef1355" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
   {
@@ -251,7 +251,7 @@
           <h2 class="text-xl font-semibold text-white mb-3">What the timestamp converter does and does not do</h2>
           <p class="text-sm text-workspace-muted leading-relaxed">Type a timestamp to see the date, or pick a date to get the timestamp.</p>
           <ul class="list-disc pl-5 mt-3 space-y-2 text-sm text-workspace-muted">
-            <li>Numbers below 10,000,000,000 are read as seconds, and larger ones as milliseconds.</li>
+            <li>Numbers smaller than 10,000,000,000, with or without a minus sign, are read as seconds, and larger ones as milliseconds.</li>
             <li>Microseconds and nanoseconds are not supported. Remove the last digits first.</li>
             <li>Dates are shown in UTC and in the time zone of your device. Other zones are not listed.</li>
             <li>It converts one value at a time.</li>

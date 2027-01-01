@@ -110,6 +110,11 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
       status.textContent = 'Reading spreadsheet...';
       fileName.textContent = file.name;
       originalBaseName = file.name.replace(/\.[^/.]+$/, "");
+      rawRows = [];
+      cleanRows = [];
+      statRows.textContent = statCols.textContent = statKept.textContent = '0';
+      btnDownloadCsv.disabled = true;
+      btnDownloadXlsx.disabled = true;
 
       try {
         const XLSX = await ensureXlsx();
@@ -119,6 +124,7 @@ window.TOOLS_REGISTRY['excel-empty-cleaner'] = Object.assign(window.TOOLS_REGIST
         const sheet = wb.Sheets[wb.SheetNames[0]];
 
         rawRows = excelRows(sheet);
+        if (!rawRows.length) throw new Error('File appears to be empty.');
         processCleaning();
         status.textContent = 'Spreadsheet cleaned';
       } catch (err) {

@@ -9,7 +9,7 @@ const REGEX_WORKER_SRC = `onmessage = (e) => {
     let m;
     while ((m = re.exec(t)) !== null) {
       out.push([m.index, m[0].length]);
-      if (m[0].length === 0) re.lastIndex++;
+      if (m[0].length === 0) re.lastIndex += /[uv]/.test(f) && t.codePointAt(re.lastIndex) > 0xFFFF ? 2 : 1;
       if (out.length >= 10000) break;
     }
     postMessage({ ok: true, out });
@@ -36,8 +36,17 @@ function testRegexTool(toolId) {
   const prev = _regexRuns[toolId];
   if (prev) { clearTimeout(prev.timer); prev.worker.terminate(); delete _regexRuns[toolId]; }
 
+  // The highlight layer lies under the text box and must stay scrolled to the same place.
+  const follow = () => {
+    // A final line break takes no height in the layer unless something follows it.
+    if (text.endsWith('\n')) highlight.appendChild(document.createTextNode('\u200B'));
+    highlight.scrollLeft = textInput.scrollLeft;
+    highlight.scrollTop = textInput.scrollTop;
+  };
+
   if (!rawPattern || !text) {
     highlight.textContent = text;
+    follow();
     matchCount.textContent = '0 matches';
     matchCount.className = 'text-workspace-muted';
     return;
@@ -57,6 +66,7 @@ function testRegexTool(toolId) {
     if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.substring(lastIndex)));
     highlight.replaceChildren();
     highlight.appendChild(frag);
+    follow();
     const n = ranges.length;
     matchCount.textContent = `${n >= 10000 ? '10,000+' : n} match${n === 1 ? '' : 'es'}`;
     matchCount.className = n > 0 ? 'text-workspace-accent font-semibold' : 'text-workspace-muted';
@@ -66,6 +76,7 @@ function testRegexTool(toolId) {
     matchCount.textContent = message;
     matchCount.className = 'text-workspace-danger font-semibold';
     highlight.textContent = text;
+    follow();
   };
 
   let worker;

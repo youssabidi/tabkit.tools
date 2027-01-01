@@ -35,15 +35,15 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
             <span class="w-4 h-4 rounded-full bg-[#e8eaed] flex items-center justify-center text-xs text-[#202124] font-semibold">T</span>
             <span class="text-sm text-[#4d5156]">tabkit.tools</span>
           </div>
-          <div id="${toolId}_pvGoogleTitle" class="text-[#1a0dab] text-xl hover:underline truncate cursor-pointer leading-tight"></div>
-          <div id="${toolId}_pvGoogleDesc" class="text-[#4d5156] text-sm line-clamp-2 leading-snug"></div>
+          <div id="${toolId}_pvGoogleTitle" dir="auto" class="text-[#1a0dab] text-xl hover:underline truncate cursor-pointer leading-tight"></div>
+          <div id="${toolId}_pvGoogleDesc" dir="auto" class="text-[#4d5156] text-sm line-clamp-2 leading-snug"></div>
         </div>
 
         <!-- Twitter Card -->
         <div id="${toolId}_viewTwitter" class="hidden rounded-lg border border-workspace-border bg-workspace-surface p-2.5 space-y-1">
           <div class="text-xs text-workspace-muted font-mono truncate">tabkit.tools</div>
-          <div id="${toolId}_pvTwTitle" class="font-semibold text-workspace-text text-xs line-clamp-1"></div>
-          <div id="${toolId}_pvTwDesc" class="text-xs text-workspace-muted line-clamp-2"></div>
+          <div id="${toolId}_pvTwTitle" dir="auto" class="font-semibold text-workspace-text text-xs line-clamp-1"></div>
+          <div id="${toolId}_pvTwDesc" dir="auto" class="text-xs text-workspace-muted line-clamp-2"></div>
         </div>
       </div>
     </div>
@@ -69,22 +69,25 @@ window.TOOLS_REGISTRY['social-seo-previewer'] = Object.assign(window.TOOLS_REGIS
       const t = inputTitle.value || 'Page Title';
       const d = inputDesc.value || 'Page meta description goes here.';
 
-      titleCount.textContent = t.length;
-      descCount.textContent = d.length;
+      // Count characters, not UTF-16 units (an emoji is one); the placeholders are not counted.
+      const titleLength = [...inputTitle.value].length;
+      const descLength = [...inputDesc.value].length;
+      titleCount.textContent = titleLength;
+      descCount.textContent = descLength;
 
-      if (t.length > 60) {
+      if (titleLength > 60) {
         titleWarn.textContent = 'Too Long';
         titleWarn.className = 'text-workspace-danger font-semibold';
       } else {
-        titleWarn.textContent = 'Good';
+        titleWarn.textContent = titleLength ? 'Good' : 'Empty';
         titleWarn.className = 'text-workspace-accent font-semibold';
       }
 
-      if (d.length > 160) {
+      if (descLength > 160) {
         descWarn.textContent = 'Too Long';
         descWarn.className = 'text-workspace-danger font-semibold';
       } else {
-        descWarn.textContent = 'Good';
+        descWarn.textContent = descLength ? 'Good' : 'Empty';
         descWarn.className = 'text-workspace-accent font-semibold';
       }
 

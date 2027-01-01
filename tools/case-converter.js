@@ -62,7 +62,7 @@ window.TOOLS_REGISTRY['case-converter'] = Object.assign(window.TOOLS_REGISTRY['c
       if (input) {
         input.addEventListener('input', () => {
           const val = input.value;
-          if (chars) chars.textContent = `${val.length} chars`;
+          if (chars) chars.textContent = `${[...val].length} chars`;
           const wordCount = val.trim() ? val.trim().split(/\s+/).length : 0;
           if (words) words.textContent = `${wordCount} words`;
         });

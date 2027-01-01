@@ -19,7 +19,8 @@ function decodeJwtTool(toolId) {
   const statusBadge = document.getElementById(`${toolId}_status`);
 
   if (!input || !headerOut || !payloadOut || !statusBadge) return;
-  const token = input.value.trim();
+  // A token copied from a request header or a wrapped log line still decodes.
+  const token = input.value.replace(/^\s*Bearer\s+/i, '').replace(/\s+/g, '');
   headerOut.textContent = payloadOut.textContent = ''; // never the previous token's content
   if (!token) {
     statusBadge.textContent = 'Paste a token to inspect';
@@ -34,32 +35,43 @@ function decodeJwtTool(toolId) {
     return;
   }
 
+  const badge = (text, kind) => {
+    statusBadge.textContent = text;
+    statusBadge.className = `text-xs font-mono ${kind}`;
+  };
   try {
-    const headerObj = JSON.parse(b64UrlDecode(parts[0]));
-    const payloadObj = JSON.parse(b64UrlDecode(parts[1]));
+    const [headerText, payloadText] = [parts[0], parts[1]].map(b64UrlDecode);
+    const headerObj = JSON.parse(headerText);
+    const payloadObj = JSON.parse(payloadText);
+    if (!headerObj || !payloadObj || typeof headerObj !== 'object' || typeof payloadObj !== 'object') throw new Error('not an object');
 
-    headerOut.textContent = JSON.stringify(headerObj, null, 2);
-    payloadOut.textContent = JSON.stringify(payloadObj, null, 2);
+    // Shown from the original text, so a 19-digit ID keeps every digit.
+    headerOut.textContent = formatJsonKeepingBigNumbers(headerText, false);
+    payloadOut.textContent = formatJsonKeepingBigNumbers(payloadText, false);
 
-    // Check expiration
-    if (payloadObj.exp) {
-      const expDate = new Date(payloadObj.exp * 1000);
-      const now = new Date();
-      if (expDate > now) {
-        const diffMins = Math.round((expDate - now) / 60000);
-        statusBadge.textContent = `Valid (Expires in ${diffMins} min${diffMins === 1 ? '' : 's'})`;
-        statusBadge.className = 'text-xs font-mono text-workspace-accent font-semibold';
-      } else {
-        statusBadge.textContent = `Expired on ${expDate.toLocaleDateString()} ${expDate.toLocaleTimeString()}`;
-        statusBadge.className = 'text-xs font-mono text-workspace-danger font-semibold';
-      }
+    // Check the time claims
+    const { exp, nbf } = payloadObj;
+    const now = Date.now();
+    const when = (seconds) => {
+      const date = new Date(seconds * 1000);
+      return isNaN(date.getTime()) ? '' : `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+    };
+    if (exp !== undefined && !Number.isFinite(Number(exp))) {
+      badge('The exp claim is not a number', 'text-workspace-danger font-semibold');
+    } else if (exp !== undefined && exp * 1000 <= now) {
+      badge(`Expired${when(exp) ? ` on ${when(exp)}` : ''}`, 'text-workspace-danger font-semibold');
+    } else if (nbf * 1000 > now) {
+      badge(`Not valid yet${when(nbf) ? ` (starts ${when(nbf)})` : ''}`, 'text-workspace-danger font-semibold');
+    } else if (exp === undefined) {
+      badge('Valid payload (No exp claim)', 'text-workspace-accent');
+    } else if (!when(exp)) {
+      badge('Valid (expiry is later than any calendar date)', 'text-workspace-accent font-semibold');
     } else {
-      statusBadge.textContent = 'Valid payload (No exp claim)';
-      statusBadge.className = 'text-xs font-mono text-workspace-accent';
+      const diffMins = Math.round((exp * 1000 - now) / 60000);
+      badge(`Valid (Expires in ${diffMins} min${diffMins === 1 ? '' : 's'})`, 'text-workspace-accent font-semibold');
     }
   } catch (err) {
-    statusBadge.textContent = 'Failed to decode payload: ' + err.message;
-    statusBadge.className = 'text-xs font-mono text-workspace-danger';
+    badge('Not a readable JWT: the header or payload is not Base64URL-encoded JSON', 'text-workspace-danger');
   }
 }
 
