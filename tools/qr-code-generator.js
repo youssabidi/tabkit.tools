@@ -3,16 +3,9 @@
 function downloadQrCode(toolId) {
   const container = document.getElementById(`${toolId}_canvas`);
   if (!container) return;
-  const img = container.querySelector('img');
   const canvas = container.querySelector('canvas');
 
-  if (img && img.src) {
-    const a = document.createElement('a');
-    a.href = img.src;
-    a.download = 'qrcode.png';
-    a.click();
-    showToast('QR Image downloaded!');
-  } else if (canvas) {
+  if (canvas) {
     const a = document.createElement('a');
     a.href = canvas.toDataURL('image/png');
     a.download = 'qrcode.png';
@@ -97,18 +90,13 @@ window.TOOLS_REGISTRY['qr-code-generator'] = Object.assign(window.TOOLS_REGISTRY
           count.textContent = `${rawVal.length} character${rawVal.length === 1 ? '' : 's'}${isPhone && telToggle.checked ? ' (Dialer ready)' : ''}`;
         }
 
-        if (typeof QRCode !== 'undefined') {
+        if (typeof qrcode !== 'undefined') {
           try {
-            new QRCode(container, {
-              text: textToEncode,
-              width: 140,
-              height: 140,
-              colorDark: '#0F1117',
-              colorLight: '#FFFFFF',
-              correctLevel: 2
-            });
-          } catch (e) { // the library leaves an empty picture behind
-            container.replaceChildren();
+            const canvas = drawQrCode(textToEncode, 140, '#0F1117');
+            // A dense code needs more room on screen than the usual 140px.
+            canvas.style.width = Math.max(140, canvas.width / 2) + 'px';
+            container.append(canvas);
+          } catch (e) {
             const note = document.createElement('p');
             note.className = 'text-xs text-center';
             note.style.cssText = 'color:#0F1117;max-width:140px';

@@ -1353,3 +1353,31 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
     setTimeout(cacheThisPage, 5000);
   });
 }
+
+// QR codes (vendor/qrcode-generator). UTF-8 bytes, level H, 4-module white border,
+// and whole pixels per module (at least 4), so long text stays readable.
+function drawQrCode(text, minSize, dark) {
+  qrcode.stringToBytes = (s) => Array.from(new TextEncoder().encode(s));
+  const qr = qrcode(0, 'H');
+  qr.addData(text, 'Byte');
+  qr.make(); // throws when the text does not fit the largest code
+  const modules = qr.getModuleCount();
+  const cell = Math.max(4, Math.ceil(minSize / (modules + 8)));
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = (modules + 8) * cell;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = dark;
+  for (let r = 0; r < modules; r++) {
+    for (let c = 0; c < modules; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect((c + 4) * cell, (r + 4) * cell, cell, cell);
+    }
+  }
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Generated QR code');
+  canvas.style.display = 'block';
+  canvas.style.maxWidth = '100%';
+  canvas.style.height = 'auto';
+  return canvas;
+}

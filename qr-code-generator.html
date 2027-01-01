@@ -18,7 +18,7 @@
 
   
   <!-- Client-Side QR Code Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous" defer></script>
+  <script defer src="/vendor/qrcode-generator-2.0.4.js"></script>
   
   <script>
     // First visit: light paper, same as the homepage. A saved choice, or an existing deck, keeps its theme.
@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="styles.css?v=848505b2" />
   <link rel="stylesheet" href="home.css?v=1bf9f3cb" />
   <link rel="stylesheet" href="tool.css?v=13e7bf98" />
-  <script src="utils.js?v=5f4fe960" defer></script>
+  <script src="utils.js?v=e61579ca" defer></script>
   <script src="components.js?v=3ebb0853" defer></script>
   <!-- Schema.org BreadcrumbList JSON-LD -->
   <script type="application/ld+json">
@@ -91,13 +91,13 @@
             "@type": "HowToStep",
             "position": 2,
             "name": "Preview Live Matrix & Contrast",
-            "text": "Look at the black and white code on the page and scan it with your phone. The white border on the page is not part of the saved picture."
+            "text": "Look at the black and white code on the page and scan it with your phone. The saved picture has its own white border."
           },
           {
             "@type": "HowToStep",
             "position": 3,
             "name": "Download Image or Copy Source Text",
-            "text": "Save the code as a 200 × 200 pixel PNG for slides, web pages and small prints. Leave white space around it."
+            "text": "Save the code as a PNG for slides, web pages and prints. It includes a white border, and longer text gives a larger picture."
           }
         ]
       },
@@ -207,7 +207,7 @@
           Unlike commercial QR generators that inject tracking redirect URLs or require paid subscriptions, TabKit creates direct, unmediated QR codes entirely in your browser. When scanned, cameras navigate directly to your destination with no redirect or click logging.
         </p>
         <p class="mt-3">
-          Our generator features automatic phone dialer detection (<code class="text-workspace-accent">tel:</code> URI format), high-error-correction redundancy (Level H), and a PNG download of 200 × 200 pixels.
+          Our generator features automatic phone dialer detection (<code class="text-workspace-accent">tel:</code> URI format), high-error-correction redundancy (Level H), and a PNG download with a white border that grows with the length of the text.
         </p>
       </div>
       
@@ -215,8 +215,8 @@
         <h2 class="text-xl font-semibold text-white mb-3">How to generate offline QR codes from URLs or text</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-workspace-muted">
           <li><strong class="text-workspace-text">Type a URL, Wi-Fi String, or Plain Text:</strong> Enter the destination link (including https://), contact vCard snippet, or promo text you want encoded.</li>
-          <li><strong class="text-workspace-text">Preview Live Matrix & Contrast:</strong> Look at the black and white code on the page and scan it with your phone. The white border on the page is not part of the saved picture.</li>
-          <li><strong class="text-workspace-text">Download Image or Copy Source Text:</strong> Save the code as a 200 × 200 pixel PNG for slides, web pages and small prints. Leave white space around it.</li>
+          <li><strong class="text-workspace-text">Preview Live Matrix & Contrast:</strong> Look at the black and white code on the page and scan it with your phone. The saved picture has its own white border.</li>
+          <li><strong class="text-workspace-text">Download Image or Copy Source Text:</strong> Save the code as a PNG for slides, web pages and prints. It includes a white border, and longer text gives a larger picture.</li>
         </ol>
       </div>
 
@@ -264,7 +264,7 @@
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/50 flex flex-col justify-between">
               <h3 class="text-sm font-semibold text-workspace-text mb-2">Badges, cards and flyers</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">Link a printed card to a web page or an event plan. The picture is 200 × 200 pixels, so print it small. Making it much bigger gives soft edges.</p>
+              <p class="text-xs text-workspace-muted leading-relaxed">Link a printed card to a web page or an event plan. The picture is about 200 to 750 pixels wide, depending on the text, so print it small. Making it much bigger gives soft edges.</p>
             </div>
           </div>
         </div>
@@ -285,8 +285,8 @@
           <h2 class="text-xl font-semibold text-white mb-3">Common problems</h2>
           <div class="space-y-3">
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
-              <h3 class="text-sm font-semibold text-workspace-text mb-1">No white border around the code</h3>
-              <p class="text-xs text-workspace-muted leading-relaxed">A QR code needs an empty light border at least 4 squares wide. The saved PNG has no border, so leave white space around it when you place it on a colored or busy background.</p>
+              <h3 class="text-sm font-semibold text-workspace-text mb-1">The code does not scan on a busy background</h3>
+              <p class="text-xs text-workspace-muted leading-relaxed">A QR code needs an empty light border at least 4 squares wide. The saved PNG includes that border, so do not crop it off.</p>
             </div>
             <div class="p-4 rounded-xl border border-workspace-border bg-workspace-surface/40">
               <h3 class="text-sm font-semibold text-workspace-text mb-1">Putting a logo in the middle</h3>
@@ -349,38 +349,23 @@
       
       count.textContent = `${rawVal.length} character${rawVal.length === 1 ? '' : 's'}${isPhone && telToggle.checked ? ' (Dialer format)' : ''}`;
 
-      if (typeof QRCode !== 'undefined') {
-        try { new QRCode(container, {
-          text: textToEncode,
-          width: 200,
-          height: 200,
-          colorDark: '#000000',
-          colorLight: '#FFFFFF',
-          correctLevel: QRCode.CorrectLevel.H
-        }); } catch (e) { // the library leaves an empty picture behind
-            container.replaceChildren();
-            const note = document.createElement('p');
-            note.className = 'text-xs text-center';
-            note.style.cssText = 'color:#0F1117;max-width:200px';
-            note.setAttribute('role', 'status');
-            note.textContent = 'This text is too long for a QR code. Please shorten it.';
-            container.append(note);
+      if (typeof qrcode !== 'undefined' && typeof drawQrCode === 'function') {
+        try { container.append(drawQrCode(textToEncode, 200, '#000000')); }
+        catch (e) {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-center';
+          note.style.cssText = 'color:#0F1117;max-width:200px';
+          note.setAttribute('role', 'status');
+          note.textContent = 'This text is too long for a QR code. Please shorten it.';
+          container.append(note);
         }
-        const updateAlt = () => { const img = container.querySelector('img'); if (img) img.alt = 'Generated QR Code preview'; }; updateAlt(); setTimeout(updateAlt, 50);
       }
     }
 
     function downloadQrCode() {
-      const img = container.querySelector('img');
       const canvas = container.querySelector('canvas');
-      
-      if (img && img.src) {
-        const a = document.createElement('a');
-        a.href = img.src;
-        a.download = 'tabkit-qr-code.png';
-        a.click();
-        showToast('Image downloaded!');
-      } else if (canvas) {
+
+      if (canvas) {
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
         a.download = 'tabkit-qr-code.png';
@@ -402,7 +387,7 @@
 
     input.addEventListener('input', renderCode);
     telToggle.addEventListener('change', renderCode);
-    renderCode();
+    document.addEventListener('DOMContentLoaded', renderCode); // the library and utils.js are deferred
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
