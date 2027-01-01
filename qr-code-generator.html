@@ -331,7 +331,8 @@
       const years = s.match(/^((?:19|20)\d\d)\s*[-–]\s*((?:19|20)\d\d)$/);
       if (years && Number(years[2]) > Number(years[1])) return false;
       const parts = s.split('.');
-      if (s[0] !== '+' && parts.length > 1 && parts.some((p, n) => p.length === 1 && !(n === 0 && p === '1'))) return false;
+      // Versions have a lone digit second (10.0.26300) or end a three-part string (10.15.7).
+      if (s[0] !== '+' && parts.length > 2 && (parts[1].length === 1 || (parts.length === 3 && parts[2].length === 1))) return false;
       const cleaned = s.replace(/[\s().-]/g, '');
       return /^\+?[0-9]{3,15}$/.test(cleaned);
     }
